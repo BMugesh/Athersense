@@ -1,0 +1,663 @@
+{
+  "phase": "8.2",
+  "baseline_config": {
+    "tx_mode": "boresight_beam",
+    "clutter_method": "mti_mean_sub",
+    "cfar_method": "os_cfar",
+    "cfar_pfa": 1e-05,
+    "aoa_method": "bartlett",
+    "ekf_model": "cv_6state"
+  },
+  "per_episode_baseline": {
+    "p8_traj_01_single_approach": {
+      "split": "train",
+      "scenario_type": "cv_approach",
+      "detection": {
+        "tp": 21,
+        "fp": 60,
+        "fn": 0,
+        "pd_overall": 1.0,
+        "pd_los": 1.0,
+        "pd_nlos": null,
+        "precision": 0.2593,
+        "recall": 1.0,
+        "f1_score": 0.4118,
+        "false_alarms_per_frame": 2.8571
+      },
+      "localization": {
+        "n_matched": 21,
+        "range_rmse_m": 0.0629,
+        "azimuth_rmse_deg": 1.049,
+        "elevation_rmse_deg": 1.007,
+        "pos_3d_rmse_m": 1.9937,
+        "pos_3d_mae_m": 1.5947,
+        "doppler_rmse_hz": 2.811,
+        "radial_vel_rmse_mps": 0.015
+      },
+      "tracking": {
+        "total_gt_instances": 21,
+        "tp_tracks": 19,
+        "fp_tracks": 0,
+        "fn_tracks": 2,
+        "mota": 0.9048,
+        "idf1": 0.95,
+        "id_switches": 0,
+        "track_fragmentations": 1,
+        "track_continuity": 0.9048,
+        "tracked_pos_3d_rmse_m": 1.0164,
+        "tracked_vel_3d_rmse_mps": 2.1815,
+        "unique_confirmed_track_ids": [
+          "TRK_001"
+        ]
+      },
+      "mean_stage_ms": {
+        "synth": 136.48,
+        "rd": 312.53,
+        "cfar": 286.37,
+        "aoa_loc": 1.11,
+        "track": 0.4
+      }
+    },
+    "p8_traj_02_single_recession": {
+      "split": "train",
+      "scenario_type": "cv_recession",
+      "detection": {
+        "tp": 21,
+        "fp": 60,
+        "fn": 0,
+        "pd_overall": 1.0,
+        "pd_los": 1.0,
+        "pd_nlos": null,
+        "precision": 0.2593,
+        "recall": 1.0,
+        "f1_score": 0.4118,
+        "false_alarms_per_frame": 2.8571
+      },
+      "localization": {
+        "n_matched": 21,
+        "range_rmse_m": 0.0382,
+        "azimuth_rmse_deg": 0.672,
+        "elevation_rmse_deg": 0.756,
+        "pos_3d_rmse_m": 1.3378,
+        "pos_3d_mae_m": 1.1337,
+        "doppler_rmse_hz": 1.39,
+        "radial_vel_rmse_mps": 0.0074
+      },
+      "tracking": {
+        "total_gt_instances": 21,
+        "tp_tracks": 19,
+        "fp_tracks": 0,
+        "fn_tracks": 2,
+        "mota": 0.9048,
+        "idf1": 0.95,
+        "id_switches": 0,
+        "track_fragmentations": 1,
+        "track_continuity": 0.9048,
+        "tracked_pos_3d_rmse_m": 1.1844,
+        "tracked_vel_3d_rmse_mps": 1.4487,
+        "unique_confirmed_track_ids": [
+          "TRK_001"
+        ]
+      },
+      "mean_stage_ms": {
+        "synth": 133.15,
+        "rd": 308.56,
+        "cfar": 290.67,
+        "aoa_loc": 1.01,
+        "track": 0.32
+      }
+    },
+    "p8_traj_03_lateral_crossing": {
+      "split": "val",
+      "scenario_type": "lateral_crossing",
+      "detection": {
+        "tp": 16,
+        "fp": 60,
+        "fn": 5,
+        "pd_overall": 0.7619,
+        "pd_los": 0.7619,
+        "pd_nlos": null,
+        "precision": 0.2105,
+        "recall": 0.7619,
+        "f1_score": 0.3299,
+        "false_alarms_per_frame": 2.8571
+      },
+      "localization": {
+        "n_matched": 16,
+        "range_rmse_m": 0.0689,
+        "azimuth_rmse_deg": 0.79,
+        "elevation_rmse_deg": 1.204,
+        "pos_3d_rmse_m": 1.7627,
+        "pos_3d_mae_m": 1.4652,
+        "doppler_rmse_hz": 3.677,
+        "radial_vel_rmse_mps": 0.0197
+      },
+      "tracking": {
+        "total_gt_instances": 21,
+        "tp_tracks": 19,
+        "fp_tracks": 0,
+        "fn_tracks": 2,
+        "mota": 0.9048,
+        "idf1": 0.95,
+        "id_switches": 0,
+        "track_fragmentations": 1,
+        "track_continuity": 0.9048,
+        "tracked_pos_3d_rmse_m": 1.6365,
+        "tracked_vel_3d_rmse_mps": 1.3401,
+        "unique_confirmed_track_ids": [
+          "TRK_001"
+        ]
+      },
+      "mean_stage_ms": {
+        "synth": 137.37,
+        "rd": 310.93,
+        "cfar": 286.09,
+        "aoa_loc": 1.05,
+        "track": 0.3
+      }
+    },
+    "p8_traj_04_hovering_drone": {
+      "split": "train",
+      "scenario_type": "hovering_drone",
+      "detection": {
+        "tp": 10,
+        "fp": 60,
+        "fn": 11,
+        "pd_overall": 0.4762,
+        "pd_los": 0.4762,
+        "pd_nlos": null,
+        "precision": 0.1429,
+        "recall": 0.4762,
+        "f1_score": 0.2198,
+        "false_alarms_per_frame": 2.8571
+      },
+      "localization": {
+        "n_matched": 10,
+        "range_rmse_m": 0.0181,
+        "azimuth_rmse_deg": 0.102,
+        "elevation_rmse_deg": 0.63,
+        "pos_3d_rmse_m": 0.7072,
+        "pos_3d_mae_m": 0.625,
+        "doppler_rmse_hz": 3.051,
+        "radial_vel_rmse_mps": 0.0163
+      },
+      "tracking": {
+        "total_gt_instances": 21,
+        "tp_tracks": 8,
+        "fp_tracks": 0,
+        "fn_tracks": 13,
+        "mota": 0.381,
+        "idf1": 0.5517,
+        "id_switches": 0,
+        "track_fragmentations": 1,
+        "track_continuity": 0.381,
+        "tracked_pos_3d_rmse_m": 1.6686,
+        "tracked_vel_3d_rmse_mps": 2.7814,
+        "unique_confirmed_track_ids": [
+          "TRK_001"
+        ]
+      },
+      "mean_stage_ms": {
+        "synth": 136.14,
+        "rd": 316.24,
+        "cfar": 287.9,
+        "aoa_loc": 1.01,
+        "track": 0.15
+      }
+    },
+    "p8_traj_05_los_to_nlos": {
+      "split": "test",
+      "scenario_type": "los_to_nlos_transition",
+      "detection": {
+        "tp": 14,
+        "fp": 67,
+        "fn": 9,
+        "pd_overall": 0.6087,
+        "pd_los": 0.8235,
+        "pd_nlos": 0.0,
+        "precision": 0.1728,
+        "recall": 0.6087,
+        "f1_score": 0.2692,
+        "false_alarms_per_frame": 2.913
+      },
+      "localization": {
+        "n_matched": 14,
+        "range_rmse_m": 0.0673,
+        "azimuth_rmse_deg": 1.006,
+        "elevation_rmse_deg": 0.809,
+        "pos_3d_rmse_m": 1.1562,
+        "pos_3d_mae_m": 1.0745,
+        "doppler_rmse_hz": 3.264,
+        "radial_vel_rmse_mps": 0.0175
+      },
+      "tracking": {
+        "total_gt_instances": 23,
+        "tp_tracks": 21,
+        "fp_tracks": 0,
+        "fn_tracks": 2,
+        "mota": 0.913,
+        "idf1": 0.9545,
+        "id_switches": 0,
+        "track_fragmentations": 1,
+        "track_continuity": 0.913,
+        "tracked_pos_3d_rmse_m": 0.994,
+        "tracked_vel_3d_rmse_mps": 1.1588,
+        "unique_confirmed_track_ids": [
+          "TRK_001"
+        ]
+      },
+      "mean_stage_ms": {
+        "synth": 131.82,
+        "rd": 319.54,
+        "cfar": 286.91,
+        "aoa_loc": 1.01,
+        "track": 0.25
+      }
+    },
+    "p8_traj_06_multi_drone_crossing": {
+      "split": "test",
+      "scenario_type": "multiple_crossing_drones",
+      "detection": {
+        "tp": 41,
+        "fp": 60,
+        "fn": 1,
+        "pd_overall": 0.9762,
+        "pd_los": 0.9762,
+        "pd_nlos": null,
+        "precision": 0.4059,
+        "recall": 0.9762,
+        "f1_score": 0.5734,
+        "false_alarms_per_frame": 2.8571
+      },
+      "localization": {
+        "n_matched": 41,
+        "range_rmse_m": 0.0465,
+        "azimuth_rmse_deg": 1.041,
+        "elevation_rmse_deg": 1.079,
+        "pos_3d_rmse_m": 1.9989,
+        "pos_3d_mae_m": 1.7402,
+        "doppler_rmse_hz": 1.907,
+        "radial_vel_rmse_mps": 0.0102
+      },
+      "tracking": {
+        "total_gt_instances": 42,
+        "tp_tracks": 37,
+        "fp_tracks": 0,
+        "fn_tracks": 5,
+        "mota": 0.881,
+        "idf1": 0.9367,
+        "id_switches": 0,
+        "track_fragmentations": 2,
+        "track_continuity": 0.881,
+        "tracked_pos_3d_rmse_m": 1.4085,
+        "tracked_vel_3d_rmse_mps": 1.4336,
+        "unique_confirmed_track_ids": [
+          "TRK_001",
+          "TRK_002"
+        ]
+      },
+      "mean_stage_ms": {
+        "synth": 154.26,
+        "rd": 308.01,
+        "cfar": 287.69,
+        "aoa_loc": 1.19,
+        "track": 0.58
+      }
+    }
+  },
+  "comparisons": {
+    "tx_mode_broad_vs_boresight_traj01": {
+      "boresight_beam": {
+        "detection": {
+          "tp": 21,
+          "fp": 60,
+          "fn": 0,
+          "pd_overall": 1.0,
+          "pd_los": 1.0,
+          "pd_nlos": null,
+          "precision": 0.2593,
+          "recall": 1.0,
+          "f1_score": 0.4118,
+          "false_alarms_per_frame": 2.8571
+        },
+        "localization": {
+          "n_matched": 21,
+          "range_rmse_m": 0.0629,
+          "azimuth_rmse_deg": 1.049,
+          "elevation_rmse_deg": 1.007,
+          "pos_3d_rmse_m": 1.9937,
+          "pos_3d_mae_m": 1.5947,
+          "doppler_rmse_hz": 2.811,
+          "radial_vel_rmse_mps": 0.015
+        },
+        "tracking": {
+          "total_gt_instances": 21,
+          "tp_tracks": 19,
+          "fp_tracks": 0,
+          "fn_tracks": 2,
+          "mota": 0.9048,
+          "idf1": 0.95,
+          "id_switches": 0,
+          "track_fragmentations": 1,
+          "track_continuity": 0.9048,
+          "tracked_pos_3d_rmse_m": 1.0164,
+          "tracked_vel_3d_rmse_mps": 2.1815,
+          "unique_confirmed_track_ids": [
+            "TRK_001"
+          ]
+        }
+      },
+      "broad_tx_element": {
+        "detection": {
+          "tp": 14,
+          "fp": 60,
+          "fn": 7,
+          "pd_overall": 0.6667,
+          "pd_los": 0.6667,
+          "pd_nlos": null,
+          "precision": 0.1892,
+          "recall": 0.6667,
+          "f1_score": 0.2947,
+          "false_alarms_per_frame": 2.8571
+        },
+        "localization": {
+          "n_matched": 14,
+          "range_rmse_m": 0.147,
+          "azimuth_rmse_deg": 2.129,
+          "elevation_rmse_deg": 1.98,
+          "pos_3d_rmse_m": 3.4239,
+          "pos_3d_mae_m": 2.8953,
+          "doppler_rmse_hz": 6.147,
+          "radial_vel_rmse_mps": 0.0329
+        },
+        "tracking": {
+          "total_gt_instances": 21,
+          "tp_tracks": 13,
+          "fp_tracks": 0,
+          "fn_tracks": 8,
+          "mota": 0.619,
+          "idf1": 0.7647,
+          "id_switches": 0,
+          "track_fragmentations": 1,
+          "track_continuity": 0.619,
+          "tracked_pos_3d_rmse_m": 2.3473,
+          "tracked_vel_3d_rmse_mps": 4.3604,
+          "unique_confirmed_track_ids": [
+            "TRK_001"
+          ]
+        }
+      }
+    },
+    "aoa_bartlett_vs_music2d_traj06": {
+      "bartlett": {
+        "n_matched": 41,
+        "range_rmse_m": 0.0465,
+        "azimuth_rmse_deg": 1.041,
+        "elevation_rmse_deg": 1.079,
+        "pos_3d_rmse_m": 1.9989,
+        "pos_3d_mae_m": 1.7402,
+        "doppler_rmse_hz": 1.907,
+        "radial_vel_rmse_mps": 0.0102
+      },
+      "music_2d": {
+        "n_matched": 41,
+        "range_rmse_m": 0.0465,
+        "azimuth_rmse_deg": 1.049,
+        "elevation_rmse_deg": 1.058,
+        "pos_3d_rmse_m": 1.9884,
+        "pos_3d_mae_m": 1.73,
+        "doppler_rmse_hz": 1.907,
+        "radial_vel_rmse_mps": 0.0102
+      }
+    },
+    "cfar_os_vs_ca_traj06": {
+      "os_cfar": {
+        "tp": 41,
+        "fp": 60,
+        "fn": 1,
+        "pd_overall": 0.9762,
+        "pd_los": 0.9762,
+        "pd_nlos": null,
+        "precision": 0.4059,
+        "recall": 0.9762,
+        "f1_score": 0.5734,
+        "false_alarms_per_frame": 2.8571
+      },
+      "ca_cfar": {
+        "tp": 41,
+        "fp": 54,
+        "fn": 1,
+        "pd_overall": 0.9762,
+        "pd_los": 0.9762,
+        "pd_nlos": null,
+        "precision": 0.4316,
+        "recall": 0.9762,
+        "f1_score": 0.5985,
+        "false_alarms_per_frame": 2.5714
+      }
+    },
+    "clutter_suppression_hover_traj04": {
+      "none": {
+        "tp": 21,
+        "fp": 268,
+        "fn": 0,
+        "pd_overall": 1.0,
+        "pd_los": 1.0,
+        "pd_nlos": null,
+        "precision": 0.0727,
+        "recall": 1.0,
+        "f1_score": 0.1355,
+        "false_alarms_per_frame": 12.7619
+      },
+      "mti_mean_sub": {
+        "tp": 10,
+        "fp": 60,
+        "fn": 11,
+        "pd_overall": 0.4762,
+        "pd_los": 0.4762,
+        "pd_nlos": null,
+        "precision": 0.1429,
+        "recall": 0.4762,
+        "f1_score": 0.2198,
+        "false_alarms_per_frame": 2.8571
+      },
+      "empty_scene_subtraction": {
+        "tp": 21,
+        "fp": 54,
+        "fn": 0,
+        "pd_overall": 1.0,
+        "pd_los": 1.0,
+        "pd_nlos": null,
+        "precision": 0.28,
+        "recall": 1.0,
+        "f1_score": 0.4375,
+        "false_alarms_per_frame": 2.5714
+      }
+    },
+    "ekf_cv6_vs_ca9_traj06": {
+      "cv_6state": {
+        "total_gt_instances": 42,
+        "tp_tracks": 37,
+        "fp_tracks": 0,
+        "fn_tracks": 5,
+        "mota": 0.881,
+        "idf1": 0.9367,
+        "id_switches": 0,
+        "track_fragmentations": 2,
+        "track_continuity": 0.881,
+        "tracked_pos_3d_rmse_m": 1.4085,
+        "tracked_vel_3d_rmse_mps": 1.4336,
+        "unique_confirmed_track_ids": [
+          "TRK_001",
+          "TRK_002"
+        ]
+      },
+      "ca_9state": {
+        "total_gt_instances": 42,
+        "tp_tracks": 37,
+        "fp_tracks": 0,
+        "fn_tracks": 5,
+        "mota": 0.881,
+        "idf1": 0.9367,
+        "id_switches": 0,
+        "track_fragmentations": 2,
+        "track_continuity": 0.881,
+        "tracked_pos_3d_rmse_m": 1.4706,
+        "tracked_vel_3d_rmse_mps": 1.6864,
+        "unique_confirmed_track_ids": [
+          "TRK_001",
+          "TRK_002"
+        ]
+      }
+    }
+  },
+  "stress_sweeps_traj01": [
+    {
+      "label": "HighSNR (+6dB RCS)",
+      "tp": 21,
+      "fp": 60,
+      "fn": 0,
+      "pd_overall": 1.0,
+      "pd_los": 1.0,
+      "pd_nlos": null,
+      "precision": 0.2593,
+      "recall": 1.0,
+      "f1_score": 0.4118,
+      "false_alarms_per_frame": 2.8571,
+      "pos_3d_rmse_m": 1.4342
+    },
+    {
+      "label": "Nominal (NF+0dB)",
+      "tp": 21,
+      "fp": 60,
+      "fn": 0,
+      "pd_overall": 1.0,
+      "pd_los": 1.0,
+      "pd_nlos": null,
+      "precision": 0.2593,
+      "recall": 1.0,
+      "f1_score": 0.4118,
+      "false_alarms_per_frame": 2.8571,
+      "pos_3d_rmse_m": 1.9937
+    },
+    {
+      "label": "MedSNR (NF+6dB)",
+      "tp": 19,
+      "fp": 60,
+      "fn": 2,
+      "pd_overall": 0.9048,
+      "pd_los": 0.9048,
+      "pd_nlos": null,
+      "precision": 0.2405,
+      "recall": 0.9048,
+      "f1_score": 0.38,
+      "false_alarms_per_frame": 2.8571,
+      "pos_3d_rmse_m": 2.7926
+    },
+    {
+      "label": "LowSNR (NF+12dB)",
+      "tp": 11,
+      "fp": 60,
+      "fn": 10,
+      "pd_overall": 0.5238,
+      "pd_los": 0.5238,
+      "pd_nlos": null,
+      "precision": 0.1549,
+      "recall": 0.5238,
+      "f1_score": 0.2391,
+      "false_alarms_per_frame": 2.8571,
+      "pos_3d_rmse_m": 2.8842
+    },
+    {
+      "label": "WeakTarget (-6dB RCS)",
+      "tp": 19,
+      "fp": 60,
+      "fn": 2,
+      "pd_overall": 0.9048,
+      "pd_los": 0.9048,
+      "pd_nlos": null,
+      "precision": 0.2405,
+      "recall": 0.9048,
+      "f1_score": 0.38,
+      "false_alarms_per_frame": 2.8571,
+      "pos_3d_rmse_m": 2.7926
+    },
+    {
+      "label": "StrongClutter (+20dB)",
+      "tp": 21,
+      "fp": 60,
+      "fn": 0,
+      "pd_overall": 1.0,
+      "pd_los": 1.0,
+      "pd_nlos": null,
+      "precision": 0.2593,
+      "recall": 1.0,
+      "f1_score": 0.4118,
+      "false_alarms_per_frame": 2.8571,
+      "pos_3d_rmse_m": 1.9937
+    },
+    {
+      "label": "HighSICLeak (30dB SIC)",
+      "tp": 21,
+      "fp": 60,
+      "fn": 0,
+      "pd_overall": 1.0,
+      "pd_los": 1.0,
+      "pd_nlos": null,
+      "precision": 0.2593,
+      "recall": 1.0,
+      "f1_score": 0.4118,
+      "false_alarms_per_frame": 2.8571,
+      "pos_3d_rmse_m": 1.9937
+    }
+  ],
+  "controlled_experiments": {
+    "empirical_pfa_target_1e4": {
+      "false_cells": 183,
+      "total_cells": 1210368,
+      "empirical_pfa": 0.00015119368654822334
+    },
+    "controlled_range_speed_sweep": [
+      {
+        "range_m": 30.0,
+        "speed_mps": 5.0,
+        "pd": 1.0,
+        "range_rmse_m": 0.0045,
+        "pos_3d_rmse_m": 0.0045
+      },
+      {
+        "range_m": 60.0,
+        "speed_mps": 10.0,
+        "pd": 1.0,
+        "range_rmse_m": 0.0273,
+        "pos_3d_rmse_m": 0.0273
+      },
+      {
+        "range_m": 90.0,
+        "speed_mps": 18.0,
+        "pd": 1.0,
+        "range_rmse_m": 0.0572,
+        "pos_3d_rmse_m": 1.4059
+      },
+      {
+        "range_m": 120.0,
+        "speed_mps": 28.0,
+        "pd": 1.0,
+        "range_rmse_m": 0.1045,
+        "pos_3d_rmse_m": 5.1598
+      }
+    ]
+  },
+  "total_runtime_s": 336.31,
+  "cpu_rss_mb": 654.32,
+  "plots_saved": [
+    "C:\\Mugi\\Projects\\Athersense\\simulation\\outputs\\phase8_2\\01_range_doppler_heatmaps.png",
+    "C:\\Mugi\\Projects\\Athersense\\simulation\\outputs\\phase8_2\\02_cfar_threshold_profile.png",
+    "C:\\Mugi\\Projects\\Athersense\\simulation\\outputs\\phase8_2\\03_aoa_angle_spectra.png",
+    "C:\\Mugi\\Projects\\Athersense\\simulation\\outputs\\phase8_2\\04_gt_vs_estimated_positions_2d.png",
+    "C:\\Mugi\\Projects\\Athersense\\simulation\\outputs\\phase8_2\\05_3d_trajectory_comparison.png",
+    "C:\\Mugi\\Projects\\Athersense\\simulation\\outputs\\phase8_2\\06_multi_target_tracking_timeline.png",
+    "C:\\Mugi\\Projects\\Athersense\\simulation\\outputs\\phase8_2\\07_pd_vs_snr.png",
+    "C:\\Mugi\\Projects\\Athersense\\simulation\\outputs\\phase8_2\\08_localization_rmse_vs_range.png"
+  ]
+}

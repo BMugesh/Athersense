@@ -1,0 +1,67 @@
+{
+  "refined_geometry_version": "munich-mesh-2366m-38934t-711df398abe1",
+  "refined_geom_dual_link_latency": {
+    "count": 200,
+    "p50_ms": 1.1191,
+    "p95_ms": 1.8249,
+    "p99_ms": 2.397,
+    "max_ms": 3.7594,
+    "mean_ms": 1.1766
+  },
+  "reflection_candidate_latency": {
+    "count": 200,
+    "p50_ms": 0.2548,
+    "p95_ms": 2.4205,
+    "p99_ms": 4.7492,
+    "max_ms": 5.5377,
+    "mean_ms": 0.7224
+  },
+  "interactive_twin_tick_2entities": {
+    "count": 100,
+    "p50_ms": 8.3231,
+    "p95_ms": 13.0361,
+    "p99_ms": 13.5904,
+    "max_ms": 14.2848,
+    "mean_ms": 8.4381
+  },
+  "delta_serialization": {
+    "latency": {
+      "count": 100,
+      "p50_ms": 0.7601,
+      "p95_ms": 1.2066,
+      "p99_ms": 1.728,
+      "max_ms": 2.7129,
+      "mean_ms": 0.8202
+    },
+    "min_bytes": 2989,
+    "max_bytes": 3889,
+    "budget_bytes": 10240
+  },
+  "real_gpu_verification_frame1": {
+    "job_id": "ver_10ee09d169d1",
+    "session_id": "gpu_verify_852",
+    "source_sequence_id": 1,
+    "simulation_time_s": 0.25,
+    "age_sim_s": 0.0,
+    "status": "COMPLETED",
+    "backend_kind": "sionna_rt_gpu",
+    "primary_los": true,
+    "backup_los": true,
+    "primary_snr_db": 17.8107,
+    "backup_snr_db": 14.4631,
+    "primary_delay_spread_ns": 0.0,
+    "backup_delay_spread_ns": 0.0,
+    "visibility_agreement": true,
+    "stale_discarded": false,
+    "stale_reason": null,
+    "queue_delay_ms": 0.0,
+    "execution_duration_ms": 12677.81,
+    "gpu_memory_peak_mb": 241.0,
+    "error_message": null
+  },
+  "cpu_rss_mb": {
+    "before": 520.62,
+    "after": 1222.64,
+    "delta": 702.02
+  }
+}

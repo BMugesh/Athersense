@@ -1,0 +1,99 @@
+{
+  "project": {
+    "name": "AetherSense",
+    "version": "1.0.0",
+    "seed": 42
+  },
+  "scene": {
+    "name": "munich",
+    "merge_shapes": false,
+    "frequency_hz": 28000000000.0,
+    "bandwidth_hz": 100000000.0,
+    "num_subcarriers": 64
+  },
+  "gnbs": [
+    {
+      "gnb_id": "gNB_primary",
+      "position": [8.5, 21.0, 27.0],
+      "look_at": [26.0, 75.0, 10.0],
+      "tx_power_dbm": 30.0,
+      "array_rows": 4,
+      "array_cols": 4,
+      "pattern": "iso",
+      "polarization": "V",
+      "is_primary": true
+    },
+    {
+      "gnb_id": "gNB_backup",
+      "position": [-45.0, 105.0, 28.0],
+      "look_at": [0.0, 60.0, 10.0],
+      "tx_power_dbm": 28.0,
+      "array_rows": 4,
+      "array_cols": 4,
+      "pattern": "iso",
+      "polarization": "V",
+      "is_primary": false
+    }
+  ],
+  "rx_array": {
+    "num_rows": 1,
+    "num_cols": 1,
+    "pattern": "iso",
+    "polarization": "V"
+  },
+  "solver": {
+    "max_depth": 2,
+    "samples_per_src": 10000,
+    "max_num_paths_per_src": 100000,
+    "los": true,
+    "specular_reflection": true,
+    "diffuse_reflection": false,
+    "refraction": false,
+    "diffraction": true,
+    "edge_diffraction": false,
+    "diffraction_lit_region": true,
+    "synthetic_array": true,
+    "seed": 42
+  },
+  "link_budget": {
+    "tx_power_dbm": 30.0,
+    "rx_antenna_gain_dbi": 0.0,
+    "bandwidth_hz": 100000000.0,
+    "noise_figure_db": 7.0,
+    "thermal_noise_dbm_per_hz": -174.0,
+    "implementation_loss_db": 3.0,
+    "snr_degradation_threshold_db": 10.0,
+    "snr_outage_threshold_db": 0.0,
+    "delay_spread_degradation_ns": 200.0,
+    "snr_drop_degradation_db": 6.0
+  },
+  "simulation": {
+    "default_dt_s": 0.25,
+    "smoke_dt_s": 0.5,
+    "doppler_substeps": 5,
+    "min_clearance_m": 1.0
+  },
+  "codebook": {
+    "num_azimuth_beams": 8,
+    "num_elevation_beams": 2,
+    "azimuth_span_deg": [-70.0, 70.0],
+    "elevation_angles_deg": [84.0, 96.0]
+  },
+  "ml": {
+    "history_steps": 4,
+    "horizons_steps": [1, 2, 4],
+    "random_seed": 42,
+    "lstm_epochs": 40,
+    "lstm_hidden_dim": 32
+  },
+  "controller": {
+    "degradation_prob_threshold": 0.45,
+    "reactive_snr_threshold_db": 10.0,
+    "beam_switch_cost_db": 1.5,
+    "gnb_switch_cost_db": 4.0,
+    "hysteresis_db": 2.0,
+    "min_dwell_steps": 2,
+    "cooldown_steps": 3,
+    "critical_snr_db": 2.0
+  }
+}

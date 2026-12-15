@@ -1,0 +1,54 @@
+{
+  "target": "UE_0032",
+  "tx_position": [
+    8.5,
+    21.0,
+    27.0
+  ],
+  "rx_position": [
+    -11.5,
+    61.0,
+    1.5
+  ],
+  "geometric_direct_distance_m": 51.480578862324386,
+  "geometric_direct_delay_ns": 171.72072708488344,
+  "mitsuba_ray_obstructed": true,
+  "mitsuba_hit_t_m": 42.10958480834961,
+  "mitsuba_hit_point": [
+    -7.85940610573326,
+    53.71881221146652,
+    6.141757215190093
+  ],
+  "sionna_direct_los_detected": false,
+  "fastest_diffraction_enabled_path": {
+    "delay_ns": 171.7300262451172,
+    "excess_delay_over_direct_ns": 0.00929916023375199,
+    "excess_path_length_mm": 2.7917091772309277,
+    "amplitude": 3.2676280170562677e-06,
+    "interaction_codes": [
+      8
+    ],
+    "interaction_labels": [
+      "DIFFRACTION"
+    ],
+    "diffraction_vertex": [
+      -7.775899887084961,
+      54.009437561035156,
+      6.016016483306885
+    ]
+  },
+  "historical_csv_record": {
+    "csv_los_detected": false,
+    "csv_diffraction_first_arrival_ns": 171.7300262451172,
+    "csv_baseline_first_arrival_ns": 686.671142578125
+  },
+  "interaction_enum_verified": {
+    "NONE": 0,
+    "SPECULAR": 1,
+    "DIFFUSE": 2,
+    "REFRACTION": 4,
+    "DIFFRACTION": 8,
+    "SENSING": 16
+  },
+  "scientific_conclusion": "UE_0032 is genuinely NLoS: the direct TX-RX ray intersects Neues_Rathaus-itu_marble at t=42.11 m (total direct distance 51.48 m). However, a roof/wall diffracting edge at [-7.776, 54.009, 6.016] lies only ~0.33 m from the obstruction point, creating a grazing shadow-boundary diffraction path (InteractionType.DIFFRACTION=8) whose path length is only ~2.8 mm (0.0093 ns) longer than the geometric direct line. Therefore, first-arrival delay matching direct-path delay does NOT imply LoS. Additionally, simulation/inspect_nlos_paths.py previously used code 3 for DIFFRACTION and 4 for REFRACTION; the actual Sionna RT 2.2.1 enum uses bitmask values 8 and 4."
+}

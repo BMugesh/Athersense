@@ -1,0 +1,5 @@
+# Introduction
+
+Next-generation 6G aerial and urban wireless networks operate at millimeter-wave (mmWave) frequencies (e.g., 28 GHz) where narrow directional beams and high blockage sensitivity cause abrupt transitions between Line-of-Sight (LoS) and Non-Line-of-Sight (NLoS) regimes. Reactive network controllers—which trigger beam realignment or base-station handover only after Signal-to-Noise Ratio (SNR) falls below an operational threshold—suffer inherent detection lag during rapid urban canyon entry or building-corner shadowing.
+
+AetherSense investigates whether combining **deterministic ray-traced propagation physics**, **causal machine learning forecasting**, **hysteresis-guarded predictive control**, and **decoupled supervisory multi-agent reasoning** can anticipate channel degradation before severe link outage occurs. Phase 7 subjects the complete prototype to an independent scientific audit, expanded multi-scenario simulation, generalization/robustness testing, paired control benchmarking, and full-system validation.

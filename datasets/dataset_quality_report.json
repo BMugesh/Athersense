@@ -1,0 +1,127 @@
+{
+  "validation_passed": true,
+  "issues": [],
+  "total_rows": 424,
+  "num_trajectories": 8,
+  "trajectory_ids": [
+    "traj_01_west_shadow_entry",
+    "traj_02_nlos_to_los_recovery",
+    "traj_03_east_canyon_turn",
+    "traj_04_plaza_los_patrol",
+    "traj_05_shadow_oscillation",
+    "traj_06_vertical_climb_val",
+    "traj_07_test_west_transition",
+    "traj_08_test_east_descent"
+  ],
+  "trajectories_per_split": {
+    "test": 2,
+    "train": 5,
+    "val": 1
+  },
+  "rows_per_split": {
+    "train": 265,
+    "test": 112,
+    "val": 47
+  },
+  "los_fraction": 0.6650943396226415,
+  "multipath_detected_fraction": 1.0,
+  "degradation_fraction": 0.33490566037735847,
+  "outage_fraction": 0.18160377358490565,
+  "data_validity_counts": {
+    "VALID": 424
+  },
+  "max_speed_mps": 18.77226542585497,
+  "duplicate_timestamps": 0,
+  "ordering_errors": 0,
+  "invalid_coordinates": 0,
+  "infinite_numeric_values": 0,
+  "missing_value_counts": {},
+  "reproducibility_sha256_prefix": "46c8c145a4ef22aa",
+  "mode": "full",
+  "dt_s": 0.25,
+  "gnb_geometry_checks": {
+    "gNB_primary": {
+      "position": [
+        8.5,
+        21.0,
+        27.0
+      ],
+      "blocked": false,
+      "reason": null
+    },
+    "gNB_backup": {
+      "position": [
+        -45.0,
+        105.0,
+        28.0
+      ],
+      "blocked": false,
+      "reason": null
+    }
+  },
+  "trajectory_geometry_validation": [
+    {
+      "trajectory_id": "traj_01_west_shadow_entry",
+      "cached": false,
+      "elapsed_s": 53.197,
+      "geometry_valid": true,
+      "issues": []
+    },
+    {
+      "trajectory_id": "traj_02_nlos_to_los_recovery",
+      "cached": false,
+      "elapsed_s": 53.773,
+      "geometry_valid": true,
+      "issues": []
+    },
+    {
+      "trajectory_id": "traj_03_east_canyon_turn",
+      "cached": false,
+      "elapsed_s": 44.064,
+      "geometry_valid": true,
+      "issues": []
+    },
+    {
+      "trajectory_id": "traj_04_plaza_los_patrol",
+      "cached": false,
+      "elapsed_s": 45.031,
+      "geometry_valid": true,
+      "issues": []
+    },
+    {
+      "trajectory_id": "traj_05_shadow_oscillation",
+      "cached": false,
+      "elapsed_s": 46.969,
+      "geometry_valid": true,
+      "issues": []
+    },
+    {
+      "trajectory_id": "traj_06_vertical_climb_val",
+      "cached": false,
+      "elapsed_s": 25.289,
+      "geometry_valid": true,
+      "issues": []
+    },
+    {
+      "trajectory_id": "traj_07_test_west_transition",
+      "cached": false,
+      "elapsed_s": 44.658,
+      "geometry_valid": true,
+      "issues": []
+    },
+    {
+      "trajectory_id": "traj_08_test_east_descent",
+      "cached": false,
+      "elapsed_s": 40.783,
+      "geometry_valid": true,
+      "issues": []
+    }
+  ],
+  "plots_saved": [
+    "C:\\Mugi\\Projects\\Athersense\\simulation\\outputs\\phase3_plots\\trajectories_2d_map.png",
+    "C:\\Mugi\\Projects\\Athersense\\simulation\\outputs\\phase3_plots\\channel_features_vs_time.png",
+    "C:\\Mugi\\Projects\\Athersense\\simulation\\outputs\\phase3_plots\\los_nlos_degradation_timeline.png"
+  ],
+  "map_geometry_file": "simulation\\outputs\\munich_2d_map.json",
+  "doppler_comparison_file": "simulation/outputs/doppler_evolution_comparison.json"
+}

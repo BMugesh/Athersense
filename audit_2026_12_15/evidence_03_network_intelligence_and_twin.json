@@ -1,0 +1,954 @@
+{
+  "controlled_scenarios_a_to_g": {
+    "Scenario_A_healthy_path": {
+      "final_gnb": "gNB_primary",
+      "gnb_switches": 0,
+      "beam_switches": 0,
+      "actions": [
+        "MAINTAIN",
+        "MAINTAIN",
+        "MAINTAIN",
+        "MAINTAIN",
+        "MAINTAIN",
+        "MAINTAIN",
+        "MAINTAIN",
+        "MAINTAIN",
+        "MAINTAIN",
+        "MAINTAIN"
+      ],
+      "unnecessary_switch_prevented": true
+    },
+    "Scenario_B_increasing_degradation": {
+      "final_gnb": "gNB_backup",
+      "mean_achieved_snr_db": 18.6,
+      "mean_no_intervention_snr_db": 7.55,
+      "trace": [
+        {
+          "step": 0,
+          "prim_snr": 20.0,
+          "bk_snr": 19.0,
+          "action": "MAINTAIN",
+          "gnb_after": "gNB_primary",
+          "cur_snr": 20.0
+        },
+        {
+          "step": 1,
+          "prim_snr": 18.0,
+          "bk_snr": 19.0,
+          "action": "MAINTAIN",
+          "gnb_after": "gNB_primary",
+          "cur_snr": 18.0
+        },
+        {
+          "step": 2,
+          "prim_snr": 15.0,
+          "bk_snr": 19.0,
+          "action": "MAINTAIN",
+          "gnb_after": "gNB_primary",
+          "cur_snr": 15.0
+        },
+        {
+          "step": 3,
+          "prim_snr": 12.0,
+          "bk_snr": 19.0,
+          "action": "SWITCH_LINK",
+          "gnb_after": "gNB_backup",
+          "cur_snr": 12.0
+        },
+        {
+          "step": 4,
+          "prim_snr": 8.5,
+          "bk_snr": 19.0,
+          "action": "MAINTAIN",
+          "gnb_after": "gNB_backup",
+          "cur_snr": 19.0
+        },
+        {
+          "step": 5,
+          "prim_snr": 5.0,
+          "bk_snr": 19.0,
+          "action": "MAINTAIN",
+          "gnb_after": "gNB_backup",
+          "cur_snr": 19.0
+        },
+        {
+          "step": 6,
+          "prim_snr": 2.0,
+          "bk_snr": 19.0,
+          "action": "MAINTAIN",
+          "gnb_after": "gNB_backup",
+          "cur_snr": 19.0
+        },
+        {
+          "step": 7,
+          "prim_snr": -1.0,
+          "bk_snr": 19.0,
+          "action": "MAINTAIN",
+          "gnb_after": "gNB_backup",
+          "cur_snr": 19.0
+        },
+        {
+          "step": 8,
+          "prim_snr": -2.0,
+          "bk_snr": 19.0,
+          "action": "MAINTAIN",
+          "gnb_after": "gNB_backup",
+          "cur_snr": 19.0
+        },
+        {
+          "step": 9,
+          "prim_snr": -2.0,
+          "bk_snr": 19.0,
+          "action": "MAINTAIN",
+          "gnb_after": "gNB_backup",
+          "cur_snr": 19.0
+        }
+      ],
+      "verifications": [
+        {
+          "action_id": "rec_00004",
+          "action_type": "SWITCH_LINK",
+          "issued_at_s": 0.75,
+          "verified_at_s": 1.75,
+          "expected_snr_db": 19.0,
+          "actual_snr_db": 19.0,
+          "counterfactual_snr_db": -1.0,
+          "pre_action_snr_db": 12.0,
+          "snr_change_db": 7.0,
+          "counterfactual_gain_db": 20.0,
+          "environmental_shift_db": -13.0,
+          "outage_before": false,
+          "outage_after": false,
+          "outage_change": 0,
+          "throughput_proxy_actual": 6.3297,
+          "throughput_proxy_counterfactual": 0.8434,
+          "throughput_proxy_change": 5.4863,
+          "switching_cost_db": 4.0,
+          "recovery_time_s": 1.0,
+          "helped": true,
+          "outcome_label": "IMPROVED",
+          "failure_attribution": "CONTROLLER_SUCCESS",
+          "verified_for_learning": true,
+          "summary": "SWITCH_LINK -> IMPROVED (CONTROLLER_SUCCESS): actual=19.0 dB, counterfactual=-1.0 dB, cf_gain=20.0 dB, env_shift=-13.0 dB."
+        }
+      ]
+    },
+    "Scenario_C_obstacle_blockage": {
+      "switched_before_collapse": true,
+      "trace": [
+        {
+          "step": 0,
+          "prim_snr": 18.0,
+          "action": "MAINTAIN",
+          "gnb_after": "gNB_primary"
+        },
+        {
+          "step": 1,
+          "prim_snr": 18.0,
+          "action": "MAINTAIN",
+          "gnb_after": "gNB_primary"
+        },
+        {
+          "step": 2,
+          "prim_snr": 17.5,
+          "action": "SWITCH_LINK",
+          "gnb_after": "gNB_backup"
+        },
+        {
+          "step": 3,
+          "prim_snr": -2.5,
+          "action": "MAINTAIN",
+          "gnb_after": "gNB_backup"
+        },
+        {
+          "step": 4,
+          "prim_snr": -3.5,
+          "action": "MAINTAIN",
+          "gnb_after": "gNB_backup"
+        },
+        {
+          "step": 5,
+          "prim_snr": -4.0,
+          "action": "MAINTAIN",
+          "gnb_after": "gNB_backup"
+        },
+        {
+          "step": 6,
+          "prim_snr": -3.0,
+          "action": "MAINTAIN",
+          "gnb_after": "gNB_backup"
+        },
+        {
+          "step": 7,
+          "prim_snr": -2.5,
+          "action": "MAINTAIN",
+          "gnb_after": "gNB_backup"
+        }
+      ],
+      "verifications": [
+        {
+          "action_id": "rec_00003",
+          "action_type": "SWITCH_LINK",
+          "issued_at_s": 0.5,
+          "verified_at_s": 1.5,
+          "expected_snr_db": 23.0,
+          "actual_snr_db": 23.0,
+          "counterfactual_snr_db": -3.0,
+          "pre_action_snr_db": 17.5,
+          "snr_change_db": 5.5,
+          "counterfactual_gain_db": 27.0,
+          "environmental_shift_db": -20.5,
+          "outage_before": false,
+          "outage_after": false,
+          "outage_change": 0,
+          "throughput_proxy_actual": 7.6476,
+          "throughput_proxy_counterfactual": 0.5861,
+          "throughput_proxy_change": 7.0615,
+          "switching_cost_db": 4.0,
+          "recovery_time_s": 1.0,
+          "helped": true,
+          "outcome_label": "IMPROVED",
+          "failure_attribution": "CONTROLLER_SUCCESS",
+          "verified_for_learning": true,
+          "summary": "SWITCH_LINK -> IMPROVED (CONTROLLER_SUCCESS): actual=23.0 dB, counterfactual=-3.0 dB, cf_gain=27.0 dB, env_shift=-20.5 dB."
+        }
+      ]
+    },
+    "Scenario_D_better_alternative_path": {
+      "selected_action": "SWITCH_LINK",
+      "serving_gnb_after": "gNB_backup",
+      "pre_snr_db": 7.0,
+      "selected_backup_snr_db": 24.0
+    },
+    "Scenario_E_multi_path_tradeoffs": {
+      "nominal_3gnb_assignments": [
+        {
+          "entity_id": "UAV_01",
+          "serving_gnb_id": "gNB_primary",
+          "allocated_beam_idx": 12,
+          "allocated_beam_label": "B12(az=+10\u00b0,el=-6\u00b0)",
+          "priority": "NOMINAL",
+          "sensing_cadence": "NOMINAL_4HZ",
+          "geom_los": true,
+          "estimated_fspl_db": 96.31,
+          "estimated_link_margin_db": 42.16,
+          "congestion_offloaded": false,
+          "provenance": "geometric_estimate",
+          "rationale": "Assigned gNB_primary B12 (LoS, margin=42.2 dB, prio=NOMINAL)."
+        },
+        {
+          "entity_id": "UAV_02",
+          "serving_gnb_id": "gNB_backup",
+          "allocated_beam_idx": 10,
+          "allocated_beam_label": "B10(az=-30\u00b0,el=-6\u00b0)",
+          "priority": "NOMINAL",
+          "sensing_cadence": "NOMINAL_4HZ",
+          "geom_los": true,
+          "estimated_fspl_db": 96.78,
+          "estimated_link_margin_db": 40.0,
+          "congestion_offloaded": true,
+          "provenance": "geometric_estimate",
+          "rationale": "Offloaded from congested gNB_primary to gNB_backup (LoS, margin=40.0 dB)."
+        },
+        {
+          "entity_id": "UAV_03",
+          "serving_gnb_id": "gNB_east",
+          "allocated_beam_idx": 10,
+          "allocated_beam_label": "B10(az=-30\u00b0,el=-6\u00b0)",
+          "priority": "NOMINAL",
+          "sensing_cadence": "NOMINAL_4HZ",
+          "geom_los": true,
+          "estimated_fspl_db": 96.51,
+          "estimated_link_margin_db": 40.69,
+          "congestion_offloaded": false,
+          "provenance": "geometric_estimate",
+          "rationale": "Assigned gNB_east B10 (LoS, margin=40.7 dB, prio=NOMINAL)."
+        },
+        {
+          "entity_id": "UAV_04",
+          "serving_gnb_id": "gNB_primary",
+          "allocated_beam_idx": 12,
+          "allocated_beam_label": "B12(az=+10\u00b0,el=-6\u00b0)",
+          "priority": "EMERGENCY",
+          "sensing_cadence": "PRIORITY_HIGH_CONF",
+          "geom_los": true,
+          "estimated_fspl_db": 81.83,
+          "estimated_link_margin_db": 56.17,
+          "congestion_offloaded": false,
+          "provenance": "geometric_estimate",
+          "rationale": "Assigned gNB_primary B12 (LoS, margin=56.2 dB, prio=EMERGENCY)."
+        }
+      ],
+      "nominal_metrics": {
+        "drone_count": 4,
+        "active_gnb_count": 3,
+        "raw_obs_count": 12,
+        "fused_track_count": 4,
+        "suppressed_ghost_or_dup_count": 0,
+        "coordinated_mean_margin_db": 44.75,
+        "baseline_mean_margin_db": 45.59,
+        "coordinated_max_gnb_load": 2,
+        "baseline_max_gnb_load": 3,
+        "congestion_offload_count": 1,
+        "tick_latency_ms": 22.198
+      },
+      "east_outage_assignments": [
+        {
+          "entity_id": "UAV_01",
+          "serving_gnb_id": "gNB_primary",
+          "allocated_beam_idx": 12,
+          "allocated_beam_label": "B12(az=+10\u00b0,el=-6\u00b0)",
+          "priority": "NOMINAL",
+          "sensing_cadence": "NOMINAL_4HZ",
+          "geom_los": true,
+          "estimated_fspl_db": 96.27,
+          "estimated_link_margin_db": 42.1,
+          "congestion_offloaded": false,
+          "provenance": "geometric_estimate",
+          "rationale": "Assigned gNB_primary B12 (LoS, margin=42.1 dB, prio=NOMINAL)."
+        },
+        {
+          "entity_id": "UAV_02",
+          "serving_gnb_id": "gNB_backup",
+          "allocated_beam_idx": 10,
+          "allocated_beam_label": "B10(az=-30\u00b0,el=-6\u00b0)",
+          "priority": "NOMINAL",
+          "sensing_cadence": "NOMINAL_4HZ",
+          "geom_los": true,
+          "estimated_fspl_db": 96.78,
+          "estimated_link_margin_db": 40.08,
+          "congestion_offloaded": true,
+          "provenance": "geometric_estimate",
+          "rationale": "Offloaded from congested gNB_primary to gNB_backup (LoS, margin=40.1 dB)."
+        },
+        {
+          "entity_id": "UAV_03",
+          "serving_gnb_id": "gNB_backup",
+          "allocated_beam_idx": 13,
+          "allocated_beam_label": "B13(az=+30\u00b0,el=-6\u00b0)",
+          "priority": "NOMINAL",
+          "sensing_cadence": "NOMINAL_4HZ",
+          "geom_los": true,
+          "estimated_fspl_db": 100.33,
+          "estimated_link_margin_db": 36.11,
+          "congestion_offloaded": true,
+          "provenance": "geometric_estimate",
+          "rationale": "Offloaded from congested gNB_primary to gNB_backup (LoS, margin=36.1 dB)."
+        },
+        {
+          "entity_id": "UAV_04",
+          "serving_gnb_id": "gNB_primary",
+          "allocated_beam_idx": 12,
+          "allocated_beam_label": "B12(az=+10\u00b0,el=-6\u00b0)",
+          "priority": "EMERGENCY",
+          "sensing_cadence": "PRIORITY_HIGH_CONF",
+          "geom_los": true,
+          "estimated_fspl_db": 82.14,
+          "estimated_link_margin_db": 55.98,
+          "congestion_offloaded": false,
+          "provenance": "geometric_estimate",
+          "rationale": "Assigned gNB_primary B12 (LoS, margin=56.0 dB, prio=EMERGENCY)."
+        }
+      ],
+      "east_outage_metrics": {
+        "drone_count": 4,
+        "active_gnb_count": 2,
+        "raw_obs_count": 8,
+        "fused_track_count": 4,
+        "suppressed_ghost_or_dup_count": 0,
+        "coordinated_mean_margin_db": 43.57,
+        "baseline_mean_margin_db": 45.31,
+        "coordinated_max_gnb_load": 2,
+        "baseline_max_gnb_load": 4,
+        "congestion_offload_count": 2,
+        "tick_latency_ms": 16.238
+      }
+    },
+    "Scenario_F_all_paths_degraded": {
+      "proposed_action": "RECOVERY_MODE",
+      "selected_action": "RECOVERY_MODE",
+      "serving_gnb_after": "gNB_primary",
+      "stayed_safe_on_primary": true,
+      "rationale": [
+        "Critical SNR (-8.50 dB): holding best available beam.",
+        "Action RECOVERY_MODE permitted under safety policy."
+      ]
+    },
+    "Scenario_G_rapid_oscillation": {
+      "total_gnb_switches_in_16_steps": 3,
+      "total_beam_switches_in_16_steps": 3,
+      "ping_pong_bounded": true,
+      "trace": [
+        {
+          "step": 0,
+          "ps": 22.0,
+          "action": "MAINTAIN",
+          "gnb": "gNB_primary"
+        },
+        {
+          "step": 1,
+          "ps": 4.0,
+          "action": "SWITCH_LINK",
+          "gnb": "gNB_backup"
+        },
+        {
+          "step": 2,
+          "ps": 22.0,
+          "action": "MAINTAIN",
+          "gnb": "gNB_backup"
+        },
+        {
+          "step": 3,
+          "ps": 4.0,
+          "action": "MAINTAIN",
+          "gnb": "gNB_backup"
+        },
+        {
+          "step": 4,
+          "ps": 22.0,
+          "action": "MAINTAIN",
+          "gnb": "gNB_backup"
+        },
+        {
+          "step": 5,
+          "ps": 4.0,
+          "action": "MAINTAIN",
+          "gnb": "gNB_backup"
+        },
+        {
+          "step": 6,
+          "ps": 22.0,
+          "action": "RETURN_TO_PREFERRED",
+          "gnb": "gNB_primary"
+        },
+        {
+          "step": 7,
+          "ps": 4.0,
+          "action": "COOLDOWN_HOLD",
+          "gnb": "gNB_primary"
+        },
+        {
+          "step": 8,
+          "ps": 22.0,
+          "action": "MAINTAIN",
+          "gnb": "gNB_primary"
+        },
+        {
+          "step": 9,
+          "ps": 4.0,
+          "action": "COOLDOWN_HOLD",
+          "gnb": "gNB_primary"
+        },
+        {
+          "step": 10,
+          "ps": 22.0,
+          "action": "MAINTAIN",
+          "gnb": "gNB_primary"
+        },
+        {
+          "step": 11,
+          "ps": 4.0,
+          "action": "SWITCH_LINK",
+          "gnb": "gNB_backup"
+        },
+        {
+          "step": 12,
+          "ps": 22.0,
+          "action": "MAINTAIN",
+          "gnb": "gNB_backup"
+        },
+        {
+          "step": 13,
+          "ps": 4.0,
+          "action": "MAINTAIN",
+          "gnb": "gNB_backup"
+        },
+        {
+          "step": 14,
+          "ps": 22.0,
+          "action": "MAINTAIN",
+          "gnb": "gNB_backup"
+        },
+        {
+          "step": 15,
+          "ps": 4.0,
+          "action": "MAINTAIN",
+          "gnb": "gNB_backup"
+        }
+      ]
+    }
+  },
+  "controller_ml_ablation_unseen": {
+    "phase3_test": {
+      "no_intervention": {
+        "steps": 106,
+        "mean_snr_db": 11.73,
+        "p10_snr_db": -1.492,
+        "outage_steps": 24,
+        "degradation_steps": 51,
+        "gnb_switches": 0,
+        "beam_switches": 0
+      },
+      "reactive": {
+        "steps": 106,
+        "mean_snr_db": 17.2821,
+        "p10_snr_db": 8.2415,
+        "outage_steps": 2,
+        "degradation_steps": 13,
+        "gnb_switches": 1,
+        "beam_switches": 6
+      },
+      "predictive_real_ml": {
+        "steps": 106,
+        "mean_snr_db": 17.9507,
+        "p10_snr_db": 9.4356,
+        "outage_steps": 2,
+        "degradation_steps": 11,
+        "gnb_switches": 2,
+        "beam_switches": 9
+      },
+      "predictive_zeroed_ml": {
+        "steps": 106,
+        "mean_snr_db": 17.4199,
+        "p10_snr_db": 8.2415,
+        "outage_steps": 2,
+        "degradation_steps": 13,
+        "gnb_switches": 2,
+        "beam_switches": 8
+      }
+    },
+    "phase7_test": {
+      "no_intervention": {
+        "steps": 222,
+        "mean_snr_db": 13.1825,
+        "p10_snr_db": -0.1109,
+        "outage_steps": 25,
+        "degradation_steps": 97,
+        "gnb_switches": 0,
+        "beam_switches": 0
+      },
+      "reactive": {
+        "steps": 222,
+        "mean_snr_db": 18.6181,
+        "p10_snr_db": 10.4807,
+        "outage_steps": 2,
+        "degradation_steps": 20,
+        "gnb_switches": 1,
+        "beam_switches": 9
+      },
+      "predictive_real_ml": {
+        "steps": 222,
+        "mean_snr_db": 19.538,
+        "p10_snr_db": 8.7771,
+        "outage_steps": 5,
+        "degradation_steps": 27,
+        "gnb_switches": 10,
+        "beam_switches": 16
+      },
+      "predictive_zeroed_ml": {
+        "steps": 222,
+        "mean_snr_db": 18.6181,
+        "p10_snr_db": 10.4807,
+        "outage_steps": 2,
+        "degradation_steps": 20,
+        "gnb_switches": 1,
+        "beam_switches": 9
+      }
+    }
+  },
+  "digital_twin_propagation": {
+    "paired_cache_live_trace": [
+      {
+        "seq": 1,
+        "t_s": 0.25,
+        "primary_snr_db": 17.810729929408737,
+        "backup_snr_db": 25.547950723759214,
+        "orchestrator_ml_deg_prob": 0.0,
+        "phase8_6_blk_prob": 0.0013,
+        "phase8_6_deg_prob": 0.0135,
+        "orchestrator_action": "MAINTAIN",
+        "orchestrator_gnb": "gNB_primary",
+        "recovery_action": "MAINTAIN",
+        "recovery_gnb": "gNB_primary",
+        "cf_label": null
+      },
+      {
+        "seq": 2,
+        "t_s": 0.5,
+        "primary_snr_db": 17.991218096399933,
+        "backup_snr_db": 25.9169661716371,
+        "orchestrator_ml_deg_prob": 0.0,
+        "phase8_6_blk_prob": 0.0013,
+        "phase8_6_deg_prob": 0.0129,
+        "orchestrator_action": "MAINTAIN",
+        "orchestrator_gnb": "gNB_primary",
+        "recovery_action": "MAINTAIN",
+        "recovery_gnb": "gNB_primary",
+        "cf_label": null
+      },
+      {
+        "seq": 3,
+        "t_s": 0.75,
+        "primary_snr_db": 17.97836801088056,
+        "backup_snr_db": 26.31239764683133,
+        "orchestrator_ml_deg_prob": 0.0,
+        "phase8_6_blk_prob": 0.0013,
+        "phase8_6_deg_prob": 0.0141,
+        "orchestrator_action": "MAINTAIN",
+        "orchestrator_gnb": "gNB_primary",
+        "recovery_action": "MAINTAIN",
+        "recovery_gnb": "gNB_primary",
+        "cf_label": null
+      },
+      {
+        "seq": 4,
+        "t_s": 1.0,
+        "primary_snr_db": 18.011152219372875,
+        "backup_snr_db": 26.62426429594045,
+        "orchestrator_ml_deg_prob": 0.0,
+        "phase8_6_blk_prob": 0.0008,
+        "phase8_6_deg_prob": 0.0146,
+        "orchestrator_action": "MAINTAIN",
+        "orchestrator_gnb": "gNB_primary",
+        "recovery_action": "MAINTAIN",
+        "recovery_gnb": "gNB_primary",
+        "cf_label": null
+      },
+      {
+        "seq": 5,
+        "t_s": 1.25,
+        "primary_snr_db": 18.19938899199323,
+        "backup_snr_db": 26.86555813939674,
+        "orchestrator_ml_deg_prob": 0.0,
+        "phase8_6_blk_prob": 0.0005,
+        "phase8_6_deg_prob": 0.0145,
+        "orchestrator_action": "MAINTAIN",
+        "orchestrator_gnb": "gNB_primary",
+        "recovery_action": "CHANGE_BEAM",
+        "recovery_gnb": "gNB_primary",
+        "cf_label": null
+      },
+      {
+        "seq": 6,
+        "t_s": 1.5,
+        "primary_snr_db": 18.132865263482557,
+        "backup_snr_db": 26.980950940386478,
+        "orchestrator_ml_deg_prob": 0.0,
+        "phase8_6_blk_prob": 0.0005,
+        "phase8_6_deg_prob": 0.0145,
+        "orchestrator_action": "MAINTAIN",
+        "orchestrator_gnb": "gNB_primary",
+        "recovery_action": "MAINTAIN",
+        "recovery_gnb": "gNB_primary",
+        "cf_label": "IMPROVED"
+      },
+      {
+        "seq": 7,
+        "t_s": 1.75,
+        "primary_snr_db": 18.09679639783981,
+        "backup_snr_db": 26.98829034616621,
+        "orchestrator_ml_deg_prob": 0.0,
+        "phase8_6_blk_prob": 0.0003,
+        "phase8_6_deg_prob": 0.0156,
+        "orchestrator_action": "MAINTAIN",
+        "orchestrator_gnb": "gNB_primary",
+        "recovery_action": "MAINTAIN",
+        "recovery_gnb": "gNB_primary",
+        "cf_label": "IMPROVED"
+      },
+      {
+        "seq": 8,
+        "t_s": 2.0,
+        "primary_snr_db": 18.102162865325738,
+        "backup_snr_db": 26.887682001496913,
+        "orchestrator_ml_deg_prob": 0.0,
+        "phase8_6_blk_prob": 0.9725,
+        "phase8_6_deg_prob": 0.8389,
+        "orchestrator_action": "MAINTAIN",
+        "orchestrator_gnb": "gNB_primary",
+        "recovery_action": "HANDOVER_PREPARE",
+        "recovery_gnb": "gNB_primary",
+        "cf_label": "IMPROVED"
+      },
+      {
+        "seq": 9,
+        "t_s": 2.25,
+        "primary_snr_db": 17.973740014411234,
+        "backup_snr_db": 26.538081604450483,
+        "orchestrator_ml_deg_prob": 0.0,
+        "phase8_6_blk_prob": 0.9015,
+        "phase8_6_deg_prob": 0.8352,
+        "orchestrator_action": "MAINTAIN",
+        "orchestrator_gnb": "gNB_primary",
+        "recovery_action": "HANDOVER_PREPARE",
+        "recovery_gnb": "gNB_primary",
+        "cf_label": "IMPROVED"
+      },
+      {
+        "seq": 10,
+        "t_s": 2.5,
+        "primary_snr_db": 17.839043739178024,
+        "backup_snr_db": 26.809916230365175,
+        "orchestrator_ml_deg_prob": 0.0,
+        "phase8_6_blk_prob": 0.9962,
+        "phase8_6_deg_prob": 0.8754,
+        "orchestrator_action": "MAINTAIN",
+        "orchestrator_gnb": "gNB_primary",
+        "recovery_action": "HANDOVER_PREPARE",
+        "recovery_gnb": "gNB_primary",
+        "cf_label": "IMPROVED"
+      },
+      {
+        "seq": 11,
+        "t_s": 2.75,
+        "primary_snr_db": 17.609601604603498,
+        "backup_snr_db": 27.585690486183353,
+        "orchestrator_ml_deg_prob": 0.0,
+        "phase8_6_blk_prob": 0.9962,
+        "phase8_6_deg_prob": 0.8519,
+        "orchestrator_action": "MAINTAIN",
+        "orchestrator_gnb": "gNB_primary",
+        "recovery_action": "HANDOVER_PREPARE",
+        "recovery_gnb": "gNB_primary",
+        "cf_label": "IMPROVED"
+      },
+      {
+        "seq": 12,
+        "t_s": 3.0,
+        "primary_snr_db": 6.751633636987975,
+        "backup_snr_db": 28.185647757118957,
+        "orchestrator_ml_deg_prob": 0.0,
+        "phase8_6_blk_prob": 0.9922,
+        "phase8_6_deg_prob": 0.7274,
+        "orchestrator_action": "SWITCH_LINK",
+        "orchestrator_gnb": "gNB_backup",
+        "recovery_action": "SWITCH_LINK",
+        "recovery_gnb": "gNB_backup",
+        "cf_label": "IMPROVED"
+      },
+      {
+        "seq": 13,
+        "t_s": 3.25,
+        "primary_snr_db": 8.444897153600436,
+        "backup_snr_db": 28.29568828345262,
+        "orchestrator_ml_deg_prob": 0.0,
+        "phase8_6_blk_prob": 0.0561,
+        "phase8_6_deg_prob": 0.054,
+        "orchestrator_action": "MAINTAIN",
+        "orchestrator_gnb": "gNB_backup",
+        "recovery_action": "MAINTAIN",
+        "recovery_gnb": "gNB_backup",
+        "cf_label": "IMPROVED"
+      },
+      {
+        "seq": 14,
+        "t_s": 3.5,
+        "primary_snr_db": 10.159968377318847,
+        "backup_snr_db": 28.398679782643853,
+        "orchestrator_ml_deg_prob": 0.0,
+        "phase8_6_blk_prob": 0.0709,
+        "phase8_6_deg_prob": 0.0416,
+        "orchestrator_action": "MAINTAIN",
+        "orchestrator_gnb": "gNB_backup",
+        "recovery_action": "MAINTAIN",
+        "recovery_gnb": "gNB_backup",
+        "cf_label": "IMPROVED"
+      },
+      {
+        "seq": 15,
+        "t_s": 3.75,
+        "primary_snr_db": 12.19954885489932,
+        "backup_snr_db": 28.48876355932748,
+        "orchestrator_ml_deg_prob": 0.0,
+        "phase8_6_blk_prob": 0.0003,
+        "phase8_6_deg_prob": 0.0125,
+        "orchestrator_action": "MAINTAIN",
+        "orchestrator_gnb": "gNB_backup",
+        "recovery_action": "MAINTAIN",
+        "recovery_gnb": "gNB_backup",
+        "cf_label": "IMPROVED"
+      },
+      {
+        "seq": 16,
+        "t_s": 4.0,
+        "primary_snr_db": 15.306899237763801,
+        "backup_snr_db": 28.563374793215985,
+        "orchestrator_ml_deg_prob": 0.0,
+        "phase8_6_blk_prob": 0.0003,
+        "phase8_6_deg_prob": 0.0112,
+        "orchestrator_action": "MAINTAIN",
+        "orchestrator_gnb": "gNB_backup",
+        "recovery_action": "MAINTAIN",
+        "recovery_gnb": "gNB_backup",
+        "cf_label": "IMPROVED"
+      },
+      {
+        "seq": 17,
+        "t_s": 4.25,
+        "primary_snr_db": 16.620747234172924,
+        "backup_snr_db": 28.625621341962585,
+        "orchestrator_ml_deg_prob": 0.0,
+        "phase8_6_blk_prob": 0.0004,
+        "phase8_6_deg_prob": 0.0125,
+        "orchestrator_action": "MAINTAIN",
+        "orchestrator_gnb": "gNB_backup",
+        "recovery_action": "MAINTAIN",
+        "recovery_gnb": "gNB_backup",
+        "cf_label": "IMPROVED"
+      }
+    ],
+    "dual_controller_divergence_detected": false,
+    "orchestrator_deg_prob_always_zero": true,
+    "interactive_twin_trace": [
+      {
+        "seq": 1,
+        "pos": [
+          11.7585,
+          52.0635,
+          9.9873
+        ],
+        "vis_primary": "LOS",
+        "vis_backup": "LOS",
+        "primary_snr_db": null,
+        "geom_est_los": true,
+        "phase8_6_forecast_present": false,
+        "decision_selected_action": null,
+        "fused_tracks_count": 0
+      },
+      {
+        "seq": 2,
+        "pos": [
+          11.0342,
+          52.2542,
+          9.9492
+        ],
+        "vis_primary": "LOS",
+        "vis_backup": "LOS",
+        "primary_snr_db": null,
+        "geom_est_los": true,
+        "phase8_6_forecast_present": false,
+        "decision_selected_action": null,
+        "fused_tracks_count": 0
+      },
+      {
+        "seq": 3,
+        "pos": [
+          9.8269,
+          52.5719,
+          9.8856
+        ],
+        "vis_primary": "LOS",
+        "vis_backup": "LOS",
+        "primary_snr_db": null,
+        "geom_est_los": true,
+        "phase8_6_forecast_present": false,
+        "decision_selected_action": null,
+        "fused_tracks_count": 0
+      },
+      {
+        "seq": 4,
+        "pos": [
+          8.1367,
+          53.0167,
+          9.7967
+        ],
+        "vis_primary": "LOS",
+        "vis_backup": "LOS",
+        "primary_snr_db": null,
+        "geom_est_los": true,
+        "phase8_6_forecast_present": false,
+        "decision_selected_action": null,
+        "fused_tracks_count": 0
+      },
+      {
+        "seq": 5,
+        "pos": [
+          5.9636,
+          53.5885,
+          9.6823
+        ],
+        "vis_primary": "LOS",
+        "vis_backup": "LOS",
+        "primary_snr_db": null,
+        "geom_est_los": true,
+        "phase8_6_forecast_present": false,
+        "decision_selected_action": null,
+        "fused_tracks_count": 0
+      },
+      {
+        "seq": 6,
+        "pos": [
+          3.3076,
+          54.2875,
+          9.5425
+        ],
+        "vis_primary": "LOS",
+        "vis_backup": "LOS",
+        "primary_snr_db": null,
+        "geom_est_los": true,
+        "phase8_6_forecast_present": false,
+        "decision_selected_action": null,
+        "fused_tracks_count": 0
+      },
+      {
+        "seq": 7,
+        "pos": [
+          0.1687,
+          55.1135,
+          9.3773
+        ],
+        "vis_primary": "LOS",
+        "vis_backup": "LOS",
+        "primary_snr_db": null,
+        "geom_est_los": true,
+        "phase8_6_forecast_present": false,
+        "decision_selected_action": null,
+        "fused_tracks_count": 0
+      },
+      {
+        "seq": 8,
+        "pos": [
+          -3.4532,
+          56.0666,
+          9.1867
+        ],
+        "vis_primary": "LOS",
+        "vis_backup": "LOS",
+        "primary_snr_db": null,
+        "geom_est_los": true,
+        "phase8_6_forecast_present": false,
+        "decision_selected_action": null,
+        "fused_tracks_count": 0
+      },
+      {
+        "seq": 9,
+        "pos": [
+          -7.5551,
+          57.1461,
+          8.9708
+        ],
+        "vis_primary": "LOS",
+        "vis_backup": "LOS",
+        "primary_snr_db": null,
+        "geom_est_los": true,
+        "phase8_6_forecast_present": false,
+        "decision_selected_action": null,
+        "fused_tracks_count": 0
+      }
+    ],
+    "interactive_twin_runs_ai_or_decisions": false,
+    "multi_drone_gt_vs_track_sample": {
+      "gt_pos": [
+        11.7578,
+        73.9395,
+        10.0135
+      ],
+      "track_pos": [
+        11.336,
+        73.588,
+        9.121
+      ],
+      "uses_truth_entities_in_allocator": true
+    }
+  }
+}

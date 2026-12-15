@@ -1,0 +1,1481 @@
+{
+  "benchmark_version": "phase9_2_v1",
+  "fleet_sizes": [
+    2,
+    3,
+    4,
+    6
+  ],
+  "seeds": [
+    101,
+    202
+  ],
+  "steps_per_episode": 20,
+  "dt_s": 0.25,
+  "peak_memory_mb": 0.669,
+  "summary_table": [
+    {
+      "fleet_size": 2,
+      "policy": "INDEP_REACTIVE",
+      "track_precision": 0.8334,
+      "track_recall": 1.0,
+      "pos_rmse_m": 0.407,
+      "vel_rmse_mps": 0.558,
+      "true_mean_snr_db": 27.338,
+      "oracle_mean_snr_db": 28.651,
+      "outage_entity_ticks": 0,
+      "handover_count_mean": 1.5,
+      "max_gnb_load": 2,
+      "conflicts_resolved_mean": 0.0,
+      "tick_ms_mean": 42.256
+    },
+    {
+      "fleet_size": 2,
+      "policy": "INDEP_PREDICTIVE_ML",
+      "track_precision": 0.8334,
+      "track_recall": 1.0,
+      "pos_rmse_m": 0.407,
+      "vel_rmse_mps": 0.558,
+      "true_mean_snr_db": 27.955,
+      "oracle_mean_snr_db": 28.651,
+      "outage_entity_ticks": 0,
+      "handover_count_mean": 2.0,
+      "max_gnb_load": 2,
+      "conflicts_resolved_mean": 0.0,
+      "tick_ms_mean": 59.968
+    },
+    {
+      "fleet_size": 2,
+      "policy": "COOP_NO_ML",
+      "track_precision": 0.8334,
+      "track_recall": 1.0,
+      "pos_rmse_m": 0.407,
+      "vel_rmse_mps": 0.558,
+      "true_mean_snr_db": 27.338,
+      "oracle_mean_snr_db": 28.651,
+      "outage_entity_ticks": 0,
+      "handover_count_mean": 1.5,
+      "max_gnb_load": 2,
+      "conflicts_resolved_mean": 2.0,
+      "tick_ms_mean": 46.019
+    },
+    {
+      "fleet_size": 2,
+      "policy": "COOP_WITH_PHASE86_ML",
+      "track_precision": 0.8334,
+      "track_recall": 1.0,
+      "pos_rmse_m": 0.407,
+      "vel_rmse_mps": 0.558,
+      "true_mean_snr_db": 27.955,
+      "oracle_mean_snr_db": 28.651,
+      "outage_entity_ticks": 0,
+      "handover_count_mean": 2.0,
+      "max_gnb_load": 2,
+      "conflicts_resolved_mean": 0.0,
+      "tick_ms_mean": 83.416
+    },
+    {
+      "fleet_size": 3,
+      "policy": "INDEP_REACTIVE",
+      "track_precision": 0.8375,
+      "track_recall": 1.0,
+      "pos_rmse_m": 0.46,
+      "vel_rmse_mps": 0.553,
+      "true_mean_snr_db": 27.884,
+      "oracle_mean_snr_db": 28.649,
+      "outage_entity_ticks": 0,
+      "handover_count_mean": 1.5,
+      "max_gnb_load": 3,
+      "conflicts_resolved_mean": 0.0,
+      "tick_ms_mean": 80.484
+    },
+    {
+      "fleet_size": 3,
+      "policy": "INDEP_PREDICTIVE_ML",
+      "track_precision": 0.8375,
+      "track_recall": 1.0,
+      "pos_rmse_m": 0.46,
+      "vel_rmse_mps": 0.553,
+      "true_mean_snr_db": 28.311,
+      "oracle_mean_snr_db": 28.649,
+      "outage_entity_ticks": 0,
+      "handover_count_mean": 2.0,
+      "max_gnb_load": 3,
+      "conflicts_resolved_mean": 0.0,
+      "tick_ms_mean": 149.73
+    },
+    {
+      "fleet_size": 3,
+      "policy": "COOP_NO_ML",
+      "track_precision": 0.8375,
+      "track_recall": 1.0,
+      "pos_rmse_m": 0.46,
+      "vel_rmse_mps": 0.553,
+      "true_mean_snr_db": 27.131,
+      "oracle_mean_snr_db": 28.649,
+      "outage_entity_ticks": 0,
+      "handover_count_mean": 1.5,
+      "max_gnb_load": 3,
+      "conflicts_resolved_mean": 2.0,
+      "tick_ms_mean": 96.608
+    },
+    {
+      "fleet_size": 3,
+      "policy": "COOP_WITH_PHASE86_ML",
+      "track_precision": 0.8375,
+      "track_recall": 1.0,
+      "pos_rmse_m": 0.46,
+      "vel_rmse_mps": 0.553,
+      "true_mean_snr_db": 27.131,
+      "oracle_mean_snr_db": 28.649,
+      "outage_entity_ticks": 0,
+      "handover_count_mean": 1.5,
+      "max_gnb_load": 3,
+      "conflicts_resolved_mean": 2.0,
+      "tick_ms_mean": 144.046
+    },
+    {
+      "fleet_size": 4,
+      "policy": "INDEP_REACTIVE",
+      "track_precision": 0.8767,
+      "track_recall": 1.0,
+      "pos_rmse_m": 0.537,
+      "vel_rmse_mps": 0.749,
+      "true_mean_snr_db": 27.305,
+      "oracle_mean_snr_db": 28.233,
+      "outage_entity_ticks": 0,
+      "handover_count_mean": 1.0,
+      "max_gnb_load": 4,
+      "conflicts_resolved_mean": 0.0,
+      "tick_ms_mean": 132.903
+    },
+    {
+      "fleet_size": 4,
+      "policy": "INDEP_PREDICTIVE_ML",
+      "track_precision": 0.8767,
+      "track_recall": 1.0,
+      "pos_rmse_m": 0.537,
+      "vel_rmse_mps": 0.749,
+      "true_mean_snr_db": 28.168,
+      "oracle_mean_snr_db": 28.233,
+      "outage_entity_ticks": 0,
+      "handover_count_mean": 1.5,
+      "max_gnb_load": 4,
+      "conflicts_resolved_mean": 0.0,
+      "tick_ms_mean": 170.442
+    },
+    {
+      "fleet_size": 4,
+      "policy": "COOP_NO_ML",
+      "track_precision": 0.8767,
+      "track_recall": 1.0,
+      "pos_rmse_m": 0.537,
+      "vel_rmse_mps": 0.749,
+      "true_mean_snr_db": 26.323,
+      "oracle_mean_snr_db": 28.233,
+      "outage_entity_ticks": 0,
+      "handover_count_mean": 4.0,
+      "max_gnb_load": 4,
+      "conflicts_resolved_mean": 4.5,
+      "tick_ms_mean": 105.362
+    },
+    {
+      "fleet_size": 4,
+      "policy": "COOP_WITH_PHASE86_ML",
+      "track_precision": 0.8767,
+      "track_recall": 1.0,
+      "pos_rmse_m": 0.537,
+      "vel_rmse_mps": 0.749,
+      "true_mean_snr_db": 26.323,
+      "oracle_mean_snr_db": 28.233,
+      "outage_entity_ticks": 0,
+      "handover_count_mean": 4.0,
+      "max_gnb_load": 4,
+      "conflicts_resolved_mean": 4.5,
+      "tick_ms_mean": 172.085
+    },
+    {
+      "fleet_size": 6,
+      "policy": "INDEP_REACTIVE",
+      "track_precision": 0.8982,
+      "track_recall": 1.0,
+      "pos_rmse_m": 0.739,
+      "vel_rmse_mps": 0.803,
+      "true_mean_snr_db": 28.155,
+      "oracle_mean_snr_db": 27.688,
+      "outage_entity_ticks": 0,
+      "handover_count_mean": 3.5,
+      "max_gnb_load": 6,
+      "conflicts_resolved_mean": 0.0,
+      "tick_ms_mean": 130.697
+    },
+    {
+      "fleet_size": 6,
+      "policy": "INDEP_PREDICTIVE_ML",
+      "track_precision": 0.8982,
+      "track_recall": 1.0,
+      "pos_rmse_m": 0.739,
+      "vel_rmse_mps": 0.803,
+      "true_mean_snr_db": 28.315,
+      "oracle_mean_snr_db": 27.688,
+      "outage_entity_ticks": 0,
+      "handover_count_mean": 3.5,
+      "max_gnb_load": 6,
+      "conflicts_resolved_mean": 0.0,
+      "tick_ms_mean": 184.73
+    },
+    {
+      "fleet_size": 6,
+      "policy": "COOP_NO_ML",
+      "track_precision": 0.8982,
+      "track_recall": 1.0,
+      "pos_rmse_m": 0.739,
+      "vel_rmse_mps": 0.803,
+      "true_mean_snr_db": 26.419,
+      "oracle_mean_snr_db": 27.688,
+      "outage_entity_ticks": 0,
+      "handover_count_mean": 11.5,
+      "max_gnb_load": 6,
+      "conflicts_resolved_mean": 15.0,
+      "tick_ms_mean": 126.031
+    },
+    {
+      "fleet_size": 6,
+      "policy": "COOP_WITH_PHASE86_ML",
+      "track_precision": 0.8982,
+      "track_recall": 1.0,
+      "pos_rmse_m": 0.739,
+      "vel_rmse_mps": 0.803,
+      "true_mean_snr_db": 26.419,
+      "oracle_mean_snr_db": 27.688,
+      "outage_entity_ticks": 0,
+      "handover_count_mean": 11.5,
+      "max_gnb_load": 6,
+      "conflicts_resolved_mean": 15.0,
+      "tick_ms_mean": 185.481
+    }
+  ],
+  "dropout_resilience_episode": {
+    "fleet_size": 3,
+    "seed": 404,
+    "policy": "COOP_WITH_PHASE86_ML",
+    "steps": 20,
+    "dt_s": 0.25,
+    "fusion_metrics": {
+      "track_precision_mean": 0.85,
+      "track_recall_mean": 1.0,
+      "pos_rmse_m_mean": 0.4509,
+      "vel_rmse_mps_mean": 0.4854,
+      "duplicate_track_rate": 0.0,
+      "stale_track_rate": 0.0392,
+      "confirmation_latency_ticks": 2,
+      "identity_switch_total": 0
+    },
+    "network_metrics": {
+      "true_mean_snr_db": 27.082,
+      "true_min_snr_db": 6.247,
+      "oracle_eval_mean_snr_db": 28.649,
+      "outage_entity_ticks": 0,
+      "handover_count": 2,
+      "mean_counterfactual_gain_db": 1.087
+    },
+    "cooperation_metrics": {
+      "resource_conflicts_resolved": 1,
+      "max_gnb_load_observed": 3,
+      "gnb_capacity_cap": 2,
+      "degraded_uav_ticks": 3
+    },
+    "runtime_metrics": {
+      "fusion_ms_mean": 8.127,
+      "allocation_ms_mean": 45.488,
+      "total_tick_ms_mean": 83.398,
+      "total_tick_ms_p95": 108.165
+    }
+  },
+  "episodes": [
+    {
+      "fleet_size": 2,
+      "seed": 101,
+      "policy": "INDEP_REACTIVE",
+      "steps": 20,
+      "dt_s": 0.25,
+      "fusion_metrics": {
+        "track_precision_mean": 0.8167,
+        "track_recall_mean": 1.0,
+        "pos_rmse_m_mean": 0.4416,
+        "vel_rmse_mps_mean": 0.5832,
+        "duplicate_track_rate": 0.0333,
+        "stale_track_rate": 0.0,
+        "confirmation_latency_ticks": 2,
+        "identity_switch_total": 0
+      },
+      "network_metrics": {
+        "true_mean_snr_db": 26.636,
+        "true_min_snr_db": 5.619,
+        "oracle_eval_mean_snr_db": 28.651,
+        "outage_entity_ticks": 0,
+        "handover_count": 1,
+        "mean_counterfactual_gain_db": 23.697
+      },
+      "cooperation_metrics": {
+        "resource_conflicts_resolved": 0,
+        "max_gnb_load_observed": 2,
+        "gnb_capacity_cap": 2,
+        "degraded_uav_ticks": 0
+      },
+      "runtime_metrics": {
+        "fusion_ms_mean": 7.176,
+        "allocation_ms_mean": 17.542,
+        "total_tick_ms_mean": 43.882,
+        "total_tick_ms_p95": 73.311
+      }
+    },
+    {
+      "fleet_size": 2,
+      "seed": 202,
+      "policy": "INDEP_REACTIVE",
+      "steps": 20,
+      "dt_s": 0.25,
+      "fusion_metrics": {
+        "track_precision_mean": 0.85,
+        "track_recall_mean": 1.0,
+        "pos_rmse_m_mean": 0.3715,
+        "vel_rmse_mps_mean": 0.5329,
+        "duplicate_track_rate": 0.0,
+        "stale_track_rate": 0.0,
+        "confirmation_latency_ticks": 2,
+        "identity_switch_total": 0
+      },
+      "network_metrics": {
+        "true_mean_snr_db": 28.04,
+        "true_min_snr_db": 20.989,
+        "oracle_eval_mean_snr_db": 28.651,
+        "outage_entity_ticks": 0,
+        "handover_count": 2,
+        "mean_counterfactual_gain_db": 19.359
+      },
+      "cooperation_metrics": {
+        "resource_conflicts_resolved": 0,
+        "max_gnb_load_observed": 2,
+        "gnb_capacity_cap": 2,
+        "degraded_uav_ticks": 0
+      },
+      "runtime_metrics": {
+        "fusion_ms_mean": 4.738,
+        "allocation_ms_mean": 16.726,
+        "total_tick_ms_mean": 40.63,
+        "total_tick_ms_p95": 53.784
+      }
+    },
+    {
+      "fleet_size": 2,
+      "seed": 101,
+      "policy": "INDEP_PREDICTIVE_ML",
+      "steps": 20,
+      "dt_s": 0.25,
+      "fusion_metrics": {
+        "track_precision_mean": 0.8167,
+        "track_recall_mean": 1.0,
+        "pos_rmse_m_mean": 0.4416,
+        "vel_rmse_mps_mean": 0.5832,
+        "duplicate_track_rate": 0.0333,
+        "stale_track_rate": 0.0,
+        "confirmation_latency_ticks": 2,
+        "identity_switch_total": 0
+      },
+      "network_metrics": {
+        "true_mean_snr_db": 27.955,
+        "true_min_snr_db": 20.989,
+        "oracle_eval_mean_snr_db": 28.651,
+        "outage_entity_ticks": 0,
+        "handover_count": 2,
+        "mean_counterfactual_gain_db": 7.243
+      },
+      "cooperation_metrics": {
+        "resource_conflicts_resolved": 0,
+        "max_gnb_load_observed": 2,
+        "gnb_capacity_cap": 2,
+        "degraded_uav_ticks": 0
+      },
+      "runtime_metrics": {
+        "fusion_ms_mean": 5.74,
+        "allocation_ms_mean": 33.954,
+        "total_tick_ms_mean": 60.6,
+        "total_tick_ms_p95": 74.628
+      }
+    },
+    {
+      "fleet_size": 2,
+      "seed": 202,
+      "policy": "INDEP_PREDICTIVE_ML",
+      "steps": 20,
+      "dt_s": 0.25,
+      "fusion_metrics": {
+        "track_precision_mean": 0.85,
+        "track_recall_mean": 1.0,
+        "pos_rmse_m_mean": 0.3715,
+        "vel_rmse_mps_mean": 0.5329,
+        "duplicate_track_rate": 0.0,
+        "stale_track_rate": 0.0,
+        "confirmation_latency_ticks": 2,
+        "identity_switch_total": 0
+      },
+      "network_metrics": {
+        "true_mean_snr_db": 27.955,
+        "true_min_snr_db": 20.989,
+        "oracle_eval_mean_snr_db": 28.651,
+        "outage_entity_ticks": 0,
+        "handover_count": 2,
+        "mean_counterfactual_gain_db": 7.038
+      },
+      "cooperation_metrics": {
+        "resource_conflicts_resolved": 0,
+        "max_gnb_load_observed": 2,
+        "gnb_capacity_cap": 2,
+        "degraded_uav_ticks": 0
+      },
+      "runtime_metrics": {
+        "fusion_ms_mean": 4.634,
+        "allocation_ms_mean": 34.235,
+        "total_tick_ms_mean": 59.336,
+        "total_tick_ms_p95": 77.993
+      }
+    },
+    {
+      "fleet_size": 2,
+      "seed": 101,
+      "policy": "COOP_NO_ML",
+      "steps": 20,
+      "dt_s": 0.25,
+      "fusion_metrics": {
+        "track_precision_mean": 0.8167,
+        "track_recall_mean": 1.0,
+        "pos_rmse_m_mean": 0.4416,
+        "vel_rmse_mps_mean": 0.5832,
+        "duplicate_track_rate": 0.0333,
+        "stale_track_rate": 0.0,
+        "confirmation_latency_ticks": 2,
+        "identity_switch_total": 0
+      },
+      "network_metrics": {
+        "true_mean_snr_db": 26.636,
+        "true_min_snr_db": 5.619,
+        "oracle_eval_mean_snr_db": 28.651,
+        "outage_entity_ticks": 0,
+        "handover_count": 1,
+        "mean_counterfactual_gain_db": 23.697
+      },
+      "cooperation_metrics": {
+        "resource_conflicts_resolved": 4,
+        "max_gnb_load_observed": 2,
+        "gnb_capacity_cap": 2,
+        "degraded_uav_ticks": 0
+      },
+      "runtime_metrics": {
+        "fusion_ms_mean": 5.626,
+        "allocation_ms_mean": 17.436,
+        "total_tick_ms_mean": 45.521,
+        "total_tick_ms_p95": 67.474
+      }
+    },
+    {
+      "fleet_size": 2,
+      "seed": 202,
+      "policy": "COOP_NO_ML",
+      "steps": 20,
+      "dt_s": 0.25,
+      "fusion_metrics": {
+        "track_precision_mean": 0.85,
+        "track_recall_mean": 1.0,
+        "pos_rmse_m_mean": 0.3715,
+        "vel_rmse_mps_mean": 0.5329,
+        "duplicate_track_rate": 0.0,
+        "stale_track_rate": 0.0,
+        "confirmation_latency_ticks": 2,
+        "identity_switch_total": 0
+      },
+      "network_metrics": {
+        "true_mean_snr_db": 28.04,
+        "true_min_snr_db": 20.989,
+        "oracle_eval_mean_snr_db": 28.651,
+        "outage_entity_ticks": 0,
+        "handover_count": 2,
+        "mean_counterfactual_gain_db": 19.359
+      },
+      "cooperation_metrics": {
+        "resource_conflicts_resolved": 0,
+        "max_gnb_load_observed": 2,
+        "gnb_capacity_cap": 2,
+        "degraded_uav_ticks": 0
+      },
+      "runtime_metrics": {
+        "fusion_ms_mean": 4.964,
+        "allocation_ms_mean": 19.085,
+        "total_tick_ms_mean": 46.516,
+        "total_tick_ms_p95": 65.428
+      }
+    },
+    {
+      "fleet_size": 2,
+      "seed": 101,
+      "policy": "COOP_WITH_PHASE86_ML",
+      "steps": 20,
+      "dt_s": 0.25,
+      "fusion_metrics": {
+        "track_precision_mean": 0.8167,
+        "track_recall_mean": 1.0,
+        "pos_rmse_m_mean": 0.4416,
+        "vel_rmse_mps_mean": 0.5832,
+        "duplicate_track_rate": 0.0333,
+        "stale_track_rate": 0.0,
+        "confirmation_latency_ticks": 2,
+        "identity_switch_total": 0
+      },
+      "network_metrics": {
+        "true_mean_snr_db": 27.955,
+        "true_min_snr_db": 20.989,
+        "oracle_eval_mean_snr_db": 28.651,
+        "outage_entity_ticks": 0,
+        "handover_count": 2,
+        "mean_counterfactual_gain_db": 7.243
+      },
+      "cooperation_metrics": {
+        "resource_conflicts_resolved": 0,
+        "max_gnb_load_observed": 2,
+        "gnb_capacity_cap": 2,
+        "degraded_uav_ticks": 0
+      },
+      "runtime_metrics": {
+        "fusion_ms_mean": 7.812,
+        "allocation_ms_mean": 47.177,
+        "total_tick_ms_mean": 82.047,
+        "total_tick_ms_p95": 139.038
+      }
+    },
+    {
+      "fleet_size": 2,
+      "seed": 202,
+      "policy": "COOP_WITH_PHASE86_ML",
+      "steps": 20,
+      "dt_s": 0.25,
+      "fusion_metrics": {
+        "track_precision_mean": 0.85,
+        "track_recall_mean": 1.0,
+        "pos_rmse_m_mean": 0.3715,
+        "vel_rmse_mps_mean": 0.5329,
+        "duplicate_track_rate": 0.0,
+        "stale_track_rate": 0.0,
+        "confirmation_latency_ticks": 2,
+        "identity_switch_total": 0
+      },
+      "network_metrics": {
+        "true_mean_snr_db": 27.955,
+        "true_min_snr_db": 20.989,
+        "oracle_eval_mean_snr_db": 28.651,
+        "outage_entity_ticks": 0,
+        "handover_count": 2,
+        "mean_counterfactual_gain_db": 7.038
+      },
+      "cooperation_metrics": {
+        "resource_conflicts_resolved": 0,
+        "max_gnb_load_observed": 2,
+        "gnb_capacity_cap": 2,
+        "degraded_uav_ticks": 0
+      },
+      "runtime_metrics": {
+        "fusion_ms_mean": 6.739,
+        "allocation_ms_mean": 46.984,
+        "total_tick_ms_mean": 84.784,
+        "total_tick_ms_p95": 102.111
+      }
+    },
+    {
+      "fleet_size": 3,
+      "seed": 101,
+      "policy": "INDEP_REACTIVE",
+      "steps": 20,
+      "dt_s": 0.25,
+      "fusion_metrics": {
+        "track_precision_mean": 0.825,
+        "track_recall_mean": 1.0,
+        "pos_rmse_m_mean": 0.4668,
+        "vel_rmse_mps_mean": 0.5272,
+        "duplicate_track_rate": 0.025,
+        "stale_track_rate": 0.0,
+        "confirmation_latency_ticks": 2,
+        "identity_switch_total": 0
+      },
+      "network_metrics": {
+        "true_mean_snr_db": 27.416,
+        "true_min_snr_db": 5.619,
+        "oracle_eval_mean_snr_db": 28.649,
+        "outage_entity_ticks": 0,
+        "handover_count": 1,
+        "mean_counterfactual_gain_db": 23.514
+      },
+      "cooperation_metrics": {
+        "resource_conflicts_resolved": 0,
+        "max_gnb_load_observed": 3,
+        "gnb_capacity_cap": 2,
+        "degraded_uav_ticks": 0
+      },
+      "runtime_metrics": {
+        "fusion_ms_mean": 14.279,
+        "allocation_ms_mean": 32.688,
+        "total_tick_ms_mean": 88.008,
+        "total_tick_ms_p95": 140.54
+      }
+    },
+    {
+      "fleet_size": 3,
+      "seed": 202,
+      "policy": "INDEP_REACTIVE",
+      "steps": 20,
+      "dt_s": 0.25,
+      "fusion_metrics": {
+        "track_precision_mean": 0.85,
+        "track_recall_mean": 1.0,
+        "pos_rmse_m_mean": 0.4528,
+        "vel_rmse_mps_mean": 0.5793,
+        "duplicate_track_rate": 0.0,
+        "stale_track_rate": 0.0,
+        "confirmation_latency_ticks": 2,
+        "identity_switch_total": 0
+      },
+      "network_metrics": {
+        "true_mean_snr_db": 28.352,
+        "true_min_snr_db": 20.989,
+        "oracle_eval_mean_snr_db": 28.649,
+        "outage_entity_ticks": 0,
+        "handover_count": 2,
+        "mean_counterfactual_gain_db": 19.38
+      },
+      "cooperation_metrics": {
+        "resource_conflicts_resolved": 0,
+        "max_gnb_load_observed": 3,
+        "gnb_capacity_cap": 2,
+        "degraded_uav_ticks": 0
+      },
+      "runtime_metrics": {
+        "fusion_ms_mean": 10.044,
+        "allocation_ms_mean": 29.683,
+        "total_tick_ms_mean": 72.961,
+        "total_tick_ms_p95": 105.629
+      }
+    },
+    {
+      "fleet_size": 3,
+      "seed": 101,
+      "policy": "INDEP_PREDICTIVE_ML",
+      "steps": 20,
+      "dt_s": 0.25,
+      "fusion_metrics": {
+        "track_precision_mean": 0.825,
+        "track_recall_mean": 1.0,
+        "pos_rmse_m_mean": 0.4668,
+        "vel_rmse_mps_mean": 0.5272,
+        "duplicate_track_rate": 0.025,
+        "stale_track_rate": 0.0,
+        "confirmation_latency_ticks": 2,
+        "identity_switch_total": 0
+      },
+      "network_metrics": {
+        "true_mean_snr_db": 28.295,
+        "true_min_snr_db": 20.989,
+        "oracle_eval_mean_snr_db": 28.649,
+        "outage_entity_ticks": 0,
+        "handover_count": 2,
+        "mean_counterfactual_gain_db": 7.241
+      },
+      "cooperation_metrics": {
+        "resource_conflicts_resolved": 0,
+        "max_gnb_load_observed": 3,
+        "gnb_capacity_cap": 2,
+        "degraded_uav_ticks": 0
+      },
+      "runtime_metrics": {
+        "fusion_ms_mean": 19.965,
+        "allocation_ms_mean": 80.54,
+        "total_tick_ms_mean": 153.949,
+        "total_tick_ms_p95": 208.932
+      }
+    },
+    {
+      "fleet_size": 3,
+      "seed": 202,
+      "policy": "INDEP_PREDICTIVE_ML",
+      "steps": 20,
+      "dt_s": 0.25,
+      "fusion_metrics": {
+        "track_precision_mean": 0.85,
+        "track_recall_mean": 1.0,
+        "pos_rmse_m_mean": 0.4528,
+        "vel_rmse_mps_mean": 0.5793,
+        "duplicate_track_rate": 0.0,
+        "stale_track_rate": 0.0,
+        "confirmation_latency_ticks": 2,
+        "identity_switch_total": 0
+      },
+      "network_metrics": {
+        "true_mean_snr_db": 28.327,
+        "true_min_snr_db": 20.989,
+        "oracle_eval_mean_snr_db": 28.649,
+        "outage_entity_ticks": 0,
+        "handover_count": 2,
+        "mean_counterfactual_gain_db": 7.827
+      },
+      "cooperation_metrics": {
+        "resource_conflicts_resolved": 0,
+        "max_gnb_load_observed": 3,
+        "gnb_capacity_cap": 2,
+        "degraded_uav_ticks": 0
+      },
+      "runtime_metrics": {
+        "fusion_ms_mean": 15.128,
+        "allocation_ms_mean": 79.564,
+        "total_tick_ms_mean": 145.51,
+        "total_tick_ms_p95": 190.323
+      }
+    },
+    {
+      "fleet_size": 3,
+      "seed": 101,
+      "policy": "COOP_NO_ML",
+      "steps": 20,
+      "dt_s": 0.25,
+      "fusion_metrics": {
+        "track_precision_mean": 0.825,
+        "track_recall_mean": 1.0,
+        "pos_rmse_m_mean": 0.4668,
+        "vel_rmse_mps_mean": 0.5272,
+        "duplicate_track_rate": 0.025,
+        "stale_track_rate": 0.0,
+        "confirmation_latency_ticks": 2,
+        "identity_switch_total": 0
+      },
+      "network_metrics": {
+        "true_mean_snr_db": 27.18,
+        "true_min_snr_db": 6.247,
+        "oracle_eval_mean_snr_db": 28.649,
+        "outage_entity_ticks": 0,
+        "handover_count": 2,
+        "mean_counterfactual_gain_db": 1.393
+      },
+      "cooperation_metrics": {
+        "resource_conflicts_resolved": 3,
+        "max_gnb_load_observed": 3,
+        "gnb_capacity_cap": 2,
+        "degraded_uav_ticks": 0
+      },
+      "runtime_metrics": {
+        "fusion_ms_mean": 14.244,
+        "allocation_ms_mean": 38.758,
+        "total_tick_ms_mean": 97.095,
+        "total_tick_ms_p95": 129.846
+      }
+    },
+    {
+      "fleet_size": 3,
+      "seed": 202,
+      "policy": "COOP_NO_ML",
+      "steps": 20,
+      "dt_s": 0.25,
+      "fusion_metrics": {
+        "track_precision_mean": 0.85,
+        "track_recall_mean": 1.0,
+        "pos_rmse_m_mean": 0.4528,
+        "vel_rmse_mps_mean": 0.5793,
+        "duplicate_track_rate": 0.0,
+        "stale_track_rate": 0.0,
+        "confirmation_latency_ticks": 2,
+        "identity_switch_total": 0
+      },
+      "network_metrics": {
+        "true_mean_snr_db": 27.083,
+        "true_min_snr_db": 20.989,
+        "oracle_eval_mean_snr_db": 28.649,
+        "outage_entity_ticks": 0,
+        "handover_count": 1,
+        "mean_counterfactual_gain_db": -2.936
+      },
+      "cooperation_metrics": {
+        "resource_conflicts_resolved": 1,
+        "max_gnb_load_observed": 3,
+        "gnb_capacity_cap": 2,
+        "degraded_uav_ticks": 0
+      },
+      "runtime_metrics": {
+        "fusion_ms_mean": 14.214,
+        "allocation_ms_mean": 37.273,
+        "total_tick_ms_mean": 96.122,
+        "total_tick_ms_p95": 125.833
+      }
+    },
+    {
+      "fleet_size": 3,
+      "seed": 101,
+      "policy": "COOP_WITH_PHASE86_ML",
+      "steps": 20,
+      "dt_s": 0.25,
+      "fusion_metrics": {
+        "track_precision_mean": 0.825,
+        "track_recall_mean": 1.0,
+        "pos_rmse_m_mean": 0.4668,
+        "vel_rmse_mps_mean": 0.5272,
+        "duplicate_track_rate": 0.025,
+        "stale_track_rate": 0.0,
+        "confirmation_latency_ticks": 2,
+        "identity_switch_total": 0
+      },
+      "network_metrics": {
+        "true_mean_snr_db": 27.18,
+        "true_min_snr_db": 6.247,
+        "oracle_eval_mean_snr_db": 28.649,
+        "outage_entity_ticks": 0,
+        "handover_count": 2,
+        "mean_counterfactual_gain_db": 1.393
+      },
+      "cooperation_metrics": {
+        "resource_conflicts_resolved": 3,
+        "max_gnb_load_observed": 3,
+        "gnb_capacity_cap": 2,
+        "degraded_uav_ticks": 0
+      },
+      "runtime_metrics": {
+        "fusion_ms_mean": 18.423,
+        "allocation_ms_mean": 75.43,
+        "total_tick_ms_mean": 144.201,
+        "total_tick_ms_p95": 184.377
+      }
+    },
+    {
+      "fleet_size": 3,
+      "seed": 202,
+      "policy": "COOP_WITH_PHASE86_ML",
+      "steps": 20,
+      "dt_s": 0.25,
+      "fusion_metrics": {
+        "track_precision_mean": 0.85,
+        "track_recall_mean": 1.0,
+        "pos_rmse_m_mean": 0.4528,
+        "vel_rmse_mps_mean": 0.5793,
+        "duplicate_track_rate": 0.0,
+        "stale_track_rate": 0.0,
+        "confirmation_latency_ticks": 2,
+        "identity_switch_total": 0
+      },
+      "network_metrics": {
+        "true_mean_snr_db": 27.083,
+        "true_min_snr_db": 20.989,
+        "oracle_eval_mean_snr_db": 28.649,
+        "outage_entity_ticks": 0,
+        "handover_count": 1,
+        "mean_counterfactual_gain_db": -2.936
+      },
+      "cooperation_metrics": {
+        "resource_conflicts_resolved": 1,
+        "max_gnb_load_observed": 3,
+        "gnb_capacity_cap": 2,
+        "degraded_uav_ticks": 0
+      },
+      "runtime_metrics": {
+        "fusion_ms_mean": 15.402,
+        "allocation_ms_mean": 78.329,
+        "total_tick_ms_mean": 143.891,
+        "total_tick_ms_p95": 180.235
+      }
+    },
+    {
+      "fleet_size": 4,
+      "seed": 101,
+      "policy": "INDEP_REACTIVE",
+      "steps": 20,
+      "dt_s": 0.25,
+      "fusion_metrics": {
+        "track_precision_mean": 0.8767,
+        "track_recall_mean": 1.0,
+        "pos_rmse_m_mean": 0.5972,
+        "vel_rmse_mps_mean": 0.7931,
+        "duplicate_track_rate": 0.0,
+        "stale_track_rate": 0.0,
+        "confirmation_latency_ticks": 2,
+        "identity_switch_total": 0
+      },
+      "network_metrics": {
+        "true_mean_snr_db": 26.352,
+        "true_min_snr_db": 3.741,
+        "oracle_eval_mean_snr_db": 28.233,
+        "outage_entity_ticks": 0,
+        "handover_count": 0,
+        "mean_counterfactual_gain_db": null
+      },
+      "cooperation_metrics": {
+        "resource_conflicts_resolved": 0,
+        "max_gnb_load_observed": 4,
+        "gnb_capacity_cap": 2,
+        "degraded_uav_ticks": 0
+      },
+      "runtime_metrics": {
+        "fusion_ms_mean": 19.473,
+        "allocation_ms_mean": 50.163,
+        "total_tick_ms_mean": 134.356,
+        "total_tick_ms_p95": 177.439
+      }
+    },
+    {
+      "fleet_size": 4,
+      "seed": 202,
+      "policy": "INDEP_REACTIVE",
+      "steps": 20,
+      "dt_s": 0.25,
+      "fusion_metrics": {
+        "track_precision_mean": 0.8767,
+        "track_recall_mean": 1.0,
+        "pos_rmse_m_mean": 0.4774,
+        "vel_rmse_mps_mean": 0.7048,
+        "duplicate_track_rate": 0.0,
+        "stale_track_rate": 0.0,
+        "confirmation_latency_ticks": 2,
+        "identity_switch_total": 0
+      },
+      "network_metrics": {
+        "true_mean_snr_db": 28.257,
+        "true_min_snr_db": 20.989,
+        "oracle_eval_mean_snr_db": 28.233,
+        "outage_entity_ticks": 0,
+        "handover_count": 2,
+        "mean_counterfactual_gain_db": 19.519
+      },
+      "cooperation_metrics": {
+        "resource_conflicts_resolved": 0,
+        "max_gnb_load_observed": 4,
+        "gnb_capacity_cap": 2,
+        "degraded_uav_ticks": 0
+      },
+      "runtime_metrics": {
+        "fusion_ms_mean": 18.517,
+        "allocation_ms_mean": 51.163,
+        "total_tick_ms_mean": 131.449,
+        "total_tick_ms_p95": 173.695
+      }
+    },
+    {
+      "fleet_size": 4,
+      "seed": 101,
+      "policy": "INDEP_PREDICTIVE_ML",
+      "steps": 20,
+      "dt_s": 0.25,
+      "fusion_metrics": {
+        "track_precision_mean": 0.8767,
+        "track_recall_mean": 1.0,
+        "pos_rmse_m_mean": 0.5972,
+        "vel_rmse_mps_mean": 0.7931,
+        "duplicate_track_rate": 0.0,
+        "stale_track_rate": 0.0,
+        "confirmation_latency_ticks": 2,
+        "identity_switch_total": 0
+      },
+      "network_metrics": {
+        "true_mean_snr_db": 28.075,
+        "true_min_snr_db": 6.247,
+        "oracle_eval_mean_snr_db": 28.233,
+        "outage_entity_ticks": 0,
+        "handover_count": 1,
+        "mean_counterfactual_gain_db": -1.786
+      },
+      "cooperation_metrics": {
+        "resource_conflicts_resolved": 0,
+        "max_gnb_load_observed": 4,
+        "gnb_capacity_cap": 2,
+        "degraded_uav_ticks": 0
+      },
+      "runtime_metrics": {
+        "fusion_ms_mean": 20.388,
+        "allocation_ms_mean": 101.634,
+        "total_tick_ms_mean": 188.202,
+        "total_tick_ms_p95": 250.868
+      }
+    },
+    {
+      "fleet_size": 4,
+      "seed": 202,
+      "policy": "INDEP_PREDICTIVE_ML",
+      "steps": 20,
+      "dt_s": 0.25,
+      "fusion_metrics": {
+        "track_precision_mean": 0.8767,
+        "track_recall_mean": 1.0,
+        "pos_rmse_m_mean": 0.4774,
+        "vel_rmse_mps_mean": 0.7048,
+        "duplicate_track_rate": 0.0,
+        "stale_track_rate": 0.0,
+        "confirmation_latency_ticks": 2,
+        "identity_switch_total": 0
+      },
+      "network_metrics": {
+        "true_mean_snr_db": 28.261,
+        "true_min_snr_db": 20.989,
+        "oracle_eval_mean_snr_db": 28.233,
+        "outage_entity_ticks": 0,
+        "handover_count": 2,
+        "mean_counterfactual_gain_db": 8.486
+      },
+      "cooperation_metrics": {
+        "resource_conflicts_resolved": 0,
+        "max_gnb_load_observed": 4,
+        "gnb_capacity_cap": 2,
+        "degraded_uav_ticks": 0
+      },
+      "runtime_metrics": {
+        "fusion_ms_mean": 15.778,
+        "allocation_ms_mean": 82.581,
+        "total_tick_ms_mean": 152.682,
+        "total_tick_ms_p95": 200.745
+      }
+    },
+    {
+      "fleet_size": 4,
+      "seed": 101,
+      "policy": "COOP_NO_ML",
+      "steps": 20,
+      "dt_s": 0.25,
+      "fusion_metrics": {
+        "track_precision_mean": 0.8767,
+        "track_recall_mean": 1.0,
+        "pos_rmse_m_mean": 0.5972,
+        "vel_rmse_mps_mean": 0.7931,
+        "duplicate_track_rate": 0.0,
+        "stale_track_rate": 0.0,
+        "confirmation_latency_ticks": 2,
+        "identity_switch_total": 0
+      },
+      "network_metrics": {
+        "true_mean_snr_db": 26.323,
+        "true_min_snr_db": 20.989,
+        "oracle_eval_mean_snr_db": 28.233,
+        "outage_entity_ticks": 0,
+        "handover_count": 4,
+        "mean_counterfactual_gain_db": -1.155
+      },
+      "cooperation_metrics": {
+        "resource_conflicts_resolved": 5,
+        "max_gnb_load_observed": 4,
+        "gnb_capacity_cap": 2,
+        "degraded_uav_ticks": 0
+      },
+      "runtime_metrics": {
+        "fusion_ms_mean": 12.406,
+        "allocation_ms_mean": 34.128,
+        "total_tick_ms_mean": 86.909,
+        "total_tick_ms_p95": 106.963
+      }
+    },
+    {
+      "fleet_size": 4,
+      "seed": 202,
+      "policy": "COOP_NO_ML",
+      "steps": 20,
+      "dt_s": 0.25,
+      "fusion_metrics": {
+        "track_precision_mean": 0.8767,
+        "track_recall_mean": 1.0,
+        "pos_rmse_m_mean": 0.4774,
+        "vel_rmse_mps_mean": 0.7048,
+        "duplicate_track_rate": 0.0,
+        "stale_track_rate": 0.0,
+        "confirmation_latency_ticks": 2,
+        "identity_switch_total": 0
+      },
+      "network_metrics": {
+        "true_mean_snr_db": 26.323,
+        "true_min_snr_db": 20.989,
+        "oracle_eval_mean_snr_db": 28.233,
+        "outage_entity_ticks": 0,
+        "handover_count": 4,
+        "mean_counterfactual_gain_db": -1.183
+      },
+      "cooperation_metrics": {
+        "resource_conflicts_resolved": 4,
+        "max_gnb_load_observed": 4,
+        "gnb_capacity_cap": 2,
+        "degraded_uav_ticks": 0
+      },
+      "runtime_metrics": {
+        "fusion_ms_mean": 16.967,
+        "allocation_ms_mean": 47.986,
+        "total_tick_ms_mean": 123.815,
+        "total_tick_ms_p95": 158.025
+      }
+    },
+    {
+      "fleet_size": 4,
+      "seed": 101,
+      "policy": "COOP_WITH_PHASE86_ML",
+      "steps": 20,
+      "dt_s": 0.25,
+      "fusion_metrics": {
+        "track_precision_mean": 0.8767,
+        "track_recall_mean": 1.0,
+        "pos_rmse_m_mean": 0.5972,
+        "vel_rmse_mps_mean": 0.7931,
+        "duplicate_track_rate": 0.0,
+        "stale_track_rate": 0.0,
+        "confirmation_latency_ticks": 2,
+        "identity_switch_total": 0
+      },
+      "network_metrics": {
+        "true_mean_snr_db": 26.323,
+        "true_min_snr_db": 20.989,
+        "oracle_eval_mean_snr_db": 28.233,
+        "outage_entity_ticks": 0,
+        "handover_count": 4,
+        "mean_counterfactual_gain_db": -1.155
+      },
+      "cooperation_metrics": {
+        "resource_conflicts_resolved": 5,
+        "max_gnb_load_observed": 4,
+        "gnb_capacity_cap": 2,
+        "degraded_uav_ticks": 0
+      },
+      "runtime_metrics": {
+        "fusion_ms_mean": 21.308,
+        "allocation_ms_mean": 112.211,
+        "total_tick_ms_mean": 208.346,
+        "total_tick_ms_p95": 251.58
+      }
+    },
+    {
+      "fleet_size": 4,
+      "seed": 202,
+      "policy": "COOP_WITH_PHASE86_ML",
+      "steps": 20,
+      "dt_s": 0.25,
+      "fusion_metrics": {
+        "track_precision_mean": 0.8767,
+        "track_recall_mean": 1.0,
+        "pos_rmse_m_mean": 0.4774,
+        "vel_rmse_mps_mean": 0.7048,
+        "duplicate_track_rate": 0.0,
+        "stale_track_rate": 0.0,
+        "confirmation_latency_ticks": 2,
+        "identity_switch_total": 0
+      },
+      "network_metrics": {
+        "true_mean_snr_db": 26.323,
+        "true_min_snr_db": 20.989,
+        "oracle_eval_mean_snr_db": 28.233,
+        "outage_entity_ticks": 0,
+        "handover_count": 4,
+        "mean_counterfactual_gain_db": -1.183
+      },
+      "cooperation_metrics": {
+        "resource_conflicts_resolved": 4,
+        "max_gnb_load_observed": 4,
+        "gnb_capacity_cap": 2,
+        "degraded_uav_ticks": 0
+      },
+      "runtime_metrics": {
+        "fusion_ms_mean": 13.349,
+        "allocation_ms_mean": 74.638,
+        "total_tick_ms_mean": 135.825,
+        "total_tick_ms_p95": 183.477
+      }
+    },
+    {
+      "fleet_size": 6,
+      "seed": 101,
+      "policy": "INDEP_REACTIVE",
+      "steps": 20,
+      "dt_s": 0.25,
+      "fusion_metrics": {
+        "track_precision_mean": 0.8982,
+        "track_recall_mean": 1.0,
+        "pos_rmse_m_mean": 0.7267,
+        "vel_rmse_mps_mean": 0.8148,
+        "duplicate_track_rate": 0.0,
+        "stale_track_rate": 0.0,
+        "confirmation_latency_ticks": 2,
+        "identity_switch_total": 0
+      },
+      "network_metrics": {
+        "true_mean_snr_db": 27.971,
+        "true_min_snr_db": 5.619,
+        "oracle_eval_mean_snr_db": 27.688,
+        "outage_entity_ticks": 0,
+        "handover_count": 3,
+        "mean_counterfactual_gain_db": 11.709
+      },
+      "cooperation_metrics": {
+        "resource_conflicts_resolved": 0,
+        "max_gnb_load_observed": 6,
+        "gnb_capacity_cap": 2,
+        "degraded_uav_ticks": 0
+      },
+      "runtime_metrics": {
+        "fusion_ms_mean": 19.672,
+        "allocation_ms_mean": 50.976,
+        "total_tick_ms_mean": 130.98,
+        "total_tick_ms_p95": 163.825
+      }
+    },
+    {
+      "fleet_size": 6,
+      "seed": 202,
+      "policy": "INDEP_REACTIVE",
+      "steps": 20,
+      "dt_s": 0.25,
+      "fusion_metrics": {
+        "track_precision_mean": 0.8982,
+        "track_recall_mean": 1.0,
+        "pos_rmse_m_mean": 0.7507,
+        "vel_rmse_mps_mean": 0.7904,
+        "duplicate_track_rate": 0.0,
+        "stale_track_rate": 0.0,
+        "confirmation_latency_ticks": 2,
+        "identity_switch_total": 0
+      },
+      "network_metrics": {
+        "true_mean_snr_db": 28.34,
+        "true_min_snr_db": 20.989,
+        "oracle_eval_mean_snr_db": 27.688,
+        "outage_entity_ticks": 0,
+        "handover_count": 4,
+        "mean_counterfactual_gain_db": 15.0
+      },
+      "cooperation_metrics": {
+        "resource_conflicts_resolved": 0,
+        "max_gnb_load_observed": 6,
+        "gnb_capacity_cap": 2,
+        "degraded_uav_ticks": 0
+      },
+      "runtime_metrics": {
+        "fusion_ms_mean": 18.817,
+        "allocation_ms_mean": 51.04,
+        "total_tick_ms_mean": 130.413,
+        "total_tick_ms_p95": 164.177
+      }
+    },
+    {
+      "fleet_size": 6,
+      "seed": 101,
+      "policy": "INDEP_PREDICTIVE_ML",
+      "steps": 20,
+      "dt_s": 0.25,
+      "fusion_metrics": {
+        "track_precision_mean": 0.8982,
+        "track_recall_mean": 1.0,
+        "pos_rmse_m_mean": 0.7267,
+        "vel_rmse_mps_mean": 0.8148,
+        "duplicate_track_rate": 0.0,
+        "stale_track_rate": 0.0,
+        "confirmation_latency_ticks": 2,
+        "identity_switch_total": 0
+      },
+      "network_metrics": {
+        "true_mean_snr_db": 28.318,
+        "true_min_snr_db": 6.247,
+        "oracle_eval_mean_snr_db": 27.688,
+        "outage_entity_ticks": 0,
+        "handover_count": 3,
+        "mean_counterfactual_gain_db": 3.257
+      },
+      "cooperation_metrics": {
+        "resource_conflicts_resolved": 0,
+        "max_gnb_load_observed": 6,
+        "gnb_capacity_cap": 2,
+        "degraded_uav_ticks": 0
+      },
+      "runtime_metrics": {
+        "fusion_ms_mean": 20.311,
+        "allocation_ms_mean": 102.197,
+        "total_tick_ms_mean": 188.715,
+        "total_tick_ms_p95": 231.801
+      }
+    },
+    {
+      "fleet_size": 6,
+      "seed": 202,
+      "policy": "INDEP_PREDICTIVE_ML",
+      "steps": 20,
+      "dt_s": 0.25,
+      "fusion_metrics": {
+        "track_precision_mean": 0.8982,
+        "track_recall_mean": 1.0,
+        "pos_rmse_m_mean": 0.7507,
+        "vel_rmse_mps_mean": 0.7904,
+        "duplicate_track_rate": 0.0,
+        "stale_track_rate": 0.0,
+        "confirmation_latency_ticks": 2,
+        "identity_switch_total": 0
+      },
+      "network_metrics": {
+        "true_mean_snr_db": 28.312,
+        "true_min_snr_db": 20.989,
+        "oracle_eval_mean_snr_db": 27.688,
+        "outage_entity_ticks": 0,
+        "handover_count": 4,
+        "mean_counterfactual_gain_db": 6.804
+      },
+      "cooperation_metrics": {
+        "resource_conflicts_resolved": 0,
+        "max_gnb_load_observed": 6,
+        "gnb_capacity_cap": 2,
+        "degraded_uav_ticks": 0
+      },
+      "runtime_metrics": {
+        "fusion_ms_mean": 20.103,
+        "allocation_ms_mean": 96.583,
+        "total_tick_ms_mean": 180.745,
+        "total_tick_ms_p95": 211.904
+      }
+    },
+    {
+      "fleet_size": 6,
+      "seed": 101,
+      "policy": "COOP_NO_ML",
+      "steps": 20,
+      "dt_s": 0.25,
+      "fusion_metrics": {
+        "track_precision_mean": 0.8982,
+        "track_recall_mean": 1.0,
+        "pos_rmse_m_mean": 0.7267,
+        "vel_rmse_mps_mean": 0.8148,
+        "duplicate_track_rate": 0.0,
+        "stale_track_rate": 0.0,
+        "confirmation_latency_ticks": 2,
+        "identity_switch_total": 0
+      },
+      "network_metrics": {
+        "true_mean_snr_db": 26.385,
+        "true_min_snr_db": 6.247,
+        "oracle_eval_mean_snr_db": 27.688,
+        "outage_entity_ticks": 0,
+        "handover_count": 11,
+        "mean_counterfactual_gain_db": 0.708
+      },
+      "cooperation_metrics": {
+        "resource_conflicts_resolved": 16,
+        "max_gnb_load_observed": 6,
+        "gnb_capacity_cap": 2,
+        "degraded_uav_ticks": 0
+      },
+      "runtime_metrics": {
+        "fusion_ms_mean": 18.471,
+        "allocation_ms_mean": 48.684,
+        "total_tick_ms_mean": 124.304,
+        "total_tick_ms_p95": 151.338
+      }
+    },
+    {
+      "fleet_size": 6,
+      "seed": 202,
+      "policy": "COOP_NO_ML",
+      "steps": 20,
+      "dt_s": 0.25,
+      "fusion_metrics": {
+        "track_precision_mean": 0.8982,
+        "track_recall_mean": 1.0,
+        "pos_rmse_m_mean": 0.7507,
+        "vel_rmse_mps_mean": 0.7904,
+        "duplicate_track_rate": 0.0,
+        "stale_track_rate": 0.0,
+        "confirmation_latency_ticks": 2,
+        "identity_switch_total": 0
+      },
+      "network_metrics": {
+        "true_mean_snr_db": 26.452,
+        "true_min_snr_db": 20.989,
+        "oracle_eval_mean_snr_db": 27.688,
+        "outage_entity_ticks": 0,
+        "handover_count": 12,
+        "mean_counterfactual_gain_db": 0.124
+      },
+      "cooperation_metrics": {
+        "resource_conflicts_resolved": 14,
+        "max_gnb_load_observed": 6,
+        "gnb_capacity_cap": 2,
+        "degraded_uav_ticks": 0
+      },
+      "runtime_metrics": {
+        "fusion_ms_mean": 19.188,
+        "allocation_ms_mean": 47.021,
+        "total_tick_ms_mean": 127.757,
+        "total_tick_ms_p95": 159.69
+      }
+    },
+    {
+      "fleet_size": 6,
+      "seed": 101,
+      "policy": "COOP_WITH_PHASE86_ML",
+      "steps": 20,
+      "dt_s": 0.25,
+      "fusion_metrics": {
+        "track_precision_mean": 0.8982,
+        "track_recall_mean": 1.0,
+        "pos_rmse_m_mean": 0.7267,
+        "vel_rmse_mps_mean": 0.8148,
+        "duplicate_track_rate": 0.0,
+        "stale_track_rate": 0.0,
+        "confirmation_latency_ticks": 2,
+        "identity_switch_total": 0
+      },
+      "network_metrics": {
+        "true_mean_snr_db": 26.385,
+        "true_min_snr_db": 6.247,
+        "oracle_eval_mean_snr_db": 27.688,
+        "outage_entity_ticks": 0,
+        "handover_count": 11,
+        "mean_counterfactual_gain_db": 0.708
+      },
+      "cooperation_metrics": {
+        "resource_conflicts_resolved": 16,
+        "max_gnb_load_observed": 6,
+        "gnb_capacity_cap": 2,
+        "degraded_uav_ticks": 0
+      },
+      "runtime_metrics": {
+        "fusion_ms_mean": 20.776,
+        "allocation_ms_mean": 100.585,
+        "total_tick_ms_mean": 186.492,
+        "total_tick_ms_p95": 222.439
+      }
+    },
+    {
+      "fleet_size": 6,
+      "seed": 202,
+      "policy": "COOP_WITH_PHASE86_ML",
+      "steps": 20,
+      "dt_s": 0.25,
+      "fusion_metrics": {
+        "track_precision_mean": 0.8982,
+        "track_recall_mean": 1.0,
+        "pos_rmse_m_mean": 0.7507,
+        "vel_rmse_mps_mean": 0.7904,
+        "duplicate_track_rate": 0.0,
+        "stale_track_rate": 0.0,
+        "confirmation_latency_ticks": 2,
+        "identity_switch_total": 0
+      },
+      "network_metrics": {
+        "true_mean_snr_db": 26.452,
+        "true_min_snr_db": 20.989,
+        "oracle_eval_mean_snr_db": 27.688,
+        "outage_entity_ticks": 0,
+        "handover_count": 12,
+        "mean_counterfactual_gain_db": 0.124
+      },
+      "cooperation_metrics": {
+        "resource_conflicts_resolved": 14,
+        "max_gnb_load_observed": 6,
+        "gnb_capacity_cap": 2,
+        "degraded_uav_ticks": 0
+      },
+      "runtime_metrics": {
+        "fusion_ms_mean": 19.898,
+        "allocation_ms_mean": 100.09,
+        "total_tick_ms_mean": 184.471,
+        "total_tick_ms_p95": 242.303
+      }
+    }
+  ]
+}

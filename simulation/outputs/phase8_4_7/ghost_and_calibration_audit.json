@@ -1,0 +1,847 @@
+{
+  "ghosts": {
+    "p8_3_demo1_obstructed_drone": {
+      "ghost_frame_count": 2,
+      "ghost_frames": [
+        {
+          "frame_id": 25,
+          "ts": 6.25,
+          "track_id": "HFUS_007",
+          "status": "CONFIRMED",
+          "pos": [
+            -29.5,
+            83.86,
+            9.09
+          ],
+          "vel": [
+            -5.04,
+            5.29,
+            -2.45
+          ],
+          "pos_std_m": 6.636,
+          "conf": 0.601,
+          "contrib": "PRIMARY_ONLY",
+          "err_to_gt_m": 17.092,
+          "is_ghost": true
+        },
+        {
+          "frame_id": 26,
+          "ts": 6.5,
+          "track_id": "HFUS_007",
+          "status": "CONFIRMED",
+          "pos": [
+            -27.66,
+            87.03,
+            8.07
+          ],
+          "vel": [
+            -2.07,
+            7.42,
+            -2.93
+          ],
+          "pos_std_m": 7.537,
+          "conf": 0.57,
+          "contrib": "PRIMARY_ONLY",
+          "err_to_gt_m": 16.56,
+          "is_ghost": true
+        }
+      ]
+    },
+    "p8_3_demo3_blockage_advisory": {
+      "ghost_frame_count": 10,
+      "ghost_frames": [
+        {
+          "frame_id": 5,
+          "ts": 1.25,
+          "track_id": "HFUS_004",
+          "status": "CONFIRMED",
+          "pos": [
+            13.51,
+            3.94,
+            3.26
+          ],
+          "vel": [
+            -7.72,
+            5.56,
+            0.7
+          ],
+          "pos_std_m": 6.83,
+          "conf": 0.594,
+          "contrib": "BACKUP_ONLY",
+          "err_to_gt_m": 69.094,
+          "is_ghost": true
+        },
+        {
+          "frame_id": 5,
+          "ts": 1.25,
+          "track_id": "HFUS_005",
+          "status": "CONFIRMED",
+          "pos": [
+            134.49,
+            50.64,
+            9.8
+          ],
+          "vel": [
+            1.98,
+            -3.26,
+            -1.73
+          ],
+          "pos_std_m": 14.128,
+          "conf": 0.414,
+          "contrib": "BACKUP_ONLY",
+          "err_to_gt_m": 124.477,
+          "is_ghost": true
+        },
+        {
+          "frame_id": 6,
+          "ts": 1.5,
+          "track_id": "HFUS_004",
+          "status": "CONFIRMED",
+          "pos": [
+            11.89,
+            6.83,
+            1.65
+          ],
+          "vel": [
+            -7.43,
+            6.83,
+            -0.59
+          ],
+          "pos_std_m": 7.304,
+          "conf": 0.578,
+          "contrib": "BACKUP_ONLY",
+          "err_to_gt_m": 65.288,
+          "is_ghost": true
+        },
+        {
+          "frame_id": 6,
+          "ts": 1.5,
+          "track_id": "HFUS_005",
+          "status": "CONFIRMED",
+          "pos": [
+            134.78,
+            49.35,
+            7.63
+          ],
+          "vel": [
+            2.07,
+            -3.7,
+            -3.08
+          ],
+          "pos_std_m": 14.635,
+          "conf": 0.406,
+          "contrib": "BACKUP_ONLY",
+          "err_to_gt_m": 127.1,
+          "is_ghost": true
+        },
+        {
+          "frame_id": 7,
+          "ts": 1.75,
+          "track_id": "HFUS_004",
+          "status": "CONFIRMED",
+          "pos": [
+            9.82,
+            8.09,
+            2.06
+          ],
+          "vel": [
+            -7.52,
+            6.64,
+            0.1
+          ],
+          "pos_std_m": 7.16,
+          "conf": 0.583,
+          "contrib": "BACKUP_ONLY",
+          "err_to_gt_m": 63.014,
+          "is_ghost": true
+        },
+        {
+          "frame_id": 7,
+          "ts": 1.75,
+          "track_id": "HFUS_005",
+          "status": "LOST",
+          "pos": [
+            135.3,
+            48.42,
+            6.86
+          ],
+          "vel": [
+            2.07,
+            -3.7,
+            -3.08
+          ],
+          "pos_std_m": 17.456,
+          "conf": 0.2,
+          "contrib": "COASTING",
+          "err_to_gt_m": 129.924,
+          "is_ghost": true
+        },
+        {
+          "frame_id": 8,
+          "ts": 2.0,
+          "track_id": "HFUS_004",
+          "status": "CONFIRMED",
+          "pos": [
+            7.72,
+            10.18,
+            1.5
+          ],
+          "vel": [
+            -7.66,
+            6.95,
+            -0.16
+          ],
+          "pos_std_m": 7.575,
+          "conf": 0.569,
+          "contrib": "BACKUP_ONLY",
+          "err_to_gt_m": 59.959,
+          "is_ghost": true
+        },
+        {
+          "frame_id": 8,
+          "ts": 2.0,
+          "track_id": "HFUS_005",
+          "status": "LOST",
+          "pos": [
+            135.82,
+            47.5,
+            6.09
+          ],
+          "vel": [
+            1.76,
+            -3.15,
+            -2.62
+          ],
+          "pos_std_m": 20.318,
+          "conf": 0.181,
+          "contrib": "COASTING",
+          "err_to_gt_m": 132.753,
+          "is_ghost": true
+        },
+        {
+          "frame_id": 9,
+          "ts": 2.25,
+          "track_id": "HFUS_004",
+          "status": "LOST",
+          "pos": [
+            5.8,
+            11.91,
+            1.46
+          ],
+          "vel": [
+            -7.66,
+            6.95,
+            -0.16
+          ],
+          "pos_std_m": 8.743,
+          "conf": 0.293,
+          "contrib": "COASTING",
+          "err_to_gt_m": 57.246,
+          "is_ghost": true
+        },
+        {
+          "frame_id": 10,
+          "ts": 2.5,
+          "track_id": "HFUS_004",
+          "status": "LOST",
+          "pos": [
+            3.89,
+            13.65,
+            1.42
+          ],
+          "vel": [
+            -6.51,
+            5.9,
+            -0.14
+          ],
+          "pos_std_m": 9.963,
+          "conf": 0.276,
+          "contrib": "COASTING",
+          "err_to_gt_m": 54.539,
+          "is_ghost": true
+        }
+      ]
+    },
+    "p8_3_1_heldout_backup_viable_blockage": {
+      "ghost_frame_count": 0,
+      "ghost_frames": []
+    }
+  },
+  "calibration": {
+    "p8_3_demo1_obstructed_drone": {
+      "seq_mean_pos_nees": 0.869,
+      "ci_mean_pos_nees": 2.955,
+      "mean_ci_cov_trace": null,
+      "sensor_contributions": {
+        "BOTH": 5,
+        "COASTING": 6,
+        "PRIMARY_ONLY": 5,
+        "BACKUP_ONLY": 2
+      },
+      "seq_tracking": {
+        "total_gt_instances": 27,
+        "tp_tracks": 16,
+        "fp_tracks": 2,
+        "fn_tracks": 11,
+        "mota": 0.4815,
+        "idf1": 0.6222,
+        "id_switches": 1,
+        "track_fragmentations": 3,
+        "track_continuity": 0.5926,
+        "tracked_pos_3d_rmse_m": 1.7984,
+        "tracked_vel_3d_rmse_mps": 2.2547,
+        "unique_confirmed_track_ids": [
+          "HFUS_001",
+          "HFUS_006",
+          "HFUS_007"
+        ],
+        "unique_gt_targets": 1,
+        "unique_confirmed_tracks_count": 3,
+        "false_confirmed_tracks_count": 1,
+        "false_confirmed_track_ids": [
+          "HFUS_007"
+        ],
+        "mean_false_track_duration_frames": 2.0,
+        "motp_m": 1.4477
+      },
+      "ci_tracking": {
+        "total_gt_instances": 27,
+        "tp_tracks": 2,
+        "fp_tracks": 2,
+        "fn_tracks": 25,
+        "mota": 0.0,
+        "idf1": 0.129,
+        "id_switches": 0,
+        "track_fragmentations": 1,
+        "track_continuity": 0.0741,
+        "tracked_pos_3d_rmse_m": 3.1079,
+        "tracked_vel_3d_rmse_mps": 5.7727,
+        "unique_confirmed_track_ids": [
+          "CI_001",
+          "CI_002"
+        ],
+        "unique_gt_targets": 1,
+        "unique_confirmed_tracks_count": 2,
+        "false_confirmed_tracks_count": 1,
+        "false_confirmed_track_ids": [
+          "CI_002"
+        ],
+        "mean_false_track_duration_frames": 2.0,
+        "motp_m": 3.0306
+      },
+      "seq_median_nees": 0.188,
+      "seq_p90_nees": 2.332,
+      "seq_max_nees_frames": [
+        {
+          "frame_id": 25,
+          "track_id": "HFUS_007",
+          "err_m": 17.092,
+          "pos_std_m": 6.636,
+          "nees": 6.635,
+          "contrib": "PRIMARY_ONLY"
+        },
+        {
+          "frame_id": 26,
+          "track_id": "HFUS_007",
+          "err_m": 16.56,
+          "pos_std_m": 7.537,
+          "nees": 4.828,
+          "contrib": "PRIMARY_ONLY"
+        },
+        {
+          "frame_id": 25,
+          "track_id": "HFUS_006",
+          "err_m": 3.393,
+          "pos_std_m": 3.021,
+          "nees": 1.262,
+          "contrib": "BOTH"
+        },
+        {
+          "frame_id": 26,
+          "track_id": "HFUS_006",
+          "err_m": 2.241,
+          "pos_std_m": 2.837,
+          "nees": 0.624,
+          "contrib": "BACKUP_ONLY"
+        },
+        {
+          "frame_id": 18,
+          "track_id": "HFUS_001",
+          "err_m": 3.482,
+          "pos_std_m": 6.11,
+          "nees": 0.325,
+          "contrib": "COASTING"
+        },
+        {
+          "frame_id": 17,
+          "track_id": "HFUS_001",
+          "err_m": 3.013,
+          "pos_std_m": 5.382,
+          "nees": 0.313,
+          "contrib": "COASTING"
+        }
+      ]
+    },
+    "p8_3_demo2_two_node_crossing": {
+      "seq_mean_pos_nees": 16.672,
+      "ci_mean_pos_nees": 18.241,
+      "mean_ci_cov_trace": 14.621,
+      "sensor_contributions": {
+        "BOTH": 27,
+        "BACKUP_ONLY": 9,
+        "COASTING": 2,
+        "PRIMARY_ONLY": 2
+      },
+      "seq_tracking": {
+        "total_gt_instances": 38,
+        "tp_tracks": 30,
+        "fp_tracks": 10,
+        "fn_tracks": 8,
+        "mota": 0.5263,
+        "idf1": 0.7692,
+        "id_switches": 0,
+        "track_fragmentations": 2,
+        "track_continuity": 0.7895,
+        "tracked_pos_3d_rmse_m": 0.6956,
+        "tracked_vel_3d_rmse_mps": 0.7061,
+        "unique_confirmed_track_ids": [
+          "HFUS_001",
+          "HFUS_006",
+          "HFUS_011"
+        ],
+        "unique_gt_targets": 2,
+        "unique_confirmed_tracks_count": 3,
+        "false_confirmed_tracks_count": 1,
+        "false_confirmed_track_ids": [
+          "HFUS_011"
+        ],
+        "mean_false_track_duration_frames": 10.0,
+        "motp_m": 0.5503
+      },
+      "ci_tracking": {
+        "total_gt_instances": 38,
+        "tp_tracks": 27,
+        "fp_tracks": 10,
+        "fn_tracks": 11,
+        "mota": 0.3947,
+        "idf1": 0.64,
+        "id_switches": 2,
+        "track_fragmentations": 4,
+        "track_continuity": 0.7105,
+        "tracked_pos_3d_rmse_m": 1.8256,
+        "tracked_vel_3d_rmse_mps": 5.4522,
+        "unique_confirmed_track_ids": [
+          "CI_001",
+          "CI_002",
+          "CI_003"
+        ],
+        "unique_gt_targets": 2,
+        "unique_confirmed_tracks_count": 3,
+        "false_confirmed_tracks_count": 1,
+        "false_confirmed_track_ids": [
+          "CI_003"
+        ],
+        "mean_false_track_duration_frames": 10.0,
+        "motp_m": 1.6239
+      },
+      "seq_median_nees": 0.133,
+      "seq_p90_nees": 67.041,
+      "seq_max_nees_frames": [
+        {
+          "frame_id": 13,
+          "track_id": "HFUS_011",
+          "err_m": 52.974,
+          "pos_std_m": 5.65,
+          "nees": 87.897,
+          "contrib": "BACKUP_ONLY"
+        },
+        {
+          "frame_id": 14,
+          "track_id": "HFUS_011",
+          "err_m": 50.839,
+          "pos_std_m": 5.459,
+          "nees": 86.736,
+          "contrib": "BACKUP_ONLY"
+        },
+        {
+          "frame_id": 15,
+          "track_id": "HFUS_011",
+          "err_m": 47.122,
+          "pos_std_m": 5.413,
+          "nees": 75.775,
+          "contrib": "BACKUP_ONLY"
+        },
+        {
+          "frame_id": 16,
+          "track_id": "HFUS_011",
+          "err_m": 45.341,
+          "pos_std_m": 5.3,
+          "nees": 73.186,
+          "contrib": "BACKUP_ONLY"
+        },
+        {
+          "frame_id": 17,
+          "track_id": "HFUS_011",
+          "err_m": 44.514,
+          "pos_std_m": 5.465,
+          "nees": 66.358,
+          "contrib": "BACKUP_ONLY"
+        },
+        {
+          "frame_id": 10,
+          "track_id": "HFUS_011",
+          "err_m": 56.869,
+          "pos_std_m": 7.141,
+          "nees": 63.42,
+          "contrib": "BACKUP_ONLY"
+        }
+      ]
+    },
+    "p8_3_demo3_blockage_advisory": {
+      "seq_mean_pos_nees": 25.881,
+      "ci_mean_pos_nees": 34.033,
+      "mean_ci_cov_trace": null,
+      "sensor_contributions": {
+        "PRIMARY_ONLY": 2,
+        "BOTH": 7,
+        "BACKUP_ONLY": 7,
+        "COASTING": 9
+      },
+      "seq_tracking": {
+        "total_gt_instances": 25,
+        "tp_tracks": 15,
+        "fp_tracks": 10,
+        "fn_tracks": 10,
+        "mota": 0.2,
+        "idf1": 0.6,
+        "id_switches": 0,
+        "track_fragmentations": 1,
+        "track_continuity": 0.6,
+        "tracked_pos_3d_rmse_m": 0.4114,
+        "tracked_vel_3d_rmse_mps": 1.0252,
+        "unique_confirmed_track_ids": [
+          "HFUS_001",
+          "HFUS_004",
+          "HFUS_005"
+        ],
+        "unique_gt_targets": 1,
+        "unique_confirmed_tracks_count": 3,
+        "false_confirmed_tracks_count": 2,
+        "false_confirmed_track_ids": [
+          "HFUS_004",
+          "HFUS_005"
+        ],
+        "mean_false_track_duration_frames": 5.0,
+        "motp_m": 0.3606
+      },
+      "ci_tracking": {
+        "total_gt_instances": 25,
+        "tp_tracks": 9,
+        "fp_tracks": 10,
+        "fn_tracks": 16,
+        "mota": -0.04,
+        "idf1": 0.4091,
+        "id_switches": 0,
+        "track_fragmentations": 1,
+        "track_continuity": 0.36,
+        "tracked_pos_3d_rmse_m": 0.9404,
+        "tracked_vel_3d_rmse_mps": 1.3166,
+        "unique_confirmed_track_ids": [
+          "CI_001",
+          "CI_002",
+          "CI_003"
+        ],
+        "unique_gt_targets": 1,
+        "unique_confirmed_tracks_count": 3,
+        "false_confirmed_tracks_count": 2,
+        "false_confirmed_track_ids": [
+          "CI_001",
+          "CI_002"
+        ],
+        "mean_false_track_duration_frames": 5.0,
+        "motp_m": 0.9168
+      },
+      "seq_median_nees": 0.066,
+      "seq_p90_nees": 77.556,
+      "seq_max_nees_frames": [
+        {
+          "frame_id": 5,
+          "track_id": "HFUS_004",
+          "err_m": 69.094,
+          "pos_std_m": 6.83,
+          "nees": 102.331,
+          "contrib": "BACKUP_ONLY"
+        },
+        {
+          "frame_id": 6,
+          "track_id": "HFUS_004",
+          "err_m": 65.288,
+          "pos_std_m": 7.304,
+          "nees": 79.906,
+          "contrib": "BACKUP_ONLY"
+        },
+        {
+          "frame_id": 5,
+          "track_id": "HFUS_005",
+          "err_m": 124.477,
+          "pos_std_m": 14.128,
+          "nees": 77.627,
+          "contrib": "BACKUP_ONLY"
+        },
+        {
+          "frame_id": 7,
+          "track_id": "HFUS_004",
+          "err_m": 63.014,
+          "pos_std_m": 7.16,
+          "nees": 77.449,
+          "contrib": "BACKUP_ONLY"
+        },
+        {
+          "frame_id": 6,
+          "track_id": "HFUS_005",
+          "err_m": 127.1,
+          "pos_std_m": 14.635,
+          "nees": 75.421,
+          "contrib": "BACKUP_ONLY"
+        },
+        {
+          "frame_id": 8,
+          "track_id": "HFUS_004",
+          "err_m": 59.959,
+          "pos_std_m": 7.575,
+          "nees": 62.655,
+          "contrib": "BACKUP_ONLY"
+        }
+      ]
+    },
+    "p8_3_1_heldout_backup_viable_blockage": {
+      "seq_mean_pos_nees": 0.876,
+      "ci_mean_pos_nees": 1.52,
+      "mean_ci_cov_trace": null,
+      "sensor_contributions": {
+        "BOTH": 9,
+        "COASTING": 3,
+        "PRIMARY_ONLY": 5,
+        "BACKUP_ONLY": 2
+      },
+      "seq_tracking": {
+        "total_gt_instances": 21,
+        "tp_tracks": 17,
+        "fp_tracks": 2,
+        "fn_tracks": 4,
+        "mota": 0.7143,
+        "idf1": 0.85,
+        "id_switches": 0,
+        "track_fragmentations": 2,
+        "track_continuity": 0.8095,
+        "tracked_pos_3d_rmse_m": 2.3866,
+        "tracked_vel_3d_rmse_mps": 4.3412,
+        "unique_confirmed_track_ids": [
+          "HFUS_001",
+          "HFUS_005"
+        ],
+        "unique_gt_targets": 1,
+        "unique_confirmed_tracks_count": 2,
+        "false_confirmed_tracks_count": 1,
+        "false_confirmed_track_ids": [
+          "HFUS_005"
+        ],
+        "mean_false_track_duration_frames": 2.0,
+        "motp_m": 1.8728
+      },
+      "ci_tracking": {
+        "total_gt_instances": 21,
+        "tp_tracks": 3,
+        "fp_tracks": 2,
+        "fn_tracks": 18,
+        "mota": 0.0476,
+        "idf1": 0.2308,
+        "id_switches": 0,
+        "track_fragmentations": 1,
+        "track_continuity": 0.1429,
+        "tracked_pos_3d_rmse_m": 2.536,
+        "tracked_vel_3d_rmse_mps": 2.7746,
+        "unique_confirmed_track_ids": [
+          "CI_001",
+          "CI_002"
+        ],
+        "unique_gt_targets": 1,
+        "unique_confirmed_tracks_count": 2,
+        "false_confirmed_tracks_count": 1,
+        "false_confirmed_track_ids": [
+          "CI_002"
+        ],
+        "mean_false_track_duration_frames": 2.0,
+        "motp_m": 2.5153
+      },
+      "seq_median_nees": 0.37,
+      "seq_p90_nees": 2.353,
+      "seq_max_nees_frames": [
+        {
+          "frame_id": 19,
+          "track_id": "HFUS_005",
+          "err_m": 11.403,
+          "pos_std_m": 5.892,
+          "nees": 3.745,
+          "contrib": "PRIMARY_ONLY"
+        },
+        {
+          "frame_id": 20,
+          "track_id": "HFUS_005",
+          "err_m": 10.503,
+          "pos_std_m": 5.998,
+          "nees": 3.066,
+          "contrib": "PRIMARY_ONLY"
+        },
+        {
+          "frame_id": 18,
+          "track_id": "HFUS_001",
+          "err_m": 4.814,
+          "pos_std_m": 3.265,
+          "nees": 2.175,
+          "contrib": "PRIMARY_ONLY"
+        },
+        {
+          "frame_id": 19,
+          "track_id": "HFUS_001",
+          "err_m": 3.913,
+          "pos_std_m": 2.996,
+          "nees": 1.706,
+          "contrib": "BOTH"
+        },
+        {
+          "frame_id": 20,
+          "track_id": "HFUS_001",
+          "err_m": 3.822,
+          "pos_std_m": 2.935,
+          "nees": 1.696,
+          "contrib": "BOTH"
+        },
+        {
+          "frame_id": 17,
+          "track_id": "HFUS_001",
+          "err_m": 3.41,
+          "pos_std_m": 3.155,
+          "nees": 1.168,
+          "contrib": "BOTH"
+        }
+      ]
+    },
+    "p8_3_1_tight_crossing_fast": {
+      "seq_mean_pos_nees": 41.689,
+      "ci_mean_pos_nees": 7.848,
+      "mean_ci_cov_trace": 30.231,
+      "sensor_contributions": {
+        "BOTH": 16,
+        "BACKUP_ONLY": 3,
+        "PRIMARY_ONLY": 4,
+        "COASTING": 2
+      },
+      "seq_tracking": {
+        "total_gt_instances": 34,
+        "tp_tracks": 14,
+        "fp_tracks": 11,
+        "fn_tracks": 20,
+        "mota": 0.0882,
+        "idf1": 0.4746,
+        "id_switches": 0,
+        "track_fragmentations": 1,
+        "track_continuity": 0.4118,
+        "tracked_pos_3d_rmse_m": 0.6654,
+        "tracked_vel_3d_rmse_mps": 0.3337,
+        "unique_confirmed_track_ids": [
+          "HFUS_001",
+          "HFUS_007"
+        ],
+        "unique_gt_targets": 2,
+        "unique_confirmed_tracks_count": 2,
+        "false_confirmed_tracks_count": 1,
+        "false_confirmed_track_ids": [
+          "HFUS_007"
+        ],
+        "mean_false_track_duration_frames": 11.0,
+        "motp_m": 0.4883
+      },
+      "ci_tracking": {
+        "total_gt_instances": 34,
+        "tp_tracks": 18,
+        "fp_tracks": 7,
+        "fn_tracks": 16,
+        "mota": 0.2647,
+        "idf1": 0.5085,
+        "id_switches": 2,
+        "track_fragmentations": 2,
+        "track_continuity": 0.5294,
+        "tracked_pos_3d_rmse_m": 1.9032,
+        "tracked_vel_3d_rmse_mps": 2.0297,
+        "unique_confirmed_track_ids": [
+          "CI_001",
+          "CI_002",
+          "CI_003",
+          "CI_004",
+          "CI_005"
+        ],
+        "unique_gt_targets": 2,
+        "unique_confirmed_tracks_count": 5,
+        "false_confirmed_tracks_count": 1,
+        "false_confirmed_track_ids": [
+          "CI_002"
+        ],
+        "mean_false_track_duration_frames": 7.0,
+        "motp_m": 1.2595
+      },
+      "seq_median_nees": 0.187,
+      "seq_p90_nees": 110.479,
+      "seq_max_nees_frames": [
+        {
+          "frame_id": 7,
+          "track_id": "HFUS_007",
+          "err_m": 51.779,
+          "pos_std_m": 4.172,
+          "nees": 154.013,
+          "contrib": "BOTH"
+        },
+        {
+          "frame_id": 8,
+          "track_id": "HFUS_007",
+          "err_m": 50.012,
+          "pos_std_m": 4.39,
+          "nees": 129.779,
+          "contrib": "PRIMARY_ONLY"
+        },
+        {
+          "frame_id": 11,
+          "track_id": "HFUS_007",
+          "err_m": 46.09,
+          "pos_std_m": 4.348,
+          "nees": 112.365,
+          "contrib": "PRIMARY_ONLY"
+        },
+        {
+          "frame_id": 10,
+          "track_id": "HFUS_007",
+          "err_m": 47.609,
+          "pos_std_m": 4.589,
+          "nees": 107.65,
+          "contrib": "BACKUP_ONLY"
+        },
+        {
+          "frame_id": 9,
+          "track_id": "HFUS_007",
+          "err_m": 48.589,
+          "pos_std_m": 4.921,
+          "nees": 97.502,
+          "contrib": "PRIMARY_ONLY"
+        },
+        {
+          "frame_id": 16,
+          "track_id": "HFUS_007",
+          "err_m": 42.066,
+          "pos_std_m": 4.509,
+          "nees": 87.027,
+          "contrib": "BOTH"
+        }
+      ]
+    }
+  }
+}

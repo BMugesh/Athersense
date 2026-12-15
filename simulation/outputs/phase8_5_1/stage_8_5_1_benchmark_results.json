@@ -1,0 +1,78 @@
+{
+  "workload": {
+    "building_count": 125,
+    "facade_count": 716,
+    "geometry_version": "geom-125b-82bb271dac9f",
+    "entity_count_standalone": 2,
+    "gnb_count": 2,
+    "mean_reflection_candidates": 1.04,
+    "max_reflection_candidates": 2
+  },
+  "geometric_kernel_standalone": {
+    "count": 200,
+    "p50_ms": 1.4173,
+    "p95_ms": 2.856,
+    "p99_ms": 4.082,
+    "max_ms": 5.6326,
+    "mean_ms": 1.6269,
+    "target_under_5ms_p95": true
+  },
+  "interactive_geometric_session_tick": {
+    "count": 100,
+    "p50_ms": 2.2369,
+    "p95_ms": 3.3573,
+    "p99_ms": 5.1517,
+    "max_ms": 5.7593,
+    "mean_ms": 2.3483
+  },
+  "paired_cache_live_session_tick": {
+    "count": 28,
+    "p50_ms": 1541.514,
+    "p95_ms": 1772.428,
+    "p99_ms": 2669.6309,
+    "max_ms": 2989.9592,
+    "mean_ms": 1189.7283
+  },
+  "websocket_delta_serialization": {
+    "latency": {
+      "count": 28,
+      "p50_ms": 0.4938,
+      "p95_ms": 1.0056,
+      "p99_ms": 1.317,
+      "max_ms": 1.3999,
+      "mean_ms": 0.574
+    },
+    "min_bytes": 2098,
+    "mean_bytes": 2975.5,
+    "max_bytes": 3118,
+    "budget_bytes": 10240,
+    "under_10kb_budget": true,
+    "peak_bytes_by_field": {
+      "geometric_visibility": 637,
+      "sensing_state": 478,
+      "link_states": 337,
+      "predictions": 336,
+      "fused_tracks": 241,
+      "events": 240,
+      "gnb_nodes": 237,
+      "source_mapping": 196,
+      "entities": 174,
+      "decisions": 143,
+      "fault_state": 110,
+      "verification_state": 98,
+      "environment_version": 24,
+      "mode": 19,
+      "session_id": 14,
+      "frame_kind": 10,
+      "lifecycle_state": 9,
+      "base_sequence_id": 4,
+      "simulation_time_s": 4,
+      "sequence_id": 2
+    }
+  },
+  "cpu_memory_rss_mb": {
+    "before": 519.91,
+    "after": 538.76,
+    "delta": 18.84
+  }
+}

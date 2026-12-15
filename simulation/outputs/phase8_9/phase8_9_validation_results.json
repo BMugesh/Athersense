@@ -1,0 +1,443 @@
+{
+  "scenarios": {
+    "total_scenarios": 20,
+    "passed_scenarios": 20,
+    "failed_scenarios": 0,
+    "all_passed": true,
+    "scenarios": [
+      {
+        "scenario_id": "S01_open_los",
+        "title": "01. Open-area LoS",
+        "passed": true,
+        "duration_ms": 903.143,
+        "checks": {
+          "open_los": true,
+          "no_blocker": true
+        },
+        "metrics": {
+          "status": "LOS",
+          "distance_m": 15.27
+        },
+        "error": null
+      },
+      {
+        "scenario_id": "S02_urban_los",
+        "title": "02. Urban LoS",
+        "passed": true,
+        "duration_ms": 1506.682,
+        "checks": {
+          "urban_los_active": true,
+          "valid_seq": true
+        },
+        "metrics": {
+          "status": "LOS",
+          "seq": 1
+        },
+        "error": null
+      },
+      {
+        "scenario_id": "S03_urban_nlos",
+        "title": "03. Urban NLoS",
+        "passed": true,
+        "duration_ms": 904.739,
+        "checks": {
+          "urban_nlos_blocked": true,
+          "has_blocker": true
+        },
+        "metrics": {
+          "status": "NLOS",
+          "blocker": "Dallmayr"
+        },
+        "error": null
+      },
+      {
+        "scenario_id": "S04_edge_diffraction",
+        "title": "04. Building-edge diffraction",
+        "passed": true,
+        "duration_ms": 917.658,
+        "checks": {
+          "low_obstructed": true,
+          "high_clears_roof": true
+        },
+        "metrics": {
+          "low_status": "NLOS",
+          "high_status": "LOS",
+          "blocker": "Dallmayr"
+        },
+        "error": null
+      },
+      {
+        "scenario_id": "S05_reflection_dominated",
+        "title": "05. Reflection-dominated propagation",
+        "passed": true,
+        "duration_ms": 805.3,
+        "checks": {
+          "extracted_facades_gt_1000": true,
+          "found_reflection_candidates": true
+        },
+        "metrics": {
+          "facade_count": 8366,
+          "candidate_count": 4
+        },
+        "error": null
+      },
+      {
+        "scenario_id": "S06_los_to_nlos_transition",
+        "title": "06. LoS-to-NLoS transition",
+        "passed": true,
+        "duration_ms": 2480.89,
+        "checks": {
+          "max_block_prob_gt_0_3": true,
+          "steps_ok": true
+        },
+        "metrics": {
+          "max_block_prob": 0.9962,
+          "unique_actions": [
+            "CHANGE_BEAM",
+            "HANDOVER_PREPARE",
+            "MAINTAIN",
+            "SWITCH_LINK"
+          ]
+        },
+        "error": null
+      },
+      {
+        "scenario_id": "S07_approach_recession",
+        "title": "07. Drone approach & recession",
+        "passed": true,
+        "duration_ms": 1489.533,
+        "checks": {
+          "drone_moved_gt_2m": true
+        },
+        "metrics": {
+          "displacement_m": 14.07
+        },
+        "error": null
+      },
+      {
+        "scenario_id": "S08_crossing_drones",
+        "title": "08. Multiple crossing drones",
+        "passed": true,
+        "duration_ms": 1581.313,
+        "checks": {
+          "3_drones_tracked": true,
+          "all_assigned": true
+        },
+        "metrics": {
+          "track_ids": [
+            "TRK_001",
+            "TRK_002",
+            "TRK_003"
+          ]
+        },
+        "error": null
+      },
+      {
+        "scenario_id": "S09_multi_gnb_blockage",
+        "title": "09. Simultaneous multi-gNB blockage",
+        "passed": true,
+        "duration_ms": 0.471,
+        "checks": {
+          "rejected_unsafe_handover": true,
+          "entered_recovery_hold": true
+        },
+        "metrics": {
+          "selected_action": "RECOVERY_MODE",
+          "rejections": 0
+        },
+        "error": null
+      },
+      {
+        "scenario_id": "S10_primary_fail_backup",
+        "title": "10. Primary failure with backup recovery",
+        "passed": true,
+        "duration_ms": 1.295,
+        "checks": {
+          "switched_to_backup": true,
+          "verified_improved": true
+        },
+        "metrics": {
+          "action1": "SWITCH_LINK",
+          "verification": "IMPROVED"
+        },
+        "error": null
+      },
+      {
+        "scenario_id": "S11_multi_node_fusion",
+        "title": "11. Multiple sensing-node fusion",
+        "passed": true,
+        "duration_ms": 1338.953,
+        "checks": {
+          "multi_sensor_track_present": true
+        },
+        "metrics": {
+          "multi_sensor_tracks": 3
+        },
+        "error": null
+      },
+      {
+        "scenario_id": "S12_sensor_outage",
+        "title": "12. Sensor outage",
+        "passed": true,
+        "duration_ms": 1289.675,
+        "checks": {
+          "no_outage_gnb_assigned": true,
+          "active_gnbs_eq_2": true
+        },
+        "metrics": {
+          "assigned_gnbs": [
+            "gNB_east",
+            "gNB_primary"
+          ]
+        },
+        "error": null
+      },
+      {
+        "scenario_id": "S13_telemetry_loss",
+        "title": "13. Telemetry loss",
+        "passed": true,
+        "duration_ms": 1328.582,
+        "checks": {
+          "fault_active": true
+        },
+        "metrics": {
+          "active_faults": [
+            {
+              "fault_id": "f_drop",
+              "fault_type": "TELEMETRY_DROPOUT",
+              "start_time_s": 0.0,
+              "duration_s": 5.0,
+              "target_entity": "comm",
+              "seed": 42,
+              "snr_penalty_db": 14.0,
+              "delay_s": 1.25,
+              "conf_multiplier": 0.45,
+              "link_quality_multiplier": 0.4,
+              "description": "",
+              "end_time_s": 5.0,
+              "is_simulation_fault": true
+            }
+          ]
+        },
+        "error": null
+      },
+      {
+        "scenario_id": "S14_delayed_ooo_obs",
+        "title": "14. Delayed & out-of-order observations",
+        "passed": true,
+        "duration_ms": 0.093,
+        "checks": {
+          "valid_age_accepted": true,
+          "future_ts_rejected_stale": true
+        },
+        "metrics": {
+          "ok_prov": "observed_rf",
+          "ooo_prov": "out_of_order_rejected",
+          "ooo_age_s": -1.5
+        },
+        "error": null
+      },
+      {
+        "scenario_id": "S15_high_clutter",
+        "title": "15. High-clutter sensing",
+        "passed": true,
+        "duration_ms": 1242.906,
+        "checks": {
+          "ghosts_suppressed": true,
+          "tracks_clean_eq_3": true
+        },
+        "metrics": {
+          "suppressed": 2
+        },
+        "error": null
+      },
+      {
+        "scenario_id": "S16_low_rcs_target",
+        "title": "16. Low-RCS / degraded sensor target",
+        "passed": true,
+        "duration_ms": 1719.528,
+        "checks": {
+          "degraded_sensor_observed": true
+        },
+        "metrics": {
+          "degraded_obs": 3
+        },
+        "error": null
+      },
+      {
+        "scenario_id": "S17_high_mobility",
+        "title": "17. High-mobility smooth-turn trajectory",
+        "passed": true,
+        "duration_ms": 1472.857,
+        "checks": {
+          "high_speed_sustained": true
+        },
+        "metrics": {
+          "speed_mps": 24.0
+        },
+        "error": null
+      },
+      {
+        "scenario_id": "S18_conflicting_agents",
+        "title": "18. Conflicting agent recommendations",
+        "passed": true,
+        "duration_ms": 30.747,
+        "checks": {
+          "blocks_unsafe_switch": true,
+          "deterministic_loop": true
+        },
+        "metrics": {
+          "approved_action": "HANDOVER_PREPARE",
+          "conflicts": []
+        },
+        "error": null
+      },
+      {
+        "scenario_id": "S19_recovery_failure_rollback",
+        "title": "19. Recovery action failure & rollback",
+        "passed": true,
+        "duration_ms": 0.37,
+        "checks": {
+          "rolled_back": true,
+          "stayed_on_primary": true
+        },
+        "metrics": {
+          "rolled_back": true,
+          "action": "SWITCH_LINK"
+        },
+        "error": null
+      },
+      {
+        "scenario_id": "S20_long_duration_integrated",
+        "title": "20. Full integrated long-duration scenario",
+        "passed": true,
+        "duration_ms": 4778.707,
+        "checks": {
+          "completed_36_ticks": true,
+          "agent_loop_active": true
+        },
+        "metrics": {
+          "seq": 36,
+          "verifications": 31,
+          "agent_decisions": 36
+        },
+        "error": null
+      }
+    ]
+  },
+  "stress": {
+    "passed": true,
+    "checks": {
+      "agent_timeout_isolated": true,
+      "invalid_command_rejected": true,
+      "repeated_commands_stable": true,
+      "spawn_despawn_outage_ok": true,
+      "cache_invalidates_on_fault": true,
+      "api_rejects_malformed_cmd": true,
+      "api_reset_ok": true,
+      "async_verify_contention_safe": true,
+      "ws_disconnect_reconnect_ok": true
+    },
+    "details": {
+      "ws_full_payload_bytes": [
+        60378,
+        60379
+      ],
+      "ws_delta_payload_bytes": [
+        3816,
+        3813
+      ]
+    }
+  },
+  "benchmarks": {
+    "budgets_ms": {
+      "simulation_tick_p95_ms": 250.0,
+      "geometry_check_p95_ms": 2.5,
+      "reflection_lookup_p95_ms": 7.5,
+      "dsp_cache_key_p95_ms": 1.0,
+      "prediction_inference_p95_ms": 165.0,
+      "agent_orchestration_p95_ms": 25.0,
+      "recovery_controller_p95_ms": 5.0,
+      "end_to_end_decision_p95_ms": 185.0
+    },
+    "budgets_met": {
+      "simulation_tick_p95_ms": true,
+      "geometry_check_p95_ms": true,
+      "reflection_lookup_p95_ms": true,
+      "dsp_cache_key_p95_ms": true,
+      "prediction_inference_p95_ms": true,
+      "agent_orchestration_p95_ms": true,
+      "recovery_controller_p95_ms": true,
+      "end_to_end_decision_p95_ms": true
+    },
+    "all_budgets_met": true,
+    "metrics": {
+      "simulation_tick": {
+        "n": 40,
+        "p50_ms": 96.7511,
+        "p95_ms": 113.3143,
+        "p99_ms": 117.3109,
+        "max_ms": 118.7595,
+        "mean_ms": 93.25
+      },
+      "geometry_check": {
+        "n": 40,
+        "p50_ms": 0.8117,
+        "p95_ms": 1.183,
+        "p99_ms": 1.2838,
+        "max_ms": 1.315,
+        "mean_ms": 0.8658
+      },
+      "reflection_lookup": {
+        "n": 40,
+        "p50_ms": 3.4775,
+        "p95_ms": 4.162,
+        "p99_ms": 4.8459,
+        "max_ms": 5.2579,
+        "mean_ms": 3.4568
+      },
+      "dsp_cache_key": {
+        "n": 40,
+        "p50_ms": 0.1055,
+        "p95_ms": 0.1808,
+        "p99_ms": 0.2231,
+        "max_ms": 0.2312,
+        "mean_ms": 0.1172
+      },
+      "prediction_inference": {
+        "n": 40,
+        "p50_ms": 0.0651,
+        "p95_ms": 0.0903,
+        "p99_ms": 0.1046,
+        "max_ms": 0.1122,
+        "mean_ms": 0.0685
+      },
+      "recovery_controller": {
+        "n": 40,
+        "p50_ms": 0.5063,
+        "p95_ms": 0.9246,
+        "p99_ms": 0.9506,
+        "max_ms": 0.959,
+        "mean_ms": 0.561
+      },
+      "agent_orchestration": {
+        "n": 40,
+        "p50_ms": 5.4768,
+        "p95_ms": 6.3532,
+        "p99_ms": 6.7633,
+        "max_ms": 6.9928,
+        "mean_ms": 5.4829
+      },
+      "end_to_end_decision": {
+        "n": 40,
+        "p50_ms": 6.1719,
+        "p95_ms": 7.0122,
+        "p99_ms": 7.5283,
+        "max_ms": 7.8146,
+        "mean_ms": 6.1144
+      },
+      "process_rss_mb": 1515.99
+    }
+  },
+  "overall_passed": true
+}

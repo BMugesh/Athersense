@@ -1,0 +1,46 @@
+{
+  "p8_3_demo1_obstructed_drone": {
+    "total_ghost_frames": 2,
+    "rejected_ghost_frames": 1,
+    "remaining_ghost_frames": 1,
+    "false_rejected_true_frames": 0,
+    "rejected_ids": [
+      "HFUS_007"
+    ]
+  },
+  "p8_3_demo2_two_node_crossing": {
+    "total_ghost_frames": 10,
+    "rejected_ghost_frames": 6,
+    "remaining_ghost_frames": 4,
+    "false_rejected_true_frames": 0,
+    "rejected_ids": [
+      "HFUS_011"
+    ]
+  },
+  "p8_3_demo3_blockage_advisory": {
+    "total_ghost_frames": 10,
+    "rejected_ghost_frames": 6,
+    "remaining_ghost_frames": 4,
+    "false_rejected_true_frames": 0,
+    "rejected_ids": [
+      "HFUS_004",
+      "HFUS_005"
+    ]
+  },
+  "p8_3_1_heldout_backup_viable_blockage": {
+    "total_ghost_frames": 0,
+    "rejected_ghost_frames": 0,
+    "remaining_ghost_frames": 0,
+    "false_rejected_true_frames": 0,
+    "rejected_ids": []
+  },
+  "p8_3_1_tight_crossing_fast": {
+    "total_ghost_frames": 11,
+    "rejected_ghost_frames": 1,
+    "remaining_ghost_frames": 10,
+    "false_rejected_true_frames": 0,
+    "rejected_ids": [
+      "HFUS_007"
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+degradation_prob_threshold,outage_duration_s,mean_snr_db,mean_throughput_mbps,beam_switches,gnb_switches,false_interventions
+0.25,2.25,20.5819,477.44,41,24,14
+0.35,2.25,20.5819,477.44,41,24,14
+0.45,2.25,20.5819,477.44,41,24,14
+0.55,2.25,20.5819,477.44,41,24,14
+0.65,2.25,20.5819,477.44,41,24,14
+0.75,2.25,20.5819,477.44,41,24,14

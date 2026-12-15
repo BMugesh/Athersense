@@ -1,0 +1,102 @@
+{
+  "all_cases_passed": true,
+  "num_cases": 9,
+  "mean_workflow_latency_ms": 4.886,
+  "llm_in_critical_loop": false,
+  "deterministic_fallback_verified": true,
+  "cases": [
+    {
+      "case": "1_healthy_channel",
+      "passed": true,
+      "latency_ms": 5.023,
+      "alert_level": "GREEN",
+      "regime": "LOS_MULTIPATH",
+      "risk_tier": "LOW",
+      "posture": "NOMINAL_EFFICIENCY",
+      "recovery_status": "HEALTHY_OR_RECOVERED",
+      "unified_narrative": "[GREEN] Scenario PHASE7_AGENT_TEST @ t=5.00s | Channel: LOS_MULTIPATH (LoS=True) | Forecast: LOW risk (P_deg=0.10, P_out=0.02) | Controller: MAINTAIN on gNB_primary B05 | Advisory: NOMINAL_EFFICIENCY | Recovery: HEALTHY_OR_RECOVERED."
+    },
+    {
+      "case": "2_predicted_degradation",
+      "passed": true,
+      "latency_ms": 3.824,
+      "alert_level": "RED",
+      "regime": "LOS_MULTIPATH",
+      "risk_tier": "CRITICAL",
+      "posture": "PREEMPTIVE_FAILOVER_ADVISORY",
+      "recovery_status": "HEALTHY_OR_RECOVERED",
+      "unified_narrative": "[RED] Scenario PHASE7_AGENT_TEST @ t=5.00s | Channel: LOS_MULTIPATH (LoS=True) | Forecast: CRITICAL risk (P_deg=0.78, P_out=0.02) | Controller: MAINTAIN on gNB_primary B05 | Advisory: PREEMPTIVE_FAILOVER_ADVISORY | Recovery: HEALTHY_OR_RECOVERED."
+    },
+    {
+      "case": "3_actual_outage",
+      "passed": true,
+      "latency_ms": 4.696,
+      "alert_level": "RED",
+      "regime": "NO_DETECTED_PATH",
+      "risk_tier": "CRITICAL",
+      "posture": "PREEMPTIVE_FAILOVER_ADVISORY",
+      "recovery_status": "OUTAGE_ACTIVE_ESCALATE",
+      "unified_narrative": "[RED] Scenario PHASE7_AGENT_TEST @ t=5.00s | Channel: NO_DETECTED_PATH (LoS=False) | Forecast: CRITICAL risk (P_deg=0.95, P_out=0.90) | Controller: RECOVERY_MODE on gNB_primary B05 | Advisory: PREEMPTIVE_FAILOVER_ADVISORY | Recovery: OUTAGE_ACTIVE_ESCALATE. | ESCALATE: Active recovery escalation (OUTAGE_ACTIVE_ESCALATE)"
+    },
+    {
+      "case": "4_false_prediction",
+      "passed": true,
+      "latency_ms": 5.912,
+      "alert_level": "RED",
+      "regime": "LOS_MULTIPATH",
+      "risk_tier": "CRITICAL",
+      "posture": "HEIGHTENED_MONITORING",
+      "recovery_status": "HEALTHY_OR_RECOVERED",
+      "unified_narrative": "[RED] Scenario PHASE7_AGENT_TEST @ t=5.00s | Channel: LOS_MULTIPATH (LoS=True) | Forecast: CRITICAL risk (P_deg=0.82, P_out=0.20) | Controller: MAINTAIN on gNB_primary B05 | Advisory: HEIGHTENED_MONITORING | Recovery: HEALTHY_OR_RECOVERED."
+    },
+    {
+      "case": "5_unavailable_backup",
+      "passed": true,
+      "latency_ms": 4.561,
+      "alert_level": "RED",
+      "regime": "LOS_MULTIPATH",
+      "risk_tier": "CRITICAL",
+      "posture": "HEIGHTENED_MONITORING",
+      "recovery_status": "HEALTHY_OR_RECOVERED",
+      "unified_narrative": "[RED] Scenario PHASE7_AGENT_TEST @ t=5.00s | Channel: LOS_MULTIPATH (LoS=True) | Forecast: CRITICAL risk (P_deg=0.80, P_out=0.60) | Controller: MAINTAIN on gNB_primary B05 | Advisory: HEIGHTENED_MONITORING | Recovery: HEALTHY_OR_RECOVERED. | ConflictsResolved=1."
+    },
+    {
+      "case": "6_failed_beam_intervention",
+      "passed": true,
+      "latency_ms": 4.615,
+      "alert_level": "AMBER",
+      "regime": "LOS_MULTIPATH",
+      "risk_tier": "LOW",
+      "posture": "NOMINAL_EFFICIENCY",
+      "recovery_status": "RECOVERY_INCOMPLETE",
+      "unified_narrative": "[AMBER] Scenario PHASE7_AGENT_TEST @ t=5.00s | Channel: LOS_MULTIPATH (LoS=True) | Forecast: LOW risk (P_deg=0.10, P_out=0.02) | Controller: CHANGE_BEAM on gNB_primary B05 | Advisory: NOMINAL_EFFICIENCY | Recovery: RECOVERY_INCOMPLETE. | ESCALATE: Active recovery escalation (RECOVERY_INCOMPLETE)"
+    },
+    {
+      "case": "7_oscillation_conflict",
+      "passed": true,
+      "latency_ms": 5.5,
+      "alert_level": "AMBER",
+      "regime": "LOS_MULTIPATH",
+      "risk_tier": "LOW",
+      "posture": "NOMINAL_EFFICIENCY",
+      "recovery_status": "OSCILLATION_WARNING",
+      "unified_narrative": "[AMBER] Scenario PHASE7_AGENT_TEST @ t=5.00s | Channel: LOS_MULTIPATH (LoS=True) | Forecast: LOW risk (P_deg=0.10, P_out=0.02) | Controller: SWITCH_LINK on gNB_primary B05 | Advisory: NOMINAL_EFFICIENCY | Recovery: OSCILLATION_WARNING. | ESCALATE: Active recovery escalation (OSCILLATION_WARNING)"
+    },
+    {
+      "case": "8_missing_telemetry",
+      "passed": true,
+      "latency_ms": 4.956,
+      "alert_level": "GREEN",
+      "regime": "LOS_MULTIPATH",
+      "risk_tier": "LOW",
+      "posture": "TELEMETRY_DEGRADED",
+      "recovery_status": "MISSING_TELEMETRY",
+      "unified_narrative": "[GREEN] Scenario PHASE7_AGENT_TEST @ t=5.00s | Channel: LOS_MULTIPATH (LoS=True) | Forecast: LOW risk (P_deg=0.10, P_out=0.02) | Controller: MAINTAIN on gNB_primary B05 | Advisory: TELEMETRY_DEGRADED | Recovery: MISSING_TELEMETRY."
+    },
+    {
+      "case": "9_agent_failure_isolation",
+      "passed": true,
+      "note": "Supervisory workflow is decoupled from real-time controller loop; exceptions do not affect deterministic control."
+    }
+  ]
+}

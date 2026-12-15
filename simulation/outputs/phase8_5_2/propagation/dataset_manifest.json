@@ -1,0 +1,23 @@
+{
+  "environment_version": "munich-mesh-2366m-38934t-711df398abe1",
+  "horizon_steps": 4,
+  "total_raw_rows": 533,
+  "complete_rows": 481,
+  "unique_trajectories": 13,
+  "split_counts": {
+    "train": 283,
+    "dyn_test": 104,
+    "val": 77,
+    "heldout_test": 17
+  },
+  "provenance_counts": {
+    "sionna_rt_phase3_dataset": 392,
+    "sionna_rt_cached_phase8_4": 61,
+    "geometric_only_no_rf_label": 28
+  },
+  "leakage_checks": {
+    "duplicate_session_seq_rows": 0,
+    "train_heldout_trajectory_overlap": []
+  },
+  "dataset_path": "C:\\Mugi\\Projects\\Athersense\\simulation\\outputs\\phase8_5_2\\propagation\\propagation_dataset.csv"
+}

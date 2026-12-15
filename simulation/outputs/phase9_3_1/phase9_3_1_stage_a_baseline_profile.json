@@ -1,0 +1,74 @@
+{
+  "2": {
+    "gnbs": 3,
+    "pred_calls_per_tick": 4,
+    "geom_est_mean_ms": 2.239,
+    "feat_build_mean_ms": 28.308,
+    "pred_mean_ms": 31.208,
+    "prepare_snap_other_ms": 5.103,
+    "optimizer_mean_ms": 10.141,
+    "commit_safety_mean_ms": 0.116,
+    "orchestrator_total_mean_ms": 77.119,
+    "orchestrator_total_p95_ms": 98.966
+  },
+  "3": {
+    "gnbs": 3,
+    "pred_calls_per_tick": 6,
+    "geom_est_mean_ms": 3.792,
+    "feat_build_mean_ms": 47.396,
+    "pred_mean_ms": 60.708,
+    "prepare_snap_other_ms": 7.708,
+    "optimizer_mean_ms": 17.877,
+    "commit_safety_mean_ms": 0.14,
+    "orchestrator_total_mean_ms": 137.624,
+    "orchestrator_total_p95_ms": 195.643
+  },
+  "4": {
+    "gnbs": 3,
+    "pred_calls_per_tick": 8,
+    "geom_est_mean_ms": 5.68,
+    "feat_build_mean_ms": 62.558,
+    "pred_mean_ms": 86.019,
+    "prepare_snap_other_ms": 13.019,
+    "optimizer_mean_ms": 30.455,
+    "commit_safety_mean_ms": 0.146,
+    "orchestrator_total_mean_ms": 197.881,
+    "orchestrator_total_p95_ms": 225.995
+  },
+  "6": {
+    "gnbs": 3,
+    "pred_calls_per_tick": 12,
+    "geom_est_mean_ms": 10.766,
+    "feat_build_mean_ms": 110.977,
+    "pred_mean_ms": 175.166,
+    "prepare_snap_other_ms": 23.842,
+    "optimizer_mean_ms": 57.501,
+    "commit_safety_mean_ms": 0.214,
+    "orchestrator_total_mean_ms": 378.469,
+    "orchestrator_total_p95_ms": 435.598
+  },
+  "8": {
+    "gnbs": 5,
+    "pred_calls_per_tick": 16,
+    "geom_est_mean_ms": 23.214,
+    "feat_build_mean_ms": 113.047,
+    "pred_mean_ms": 211.554,
+    "prepare_snap_other_ms": 45.074,
+    "optimizer_mean_ms": 111.811,
+    "commit_safety_mean_ms": 0.297,
+    "orchestrator_total_mean_ms": 505.001,
+    "orchestrator_total_p95_ms": 609.564
+  },
+  "10": {
+    "gnbs": 5,
+    "pred_calls_per_tick": 20,
+    "geom_est_mean_ms": 29.067,
+    "feat_build_mean_ms": 141.814,
+    "pred_mean_ms": 258.502,
+    "prepare_snap_other_ms": 53.434,
+    "optimizer_mean_ms": 136.853,
+    "commit_safety_mean_ms": 0.307,
+    "orchestrator_total_mean_ms": 619.981,
+    "orchestrator_total_p95_ms": 704.999
+  }
+}

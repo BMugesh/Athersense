@@ -1,0 +1,466 @@
+{
+  "phase": "8.4",
+  "total_runtime_s": 220.43,
+  "cpu_rss_mb": 737.24,
+  "gpu_memory_mb": {
+    "used_mb": 173.0,
+    "total_mb": 6141.0,
+    "free_mb": 5748.0
+  },
+  "scenarios": {
+    "p8_3_demo1_obstructed_drone": {
+      "sensing_summary": {
+        "mono_detection": {
+          "tp": 15,
+          "fp": 12,
+          "fn": 12,
+          "pd_overall": 0.5556,
+          "pd_los": 0.8824,
+          "pd_nlos": 0.0,
+          "precision": 0.5556,
+          "recall": 0.5556,
+          "f1_score": 0.5556,
+          "false_alarms_per_frame": 0.4444
+        },
+        "tracking": {
+          "total_gt_instances": 27,
+          "tp_tracks": 16,
+          "fp_tracks": 2,
+          "fn_tracks": 11,
+          "mota": 0.4815,
+          "idf1": 0.6222,
+          "id_switches": 1,
+          "track_fragmentations": 3,
+          "track_continuity": 0.5926,
+          "tracked_pos_3d_rmse_m": 1.7984,
+          "tracked_vel_3d_rmse_mps": 2.2547,
+          "unique_confirmed_track_ids": [
+            "HFUS_001",
+            "HFUS_006",
+            "HFUS_007"
+          ],
+          "unique_gt_targets": 1,
+          "unique_confirmed_tracks_count": 3,
+          "false_confirmed_tracks_count": 1,
+          "false_confirmed_track_ids": [
+            "HFUS_007"
+          ],
+          "mean_false_track_duration_frames": 2.0,
+          "motp_m": 1.4477
+        }
+      },
+      "policies": {
+        "comm_only_predictive": {
+          "communication": {
+            "mean_snr_db": 23.8341,
+            "p10_snr_db": 18.2576,
+            "mean_throughput_raw_mbps": 554.9,
+            "mean_throughput_effective_mbps": 554.9,
+            "outage_duration_s": 0.0,
+            "outage_events": 0,
+            "mean_recovery_time_s": 0.0,
+            "beam_switches": 1,
+            "link_switches": 1,
+            "unnecessary_interventions": 1,
+            "false_interventions": 1
+          },
+          "prediction": {
+            "caution_warnings": 0,
+            "critical_warnings": 0,
+            "false_warning_rate": 0.0,
+            "mean_warning_lead_time_s": null
+          },
+          "orchestration": {
+            "mean_decision_latency_ms": 0.0352,
+            "mean_execution_latency_ms": 0.0,
+            "rejected_unsafe_actions": 0
+          }
+        },
+        "comm_plus_sensing_advisory": {
+          "communication": {
+            "mean_snr_db": 23.8341,
+            "p10_snr_db": 18.2576,
+            "mean_throughput_raw_mbps": 554.9,
+            "mean_throughput_effective_mbps": 554.9,
+            "outage_duration_s": 0.0,
+            "outage_events": 0,
+            "mean_recovery_time_s": 0.0,
+            "beam_switches": 1,
+            "link_switches": 1,
+            "unnecessary_interventions": 1,
+            "false_interventions": 1
+          },
+          "prediction": {
+            "caution_warnings": 9,
+            "critical_warnings": 1,
+            "false_warning_rate": 0.0,
+            "mean_warning_lead_time_s": 0.55
+          },
+          "orchestration": {
+            "mean_decision_latency_ms": 0.0643,
+            "mean_execution_latency_ms": 0.0,
+            "rejected_unsafe_actions": 0
+          }
+        },
+        "comm_plus_sensing_assisted": {
+          "communication": {
+            "mean_snr_db": 23.8341,
+            "p10_snr_db": 18.2576,
+            "mean_throughput_raw_mbps": 554.9,
+            "mean_throughput_effective_mbps": 554.9,
+            "outage_duration_s": 0.0,
+            "outage_events": 0,
+            "mean_recovery_time_s": 0.0,
+            "beam_switches": 1,
+            "link_switches": 1,
+            "unnecessary_interventions": 1,
+            "false_interventions": 1
+          },
+          "prediction": {
+            "caution_warnings": 9,
+            "critical_warnings": 1,
+            "false_warning_rate": 0.0,
+            "mean_warning_lead_time_s": 0.55
+          },
+          "orchestration": {
+            "mean_decision_latency_ms": 0.0856,
+            "mean_execution_latency_ms": 0.0,
+            "rejected_unsafe_actions": 0
+          }
+        },
+        "closed_loop_orchestration": {
+          "communication": {
+            "mean_snr_db": 23.8341,
+            "p10_snr_db": 18.2576,
+            "mean_throughput_raw_mbps": 554.9,
+            "mean_throughput_effective_mbps": 522.5,
+            "outage_duration_s": 0.0,
+            "outage_events": 0,
+            "mean_recovery_time_s": 0.0,
+            "beam_switches": 1,
+            "link_switches": 1,
+            "unnecessary_interventions": 1,
+            "false_interventions": 1
+          },
+          "prediction": {
+            "caution_warnings": 9,
+            "critical_warnings": 1,
+            "false_warning_rate": 0.0,
+            "mean_warning_lead_time_s": 0.55
+          },
+          "orchestration": {
+            "mean_decision_latency_ms": 0.0937,
+            "mean_execution_latency_ms": 0.1506,
+            "rejected_unsafe_actions": 0,
+            "verified_action_count": 1,
+            "successful_outcome_rate": 1.0,
+            "final_adaptive_margin_db": 0.0
+          }
+        }
+      }
+    },
+    "p8_3_demo3_blockage_advisory": {
+      "sensing_summary": {
+        "mono_detection": {
+          "tp": 13,
+          "fp": 8,
+          "fn": 12,
+          "pd_overall": 0.52,
+          "pd_los": 0.8125,
+          "pd_nlos": 0.0,
+          "precision": 0.619,
+          "recall": 0.52,
+          "f1_score": 0.5652,
+          "false_alarms_per_frame": 0.32
+        },
+        "tracking": {
+          "total_gt_instances": 25,
+          "tp_tracks": 15,
+          "fp_tracks": 10,
+          "fn_tracks": 10,
+          "mota": 0.2,
+          "idf1": 0.6,
+          "id_switches": 0,
+          "track_fragmentations": 1,
+          "track_continuity": 0.6,
+          "tracked_pos_3d_rmse_m": 0.4114,
+          "tracked_vel_3d_rmse_mps": 1.0252,
+          "unique_confirmed_track_ids": [
+            "HFUS_001",
+            "HFUS_004",
+            "HFUS_005"
+          ],
+          "unique_gt_targets": 1,
+          "unique_confirmed_tracks_count": 3,
+          "false_confirmed_tracks_count": 2,
+          "false_confirmed_track_ids": [
+            "HFUS_004",
+            "HFUS_005"
+          ],
+          "mean_false_track_duration_frames": 5.0,
+          "motp_m": 0.3606
+        }
+      },
+      "policies": {
+        "comm_only_predictive": {
+          "communication": {
+            "mean_snr_db": 19.8278,
+            "p10_snr_db": 11.4166,
+            "mean_throughput_raw_mbps": 457.24,
+            "mean_throughput_effective_mbps": 457.24,
+            "outage_duration_s": 0.25,
+            "outage_events": 1,
+            "mean_recovery_time_s": 0.25,
+            "beam_switches": 2,
+            "link_switches": 0,
+            "unnecessary_interventions": 0,
+            "false_interventions": 0
+          },
+          "prediction": {
+            "caution_warnings": 0,
+            "critical_warnings": 0,
+            "false_warning_rate": 0.0,
+            "mean_warning_lead_time_s": null
+          },
+          "orchestration": {
+            "mean_decision_latency_ms": 0.0337,
+            "mean_execution_latency_ms": 0.0,
+            "rejected_unsafe_actions": 0
+          }
+        },
+        "comm_plus_sensing_advisory": {
+          "communication": {
+            "mean_snr_db": 19.8278,
+            "p10_snr_db": 11.4166,
+            "mean_throughput_raw_mbps": 457.24,
+            "mean_throughput_effective_mbps": 457.24,
+            "outage_duration_s": 0.25,
+            "outage_events": 1,
+            "mean_recovery_time_s": 0.25,
+            "beam_switches": 2,
+            "link_switches": 0,
+            "unnecessary_interventions": 0,
+            "false_interventions": 0
+          },
+          "prediction": {
+            "caution_warnings": 7,
+            "critical_warnings": 0,
+            "false_warning_rate": 0.0,
+            "mean_warning_lead_time_s": 0.607
+          },
+          "orchestration": {
+            "mean_decision_latency_ms": 0.0847,
+            "mean_execution_latency_ms": 0.0,
+            "rejected_unsafe_actions": 0
+          }
+        },
+        "comm_plus_sensing_assisted": {
+          "communication": {
+            "mean_snr_db": 19.8278,
+            "p10_snr_db": 11.4166,
+            "mean_throughput_raw_mbps": 457.24,
+            "mean_throughput_effective_mbps": 457.24,
+            "outage_duration_s": 0.25,
+            "outage_events": 1,
+            "mean_recovery_time_s": 0.25,
+            "beam_switches": 2,
+            "link_switches": 0,
+            "unnecessary_interventions": 0,
+            "false_interventions": 0
+          },
+          "prediction": {
+            "caution_warnings": 7,
+            "critical_warnings": 0,
+            "false_warning_rate": 0.0,
+            "mean_warning_lead_time_s": 0.607
+          },
+          "orchestration": {
+            "mean_decision_latency_ms": 0.0902,
+            "mean_execution_latency_ms": 0.0,
+            "rejected_unsafe_actions": 0
+          }
+        },
+        "closed_loop_orchestration": {
+          "communication": {
+            "mean_snr_db": 19.8278,
+            "p10_snr_db": 11.4166,
+            "mean_throughput_raw_mbps": 457.24,
+            "mean_throughput_effective_mbps": 439.24,
+            "outage_duration_s": 0.25,
+            "outage_events": 1,
+            "mean_recovery_time_s": 0.25,
+            "beam_switches": 2,
+            "link_switches": 0,
+            "unnecessary_interventions": 0,
+            "false_interventions": 0
+          },
+          "prediction": {
+            "caution_warnings": 7,
+            "critical_warnings": 0,
+            "false_warning_rate": 0.0,
+            "mean_warning_lead_time_s": 0.607
+          },
+          "orchestration": {
+            "mean_decision_latency_ms": 0.118,
+            "mean_execution_latency_ms": 0.1942,
+            "rejected_unsafe_actions": 0,
+            "verified_action_count": 2,
+            "successful_outcome_rate": 0.5,
+            "final_adaptive_margin_db": 0.0
+          }
+        }
+      }
+    },
+    "p8_3_1_heldout_backup_viable_blockage": {
+      "sensing_summary": {
+        "mono_detection": {
+          "tp": 15,
+          "fp": 16,
+          "fn": 6,
+          "pd_overall": 0.7143,
+          "pd_los": 0.8333,
+          "pd_nlos": 0.0,
+          "precision": 0.4839,
+          "recall": 0.7143,
+          "f1_score": 0.5769,
+          "false_alarms_per_frame": 0.7619
+        },
+        "tracking": {
+          "total_gt_instances": 21,
+          "tp_tracks": 17,
+          "fp_tracks": 2,
+          "fn_tracks": 4,
+          "mota": 0.7143,
+          "idf1": 0.85,
+          "id_switches": 0,
+          "track_fragmentations": 2,
+          "track_continuity": 0.8095,
+          "tracked_pos_3d_rmse_m": 2.3866,
+          "tracked_vel_3d_rmse_mps": 4.3412,
+          "unique_confirmed_track_ids": [
+            "HFUS_001",
+            "HFUS_005"
+          ],
+          "unique_gt_targets": 1,
+          "unique_confirmed_tracks_count": 2,
+          "false_confirmed_tracks_count": 1,
+          "false_confirmed_track_ids": [
+            "HFUS_005"
+          ],
+          "mean_false_track_duration_frames": 2.0,
+          "motp_m": 1.8728
+        }
+      },
+      "policies": {
+        "comm_only_predictive": {
+          "communication": {
+            "mean_snr_db": 26.5488,
+            "p10_snr_db": 24.834,
+            "mean_throughput_raw_mbps": 600.0,
+            "mean_throughput_effective_mbps": 600.0,
+            "outage_duration_s": 0.0,
+            "outage_events": 0,
+            "mean_recovery_time_s": 0.0,
+            "beam_switches": 1,
+            "link_switches": 1,
+            "unnecessary_interventions": 1,
+            "false_interventions": 1
+          },
+          "prediction": {
+            "caution_warnings": 0,
+            "critical_warnings": 0,
+            "false_warning_rate": 0.0,
+            "mean_warning_lead_time_s": null
+          },
+          "orchestration": {
+            "mean_decision_latency_ms": 0.0308,
+            "mean_execution_latency_ms": 0.0,
+            "rejected_unsafe_actions": 0
+          }
+        },
+        "comm_plus_sensing_advisory": {
+          "communication": {
+            "mean_snr_db": 26.5488,
+            "p10_snr_db": 24.834,
+            "mean_throughput_raw_mbps": 600.0,
+            "mean_throughput_effective_mbps": 600.0,
+            "outage_duration_s": 0.0,
+            "outage_events": 0,
+            "mean_recovery_time_s": 0.0,
+            "beam_switches": 1,
+            "link_switches": 1,
+            "unnecessary_interventions": 1,
+            "false_interventions": 1
+          },
+          "prediction": {
+            "caution_warnings": 9,
+            "critical_warnings": 2,
+            "false_warning_rate": 0.455,
+            "mean_warning_lead_time_s": 0.625
+          },
+          "orchestration": {
+            "mean_decision_latency_ms": 0.0818,
+            "mean_execution_latency_ms": 0.0,
+            "rejected_unsafe_actions": 0
+          }
+        },
+        "comm_plus_sensing_assisted": {
+          "communication": {
+            "mean_snr_db": 26.5488,
+            "p10_snr_db": 24.834,
+            "mean_throughput_raw_mbps": 600.0,
+            "mean_throughput_effective_mbps": 600.0,
+            "outage_duration_s": 0.0,
+            "outage_events": 0,
+            "mean_recovery_time_s": 0.0,
+            "beam_switches": 1,
+            "link_switches": 1,
+            "unnecessary_interventions": 1,
+            "false_interventions": 1
+          },
+          "prediction": {
+            "caution_warnings": 9,
+            "critical_warnings": 2,
+            "false_warning_rate": 0.455,
+            "mean_warning_lead_time_s": 0.625
+          },
+          "orchestration": {
+            "mean_decision_latency_ms": 0.081,
+            "mean_execution_latency_ms": 0.0,
+            "rejected_unsafe_actions": 0
+          }
+        },
+        "closed_loop_orchestration": {
+          "communication": {
+            "mean_snr_db": 26.5488,
+            "p10_snr_db": 24.834,
+            "mean_throughput_raw_mbps": 600.0,
+            "mean_throughput_effective_mbps": 562.67,
+            "outage_duration_s": 0.0,
+            "outage_events": 0,
+            "mean_recovery_time_s": 0.0,
+            "beam_switches": 1,
+            "link_switches": 1,
+            "unnecessary_interventions": 1,
+            "false_interventions": 1
+          },
+          "prediction": {
+            "caution_warnings": 9,
+            "critical_warnings": 2,
+            "false_warning_rate": 0.455,
+            "mean_warning_lead_time_s": 0.625
+          },
+          "orchestration": {
+            "mean_decision_latency_ms": 0.1202,
+            "mean_execution_latency_ms": 0.128,
+            "rejected_unsafe_actions": 0,
+            "verified_action_count": 1,
+            "successful_outcome_rate": 0.0,
+            "final_adaptive_margin_db": 0.75
+          }
+        }
+      }
+    }
+  },
+  "figure_path": "C:\\Mugi\\Projects\\Athersense\\simulation\\outputs\\phase8_4\\phase8_4_comparison.png"
+}

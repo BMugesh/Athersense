@@ -1,0 +1,137 @@
+{
+  "methodology": "Sionna RT computes continuous-time Doppler evolution via exp(j*2*pi*doppler*t) while keeping path delays, amplitudes, and visibility fixed from the anchor step. Consequently, Doppler-only extrapolation is valid only over short coherent intervals without blockage transitions, whereas dynamic trajectory simulation across urban streets requires periodic geometry-based path recomputation.",
+  "regimes": [
+    {
+      "regime": "los_quasi_stationary",
+      "start_pos": [
+        34.0,
+        85.0,
+        6.0
+      ],
+      "velocity_mps": [
+        6.0,
+        2.0,
+        0.0
+      ],
+      "sub_dt_s": 0.02,
+      "steps": [
+        {
+          "substep": 0,
+          "dt_s": 0.0,
+          "displacement_m": 0.0,
+          "geom_path_count": 36,
+          "doppler_mean_gain": 1.6252973966679463e-10,
+          "geometry_mean_gain": 1.6252973966679463e-10,
+          "gain_error_db": 0.0,
+          "cfr_cosine_similarity": 1.0
+        },
+        {
+          "substep": 1,
+          "dt_s": 0.02,
+          "displacement_m": 0.12649110640673517,
+          "geom_path_count": 36,
+          "doppler_mean_gain": 1.5791794261144076e-10,
+          "geometry_mean_gain": 1.5518437923578432e-10,
+          "gain_error_db": 0.07583473974840294,
+          "cfr_cosine_similarity": 0.9986324906349182
+        },
+        {
+          "substep": 2,
+          "dt_s": 0.04,
+          "displacement_m": 0.25298221281347033,
+          "geom_path_count": 36,
+          "doppler_mean_gain": 1.4966455852416516e-10,
+          "geometry_mean_gain": 1.4473855447505457e-10,
+          "gain_error_db": 0.14534737999207234,
+          "cfr_cosine_similarity": 0.9947754740715027
+        },
+        {
+          "substep": 3,
+          "dt_s": 0.06,
+          "displacement_m": 0.3794733192202055,
+          "geom_path_count": 36,
+          "doppler_mean_gain": 1.5373416428765552e-10,
+          "geometry_mean_gain": 1.4824150240677625e-10,
+          "gain_error_db": 0.15800583484171152,
+          "cfr_cosine_similarity": 0.9858561754226685
+        },
+        {
+          "substep": 4,
+          "dt_s": 0.08,
+          "displacement_m": 0.5059644256269407,
+          "geom_path_count": 36,
+          "doppler_mean_gain": 1.5671354491875178e-10,
+          "geometry_mean_gain": 1.5500201122620183e-10,
+          "gain_error_db": 0.04769201237704088,
+          "cfr_cosine_similarity": 0.9723579287528992
+        }
+      ]
+    },
+    {
+      "regime": "shadow_boundary_transition",
+      "start_pos": [
+        -6.0,
+        62.5,
+        2.5
+      ],
+      "velocity_mps": [
+        -10.0,
+        -1.0,
+        0.0
+      ],
+      "sub_dt_s": 0.02,
+      "steps": [
+        {
+          "substep": 0,
+          "dt_s": 0.0,
+          "displacement_m": 0.0,
+          "geom_path_count": 40,
+          "doppler_mean_gain": 3.2116137527182786e-10,
+          "geometry_mean_gain": 3.2116137527182786e-10,
+          "gain_error_db": 0.0,
+          "cfr_cosine_similarity": 0.9999999403953552
+        },
+        {
+          "substep": 1,
+          "dt_s": 0.02,
+          "displacement_m": 0.2009975124224178,
+          "geom_path_count": 40,
+          "doppler_mean_gain": 3.240769597123716e-10,
+          "geometry_mean_gain": 3.217023591961521e-10,
+          "gain_error_db": 0.03193910113762109,
+          "cfr_cosine_similarity": 0.9988506436347961
+        },
+        {
+          "substep": 2,
+          "dt_s": 0.04,
+          "displacement_m": 0.4019950248448356,
+          "geom_path_count": 41,
+          "doppler_mean_gain": 3.114887514588105e-10,
+          "geometry_mean_gain": 3.1824332058505433e-10,
+          "gain_error_db": -0.09316929326145224,
+          "cfr_cosine_similarity": 0.9886215925216675
+        },
+        {
+          "substep": 3,
+          "dt_s": 0.06,
+          "displacement_m": 0.6029925372672534,
+          "geom_path_count": 39,
+          "doppler_mean_gain": 2.871463622433623e-10,
+          "geometry_mean_gain": 3.099161483000046e-10,
+          "gain_error_db": -0.33140887182290335,
+          "cfr_cosine_similarity": 0.9601196646690369
+        },
+        {
+          "substep": 4,
+          "dt_s": 0.08,
+          "displacement_m": 0.8039900496896712,
+          "geom_path_count": 39,
+          "doppler_mean_gain": 2.815837840675073e-10,
+          "geometry_mean_gain": 3.000311110668008e-10,
+          "gain_error_db": -0.2755864935900664,
+          "cfr_cosine_similarity": 0.9351652264595032
+        }
+      ]
+    }
+  ]
+}

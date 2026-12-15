@@ -1,0 +1,12 @@
+{
+  "selection_criteria": [
+    "generalization_f1_roc_auc",
+    "calibration_ece",
+    "inference_latency_ms",
+    "robustness_under_noise"
+  ],
+  "selected_models_note": "Existing models/saved/ preserved; Phase 7 validates HistGradientBoosting and RandomForest as most reliable across unseen scenarios and noise.",
+  "recommended_primary_degradation_model": "hist_gradient_boosting",
+  "recommended_outage_model": "hist_gradient_boosting",
+  "recommended_los_transition_model": "pytorch_gru"
+}

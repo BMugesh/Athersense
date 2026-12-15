@@ -1,0 +1,26 @@
+{
+  "hardware": {
+    "cpu": "AMD64 Family 25 Model 124 Stepping 0, AuthenticAMD (6 cores / 12 logical)",
+    "system_ram_gb": 16.36,
+    "igpu_webgl": "AMD Radeon 740M Graphics (Driver 32.0.22042.8003, 512 MB VRAM, ANGLE D3D11 vs_5_0 ps_5_0)",
+    "dgpu": "NVIDIA GeForce RTX 4050 Laptop GPU (Driver 32.0.16.1664, 4.0 GB VRAM)"
+  },
+  "baseline_prefixed_measurements": {
+    "demo_3d_full": {"frames": 131, "mean_fps": 65.15, "mean_frame_ms": 15.35, "p95_frame_ms": 28.0, "max_frame_ms": 48.7, "used_js_heap_mb": 12.44},
+    "backend_munich_60k": {"frames": 183, "mean_fps": 73.27, "mean_frame_ms": 13.65, "p50_frame_ms": 13.9, "p95_frame_ms": 20.9, "max_frame_ms": 27.9, "used_js_heap_mb": 16.41},
+    "backend_munich_20k": {"frames": 188, "mean_fps": 74.86, "mean_frame_ms": 13.36, "p50_frame_ms": 13.9, "p95_frame_ms": 20.9, "max_frame_ms": 27.8, "used_js_heap_mb": 17.98},
+    "backend_munich_6k": {"frames": 162, "mean_fps": 64.15, "mean_frame_ms": 15.59, "p50_frame_ms": 14.0, "p95_frame_ms": 21.1, "max_frame_ms": 41.8, "used_js_heap_mb": 30.72},
+    "backend_munich_2d_canvas": {"frames": 202, "mean_fps": 80.65, "mean_frame_ms": 12.4, "p50_frame_ms": 13.8, "p95_frame_ms": 21.0, "max_frame_ms": 48.7, "used_js_heap_mb": 13.59},
+    "webgl_context_loss_fallback_worked": false
+  },
+  "postfix_measurements_3_active_tracks": {
+    "munich_60k_3tracks": {"frames": 198, "mean_fps": 79.05, "mean_frame_ms": 12.65, "p50_frame_ms": 13.9, "p95_frame_ms": 20.9, "max_frame_ms": 27.9, "used_js_heap_mb": 23.43},
+    "munich_20k_3tracks": {"frames": 185, "mean_fps": 73.86, "mean_frame_ms": 13.54, "p50_frame_ms": 13.9, "p95_frame_ms": 21.0, "max_frame_ms": 21.0, "used_js_heap_mb": 25.14},
+    "munich_6k_3tracks": {"frames": 190, "mean_fps": 75.65, "mean_frame_ms": 13.22, "p50_frame_ms": 13.9, "p95_frame_ms": 20.9, "max_frame_ms": 28.1, "used_js_heap_mb": 18.01},
+    "munich_2d_3tracks": {"frames": 236, "mean_fps": 93.97, "mean_frame_ms": 10.64, "p50_frame_ms": 7.1, "p95_frame_ms": 14.2, "max_frame_ms": 27.8, "used_js_heap_mb": 10.84},
+    "60k_during_live_ws_playback": {"frames": 193, "mean_fps": 77.06, "mean_frame_ms": 12.98, "p95_frame_ms": 20.9, "max_frame_ms": 21.1},
+    "60k_during_background_sionna_rt": {"frames": 228, "mean_fps": 75.86, "mean_frame_ms": 13.18, "p95_frame_ms": 20.9, "max_frame_ms": 27.9},
+    "backend_process_during_sionna_rt": {"rss_mb": 783.03, "cpu_pct": 100.0},
+    "webgl_context_loss_fallback_worked": true
+  }
+}

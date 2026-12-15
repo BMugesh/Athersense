@@ -1,0 +1,96 @@
+{
+  "phase": "8.1",
+  "mode": "full",
+  "dt_s": 0.25,
+  "seed": 42,
+  "sensing_gnb": {
+    "gnb_id": "gNB_primary",
+    "position": [
+      8.5,
+      21.0,
+      27.0
+    ],
+    "look_at": [
+      26.0,
+      75.0,
+      10.0
+    ],
+    "array": "4x4"
+  },
+  "waveform_design_params": {
+    "carrier_frequency_hz": 28000000000.0,
+    "bandwidth_hz": 100000000.0,
+    "subcarrier_spacing_hz": 240000.0,
+    "num_subcarriers": 416,
+    "num_pulses": 256,
+    "pri_s": 6e-05,
+    "range_resolution_m": 1.499,
+    "unambiguous_range_m": 624.5676,
+    "velocity_resolution_mps": 0.3485,
+    "unambiguous_velocity_mps": 44.612,
+    "cpi_duration_s": 0.01536,
+    "noise_floor_dbm": -87.0
+  },
+  "episodes": [
+    {
+      "trajectory_id": "p8_traj_01_single_approach",
+      "scenario_id": "SCN_P8_APPROACH",
+      "split": "train",
+      "num_targets": 1,
+      "num_frames": 21,
+      "total_valid_paths": 21,
+      "mean_warm_step_s": 2.0279,
+      "npz_size_kb": 21.18
+    },
+    {
+      "trajectory_id": "p8_traj_02_single_recession",
+      "scenario_id": "SCN_P8_RECESSION",
+      "split": "train",
+      "num_targets": 1,
+      "num_frames": 21,
+      "total_valid_paths": 21,
+      "mean_warm_step_s": 2.0476,
+      "npz_size_kb": 20.69
+    },
+    {
+      "trajectory_id": "p8_traj_03_lateral_crossing",
+      "scenario_id": "SCN_P8_LATERAL_CROSS",
+      "split": "val",
+      "num_targets": 1,
+      "num_frames": 21,
+      "total_valid_paths": 21,
+      "mean_warm_step_s": 2.066,
+      "npz_size_kb": 20.2
+    },
+    {
+      "trajectory_id": "p8_traj_04_hovering_drone",
+      "scenario_id": "SCN_P8_HOVER_CLIMB",
+      "split": "train",
+      "num_targets": 1,
+      "num_frames": 21,
+      "total_valid_paths": 21,
+      "mean_warm_step_s": 2.0618,
+      "npz_size_kb": 12.69
+    },
+    {
+      "trajectory_id": "p8_traj_05_los_to_nlos",
+      "scenario_id": "SCN_P8_LOS_TO_NLOS",
+      "split": "test",
+      "num_targets": 1,
+      "num_frames": 23,
+      "total_valid_paths": 17,
+      "mean_warm_step_s": 1.5925,
+      "npz_size_kb": 16.03
+    },
+    {
+      "trajectory_id": "p8_traj_06_multi_drone_crossing",
+      "scenario_id": "SCN_P8_MULTI_CROSSING",
+      "split": "test",
+      "num_targets": 2,
+      "num_frames": 21,
+      "total_valid_paths": 42,
+      "mean_warm_step_s": 2.3139,
+      "npz_size_kb": 36.91
+    }
+  ]
+}

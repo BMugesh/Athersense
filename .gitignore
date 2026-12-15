@@ -1,0 +1,18 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / frontend dependencies & build outputs
+node_modules/
+dashboard/dist/
+
+# Local environment & OS files
+.env
+.env.*
+.DS_Store
+Thumbs.db

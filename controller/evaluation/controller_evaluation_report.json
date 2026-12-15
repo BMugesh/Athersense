@@ -1,0 +1,82 @@
+{
+  "split_evaluated": "test",
+  "dt_s": 0.25,
+  "trajectories_evaluated": [
+    "traj_07_test_west_transition",
+    "traj_08_test_east_descent"
+  ],
+  "predictor_models": {
+    "degradation": "random_forest",
+    "outage": "random_forest",
+    "horizon_ms": 250
+  },
+  "policies": {
+    "no_intervention": {
+      "total_steps": 106,
+      "outage_duration_s": 6.0,
+      "outage_event_count": 2,
+      "outage_fraction": 0.22641509433962265,
+      "mean_link_recovery_time_s": 3.0,
+      "degradation_duration_s": 12.75,
+      "degradation_events_detected": 0,
+      "missed_degradation_events": 2,
+      "false_interventions": 0,
+      "total_interventions": 0,
+      "beam_switching_count": 0,
+      "link_switching_count": 0,
+      "mean_snr_db": 11.73003815406242,
+      "p10_snr_db": -1.4919884668477437,
+      "min_snr_db": -2.9807865478568942,
+      "mean_throughput_proxy_mbps": 297.9103640463184,
+      "mean_controller_latency_ms": 0.0,
+      "mean_prediction_lead_time_s": 0.0
+    },
+    "reactive": {
+      "total_steps": 106,
+      "outage_duration_s": 0.5,
+      "outage_event_count": 2,
+      "outage_fraction": 0.018867924528301886,
+      "mean_link_recovery_time_s": 0.25,
+      "degradation_duration_s": 3.25,
+      "degradation_events_detected": 2,
+      "missed_degradation_events": 0,
+      "false_interventions": 0,
+      "total_interventions": 6,
+      "beam_switching_count": 6,
+      "link_switching_count": 1,
+      "mean_snr_db": 17.282116040474094,
+      "p10_snr_db": 8.241546394459618,
+      "min_snr_db": -10.295304208527966,
+      "mean_throughput_proxy_mbps": 425.6274820181369,
+      "mean_controller_latency_ms": 0.004823076708887059,
+      "mean_prediction_lead_time_s": 0.0
+    },
+    "predictive": {
+      "total_steps": 106,
+      "outage_duration_s": 0.5,
+      "outage_event_count": 2,
+      "outage_fraction": 0.018867924528301886,
+      "mean_link_recovery_time_s": 0.25,
+      "degradation_duration_s": 2.75,
+      "degradation_events_detected": 2,
+      "missed_degradation_events": 0,
+      "false_interventions": 2,
+      "total_interventions": 11,
+      "beam_switching_count": 9,
+      "link_switching_count": 2,
+      "mean_snr_db": 17.950738409089112,
+      "p10_snr_db": 9.435633832420777,
+      "min_snr_db": -10.295304208527966,
+      "mean_throughput_proxy_mbps": 439.1786205216239,
+      "mean_controller_latency_ms": 0.031194230429649066,
+      "mean_prediction_lead_time_s": 0.25
+    }
+  },
+  "predictive_gains": {
+    "snr_gain_vs_no_intervention_db": 6.220700255026692,
+    "snr_gain_vs_reactive_db": 0.6686223686150186,
+    "outage_duration_reduction_vs_no_intervention_s": 5.5,
+    "outage_duration_reduction_vs_reactive_s": 0.0,
+    "throughput_gain_vs_reactive_mbps": 13.551138503486982
+  }
+}

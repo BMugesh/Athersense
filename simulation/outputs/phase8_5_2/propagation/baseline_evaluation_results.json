@@ -1,0 +1,116 @@
+{
+  "runtime_control_injected": false,
+  "dataset_summary": {
+    "environment_version": "munich-mesh-2366m-38934t-711df398abe1",
+    "horizon_steps": 4,
+    "total_raw_rows": 533,
+    "complete_rows": 481,
+    "unique_trajectories": 13,
+    "split_counts": {
+      "train": 283,
+      "dyn_test": 104,
+      "val": 77,
+      "heldout_test": 17
+    },
+    "provenance_counts": {
+      "sionna_rt_phase3_dataset": 392,
+      "sionna_rt_cached_phase8_4": 61,
+      "geometric_only_no_rf_label": 28
+    },
+    "leakage_checks": {
+      "duplicate_session_seq_rows": 0,
+      "train_heldout_trajectory_overlap": []
+    },
+    "dataset_path": "C:\\Mugi\\Projects\\Athersense\\simulation\\outputs\\phase8_5_2\\propagation\\propagation_dataset.csv"
+  },
+  "visibility_blockage_1s_eval": [
+    {
+      "model": "Persistence (1 - current_geom_los)",
+      "samples": 198,
+      "positives": 93,
+      "precision": 0.9506,
+      "recall": 0.828,
+      "f1": 0.8851,
+      "roc_auc": 0.8949,
+      "pr_auc": 0.8679,
+      "brier_score": 0.101,
+      "ece": 0.101,
+      "false_warning_rate": 0.0381,
+      "mean_warning_lead_time_s": null
+    },
+    {
+      "model": "LogisticRegression",
+      "samples": 198,
+      "positives": 93,
+      "precision": 0.8438,
+      "recall": 0.871,
+      "f1": 0.8571,
+      "roc_auc": 0.9636,
+      "pr_auc": 0.9615,
+      "brier_score": 0.0868,
+      "ece": 0.0575,
+      "false_warning_rate": 0.1429,
+      "inference_ms_per_sample": 0.00726,
+      "mean_warning_lead_time_s": 0.375
+    },
+    {
+      "model": "CalibratedRandomForest",
+      "samples": 198,
+      "positives": 93,
+      "precision": 0.9059,
+      "recall": 0.828,
+      "f1": 0.8652,
+      "roc_auc": 0.9584,
+      "pr_auc": 0.9608,
+      "brier_score": 0.0851,
+      "ece": 0.0891,
+      "false_warning_rate": 0.0762,
+      "inference_ms_per_sample": 0.16789,
+      "mean_warning_lead_time_s": 0.25
+    }
+  ],
+  "heldout_scenario_geom_eval": [
+    {
+      "model": "Heldout_Persistence",
+      "samples": 17,
+      "positives": 6,
+      "precision": 0.6667,
+      "recall": 0.3333,
+      "f1": 0.4444,
+      "roc_auc": 0.6212,
+      "pr_auc": 0.4575,
+      "brier_score": 0.2941,
+      "ece": 0.2941,
+      "false_warning_rate": 0.0909
+    },
+    {
+      "model": "Heldout_LogisticRegression",
+      "samples": 17,
+      "positives": 6,
+      "precision": 1.0,
+      "recall": 0.3333,
+      "f1": 0.5,
+      "roc_auc": 0.9545,
+      "pr_auc": 0.9151,
+      "brier_score": 0.1432,
+      "ece": 0.1929,
+      "false_warning_rate": 0.0
+    }
+  ],
+  "verified_rf_snr_1s_eval": [
+    {
+      "model": "Persistence (prev_verified_snr_db)",
+      "samples": 180,
+      "mae_db": 4.3072,
+      "rmse_db": 8.0885,
+      "r2": 0.4688
+    },
+    {
+      "model": "Ridge (Geom + Past Verified SNR)",
+      "samples": 180,
+      "mae_db": 4.4238,
+      "rmse_db": 6.4131,
+      "r2": 0.6661
+    }
+  ]
+}

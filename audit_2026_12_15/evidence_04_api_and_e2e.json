@@ -1,0 +1,732 @@
+{
+  "backend_api_audit": {
+    "get_endpoints": {
+      "/api/health": {
+        "status": 200,
+        "ok": true,
+        "keys": [
+          "controller_report_loaded",
+          "dataset_loaded",
+          "models_loaded",
+          "service",
+          "status",
+          "version"
+        ]
+      },
+      "/api/simulation/status": {
+        "status": 200,
+        "ok": true,
+        "keys": [
+          "active_trajectory_id",
+          "current_step_index",
+          "data_source_label",
+          "is_live_simulation",
+          "job_error",
+          "job_status",
+          "mode",
+          "playback_interval_s",
+          "running",
+          "scenario_id",
+          "timestamp_s",
+          "total_steps"
+        ]
+      },
+      "/api/drone/state": {
+        "status": 200,
+        "ok": true,
+        "keys": [
+          "distance_to_backup_gnb_m",
+          "distance_to_primary_gnb_m",
+          "flight_phase",
+          "heading_rad",
+          "position",
+          "scenario_id",
+          "speed_mps",
+          "timestamp_s",
+          "trajectory_id",
+          "velocity"
+        ]
+      },
+      "/api/channel/current": {
+        "status": 200,
+        "ok": true,
+        "keys": [
+          "backup_los_available",
+          "backup_snr_proxy_db",
+          "channel_variation",
+          "data_validity",
+          "degradation_label",
+          "diffraction_path_count",
+          "doppler_hz",
+          "doppler_spread_hz",
+          "first_arrival_delay_ns",
+          "link_quality_proxy",
+          "los_available",
+          "mean_excess_delay_ns",
+          "multipath_detected",
+          "outage_label",
+          "path_count",
+          "rms_delay_spread_ns",
+          "snr_proxy_db",
+          "strongest_path_amplitude",
+          "timestamp_s",
+          "total_path_power_statistic"
+        ]
+      },
+      "/api/channel/history": {
+        "status": 200,
+        "ok": true,
+        "keys": [
+          "history",
+          "trajectory_id"
+        ]
+      },
+      "/api/predictions/latest": {
+        "status": 200,
+        "ok": true,
+        "keys": [
+          "confidence",
+          "degradation_prob",
+          "horizon_ms",
+          "los_to_nlos_prob",
+          "model_name",
+          "model_version",
+          "outage_prob",
+          "predicted_link_quality",
+          "predicted_snr_db",
+          "timestamp_s",
+          "top_contributing_features"
+        ]
+      },
+      "/api/controller/status": {
+        "status": 200,
+        "ok": true,
+        "keys": [
+          "available_beams",
+          "beam_switch_count",
+          "gnb_switch_count",
+          "in_recovery_mode",
+          "last_action",
+          "last_reason",
+          "measured_snr_db",
+          "policy_mode",
+          "reactive_counterpart_action",
+          "reactive_counterpart_snr_db",
+          "serving_beam_idx",
+          "serving_beam_label",
+          "serving_gnb_id",
+          "serving_gnb_idx"
+        ]
+      },
+      "/api/controller/decisions": {
+        "status": 200,
+        "ok": true,
+        "keys": [
+          "decisions"
+        ]
+      },
+      "/api/network/events": {
+        "status": 200,
+        "ok": true,
+        "keys": [
+          "events"
+        ]
+      },
+      "/api/agents/report": {
+        "status": 200,
+        "ok": true,
+        "keys": [
+          "channel_report",
+          "coordination_report",
+          "prediction_report",
+          "recovery_report",
+          "sensing_report",
+          "specialist_reports",
+          "strategy_report",
+          "supervisory_decision",
+          "supervisory_summary",
+          "timestamp_s"
+        ]
+      },
+      "/api/experiments/summary": {
+        "status": 200,
+        "ok": true,
+        "keys": [
+          "controller_evaluation",
+          "dataset_quality",
+          "ml_evaluation",
+          "model_metadata"
+        ]
+      },
+      "/api/map/geometry": {
+        "status": 200,
+        "ok": true,
+        "keys": [
+          "building_count",
+          "buildings",
+          "gnbs",
+          "x_bounds",
+          "y_bounds"
+        ]
+      },
+      "/api/trajectories": {
+        "status": 200,
+        "ok": true,
+        "keys": [
+          "active_trajectory_id",
+          "trajectories"
+        ]
+      },
+      "/api/snapshot": {
+        "status": 200,
+        "ok": true,
+        "keys": [
+          "agents",
+          "boot_epoch",
+          "channel",
+          "controller",
+          "coord_frame",
+          "decisions",
+          "drone",
+          "events",
+          "history",
+          "multi_network",
+          "orchestration",
+          "prediction",
+          "sensing",
+          "sequence_id",
+          "server_timestamp_s",
+          "simulation",
+          "twin"
+        ]
+      },
+      "/api/sensing/status": {
+        "status": 200,
+        "ok": true,
+        "keys": [
+          "active_demo_id",
+          "advisory",
+          "available",
+          "available_demos",
+          "backup_gnb",
+          "bi_detections",
+          "fused_tracks",
+          "gt_targets",
+          "mono_detections",
+          "num_frames",
+          "step_index",
+          "timestamp_s",
+          "track_history",
+          "tx_gnb"
+        ]
+      },
+      "/api/orchestration/state": {
+        "status": 200,
+        "ok": true,
+        "keys": [
+          "active_scenario_id",
+          "available",
+          "available_scenarios",
+          "backup_gnb",
+          "beam_snrs_serving",
+          "execution_mode",
+          "gt_pos",
+          "latest_decision",
+          "num_frames",
+          "step_index",
+          "tx_gnb",
+          "unified_state"
+        ]
+      },
+      "/api/orchestration/decisions": {
+        "status": 200,
+        "ok": true,
+        "keys": [
+          "active_scenario_id",
+          "available",
+          "decisions",
+          "execution_mode"
+        ]
+      },
+      "/api/orchestration/benchmark": {
+        "status": 200,
+        "ok": true,
+        "keys": [
+          "cpu_rss_mb",
+          "figure_path",
+          "gpu_memory_mb",
+          "phase",
+          "scenarios",
+          "total_runtime_s"
+        ]
+      },
+      "/api/twin/session": {
+        "status": 200,
+        "ok": true,
+        "keys": [
+          "decisions",
+          "delta_byte_size",
+          "delta_under_10kb",
+          "entity_states",
+          "environment_version",
+          "event_history",
+          "fault_state",
+          "fused_tracks",
+          "geometric_visibility",
+          "lifecycle_state",
+          "link_states",
+          "mode",
+          "predictions",
+          "sensing_state",
+          "sequence_id",
+          "session_id",
+          "simulation_time_s",
+          "source_record_mapping",
+          "verification_state"
+        ]
+      },
+      "/api/twin/delta": {
+        "status": 200,
+        "ok": true,
+        "keys": [
+          "byte_size",
+          "delta",
+          "field_bytes",
+          "payload_json",
+          "under_10kb_budget"
+        ]
+      },
+      "/api/network/multi": {
+        "status": 200,
+        "ok": true,
+        "keys": [
+          "baseline_assignments",
+          "coord_frame",
+          "environment_version",
+          "fused_tracks",
+          "gnbs",
+          "ground_truth_entities",
+          "metrics",
+          "raw_sensor_observations",
+          "resource_assignments",
+          "sequence_id",
+          "simulation_time_s",
+          "suppressed_observation_ids",
+          "visibility_matrix"
+        ]
+      }
+    },
+    "simulation_control": {
+      "start_status": 200,
+      "bad_mode_status": 400,
+      "bad_traj_status": 404,
+      "seek_status": 200,
+      "bad_seek_status": 422,
+      "stop_status": 200
+    },
+    "sensing_and_orch_posts": {
+      "bad_sensing_demo_status": 404,
+      "orch_mode_status": 200,
+      "orch_bad_mode_status": 422
+    },
+    "twin_endpoints": {
+      "reset_status": 200,
+      "step_status": 200,
+      "step_bad_dt_status": 400,
+      "fault_status": 400,
+      "fault_bad_status": 400,
+      "verify_status": 200,
+      "verify_queued": true,
+      "cmd_wrong_mode_status": 400,
+      "cmd_interactive_ok_status": 200
+    },
+    "multi_network_endpoints": {
+      "reset_status": 200,
+      "step_status": 200,
+      "spawn_status": 200,
+      "gnb_health_status": 200,
+      "command_status": 200,
+      "despawn_status": 200,
+      "despawn_nonexistent_status": 200
+    },
+    "websocket": {
+      "full_bytes": 42943,
+      "full_keys": [
+        "agents",
+        "boot_epoch",
+        "channel",
+        "controller",
+        "coord_frame",
+        "decisions",
+        "drone",
+        "events",
+        "history",
+        "multi_network",
+        "orchestration",
+        "prediction",
+        "sensing",
+        "sequence_id",
+        "server_timestamp_s",
+        "simulation",
+        "twin"
+      ],
+      "delta_bytes": 3846,
+      "delta_keys": [
+        "base_sequence_id",
+        "decisions",
+        "entities",
+        "environment_version",
+        "events",
+        "fault_state",
+        "frame_kind",
+        "fused_tracks",
+        "geometric_visibility",
+        "gnb_nodes",
+        "lifecycle_state",
+        "link_states",
+        "mode",
+        "predictions",
+        "sensing_state",
+        "sequence_id",
+        "session_id",
+        "simulation_time_s",
+        "source_mapping",
+        "verification_state"
+      ]
+    },
+    "concurrency": {
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "all_200": true
+    }
+  },
+  "failure_and_edge_cases": {
+    "missing_model_fallback": {
+      "available": false,
+      "clear_pred": {
+        "blockage_prob": 0.1,
+        "degradation_prob": 0.05,
+        "outage_prob": 0.02,
+        "predicted_snr_db": 20.0,
+        "predicted_link_quality": 0.5,
+        "confidence": 0.55,
+        "blockage_threshold": 0.5,
+        "provenance": "persistence_fallback",
+        "inference_ms": 0.0043
+      },
+      "blocked_pred": {
+        "blockage_prob": 0.85,
+        "degradation_prob": 1.0,
+        "outage_prob": 1.0,
+        "predicted_snr_db": -5.0,
+        "predicted_link_quality": 0.5,
+        "confidence": 0.55,
+        "blockage_threshold": 0.5,
+        "provenance": "persistence_fallback",
+        "inference_ms": 0.001
+      }
+    },
+    "empty_candidate_paths": {
+      "single_gnb_action": "RECOVERY_MODE",
+      "single_gnb_after": "gNB_primary",
+      "zero_gnb_assignments": 0
+    },
+    "nan_and_stale_inputs": {
+      "selected_action": "RECOVERY_MODE",
+      "serving_gnb_after": "gNB_primary",
+      "cur_snr_db": null,
+      "safety_approved": true
+    },
+    "fault_injection_resilience": [
+      {
+        "t_s": 0.25,
+        "comm_available": true,
+        "comm_stale": false,
+        "radar_available": false,
+        "active_faults": [],
+        "rec_action": "MAINTAIN"
+      },
+      {
+        "t_s": 0.5,
+        "comm_available": true,
+        "comm_stale": false,
+        "radar_available": false,
+        "active_faults": [],
+        "rec_action": "MAINTAIN"
+      },
+      {
+        "t_s": 0.75,
+        "comm_available": false,
+        "comm_stale": true,
+        "radar_available": true,
+        "active_faults": [
+          "TELEMETRY_DROPOUT"
+        ],
+        "rec_action": "MAINTAIN"
+      },
+      {
+        "t_s": 1.0,
+        "comm_available": false,
+        "comm_stale": true,
+        "radar_available": true,
+        "active_faults": [
+          "TELEMETRY_DROPOUT",
+          "SENSOR_CONFIDENCE_DEGRADATION"
+        ],
+        "rec_action": "MAINTAIN"
+      },
+      {
+        "t_s": 1.25,
+        "comm_available": false,
+        "comm_stale": true,
+        "radar_available": true,
+        "active_faults": [
+          "TELEMETRY_DROPOUT",
+          "SENSOR_CONFIDENCE_DEGRADATION"
+        ],
+        "rec_action": "CHANGE_BEAM"
+      },
+      {
+        "t_s": 1.5,
+        "comm_available": false,
+        "comm_stale": true,
+        "radar_available": true,
+        "active_faults": [
+          "TELEMETRY_DROPOUT",
+          "SENSOR_CONFIDENCE_DEGRADATION"
+        ],
+        "rec_action": "MAINTAIN"
+      },
+      {
+        "t_s": 1.75,
+        "comm_available": true,
+        "comm_stale": false,
+        "radar_available": true,
+        "active_faults": [
+          "SENSOR_CONFIDENCE_DEGRADATION"
+        ],
+        "rec_action": "MAINTAIN"
+      },
+      {
+        "t_s": 2.0,
+        "comm_available": true,
+        "comm_stale": false,
+        "radar_available": false,
+        "active_faults": [],
+        "rec_action": "HANDOVER_PREPARE"
+      },
+      {
+        "t_s": 2.25,
+        "comm_available": true,
+        "comm_stale": false,
+        "radar_available": true,
+        "active_faults": [],
+        "rec_action": "HANDOVER_PREPARE"
+      },
+      {
+        "t_s": 2.5,
+        "comm_available": true,
+        "comm_stale": false,
+        "radar_available": true,
+        "active_faults": [],
+        "rec_action": "HANDOVER_PREPARE"
+      }
+    ],
+    "agent_fault_isolation": {
+      "failed_agents": [
+        "PredictionAgent",
+        "NetworkStrategyAgent"
+      ],
+      "deterministic_fallback_used": true,
+      "approved_action": "MAINTAIN",
+      "escalation_required": true
+    }
+  },
+  "e2e_multi_seed_and_negative_controls": {
+    "all_cached_scenarios_e2e": {
+      "p8_3_1_heldout_backup_viable_blockage": {
+        "steps": 21,
+        "gnb_switches": 1,
+        "unique_actions": [
+          "CHANGE_BEAM",
+          "HANDOVER_PREPARE",
+          "MAINTAIN",
+          "SWITCH_LINK"
+        ],
+        "verifications_count": 16,
+        "verification_labels": [
+          "IMPROVED",
+          "IMPROVED",
+          "IMPROVED",
+          "IMPROVED",
+          "IMPROVED",
+          "IMPROVED",
+          "IMPROVED",
+          "IMPROVED",
+          "IMPROVED",
+          "IMPROVED",
+          "IMPROVED",
+          "IMPROVED",
+          "IMPROVED",
+          "IMPROVED",
+          "IMPROVED",
+          "IMPROVED"
+        ],
+        "cf_gains_db": [
+          5.044,
+          5.044,
+          5.044,
+          5.044,
+          5.044,
+          5.044,
+          5.044,
+          5.044,
+          5.044,
+          5.044,
+          10.599,
+          10.599,
+          10.599,
+          10.599,
+          10.599,
+          10.599
+        ]
+      },
+      "p8_3_demo1_obstructed_drone": {
+        "steps": 27,
+        "gnb_switches": 2,
+        "unique_actions": [
+          "CHANGE_BEAM",
+          "HANDOVER_PREPARE",
+          "MAINTAIN",
+          "RETURN_TO_PREFERRED",
+          "SWITCH_LINK"
+        ],
+        "verifications_count": 22,
+        "verification_labels": [
+          "IMPROVED",
+          "IMPROVED",
+          "IMPROVED",
+          "IMPROVED",
+          "IMPROVED",
+          "IMPROVED",
+          "IMPROVED",
+          "IMPROVED",
+          "IMPROVED",
+          "IMPROVED",
+          "IMPROVED",
+          "IMPROVED",
+          "IMPROVED",
+          "IMPROVED",
+          "IMPROVED",
+          "IMPROVED",
+          "IMPROVED",
+          "IMPROVED",
+          "IMPROVED",
+          "IMPROVED",
+          "IMPROVED",
+          "IMPROVED"
+        ],
+        "cf_gains_db": [
+          4.545,
+          4.545,
+          4.545,
+          4.545,
+          4.545,
+          4.545,
+          4.545,
+          4.545,
+          4.545,
+          4.545,
+          22.025,
+          22.025,
+          22.025,
+          22.025,
+          22.025,
+          22.025,
+          22.025,
+          22.025,
+          22.025,
+          22.025,
+          22.025,
+          22.025
+        ]
+      },
+      "p8_3_demo3_blockage_advisory": {
+        "steps": 25,
+        "gnb_switches": 0,
+        "unique_actions": [
+          "CHANGE_BEAM",
+          "HANDOVER_PREPARE",
+          "MAINTAIN",
+          "RECOVERY_MODE"
+        ],
+        "verifications_count": 15,
+        "verification_labels": [
+          "IMPROVED",
+          "IMPROVED",
+          "IMPROVED",
+          "IMPROVED",
+          "IMPROVED",
+          "IMPROVED",
+          "RECOVERY_SUCCESS",
+          "RECOVERY_SUCCESS",
+          "RECOVERY_SUCCESS",
+          "RECOVERY_SUCCESS",
+          "RECOVERY_SUCCESS",
+          "RECOVERY_SUCCESS",
+          "RECOVERY_SUCCESS",
+          "RECOVERY_SUCCESS",
+          "RECOVERY_SUCCESS"
+        ],
+        "cf_gains_db": [
+          5.033,
+          5.033,
+          5.033,
+          5.033,
+          5.033,
+          5.033,
+          15.096,
+          15.096,
+          15.096,
+          15.096,
+          15.096,
+          15.096,
+          15.096,
+          15.096,
+          15.096
+        ]
+      }
+    },
+    "negative_control_mild_jitter_switches_by_seed": [
+      1,
+      1,
+      1
+    ]
+  },
+  "historical_checksums": {
+    "legacy_190_baseline": {
+      "checked_files": 190,
+      "unchanged_files": 190,
+      "changed": [],
+      "missing": []
+    },
+    "pre_stage_8_5_3_207_baseline": {
+      "checked_files": 207,
+      "unchanged_files": 207,
+      "changed": [],
+      "missing": []
+    }
+  }
+}

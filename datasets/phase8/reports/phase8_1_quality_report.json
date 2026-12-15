@@ -1,0 +1,33 @@
+{
+  "ground_truth_validation": {
+    "validation_passed": true,
+    "issues": [],
+    "total_rows": 149,
+    "num_trajectories": 6,
+    "num_unique_targets": 2,
+    "los_visible_fraction": 0.959731543624161,
+    "duplicate_timestamps": 0,
+    "ordering_errors": 0
+  },
+  "total_gt_rows": 149,
+  "total_observation_paths": 143,
+  "scene_loads_count": 1,
+  "cold_init_s": 5.227,
+  "total_elapsed_s": 272.7,
+  "mean_warm_step_s": 2.0183,
+  "physical_consistency_los": {
+    "matched_los_paths": 143,
+    "range_from_delay_mae_m": 3e-06,
+    "doppler_mae_hz": 0.0001
+  },
+  "cpu_rss_mb": 811.82,
+  "gpu_memory_mb": {
+    "used_mb": 475.0,
+    "total_mb": 6141.0,
+    "free_mb": 5446.0
+  },
+  "plots_saved": [
+    "C:\\Mugi\\Projects\\Athersense\\datasets\\phase8\\reports\\phase8_1_gt_trajectories_2d.png",
+    "C:\\Mugi\\Projects\\Athersense\\datasets\\phase8\\reports\\phase8_1_raw_sensing_observables.png"
+  ]
+}

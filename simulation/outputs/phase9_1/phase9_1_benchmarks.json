@@ -1,0 +1,52 @@
+{
+  "process_rss_start_mb": 521.88,
+  "process_rss_end_mb": 602.71,
+  "process_cpu_percent": 548.5,
+  "interactive_healthy_tick_ms": {
+    "mean_ms": 28.442,
+    "p95_ms": 48.854,
+    "max_ms": 75.279
+  },
+  "interactive_blockage_tick_ms": {
+    "mean_ms": 43.574,
+    "p95_ms": 54.44,
+    "max_ms": 58.37
+  },
+  "interactive_ai_inference_ms": {
+    "mean_ms": 11.112,
+    "p95_ms": 14.224,
+    "max_ms": 18.805
+  },
+  "interactive_controller_ms": {
+    "mean_ms": 0.494,
+    "p95_ms": 0.835,
+    "max_ms": 0.903
+  },
+  "interactive_max_delta_bytes": 6232,
+  "paired_cache_tick_ms": {
+    "mean_ms": 91.048,
+    "p95_ms": 111.988,
+    "max_ms": 116.229
+  },
+  "paired_cache_ai_inference_ms": {
+    "mean_ms": 11.637,
+    "p95_ms": 15.21,
+    "max_ms": 15.321
+  },
+  "paired_cache_controller_ms": {
+    "mean_ms": 0.496,
+    "p95_ms": 0.761,
+    "max_ms": 0.833
+  },
+  "paired_cache_max_delta_bytes": 6058,
+  "blockage_snr_improvement": {
+    "mean_no_intervention_snr_db": 20.608,
+    "mean_achieved_snr_db": 28.879,
+    "mean_snr_gain_db": 8.27,
+    "min_no_intervention_snr_db": 8.693,
+    "min_achieved_snr_db": 26.922
+  },
+  "healthy_switches": 0,
+  "blockage_switches": 1,
+  "paired_switches": 1
+}

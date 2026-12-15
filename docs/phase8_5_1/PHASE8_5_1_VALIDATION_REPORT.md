@@ -1,0 +1,19 @@
+# PHASE 8.5.1 — VALIDATION & COMPLETION GATES REPORT
+
+## Gate Assessment Summary
+
+| Gate | Requirement Summary | Status | Independent Evidence |
+|---|---|---|---|
+| **Gate 1 — Unified State** | Single deterministic `DigitalTwinSession` owns clock/state; lifecycle, stepping, immutability, rollback, null semantics pass | **PASS** | `5/5` tests passed in [`test_session_lifecycle_and_stepping.py`](file:///c:/Mugi/Projects/Athersense/tests/phase8_5_1/test_session_lifecycle_and_stepping.py); `sha256` immutable cache verified |
+| **Gate 2 — Geometric Intelligence** | Pure-NumPy visibility kernel (`125` buildings, `716` facades), 1st-order reflections, controlled ghost evidence without blind deletion | **PASS** (with documented 2D-convex courtyard note) | `3/3` in [`test_geometry_and_reflection.py`](file:///c:/Mugi/Projects/Athersense/tests/phase8_5_1/test_geometry_and_reflection.py) + `2/2` in [`test_ghost_discrimination.py`](file:///c:/Mugi/Projects/Athersense/tests/phase8_5_1/test_ghost_discrimination.py) (`1.0` P/R on 7-target fixture); honest divergence logged on `Neues_Rathaus-itu_marble` concave hull |
+| **Gate 3 — Fault Reproducibility** | Identical seed/specs reproduce bit-exact schedules, events, and downstream orchestration | **PASS** | `3/3` tests passed in [`test_fault_injection.py`](file:///c:/Mugi/Projects/Athersense/tests/phase8_5_1/test_fault_injection.py) |
+| **Gate 4 — Sionna Isolation** | `max_concurrent_jobs == 1`, non-blocking session ticks, stale/failed isolation, real GPU smoke verified | **PASS** | `3/3` mocked tests passed in [`test_async_sionna_verification.py`](file:///c:/Mugi/Projects/Athersense/tests/phase8_5_1/test_async_sionna_verification.py) + real RTX 4050 smoke [`stage_8_5_1_gpu_smoke.json`](file:///c:/Mugi/Projects/Athersense/simulation/outputs/phase8_5_1/stage_8_5_1_gpu_smoke.json) (`COMPLETED`, `13.68s` / `6.81s` reused, `243 MB` VRAM, `max_concurrent=1`) |
+| **Gate 5 — Integration** | Legacy APIs/WS intact, additive `/api/twin/*`, WS delta `< 10 KB` measured in bytes | **PASS** | `2/2` tests in [`test_api_ws_delta_budget.py`](file:///c:/Mugi/Projects/Athersense/tests/phase8_5_1/test_api_ws_delta_budget.py); measured delta min `2,098 B`, mean `2,975.5 B`, max **`3,118 B`** (`< 10,240 B`) |
+| **Gate 6 — Performance** | Geometric kernel `< 5 ms/tick` baseline workload + p50/p95/p99 measured | **PASS** (geometric & interactive); `PAIRED_CACHE_LIVE` isolated in DSP | Geometric standalone `p50=1.417ms, p95=2.856ms, p99=4.082ms`; interactive twin tick `p50=2.237ms, p95=3.357ms`; historical radar DSP inside `PAIRED_CACHE_LIVE` `p50=1.54s` |
+| **Gate 7 — Regression Preservation** | Historical SHA-256 unchanged, existing + new pytest pass, frontend build passes | **PASS** | `changed_or_missing: []` (`103/103`); `pytest -q`: **`82 passed`**; `tsc` exit `0`, Vite built in **`6.44 s`** |
+
+## Evidence Provenance Distinction
+- **Verified Code & Unit Checks:** Session lifecycle, transactional rollback, AST zero-Sionna check, `< 10 KB` delta serialization, FastAPI `TestClient` REST + WS routes, and `103/103` SHA-256 verification.
+- **Simulated / Fixture Results:** Controlled 7-target plaza reflection/ghost discrimination fixtures (`1.00` precision / `1.00` recall); `PAIRED_CACHE_LIVE` runs over immutable cached Phase 8.3.1/8.4 outputs with `_GeometricVisibilityBridge`.
+- **Mocked Test Results:** Fast async concurrency, failure-isolation, timeout, and staleness tests in `test_async_sionna_verification.py`.
+- **Real Sionna GPU Smoke Test Results:** Actual RTX 4050 scene initialization (`13,680.2 ms`) and cached-scene ray trace (`6,811.9 ms`, `243.0 MB` VRAM) under `ASYNC_SIONNA_VERIFY` (`max_observed_concurrent = 1`), revealing real `Neues_Rathaus-itu_marble` convex hull vs concave courtyard mesh difference (`visibility_agreement = False`).

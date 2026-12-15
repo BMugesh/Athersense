@@ -1,0 +1,2848 @@
+{
+  "model_version": "1.0.0",
+  "primary_horizon_steps": 1,
+  "dt_s": 0.25,
+  "splits": {
+    "train_trajectories": [
+      "traj_01_west_shadow_entry",
+      "traj_02_nlos_to_los_recovery",
+      "traj_03_east_canyon_turn",
+      "traj_04_plaza_los_patrol",
+      "traj_05_shadow_oscillation"
+    ],
+    "val_trajectories": [
+      "traj_06_vertical_climb_val"
+    ],
+    "test_trajectories": [
+      "traj_07_test_west_transition",
+      "traj_08_test_east_descent"
+    ]
+  },
+  "horizons": {
+    "1": {
+      "horizon_steps": 1,
+      "horizon_ms": 250,
+      "num_train_samples": 245,
+      "num_val_samples": 43,
+      "num_test_samples": 104,
+      "tasks": {
+        "degradation": {
+          "task_type": "classification",
+          "best_model": "random_forest",
+          "models": {
+            "persistence": {
+              "val_metrics": {
+                "n_samples": 43,
+                "positive_rate": 0.3953488372093023,
+                "precision": 0.9444444444444444,
+                "recall": 1.0,
+                "f1_score": 0.9714285714285714,
+                "roc_auc": 0.9807692307692308,
+                "pr_auc": 0.9444444444444444,
+                "false_positive_rate": 0.038461538461538464,
+                "confusion_matrix": {
+                  "tn": 25,
+                  "fp": 1,
+                  "fn": 0,
+                  "tp": 17
+                },
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 104,
+                "positive_rate": 0.5,
+                "precision": 0.9615384615384616,
+                "recall": 0.9615384615384616,
+                "f1_score": 0.9615384615384616,
+                "roc_auc": 0.9615384615384617,
+                "pr_auc": 0.9437869822485208,
+                "false_positive_rate": 0.038461538461538464,
+                "confusion_matrix": {
+                  "tn": 50,
+                  "fp": 2,
+                  "fn": 2,
+                  "tp": 50
+                },
+                "inference_latency_ms": 0.0003423077802066333,
+                "event_timing": {
+                  "total_events": 2,
+                  "detected_events": 2,
+                  "missed_events": 0,
+                  "false_alarms": 0,
+                  "mean_lead_time_s": 0.0,
+                  "max_lead_time_s": 0.0,
+                  "mean_detection_delay_s": 0.0
+                }
+              }
+            },
+            "logistic_regression": {
+              "val_metrics": {
+                "n_samples": 43,
+                "positive_rate": 0.3953488372093023,
+                "precision": 0.7727272727272727,
+                "recall": 1.0,
+                "f1_score": 0.8717948717948718,
+                "roc_auc": 0.9886877828054299,
+                "pr_auc": 0.984640522875817,
+                "false_positive_rate": 0.19230769230769232,
+                "confusion_matrix": {
+                  "tn": 21,
+                  "fp": 5,
+                  "fn": 0,
+                  "tp": 17
+                },
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 104,
+                "positive_rate": 0.5,
+                "precision": 0.9615384615384616,
+                "recall": 0.9615384615384616,
+                "f1_score": 0.9615384615384616,
+                "roc_auc": 0.996301775147929,
+                "pr_auc": 0.996327877887752,
+                "false_positive_rate": 0.038461538461538464,
+                "confusion_matrix": {
+                  "tn": 50,
+                  "fp": 2,
+                  "fn": 2,
+                  "tp": 50
+                },
+                "inference_latency_ms": 0.00554903845813197,
+                "event_timing": {
+                  "total_events": 2,
+                  "detected_events": 2,
+                  "missed_events": 0,
+                  "false_alarms": 0,
+                  "mean_lead_time_s": 0.0,
+                  "max_lead_time_s": 0.0,
+                  "mean_detection_delay_s": 0.0
+                }
+              }
+            },
+            "random_forest": {
+              "val_metrics": {
+                "n_samples": 43,
+                "positive_rate": 0.3953488372093023,
+                "precision": 0.9444444444444444,
+                "recall": 1.0,
+                "f1_score": 0.9714285714285714,
+                "roc_auc": 1.0,
+                "pr_auc": 1.0,
+                "false_positive_rate": 0.038461538461538464,
+                "confusion_matrix": {
+                  "tn": 25,
+                  "fp": 1,
+                  "fn": 0,
+                  "tp": 17
+                },
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 104,
+                "positive_rate": 0.5,
+                "precision": 0.9615384615384616,
+                "recall": 0.9615384615384616,
+                "f1_score": 0.9615384615384616,
+                "roc_auc": 0.9951923076923077,
+                "pr_auc": 0.9955801369425878,
+                "false_positive_rate": 0.038461538461538464,
+                "confusion_matrix": {
+                  "tn": 50,
+                  "fp": 2,
+                  "fn": 2,
+                  "tp": 50
+                },
+                "inference_latency_ms": 0.8118365385598736,
+                "event_timing": {
+                  "total_events": 2,
+                  "detected_events": 2,
+                  "missed_events": 0,
+                  "false_alarms": 0,
+                  "mean_lead_time_s": 0.0,
+                  "max_lead_time_s": 0.0,
+                  "mean_detection_delay_s": 0.0
+                }
+              }
+            },
+            "hist_gradient_boosting": {
+              "val_metrics": {
+                "n_samples": 43,
+                "positive_rate": 0.3953488372093023,
+                "precision": 0.9444444444444444,
+                "recall": 1.0,
+                "f1_score": 0.9714285714285714,
+                "roc_auc": 0.9683257918552036,
+                "pr_auc": 0.9295546629456665,
+                "false_positive_rate": 0.038461538461538464,
+                "confusion_matrix": {
+                  "tn": 25,
+                  "fp": 1,
+                  "fn": 0,
+                  "tp": 17
+                },
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 104,
+                "positive_rate": 0.5,
+                "precision": 0.9803921568627451,
+                "recall": 0.9615384615384616,
+                "f1_score": 0.970873786407767,
+                "roc_auc": 0.992973372781065,
+                "pr_auc": 0.99401364764268,
+                "false_positive_rate": 0.019230769230769232,
+                "confusion_matrix": {
+                  "tn": 51,
+                  "fp": 1,
+                  "fn": 2,
+                  "tp": 50
+                },
+                "inference_latency_ms": 0.022937499894536674,
+                "event_timing": {
+                  "total_events": 2,
+                  "detected_events": 2,
+                  "missed_events": 0,
+                  "false_alarms": 0,
+                  "mean_lead_time_s": 0.0,
+                  "max_lead_time_s": 0.0,
+                  "mean_detection_delay_s": 0.0
+                }
+              }
+            },
+            "pytorch_gru": {
+              "val_metrics": {
+                "n_samples": 43,
+                "positive_rate": 0.3953488372093023,
+                "precision": 0.85,
+                "recall": 1.0,
+                "f1_score": 0.918918918918919,
+                "roc_auc": 1.0,
+                "pr_auc": 1.0,
+                "false_positive_rate": 0.11538461538461539,
+                "confusion_matrix": {
+                  "tn": 23,
+                  "fp": 3,
+                  "fn": 0,
+                  "tp": 17
+                },
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 104,
+                "positive_rate": 0.5,
+                "precision": 0.9444444444444444,
+                "recall": 0.9807692307692307,
+                "f1_score": 0.9622641509433962,
+                "roc_auc": 0.9959319526627218,
+                "pr_auc": 0.9960859925994476,
+                "false_positive_rate": 0.057692307692307696,
+                "confusion_matrix": {
+                  "tn": 49,
+                  "fp": 3,
+                  "fn": 1,
+                  "tp": 51
+                },
+                "inference_latency_ms": 0.00966153843014931,
+                "event_timing": {
+                  "total_events": 2,
+                  "detected_events": 2,
+                  "missed_events": 0,
+                  "false_alarms": 1,
+                  "mean_lead_time_s": 0.125,
+                  "max_lead_time_s": 0.25,
+                  "mean_detection_delay_s": 0.0
+                }
+              }
+            }
+          }
+        },
+        "outage": {
+          "task_type": "classification",
+          "best_model": "random_forest",
+          "models": {
+            "persistence": {
+              "val_metrics": {
+                "n_samples": 43,
+                "positive_rate": 0.3488372093023256,
+                "precision": 0.9375,
+                "recall": 1.0,
+                "f1_score": 0.967741935483871,
+                "roc_auc": 0.9821428571428572,
+                "pr_auc": 0.9375,
+                "false_positive_rate": 0.03571428571428571,
+                "confusion_matrix": {
+                  "tn": 27,
+                  "fp": 1,
+                  "fn": 0,
+                  "tp": 15
+                },
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 104,
+                "positive_rate": 0.2692307692307692,
+                "precision": 0.8214285714285714,
+                "recall": 0.8214285714285714,
+                "f1_score": 0.8214285714285714,
+                "roc_auc": 0.8778195488721805,
+                "pr_auc": 0.7228218210361067,
+                "false_positive_rate": 0.06578947368421052,
+                "confusion_matrix": {
+                  "tn": 71,
+                  "fp": 5,
+                  "fn": 5,
+                  "tp": 23
+                },
+                "inference_latency_ms": 0.0002028846211032942,
+                "event_timing": {
+                  "total_events": 5,
+                  "detected_events": 5,
+                  "missed_events": 0,
+                  "false_alarms": 0,
+                  "mean_lead_time_s": 0.0,
+                  "max_lead_time_s": 0.0,
+                  "mean_detection_delay_s": 0.0
+                }
+              }
+            },
+            "logistic_regression": {
+              "val_metrics": {
+                "n_samples": 43,
+                "positive_rate": 0.3488372093023256,
+                "precision": 0.8235294117647058,
+                "recall": 0.9333333333333333,
+                "f1_score": 0.875,
+                "roc_auc": 0.9476190476190477,
+                "pr_auc": 0.9509803921568627,
+                "false_positive_rate": 0.10714285714285714,
+                "confusion_matrix": {
+                  "tn": 25,
+                  "fp": 3,
+                  "fn": 1,
+                  "tp": 14
+                },
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 104,
+                "positive_rate": 0.2692307692307692,
+                "precision": 0.6756756756756757,
+                "recall": 0.8928571428571429,
+                "f1_score": 0.7692307692307693,
+                "roc_auc": 0.9595864661654137,
+                "pr_auc": 0.9272127389603184,
+                "false_positive_rate": 0.15789473684210525,
+                "confusion_matrix": {
+                  "tn": 64,
+                  "fp": 12,
+                  "fn": 3,
+                  "tp": 25
+                },
+                "inference_latency_ms": 0.0030519230886756512,
+                "event_timing": {
+                  "total_events": 5,
+                  "detected_events": 4,
+                  "missed_events": 1,
+                  "false_alarms": 8,
+                  "mean_lead_time_s": 0.1875,
+                  "max_lead_time_s": 0.25,
+                  "mean_detection_delay_s": 0.0
+                }
+              }
+            },
+            "random_forest": {
+              "val_metrics": {
+                "n_samples": 43,
+                "positive_rate": 0.3488372093023256,
+                "precision": 0.9375,
+                "recall": 1.0,
+                "f1_score": 0.967741935483871,
+                "roc_auc": 0.9976190476190476,
+                "pr_auc": 0.9958333333333333,
+                "false_positive_rate": 0.03571428571428571,
+                "confusion_matrix": {
+                  "tn": 27,
+                  "fp": 1,
+                  "fn": 0,
+                  "tp": 15
+                },
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 104,
+                "positive_rate": 0.2692307692307692,
+                "precision": 0.625,
+                "recall": 0.8928571428571429,
+                "f1_score": 0.7352941176470589,
+                "roc_auc": 0.9506578947368421,
+                "pr_auc": 0.9111933706059198,
+                "false_positive_rate": 0.19736842105263158,
+                "confusion_matrix": {
+                  "tn": 61,
+                  "fp": 15,
+                  "fn": 3,
+                  "tp": 25
+                },
+                "inference_latency_ms": 0.8026576923349729,
+                "event_timing": {
+                  "total_events": 5,
+                  "detected_events": 5,
+                  "missed_events": 0,
+                  "false_alarms": 10,
+                  "mean_lead_time_s": 0.1,
+                  "max_lead_time_s": 0.25,
+                  "mean_detection_delay_s": 0.0
+                }
+              }
+            },
+            "hist_gradient_boosting": {
+              "val_metrics": {
+                "n_samples": 43,
+                "positive_rate": 0.3488372093023256,
+                "precision": 0.9375,
+                "recall": 1.0,
+                "f1_score": 0.967741935483871,
+                "roc_auc": 0.9952380952380951,
+                "pr_auc": 0.9913888888888889,
+                "false_positive_rate": 0.03571428571428571,
+                "confusion_matrix": {
+                  "tn": 27,
+                  "fp": 1,
+                  "fn": 0,
+                  "tp": 15
+                },
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 104,
+                "positive_rate": 0.2692307692307692,
+                "precision": 0.7741935483870968,
+                "recall": 0.8571428571428571,
+                "f1_score": 0.8135593220338984,
+                "roc_auc": 0.949953007518797,
+                "pr_auc": 0.9241603827783208,
+                "false_positive_rate": 0.09210526315789473,
+                "confusion_matrix": {
+                  "tn": 69,
+                  "fp": 7,
+                  "fn": 4,
+                  "tp": 24
+                },
+                "inference_latency_ms": 0.02940576912526292,
+                "event_timing": {
+                  "total_events": 5,
+                  "detected_events": 3,
+                  "missed_events": 2,
+                  "false_alarms": 4,
+                  "mean_lead_time_s": 0.16666666666666666,
+                  "max_lead_time_s": 0.25,
+                  "mean_detection_delay_s": 0.0
+                }
+              }
+            },
+            "pytorch_gru": {
+              "val_metrics": {
+                "n_samples": 43,
+                "positive_rate": 0.3488372093023256,
+                "precision": 0.6818181818181818,
+                "recall": 1.0,
+                "f1_score": 0.8108108108108109,
+                "roc_auc": 0.9952380952380953,
+                "pr_auc": 0.9913888888888889,
+                "false_positive_rate": 0.25,
+                "confusion_matrix": {
+                  "tn": 21,
+                  "fp": 7,
+                  "fn": 0,
+                  "tp": 15
+                },
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 104,
+                "positive_rate": 0.2692307692307692,
+                "precision": 0.6578947368421053,
+                "recall": 0.8928571428571429,
+                "f1_score": 0.7575757575757576,
+                "roc_auc": 0.9581766917293233,
+                "pr_auc": 0.9347393659572676,
+                "false_positive_rate": 0.17105263157894737,
+                "confusion_matrix": {
+                  "tn": 63,
+                  "fp": 13,
+                  "fn": 3,
+                  "tp": 25
+                },
+                "inference_latency_ms": 0.015742307788549133,
+                "event_timing": {
+                  "total_events": 5,
+                  "detected_events": 4,
+                  "missed_events": 1,
+                  "false_alarms": 9,
+                  "mean_lead_time_s": 0.1875,
+                  "max_lead_time_s": 0.25,
+                  "mean_detection_delay_s": 0.0
+                }
+              }
+            }
+          }
+        },
+        "link_quality": {
+          "task_type": "regression",
+          "best_model": "ridge_regression",
+          "models": {
+            "persistence": {
+              "val_metrics": {
+                "n_samples": 43,
+                "mae": 0.019517460881277572,
+                "rmse": 0.05348216156884659,
+                "r2": 0.9477960050943133,
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 104,
+                "mae": 0.030442952536619626,
+                "rmse": 0.07149323900033262,
+                "r2": 0.9012088972444177,
+                "inference_latency_ms": 0.00023942308101910524
+              }
+            },
+            "ridge_regression": {
+              "val_metrics": {
+                "n_samples": 43,
+                "mae": 0.036572478538335756,
+                "rmse": 0.06877164746370436,
+                "r2": 0.9136813396092084,
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 104,
+                "mae": 0.041788952640042856,
+                "rmse": 0.06800479427581502,
+                "r2": 0.910614525663083,
+                "inference_latency_ms": 0.0018663460930558639
+              }
+            },
+            "random_forest": {
+              "val_metrics": {
+                "n_samples": 43,
+                "mae": 0.03816584362707828,
+                "rmse": 0.06955679029878707,
+                "r2": 0.9116991464212246,
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 104,
+                "mae": 0.03300433751826543,
+                "rmse": 0.07414990512135781,
+                "r2": 0.8937303901469564,
+                "inference_latency_ms": 0.43090576918285267
+              }
+            },
+            "hist_gradient_boosting": {
+              "val_metrics": {
+                "n_samples": 43,
+                "mae": 0.05774624959141005,
+                "rmse": 0.10307299644593519,
+                "r2": 0.8061009690593747,
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 104,
+                "mae": 0.03556019866795535,
+                "rmse": 0.07773798873464127,
+                "r2": 0.8831968682659953,
+                "inference_latency_ms": 0.010208653783103308
+              }
+            },
+            "pytorch_gru": {
+              "val_metrics": {
+                "n_samples": 43,
+                "mae": 0.12561222737611727,
+                "rmse": 0.1934669488050288,
+                "r2": 0.31687622568397333,
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 104,
+                "mae": 0.05240104619700175,
+                "rmse": 0.08312835640984917,
+                "r2": 0.8664369664167964,
+                "inference_latency_ms": 0.014347115351343885
+              }
+            }
+          }
+        },
+        "los_to_nlos": {
+          "task_type": "classification",
+          "best_model": "logistic_regression",
+          "models": {
+            "persistence": {
+              "val_metrics": {
+                "n_samples": 43,
+                "positive_rate": 0.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1_score": 0.0,
+                "roc_auc": null,
+                "pr_auc": null,
+                "false_positive_rate": 0.4186046511627907,
+                "confusion_matrix": {
+                  "tn": 25,
+                  "fp": 18,
+                  "fn": 0,
+                  "tp": 0
+                },
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 104,
+                "positive_rate": 0.019230769230769232,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1_score": 0.0,
+                "roc_auc": 0.2450980392156863,
+                "pr_auc": 0.019230769230769232,
+                "false_positive_rate": 0.5098039215686274,
+                "confusion_matrix": {
+                  "tn": 50,
+                  "fp": 52,
+                  "fn": 2,
+                  "tp": 0
+                },
+                "inference_latency_ms": 0.00029903849980865535
+              }
+            },
+            "logistic_regression": {
+              "val_metrics": {
+                "n_samples": 43,
+                "positive_rate": 0.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1_score": 0.0,
+                "roc_auc": null,
+                "pr_auc": null,
+                "false_positive_rate": 0.023255813953488372,
+                "confusion_matrix": {
+                  "tn": 42,
+                  "fp": 1,
+                  "fn": 0,
+                  "tp": 0
+                },
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 104,
+                "positive_rate": 0.019230769230769232,
+                "precision": 0.2,
+                "recall": 0.5,
+                "f1_score": 0.2857142857142857,
+                "roc_auc": 0.9754901960784313,
+                "pr_auc": 0.6428571428571428,
+                "false_positive_rate": 0.0392156862745098,
+                "confusion_matrix": {
+                  "tn": 98,
+                  "fp": 4,
+                  "fn": 1,
+                  "tp": 1
+                },
+                "inference_latency_ms": 0.0050846153429189985
+              }
+            },
+            "random_forest": {
+              "val_metrics": {
+                "n_samples": 43,
+                "positive_rate": 0.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1_score": 0.0,
+                "roc_auc": null,
+                "pr_auc": null,
+                "false_positive_rate": 0.0,
+                "confusion_matrix": {
+                  "tn": 43,
+                  "fp": 0,
+                  "fn": 0,
+                  "tp": 0
+                },
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 104,
+                "positive_rate": 0.019230769230769232,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1_score": 0.0,
+                "roc_auc": 0.9166666666666667,
+                "pr_auc": 0.1875,
+                "false_positive_rate": 0.0,
+                "confusion_matrix": {
+                  "tn": 102,
+                  "fp": 0,
+                  "fn": 2,
+                  "tp": 0
+                },
+                "inference_latency_ms": 0.8999230768285298
+              }
+            },
+            "hist_gradient_boosting": {
+              "val_metrics": {
+                "n_samples": 43,
+                "positive_rate": 0.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1_score": 0.0,
+                "roc_auc": null,
+                "pr_auc": null,
+                "false_positive_rate": 0.0,
+                "confusion_matrix": {
+                  "tn": 43,
+                  "fp": 0,
+                  "fn": 0,
+                  "tp": 0
+                },
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 104,
+                "positive_rate": 0.019230769230769232,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1_score": 0.0,
+                "roc_auc": 0.47549019607843135,
+                "pr_auc": 0.021505376344086023,
+                "false_positive_rate": 0.0,
+                "confusion_matrix": {
+                  "tn": 102,
+                  "fp": 0,
+                  "fn": 2,
+                  "tp": 0
+                },
+                "inference_latency_ms": 0.028816346177616373
+              }
+            },
+            "pytorch_gru": {
+              "val_metrics": {
+                "n_samples": 43,
+                "positive_rate": 0.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1_score": 0.0,
+                "roc_auc": null,
+                "pr_auc": null,
+                "false_positive_rate": 0.0,
+                "confusion_matrix": {
+                  "tn": 43,
+                  "fp": 0,
+                  "fn": 0,
+                  "tp": 0
+                },
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 104,
+                "positive_rate": 0.019230769230769232,
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1_score": 0.6666666666666666,
+                "roc_auc": 1.0,
+                "pr_auc": 1.0,
+                "false_positive_rate": 0.0,
+                "confusion_matrix": {
+                  "tn": 102,
+                  "fp": 0,
+                  "fn": 1,
+                  "tp": 1
+                },
+                "inference_latency_ms": 0.016735576886835937
+              }
+            }
+          }
+        },
+        "future_snr_db": {
+          "task_type": "regression",
+          "best_model": "ridge_regression",
+          "models": {
+            "persistence": {
+              "val_metrics": {
+                "n_samples": 43,
+                "mae": 0.9480386085288469,
+                "rmse": 2.5349489535382888,
+                "r2": 0.9532033912638449,
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 104,
+                "mae": 1.417456818314699,
+                "rmse": 3.323024493920158,
+                "r2": 0.9160383378968204,
+                "inference_latency_ms": 0.0002711538120190828
+              }
+            },
+            "ridge_regression": {
+              "val_metrics": {
+                "n_samples": 43,
+                "mae": 1.709669286428496,
+                "rmse": 3.175031116734339,
+                "r2": 0.9265871783134829,
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 104,
+                "mae": 2.196517671816624,
+                "rmse": 3.429379746008147,
+                "r2": 0.9105778516503416,
+                "inference_latency_ms": 0.002726922992643757
+              }
+            },
+            "random_forest": {
+              "val_metrics": {
+                "n_samples": 43,
+                "mae": 2.320734984487188,
+                "rmse": 3.592649814601182,
+                "r2": 0.9060047905801469,
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 104,
+                "mae": 1.8163324731749635,
+                "rmse": 3.6227842061914224,
+                "r2": 0.9002072768546101,
+                "inference_latency_ms": 0.3913682692375285
+              }
+            },
+            "hist_gradient_boosting": {
+              "val_metrics": {
+                "n_samples": 43,
+                "mae": 3.2122400715510504,
+                "rmse": 5.951868952499393,
+                "r2": 0.742022003382727,
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 104,
+                "mae": 1.8936774807967844,
+                "rmse": 4.213704712504657,
+                "r2": 0.8649973982740825,
+                "inference_latency_ms": 0.01365673065615388
+              }
+            },
+            "pytorch_gru": {
+              "val_metrics": {
+                "n_samples": 43,
+                "mae": 4.769911867934604,
+                "rmse": 6.916148390320627,
+                "r2": 0.6516590350565032,
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 104,
+                "mae": 2.1961562498830833,
+                "rmse": 3.594058110174048,
+                "r2": 0.9017835728290822,
+                "inference_latency_ms": 0.009417307760136632
+              }
+            }
+          }
+        },
+        "future_delay_spread_ns": {
+          "task_type": "regression",
+          "best_model": "pytorch_gru",
+          "models": {
+            "persistence": {
+              "val_metrics": {
+                "n_samples": 43,
+                "mae": 5.55367630841427,
+                "rmse": 21.806142930386276,
+                "r2": -0.06696911523758797,
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 104,
+                "mae": 13.136851200690636,
+                "rmse": 31.857633733898044,
+                "r2": 0.5180551330339245,
+                "inference_latency_ms": 0.00019615380062112727
+              }
+            },
+            "ridge_regression": {
+              "val_metrics": {
+                "n_samples": 43,
+                "mae": 24.679641977905533,
+                "rmse": 29.756889485159714,
+                "r2": -0.9868688626129529,
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 104,
+                "mae": 15.537420073380837,
+                "rmse": 26.504654710806793,
+                "r2": 0.666408765140462,
+                "inference_latency_ms": 0.0017192308475317147
+              }
+            },
+            "random_forest": {
+              "val_metrics": {
+                "n_samples": 43,
+                "mae": 30.88987350033225,
+                "rmse": 38.302884907662516,
+                "r2": -2.2919794135068594,
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 104,
+                "mae": 11.670322431590792,
+                "rmse": 25.232803473134055,
+                "r2": 0.6976560102898346,
+                "inference_latency_ms": 0.40166346158142774
+              }
+            },
+            "hist_gradient_boosting": {
+              "val_metrics": {
+                "n_samples": 43,
+                "mae": 42.16037702827955,
+                "rmse": 51.40682332061663,
+                "r2": -4.929740318135559,
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 104,
+                "mae": 11.893406090858795,
+                "rmse": 24.78023910098583,
+                "r2": 0.7084041664244356,
+                "inference_latency_ms": 0.009896153922174843
+              }
+            },
+            "pytorch_gru": {
+              "val_metrics": {
+                "n_samples": 43,
+                "mae": 8.080423412541318,
+                "rmse": 21.53826946840548,
+                "r2": -0.04091616260084585,
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 104,
+                "mae": 40.46637612781846,
+                "rmse": 55.710894206897585,
+                "r2": -0.4738408445050333,
+                "inference_latency_ms": 0.00955384614196821
+              }
+            }
+          }
+        }
+      },
+      "ablation_study": [
+        {
+          "n_samples": 104,
+          "positive_rate": 0.5,
+          "precision": 0.9615384615384616,
+          "recall": 0.9615384615384616,
+          "f1_score": 0.9615384615384616,
+          "roc_auc": 0.9951923076923077,
+          "pr_auc": 0.9955801369425878,
+          "false_positive_rate": 0.038461538461538464,
+          "confusion_matrix": {
+            "tn": 50,
+            "fp": 2,
+            "fn": 2,
+            "tp": 50
+          },
+          "inference_latency_ms": 0.0,
+          "ablation": "full_causal_features",
+          "num_features": 48
+        },
+        {
+          "n_samples": 104,
+          "positive_rate": 0.5,
+          "precision": 0.9615384615384616,
+          "recall": 0.9615384615384616,
+          "f1_score": 0.9615384615384616,
+          "roc_auc": 0.9866863905325444,
+          "pr_auc": 0.9910094025015246,
+          "false_positive_rate": 0.038461538461538464,
+          "confusion_matrix": {
+            "tn": 50,
+            "fp": 2,
+            "fn": 2,
+            "tp": 50
+          },
+          "inference_latency_ms": 0.0,
+          "ablation": "channel_only_no_kinematics",
+          "num_features": 35
+        },
+        {
+          "n_samples": 104,
+          "positive_rate": 0.5,
+          "precision": 1.0,
+          "recall": 0.9230769230769231,
+          "f1_score": 0.96,
+          "roc_auc": 0.9966715976331361,
+          "pr_auc": 0.9969926939066691,
+          "false_positive_rate": 0.0,
+          "confusion_matrix": {
+            "tn": 52,
+            "fp": 0,
+            "fn": 4,
+            "tp": 48
+          },
+          "inference_latency_ms": 0.0,
+          "ablation": "kinematics_only_no_channel",
+          "num_features": 13
+        },
+        {
+          "n_samples": 104,
+          "positive_rate": 0.5,
+          "precision": 0.9615384615384616,
+          "recall": 0.9615384615384616,
+          "f1_score": 0.9615384615384616,
+          "roc_auc": 0.9951923076923077,
+          "pr_auc": 0.9957954997158749,
+          "false_positive_rate": 0.038461538461538464,
+          "confusion_matrix": {
+            "tn": 50,
+            "fp": 2,
+            "fn": 2,
+            "tp": 50
+          },
+          "inference_latency_ms": 0.0,
+          "ablation": "instantaneous_only_no_history",
+          "num_features": 33
+        }
+      ]
+    },
+    "2": {
+      "horizon_steps": 2,
+      "horizon_ms": 500,
+      "num_train_samples": 240,
+      "num_val_samples": 42,
+      "num_test_samples": 102,
+      "tasks": {
+        "degradation": {
+          "task_type": "classification",
+          "best_model": "random_forest",
+          "models": {
+            "persistence": {
+              "val_metrics": {
+                "n_samples": 42,
+                "positive_rate": 0.38095238095238093,
+                "precision": 0.8888888888888888,
+                "recall": 1.0,
+                "f1_score": 0.9411764705882353,
+                "roc_auc": 0.9615384615384616,
+                "pr_auc": 0.8888888888888888,
+                "false_positive_rate": 0.07692307692307693,
+                "confusion_matrix": {
+                  "tn": 24,
+                  "fp": 2,
+                  "fn": 0,
+                  "tp": 16
+                },
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 102,
+                "positive_rate": 0.5098039215686274,
+                "precision": 0.9230769230769231,
+                "recall": 0.9230769230769231,
+                "f1_score": 0.9230769230769231,
+                "roc_auc": 0.9215384615384616,
+                "pr_auc": 0.8912866921916697,
+                "false_positive_rate": 0.08,
+                "confusion_matrix": {
+                  "tn": 46,
+                  "fp": 4,
+                  "fn": 4,
+                  "tp": 48
+                },
+                "inference_latency_ms": 0.00026568630025448165,
+                "event_timing": {
+                  "total_events": 2,
+                  "detected_events": 2,
+                  "missed_events": 0,
+                  "false_alarms": 0,
+                  "mean_lead_time_s": 0.0,
+                  "max_lead_time_s": 0.0,
+                  "mean_detection_delay_s": 0.0
+                }
+              }
+            },
+            "logistic_regression": {
+              "val_metrics": {
+                "n_samples": 42,
+                "positive_rate": 0.38095238095238093,
+                "precision": 0.6666666666666666,
+                "recall": 1.0,
+                "f1_score": 0.8,
+                "roc_auc": 0.983173076923077,
+                "pr_auc": 0.977046130952381,
+                "false_positive_rate": 0.3076923076923077,
+                "confusion_matrix": {
+                  "tn": 18,
+                  "fp": 8,
+                  "fn": 0,
+                  "tp": 16
+                },
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 102,
+                "positive_rate": 0.5098039215686274,
+                "precision": 0.9259259259259259,
+                "recall": 0.9615384615384616,
+                "f1_score": 0.9433962264150944,
+                "roc_auc": 0.9923076923076923,
+                "pr_auc": 0.9928349700202969,
+                "false_positive_rate": 0.08,
+                "confusion_matrix": {
+                  "tn": 46,
+                  "fp": 4,
+                  "fn": 2,
+                  "tp": 50
+                },
+                "inference_latency_ms": 0.0044107842304762085,
+                "event_timing": {
+                  "total_events": 2,
+                  "detected_events": 2,
+                  "missed_events": 0,
+                  "false_alarms": 1,
+                  "mean_lead_time_s": 0.25,
+                  "max_lead_time_s": 0.25,
+                  "mean_detection_delay_s": 0.0
+                }
+              }
+            },
+            "random_forest": {
+              "val_metrics": {
+                "n_samples": 42,
+                "positive_rate": 0.38095238095238093,
+                "precision": 0.8888888888888888,
+                "recall": 1.0,
+                "f1_score": 0.9411764705882353,
+                "roc_auc": 1.0,
+                "pr_auc": 1.0,
+                "false_positive_rate": 0.07692307692307693,
+                "confusion_matrix": {
+                  "tn": 24,
+                  "fp": 2,
+                  "fn": 0,
+                  "tp": 16
+                },
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 102,
+                "positive_rate": 0.5098039215686274,
+                "precision": 0.9230769230769231,
+                "recall": 0.9230769230769231,
+                "f1_score": 0.9230769230769231,
+                "roc_auc": 0.9896153846153847,
+                "pr_auc": 0.9901486073826158,
+                "false_positive_rate": 0.08,
+                "confusion_matrix": {
+                  "tn": 46,
+                  "fp": 4,
+                  "fn": 4,
+                  "tp": 48
+                },
+                "inference_latency_ms": 0.862614705921242,
+                "event_timing": {
+                  "total_events": 2,
+                  "detected_events": 2,
+                  "missed_events": 0,
+                  "false_alarms": 0,
+                  "mean_lead_time_s": 0.0,
+                  "max_lead_time_s": 0.0,
+                  "mean_detection_delay_s": 0.0
+                }
+              }
+            },
+            "hist_gradient_boosting": {
+              "val_metrics": {
+                "n_samples": 42,
+                "positive_rate": 0.38095238095238093,
+                "precision": 0.8888888888888888,
+                "recall": 1.0,
+                "f1_score": 0.9411764705882353,
+                "roc_auc": 1.0,
+                "pr_auc": 1.0,
+                "false_positive_rate": 0.07692307692307693,
+                "confusion_matrix": {
+                  "tn": 24,
+                  "fp": 2,
+                  "fn": 0,
+                  "tp": 16
+                },
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 102,
+                "positive_rate": 0.5098039215686274,
+                "precision": 0.9411764705882353,
+                "recall": 0.9230769230769231,
+                "f1_score": 0.9320388349514563,
+                "roc_auc": 0.9861538461538462,
+                "pr_auc": 0.987365454774633,
+                "false_positive_rate": 0.06,
+                "confusion_matrix": {
+                  "tn": 47,
+                  "fp": 3,
+                  "fn": 4,
+                  "tp": 48
+                },
+                "inference_latency_ms": 0.03258823534113118,
+                "event_timing": {
+                  "total_events": 2,
+                  "detected_events": 2,
+                  "missed_events": 0,
+                  "false_alarms": 0,
+                  "mean_lead_time_s": 0.0,
+                  "max_lead_time_s": 0.0,
+                  "mean_detection_delay_s": 0.0
+                }
+              }
+            },
+            "pytorch_gru": {
+              "val_metrics": {
+                "n_samples": 42,
+                "positive_rate": 0.38095238095238093,
+                "precision": 0.8,
+                "recall": 1.0,
+                "f1_score": 0.8888888888888888,
+                "roc_auc": 1.0,
+                "pr_auc": 1.0,
+                "false_positive_rate": 0.15384615384615385,
+                "confusion_matrix": {
+                  "tn": 22,
+                  "fp": 4,
+                  "fn": 0,
+                  "tp": 16
+                },
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 102,
+                "positive_rate": 0.5098039215686274,
+                "precision": 0.9259259259259259,
+                "recall": 0.9615384615384616,
+                "f1_score": 0.9433962264150944,
+                "roc_auc": 0.991923076923077,
+                "pr_auc": 0.993000316467665,
+                "false_positive_rate": 0.08,
+                "confusion_matrix": {
+                  "tn": 46,
+                  "fp": 4,
+                  "fn": 2,
+                  "tp": 50
+                },
+                "inference_latency_ms": 0.01027941185634072,
+                "event_timing": {
+                  "total_events": 2,
+                  "detected_events": 2,
+                  "missed_events": 0,
+                  "false_alarms": 1,
+                  "mean_lead_time_s": 0.25,
+                  "max_lead_time_s": 0.5,
+                  "mean_detection_delay_s": 0.0
+                }
+              }
+            }
+          }
+        },
+        "outage": {
+          "task_type": "classification",
+          "best_model": "random_forest",
+          "models": {
+            "persistence": {
+              "val_metrics": {
+                "n_samples": 42,
+                "positive_rate": 0.3333333333333333,
+                "precision": 0.875,
+                "recall": 1.0,
+                "f1_score": 0.9333333333333333,
+                "roc_auc": 0.9642857142857143,
+                "pr_auc": 0.875,
+                "false_positive_rate": 0.07142857142857142,
+                "confusion_matrix": {
+                  "tn": 26,
+                  "fp": 2,
+                  "fn": 0,
+                  "tp": 14
+                },
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 102,
+                "positive_rate": 0.27450980392156865,
+                "precision": 0.7857142857142857,
+                "recall": 0.7857142857142857,
+                "f1_score": 0.7857142857142857,
+                "roc_auc": 0.8523166023166022,
+                "pr_auc": 0.6761704681872749,
+                "false_positive_rate": 0.08108108108108109,
+                "confusion_matrix": {
+                  "tn": 68,
+                  "fp": 6,
+                  "fn": 6,
+                  "tp": 22
+                },
+                "inference_latency_ms": 0.0002607843021442201,
+                "event_timing": {
+                  "total_events": 5,
+                  "detected_events": 5,
+                  "missed_events": 0,
+                  "false_alarms": 0,
+                  "mean_lead_time_s": 0.1,
+                  "max_lead_time_s": 0.5,
+                  "mean_detection_delay_s": 0.0
+                }
+              }
+            },
+            "logistic_regression": {
+              "val_metrics": {
+                "n_samples": 42,
+                "positive_rate": 0.3333333333333333,
+                "precision": 0.7,
+                "recall": 1.0,
+                "f1_score": 0.8235294117647058,
+                "roc_auc": 1.0,
+                "pr_auc": 1.0,
+                "false_positive_rate": 0.21428571428571427,
+                "confusion_matrix": {
+                  "tn": 22,
+                  "fp": 6,
+                  "fn": 0,
+                  "tp": 14
+                },
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 102,
+                "positive_rate": 0.27450980392156865,
+                "precision": 0.625,
+                "recall": 0.8928571428571429,
+                "f1_score": 0.7352941176470589,
+                "roc_auc": 0.9348455598455598,
+                "pr_auc": 0.8670093002876084,
+                "false_positive_rate": 0.20270270270270271,
+                "confusion_matrix": {
+                  "tn": 59,
+                  "fp": 15,
+                  "fn": 3,
+                  "tp": 25
+                },
+                "inference_latency_ms": 0.004699019579372059,
+                "event_timing": {
+                  "total_events": 5,
+                  "detected_events": 4,
+                  "missed_events": 1,
+                  "false_alarms": 9,
+                  "mean_lead_time_s": 0.375,
+                  "max_lead_time_s": 0.5,
+                  "mean_detection_delay_s": 0.0
+                }
+              }
+            },
+            "random_forest": {
+              "val_metrics": {
+                "n_samples": 42,
+                "positive_rate": 0.3333333333333333,
+                "precision": 0.875,
+                "recall": 1.0,
+                "f1_score": 0.9333333333333333,
+                "roc_auc": 0.9974489795918368,
+                "pr_auc": 0.9952380952380951,
+                "false_positive_rate": 0.07142857142857142,
+                "confusion_matrix": {
+                  "tn": 26,
+                  "fp": 2,
+                  "fn": 0,
+                  "tp": 14
+                },
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 102,
+                "positive_rate": 0.27450980392156865,
+                "precision": 0.6756756756756757,
+                "recall": 0.8928571428571429,
+                "f1_score": 0.7692307692307693,
+                "roc_auc": 0.9444980694980695,
+                "pr_auc": 0.8901686205286672,
+                "false_positive_rate": 0.16216216216216217,
+                "confusion_matrix": {
+                  "tn": 62,
+                  "fp": 12,
+                  "fn": 3,
+                  "tp": 25
+                },
+                "inference_latency_ms": 0.8503558823505563,
+                "event_timing": {
+                  "total_events": 5,
+                  "detected_events": 4,
+                  "missed_events": 1,
+                  "false_alarms": 6,
+                  "mean_lead_time_s": 0.375,
+                  "max_lead_time_s": 0.5,
+                  "mean_detection_delay_s": 0.0
+                }
+              }
+            },
+            "hist_gradient_boosting": {
+              "val_metrics": {
+                "n_samples": 42,
+                "positive_rate": 0.3333333333333333,
+                "precision": 0.9090909090909091,
+                "recall": 0.7142857142857143,
+                "f1_score": 0.8,
+                "roc_auc": 0.971938775510204,
+                "pr_auc": 0.9516536877909058,
+                "false_positive_rate": 0.03571428571428571,
+                "confusion_matrix": {
+                  "tn": 27,
+                  "fp": 1,
+                  "fn": 4,
+                  "tp": 10
+                },
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 102,
+                "positive_rate": 0.27450980392156865,
+                "precision": 0.7241379310344828,
+                "recall": 0.75,
+                "f1_score": 0.7368421052631579,
+                "roc_auc": 0.8962355212355213,
+                "pr_auc": 0.8247694450235038,
+                "false_positive_rate": 0.10810810810810811,
+                "confusion_matrix": {
+                  "tn": 66,
+                  "fp": 8,
+                  "fn": 7,
+                  "tp": 21
+                },
+                "inference_latency_ms": 0.023241176534736275,
+                "event_timing": {
+                  "total_events": 5,
+                  "detected_events": 4,
+                  "missed_events": 1,
+                  "false_alarms": 3,
+                  "mean_lead_time_s": 0.3125,
+                  "max_lead_time_s": 0.5,
+                  "mean_detection_delay_s": 0.0
+                }
+              }
+            },
+            "pytorch_gru": {
+              "val_metrics": {
+                "n_samples": 42,
+                "positive_rate": 0.3333333333333333,
+                "precision": 0.7777777777777778,
+                "recall": 1.0,
+                "f1_score": 0.875,
+                "roc_auc": 1.0,
+                "pr_auc": 0.9999999999999999,
+                "false_positive_rate": 0.14285714285714285,
+                "confusion_matrix": {
+                  "tn": 24,
+                  "fp": 4,
+                  "fn": 0,
+                  "tp": 14
+                },
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 102,
+                "positive_rate": 0.27450980392156865,
+                "precision": 0.625,
+                "recall": 0.8928571428571429,
+                "f1_score": 0.7352941176470589,
+                "roc_auc": 0.9372586872586872,
+                "pr_auc": 0.890394153121363,
+                "false_positive_rate": 0.20270270270270271,
+                "confusion_matrix": {
+                  "tn": 59,
+                  "fp": 15,
+                  "fn": 3,
+                  "tp": 25
+                },
+                "inference_latency_ms": 0.01100000001458159,
+                "event_timing": {
+                  "total_events": 5,
+                  "detected_events": 4,
+                  "missed_events": 1,
+                  "false_alarms": 9,
+                  "mean_lead_time_s": 0.375,
+                  "max_lead_time_s": 0.5,
+                  "mean_detection_delay_s": 0.0
+                }
+              }
+            }
+          }
+        },
+        "link_quality": {
+          "task_type": "regression",
+          "best_model": "hist_gradient_boosting",
+          "models": {
+            "persistence": {
+              "val_metrics": {
+                "n_samples": 42,
+                "mae": 0.032499694043681734,
+                "rmse": 0.06976601878739676,
+                "r2": 0.9088968760842011,
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 102,
+                "mae": 0.0479958286764575,
+                "rmse": 0.10643919235674694,
+                "r2": 0.7819651307879544,
+                "inference_latency_ms": 0.00018333330266542879
+              }
+            },
+            "ridge_regression": {
+              "val_metrics": {
+                "n_samples": 42,
+                "mae": 0.05837011088927587,
+                "rmse": 0.0973249628512661,
+                "r2": 0.8227060641729853,
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 102,
+                "mae": 0.06099371984601021,
+                "rmse": 0.08524369776999775,
+                "r2": 0.8601548613503525,
+                "inference_latency_ms": 0.0017303922076654784
+              }
+            },
+            "random_forest": {
+              "val_metrics": {
+                "n_samples": 42,
+                "mae": 0.08018675524168829,
+                "rmse": 0.10685329933502274,
+                "r2": 0.7862917632782074,
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 102,
+                "mae": 0.048271117748588624,
+                "rmse": 0.09375786927475423,
+                "r2": 0.8308241875674545,
+                "inference_latency_ms": 0.39865098041642055
+              }
+            },
+            "hist_gradient_boosting": {
+              "val_metrics": {
+                "n_samples": 42,
+                "mae": 0.0782149575473258,
+                "rmse": 0.09715404556134931,
+                "r2": 0.823328227083298,
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 102,
+                "mae": 0.04843432005663063,
+                "rmse": 0.08967385670922534,
+                "r2": 0.8452415008223763,
+                "inference_latency_ms": 0.011807843025855939
+              }
+            },
+            "pytorch_gru": {
+              "val_metrics": {
+                "n_samples": 42,
+                "mae": 0.08235956586542584,
+                "rmse": 0.12860965170424704,
+                "r2": 0.6904060165442936,
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 102,
+                "mae": 0.05544282057706047,
+                "rmse": 0.0842532015592474,
+                "r2": 0.8633858645562633,
+                "inference_latency_ms": 0.010551960811283732
+              }
+            }
+          }
+        },
+        "los_to_nlos": {
+          "task_type": "classification",
+          "best_model": "logistic_regression",
+          "models": {
+            "persistence": {
+              "val_metrics": {
+                "n_samples": 42,
+                "positive_rate": 0.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1_score": 0.0,
+                "roc_auc": null,
+                "pr_auc": null,
+                "false_positive_rate": 0.42857142857142855,
+                "confusion_matrix": {
+                  "tn": 24,
+                  "fp": 18,
+                  "fn": 0,
+                  "tp": 0
+                },
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 102,
+                "positive_rate": 0.0392156862745098,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1_score": 0.0,
+                "roc_auc": 0.2346938775510204,
+                "pr_auc": 0.0392156862745098,
+                "false_positive_rate": 0.5306122448979592,
+                "confusion_matrix": {
+                  "tn": 46,
+                  "fp": 52,
+                  "fn": 4,
+                  "tp": 0
+                },
+                "inference_latency_ms": 0.0002676470994985863
+              }
+            },
+            "logistic_regression": {
+              "val_metrics": {
+                "n_samples": 42,
+                "positive_rate": 0.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1_score": 0.0,
+                "roc_auc": null,
+                "pr_auc": null,
+                "false_positive_rate": 0.14285714285714285,
+                "confusion_matrix": {
+                  "tn": 36,
+                  "fp": 6,
+                  "fn": 0,
+                  "tp": 0
+                },
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 102,
+                "positive_rate": 0.0392156862745098,
+                "precision": 0.5714285714285714,
+                "recall": 1.0,
+                "f1_score": 0.7272727272727273,
+                "roc_auc": 0.9846938775510203,
+                "pr_auc": 0.7678571428571428,
+                "false_positive_rate": 0.030612244897959183,
+                "confusion_matrix": {
+                  "tn": 95,
+                  "fp": 3,
+                  "fn": 0,
+                  "tp": 4
+                },
+                "inference_latency_ms": 0.004160784324174565
+              }
+            },
+            "random_forest": {
+              "val_metrics": {
+                "n_samples": 42,
+                "positive_rate": 0.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1_score": 0.0,
+                "roc_auc": null,
+                "pr_auc": null,
+                "false_positive_rate": 0.0,
+                "confusion_matrix": {
+                  "tn": 42,
+                  "fp": 0,
+                  "fn": 0,
+                  "tp": 0
+                },
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 102,
+                "positive_rate": 0.0392156862745098,
+                "precision": 0.75,
+                "recall": 0.75,
+                "f1_score": 0.75,
+                "roc_auc": 0.979591836734694,
+                "pr_auc": 0.8333333333333333,
+                "false_positive_rate": 0.01020408163265306,
+                "confusion_matrix": {
+                  "tn": 97,
+                  "fp": 1,
+                  "fn": 1,
+                  "tp": 3
+                },
+                "inference_latency_ms": 0.8689235294107621
+              }
+            },
+            "hist_gradient_boosting": {
+              "val_metrics": {
+                "n_samples": 42,
+                "positive_rate": 0.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1_score": 0.0,
+                "roc_auc": null,
+                "pr_auc": null,
+                "false_positive_rate": 0.0,
+                "confusion_matrix": {
+                  "tn": 42,
+                  "fp": 0,
+                  "fn": 0,
+                  "tp": 0
+                },
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 102,
+                "positive_rate": 0.0392156862745098,
+                "precision": 1.0,
+                "recall": 0.75,
+                "f1_score": 0.8571428571428571,
+                "roc_auc": 0.9247448979591837,
+                "pr_auc": 0.7794117647058824,
+                "false_positive_rate": 0.0,
+                "confusion_matrix": {
+                  "tn": 98,
+                  "fp": 0,
+                  "fn": 1,
+                  "tp": 3
+                },
+                "inference_latency_ms": 0.027469607862169107
+              }
+            },
+            "pytorch_gru": {
+              "val_metrics": {
+                "n_samples": 42,
+                "positive_rate": 0.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1_score": 0.0,
+                "roc_auc": null,
+                "pr_auc": null,
+                "false_positive_rate": 0.16666666666666666,
+                "confusion_matrix": {
+                  "tn": 35,
+                  "fp": 7,
+                  "fn": 0,
+                  "tp": 0
+                },
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 102,
+                "positive_rate": 0.0392156862745098,
+                "precision": 0.6666666666666666,
+                "recall": 0.5,
+                "f1_score": 0.5714285714285714,
+                "roc_auc": 0.9846938775510203,
+                "pr_auc": 0.7678571428571428,
+                "false_positive_rate": 0.01020408163265306,
+                "confusion_matrix": {
+                  "tn": 97,
+                  "fp": 1,
+                  "fn": 2,
+                  "tp": 2
+                },
+                "inference_latency_ms": 0.015306862741115266
+              }
+            }
+          }
+        },
+        "future_snr_db": {
+          "task_type": "regression",
+          "best_model": "ridge_regression",
+          "models": {
+            "persistence": {
+              "val_metrics": {
+                "n_samples": 42,
+                "mae": 1.60108064469837,
+                "rmse": 3.402690496043307,
+                "r2": 0.9129900918074055,
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 102,
+                "mae": 2.3008579565029517,
+                "rmse": 5.076688399654162,
+                "r2": 0.8051551073214248,
+                "inference_latency_ms": 0.0003009804013166942
+              }
+            },
+            "ridge_regression": {
+              "val_metrics": {
+                "n_samples": 42,
+                "mae": 2.9340141855535053,
+                "rmse": 4.5983992827839755,
+                "r2": 0.8410951430444076,
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 102,
+                "mae": 3.0164675142835167,
+                "rmse": 4.144281946621547,
+                "r2": 0.8701545909843034,
+                "inference_latency_ms": 0.001979411714345071
+              }
+            },
+            "random_forest": {
+              "val_metrics": {
+                "n_samples": 42,
+                "mae": 4.487068003001612,
+                "rmse": 5.62101167365933,
+                "r2": 0.7625605985923457,
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 102,
+                "mae": 2.4625683830782346,
+                "rmse": 4.47899728019357,
+                "r2": 0.848333519699501,
+                "inference_latency_ms": 0.45032254902431373
+              }
+            },
+            "hist_gradient_boosting": {
+              "val_metrics": {
+                "n_samples": 42,
+                "mae": 3.6868940961411507,
+                "rmse": 5.5276158564629005,
+                "r2": 0.7703853877994417,
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 102,
+                "mae": 2.7239844982358754,
+                "rmse": 5.242634352440739,
+                "r2": 0.7922088012066433,
+                "inference_latency_ms": 0.010882352915930324
+              }
+            },
+            "pytorch_gru": {
+              "val_metrics": {
+                "n_samples": 42,
+                "mae": 3.997947404781977,
+                "rmse": 6.119975472556712,
+                "r2": 0.7185357912166234,
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 102,
+                "mae": 2.957959709506409,
+                "rmse": 4.375952013439165,
+                "r2": 0.8552318206497757,
+                "inference_latency_ms": 0.010808823514939742
+              }
+            }
+          }
+        },
+        "future_delay_spread_ns": {
+          "task_type": "regression",
+          "best_model": "pytorch_gru",
+          "models": {
+            "persistence": {
+              "val_metrics": {
+                "n_samples": 42,
+                "mae": 11.042144027316855,
+                "rmse": 31.397685373862714,
+                "r2": -1.1789431963212706,
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 102,
+                "mae": 19.653020522173712,
+                "rmse": 40.128844806652324,
+                "r2": 0.24113497075405355,
+                "inference_latency_ms": 0.0001686274510004795
+              }
+            },
+            "ridge_regression": {
+              "val_metrics": {
+                "n_samples": 42,
+                "mae": 35.84124261344827,
+                "rmse": 42.303496974602425,
+                "r2": -2.955516321744129,
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 102,
+                "mae": 17.72812315295724,
+                "rmse": 26.46431823523116,
+                "r2": 0.6699553899502524,
+                "inference_latency_ms": 0.0014686275058992061
+              }
+            },
+            "random_forest": {
+              "val_metrics": {
+                "n_samples": 42,
+                "mae": 45.56820136145297,
+                "rmse": 54.547343418862184,
+                "r2": -5.576545827543302,
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 102,
+                "mae": 12.981947826004038,
+                "rmse": 24.66717166930477,
+                "r2": 0.7132589068520254,
+                "inference_latency_ms": 0.44728235290819485
+              }
+            },
+            "hist_gradient_boosting": {
+              "val_metrics": {
+                "n_samples": 42,
+                "mae": 51.18029523188137,
+                "rmse": 60.644740430110424,
+                "r2": -7.128996288184085,
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 102,
+                "mae": 13.988938407689412,
+                "rmse": 24.259643773661274,
+                "r2": 0.7226551774485231,
+                "inference_latency_ms": 0.01147450972234319
+              }
+            },
+            "pytorch_gru": {
+              "val_metrics": {
+                "n_samples": 42,
+                "mae": 9.421466605205621,
+                "rmse": 22.240555588184233,
+                "r2": -0.09330644021396006,
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 102,
+                "mae": 40.132454311146454,
+                "rmse": 55.349199355763005,
+                "r2": -0.4436898732878427,
+                "inference_latency_ms": 0.011185294116491122
+              }
+            }
+          }
+        }
+      },
+      "ablation_study": []
+    },
+    "4": {
+      "horizon_steps": 4,
+      "horizon_ms": 1000,
+      "num_train_samples": 230,
+      "num_val_samples": 40,
+      "num_test_samples": 98,
+      "tasks": {
+        "degradation": {
+          "task_type": "classification",
+          "best_model": "random_forest",
+          "models": {
+            "persistence": {
+              "val_metrics": {
+                "n_samples": 40,
+                "positive_rate": 0.35,
+                "precision": 0.7777777777777778,
+                "recall": 1.0,
+                "f1_score": 0.875,
+                "roc_auc": 0.9230769230769231,
+                "pr_auc": 0.7777777777777778,
+                "false_positive_rate": 0.15384615384615385,
+                "confusion_matrix": {
+                  "tn": 22,
+                  "fp": 4,
+                  "fn": 0,
+                  "tp": 14
+                },
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 98,
+                "positive_rate": 0.5306122448979592,
+                "precision": 0.8461538461538461,
+                "recall": 0.8461538461538461,
+                "f1_score": 0.8461538461538461,
+                "roc_auc": 0.8361204013377926,
+                "pr_auc": 0.7976089844221712,
+                "false_positive_rate": 0.17391304347826086,
+                "confusion_matrix": {
+                  "tn": 38,
+                  "fp": 8,
+                  "fn": 8,
+                  "tp": 44
+                },
+                "inference_latency_ms": 0.000389795916687165,
+                "event_timing": {
+                  "total_events": 2,
+                  "detected_events": 2,
+                  "missed_events": 0,
+                  "false_alarms": 0,
+                  "mean_lead_time_s": 0.0,
+                  "max_lead_time_s": 0.0,
+                  "mean_detection_delay_s": 0.0
+                }
+              }
+            },
+            "logistic_regression": {
+              "val_metrics": {
+                "n_samples": 40,
+                "positive_rate": 0.35,
+                "precision": 0.4827586206896552,
+                "recall": 1.0,
+                "f1_score": 0.6511627906976745,
+                "roc_auc": 0.9945054945054945,
+                "pr_auc": 0.9910714285714286,
+                "false_positive_rate": 0.5769230769230769,
+                "confusion_matrix": {
+                  "tn": 11,
+                  "fp": 15,
+                  "fn": 0,
+                  "tp": 14
+                },
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 98,
+                "positive_rate": 0.5306122448979592,
+                "precision": 0.8947368421052632,
+                "recall": 0.9807692307692307,
+                "f1_score": 0.9357798165137615,
+                "roc_auc": 0.9711538461538463,
+                "pr_auc": 0.9681614417246566,
+                "false_positive_rate": 0.13043478260869565,
+                "confusion_matrix": {
+                  "tn": 40,
+                  "fp": 6,
+                  "fn": 1,
+                  "tp": 51
+                },
+                "inference_latency_ms": 0.0046602040778712505,
+                "event_timing": {
+                  "total_events": 2,
+                  "detected_events": 2,
+                  "missed_events": 0,
+                  "false_alarms": 1,
+                  "mean_lead_time_s": 0.875,
+                  "max_lead_time_s": 1.0,
+                  "mean_detection_delay_s": 0.0
+                }
+              }
+            },
+            "random_forest": {
+              "val_metrics": {
+                "n_samples": 40,
+                "positive_rate": 0.35,
+                "precision": 0.7777777777777778,
+                "recall": 1.0,
+                "f1_score": 0.875,
+                "roc_auc": 0.9945054945054945,
+                "pr_auc": 0.9910714285714285,
+                "false_positive_rate": 0.15384615384615385,
+                "confusion_matrix": {
+                  "tn": 22,
+                  "fp": 4,
+                  "fn": 0,
+                  "tp": 14
+                },
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 98,
+                "positive_rate": 0.5306122448979592,
+                "precision": 0.8703703703703703,
+                "recall": 0.9038461538461539,
+                "f1_score": 0.8867924528301887,
+                "roc_auc": 0.9707357859531772,
+                "pr_auc": 0.9753711409910982,
+                "false_positive_rate": 0.15217391304347827,
+                "confusion_matrix": {
+                  "tn": 39,
+                  "fp": 7,
+                  "fn": 5,
+                  "tp": 47
+                },
+                "inference_latency_ms": 0.8493265306650737,
+                "event_timing": {
+                  "total_events": 2,
+                  "detected_events": 2,
+                  "missed_events": 0,
+                  "false_alarms": 0,
+                  "mean_lead_time_s": 0.375,
+                  "max_lead_time_s": 0.5,
+                  "mean_detection_delay_s": 0.0
+                }
+              }
+            },
+            "hist_gradient_boosting": {
+              "val_metrics": {
+                "n_samples": 40,
+                "positive_rate": 0.35,
+                "precision": 0.5833333333333334,
+                "recall": 1.0,
+                "f1_score": 0.7368421052631579,
+                "roc_auc": 0.9876373626373626,
+                "pr_auc": 0.9732142857142856,
+                "false_positive_rate": 0.38461538461538464,
+                "confusion_matrix": {
+                  "tn": 16,
+                  "fp": 10,
+                  "fn": 0,
+                  "tp": 14
+                },
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 98,
+                "positive_rate": 0.5306122448979592,
+                "precision": 0.8545454545454545,
+                "recall": 0.9038461538461539,
+                "f1_score": 0.8785046728971962,
+                "roc_auc": 0.9040551839464883,
+                "pr_auc": 0.8051499790424099,
+                "false_positive_rate": 0.17391304347826086,
+                "confusion_matrix": {
+                  "tn": 38,
+                  "fp": 8,
+                  "fn": 5,
+                  "tp": 47
+                },
+                "inference_latency_ms": 0.029846938708274415,
+                "event_timing": {
+                  "total_events": 2,
+                  "detected_events": 2,
+                  "missed_events": 0,
+                  "false_alarms": 1,
+                  "mean_lead_time_s": 0.5,
+                  "max_lead_time_s": 1.0,
+                  "mean_detection_delay_s": 0.125
+                }
+              }
+            },
+            "pytorch_gru": {
+              "val_metrics": {
+                "n_samples": 40,
+                "positive_rate": 0.35,
+                "precision": 0.6666666666666666,
+                "recall": 1.0,
+                "f1_score": 0.8,
+                "roc_auc": 1.0,
+                "pr_auc": 0.9999999999999999,
+                "false_positive_rate": 0.2692307692307692,
+                "confusion_matrix": {
+                  "tn": 19,
+                  "fp": 7,
+                  "fn": 0,
+                  "tp": 14
+                },
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 98,
+                "positive_rate": 0.5306122448979592,
+                "precision": 0.8928571428571429,
+                "recall": 0.9615384615384616,
+                "f1_score": 0.9259259259259259,
+                "roc_auc": 0.9824414715719063,
+                "pr_auc": 0.9849058658210788,
+                "false_positive_rate": 0.13043478260869565,
+                "confusion_matrix": {
+                  "tn": 40,
+                  "fp": 6,
+                  "fn": 2,
+                  "tp": 50
+                },
+                "inference_latency_ms": 0.014327550978086204,
+                "event_timing": {
+                  "total_events": 2,
+                  "detected_events": 2,
+                  "missed_events": 0,
+                  "false_alarms": 0,
+                  "mean_lead_time_s": 0.75,
+                  "max_lead_time_s": 1.0,
+                  "mean_detection_delay_s": 0.0
+                }
+              }
+            }
+          }
+        },
+        "outage": {
+          "task_type": "classification",
+          "best_model": "hist_gradient_boosting",
+          "models": {
+            "persistence": {
+              "val_metrics": {
+                "n_samples": 40,
+                "positive_rate": 0.3,
+                "precision": 0.75,
+                "recall": 1.0,
+                "f1_score": 0.8571428571428571,
+                "roc_auc": 0.9285714285714286,
+                "pr_auc": 0.75,
+                "false_positive_rate": 0.14285714285714285,
+                "confusion_matrix": {
+                  "tn": 24,
+                  "fp": 4,
+                  "fn": 0,
+                  "tp": 12
+                },
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 98,
+                "positive_rate": 0.2857142857142857,
+                "precision": 0.7142857142857143,
+                "recall": 0.7142857142857143,
+                "f1_score": 0.7142857142857143,
+                "roc_auc": 0.8,
+                "pr_auc": 0.5918367346938775,
+                "false_positive_rate": 0.11428571428571428,
+                "confusion_matrix": {
+                  "tn": 62,
+                  "fp": 8,
+                  "fn": 8,
+                  "tp": 20
+                },
+                "inference_latency_ms": 0.000206122533608304,
+                "event_timing": {
+                  "total_events": 5,
+                  "detected_events": 5,
+                  "missed_events": 0,
+                  "false_alarms": 0,
+                  "mean_lead_time_s": 0.1,
+                  "max_lead_time_s": 0.5,
+                  "mean_detection_delay_s": 0.0
+                }
+              }
+            },
+            "logistic_regression": {
+              "val_metrics": {
+                "n_samples": 40,
+                "positive_rate": 0.3,
+                "precision": 0.5714285714285714,
+                "recall": 1.0,
+                "f1_score": 0.7272727272727273,
+                "roc_auc": 1.0,
+                "pr_auc": 1.0,
+                "false_positive_rate": 0.32142857142857145,
+                "confusion_matrix": {
+                  "tn": 19,
+                  "fp": 9,
+                  "fn": 0,
+                  "tp": 12
+                },
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 98,
+                "positive_rate": 0.2857142857142857,
+                "precision": 0.6666666666666666,
+                "recall": 0.8571428571428571,
+                "f1_score": 0.75,
+                "roc_auc": 0.9285714285714285,
+                "pr_auc": 0.8882197975693631,
+                "false_positive_rate": 0.17142857142857143,
+                "confusion_matrix": {
+                  "tn": 58,
+                  "fp": 12,
+                  "fn": 4,
+                  "tp": 24
+                },
+                "inference_latency_ms": 0.0032204080358793847,
+                "event_timing": {
+                  "total_events": 5,
+                  "detected_events": 4,
+                  "missed_events": 1,
+                  "false_alarms": 2,
+                  "mean_lead_time_s": 0.75,
+                  "max_lead_time_s": 1.0,
+                  "mean_detection_delay_s": 0.0
+                }
+              }
+            },
+            "random_forest": {
+              "val_metrics": {
+                "n_samples": 40,
+                "positive_rate": 0.3,
+                "precision": 0.5217391304347826,
+                "recall": 1.0,
+                "f1_score": 0.6857142857142857,
+                "roc_auc": 1.0,
+                "pr_auc": 1.0,
+                "false_positive_rate": 0.39285714285714285,
+                "confusion_matrix": {
+                  "tn": 17,
+                  "fp": 11,
+                  "fn": 0,
+                  "tp": 12
+                },
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 98,
+                "positive_rate": 0.2857142857142857,
+                "precision": 0.6410256410256411,
+                "recall": 0.8928571428571429,
+                "f1_score": 0.746268656716418,
+                "roc_auc": 0.9091836734693878,
+                "pr_auc": 0.8243569145940908,
+                "false_positive_rate": 0.2,
+                "confusion_matrix": {
+                  "tn": 56,
+                  "fp": 14,
+                  "fn": 3,
+                  "tp": 25
+                },
+                "inference_latency_ms": 0.8531030612268333,
+                "event_timing": {
+                  "total_events": 5,
+                  "detected_events": 4,
+                  "missed_events": 1,
+                  "false_alarms": 3,
+                  "mean_lead_time_s": 0.875,
+                  "max_lead_time_s": 1.0,
+                  "mean_detection_delay_s": 0.0
+                }
+              }
+            },
+            "hist_gradient_boosting": {
+              "val_metrics": {
+                "n_samples": 40,
+                "positive_rate": 0.3,
+                "precision": 1.0,
+                "recall": 0.8333333333333334,
+                "f1_score": 0.9090909090909091,
+                "roc_auc": 0.9702380952380952,
+                "pr_auc": 0.9509803921568627,
+                "false_positive_rate": 0.0,
+                "confusion_matrix": {
+                  "tn": 28,
+                  "fp": 0,
+                  "fn": 2,
+                  "tp": 10
+                },
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 98,
+                "positive_rate": 0.2857142857142857,
+                "precision": 0.6285714285714286,
+                "recall": 0.7857142857142857,
+                "f1_score": 0.6984126984126984,
+                "roc_auc": 0.9040816326530613,
+                "pr_auc": 0.8106756360234743,
+                "false_positive_rate": 0.18571428571428572,
+                "confusion_matrix": {
+                  "tn": 57,
+                  "fp": 13,
+                  "fn": 6,
+                  "tp": 22
+                },
+                "inference_latency_ms": 0.029788775445551287,
+                "event_timing": {
+                  "total_events": 5,
+                  "detected_events": 3,
+                  "missed_events": 2,
+                  "false_alarms": 2,
+                  "mean_lead_time_s": 0.75,
+                  "max_lead_time_s": 1.0,
+                  "mean_detection_delay_s": 0.0
+                }
+              }
+            },
+            "pytorch_gru": {
+              "val_metrics": {
+                "n_samples": 40,
+                "positive_rate": 0.3,
+                "precision": 0.5217391304347826,
+                "recall": 1.0,
+                "f1_score": 0.6857142857142857,
+                "roc_auc": 1.0,
+                "pr_auc": 1.0,
+                "false_positive_rate": 0.39285714285714285,
+                "confusion_matrix": {
+                  "tn": 17,
+                  "fp": 11,
+                  "fn": 0,
+                  "tp": 12
+                },
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 98,
+                "positive_rate": 0.2857142857142857,
+                "precision": 0.6470588235294118,
+                "recall": 0.7857142857142857,
+                "f1_score": 0.7096774193548387,
+                "roc_auc": 0.9234693877551021,
+                "pr_auc": 0.8676394225749946,
+                "false_positive_rate": 0.17142857142857143,
+                "confusion_matrix": {
+                  "tn": 58,
+                  "fp": 12,
+                  "fn": 6,
+                  "tp": 22
+                },
+                "inference_latency_ms": 0.0101979591762552,
+                "event_timing": {
+                  "total_events": 5,
+                  "detected_events": 4,
+                  "missed_events": 1,
+                  "false_alarms": 1,
+                  "mean_lead_time_s": 0.5625,
+                  "max_lead_time_s": 1.0,
+                  "mean_detection_delay_s": 0.0
+                }
+              }
+            }
+          }
+        },
+        "link_quality": {
+          "task_type": "regression",
+          "best_model": "ridge_regression",
+          "models": {
+            "persistence": {
+              "val_metrics": {
+                "n_samples": 40,
+                "mae": 0.060015222430229186,
+                "rmse": 0.12221938556629518,
+                "r2": 0.7016670014873782,
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 98,
+                "mae": 0.08322764218461756,
+                "rmse": 0.16132675384857853,
+                "r2": 0.5020012252430458,
+                "inference_latency_ms": 0.0002530612210667103
+              }
+            },
+            "ridge_regression": {
+              "val_metrics": {
+                "n_samples": 40,
+                "mae": 0.10508502759039402,
+                "rmse": 0.15567882507269096,
+                "r2": 0.5159611821685085,
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 98,
+                "mae": 0.07825463516067485,
+                "rmse": 0.09867739476513476,
+                "r2": 0.8136837074533616,
+                "inference_latency_ms": 0.0017020408579680537
+              }
+            },
+            "random_forest": {
+              "val_metrics": {
+                "n_samples": 40,
+                "mae": 0.18348841517369258,
+                "rmse": 0.2253864402705622,
+                "r2": -0.014557509821703896,
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 98,
+                "mae": 0.07215534361153202,
+                "rmse": 0.13323978014636959,
+                "r2": 0.6603095802581813,
+                "inference_latency_ms": 0.4835755101580895
+              }
+            },
+            "hist_gradient_boosting": {
+              "val_metrics": {
+                "n_samples": 40,
+                "mae": 0.11790004474171253,
+                "rmse": 0.19348682328103406,
+                "r2": 0.2523060101641107,
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 98,
+                "mae": 0.07343649434545468,
+                "rmse": 0.14231259887322686,
+                "r2": 0.6124728064279843,
+                "inference_latency_ms": 0.010817347044524337
+              }
+            },
+            "pytorch_gru": {
+              "val_metrics": {
+                "n_samples": 40,
+                "mae": 0.2694317286834121,
+                "rmse": 0.29645958781197634,
+                "r2": -0.7553030277559241,
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 98,
+                "mae": 0.08098103801662825,
+                "rmse": 0.09943685859242386,
+                "r2": 0.8108047297631165,
+                "inference_latency_ms": 0.01817448979376682
+              }
+            }
+          }
+        },
+        "los_to_nlos": {
+          "task_type": "classification",
+          "best_model": "logistic_regression",
+          "models": {
+            "persistence": {
+              "val_metrics": {
+                "n_samples": 40,
+                "positive_rate": 0.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1_score": 0.0,
+                "roc_auc": null,
+                "pr_auc": null,
+                "false_positive_rate": 0.45,
+                "confusion_matrix": {
+                  "tn": 22,
+                  "fp": 18,
+                  "fn": 0,
+                  "tp": 0
+                },
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 98,
+                "positive_rate": 0.08163265306122448,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1_score": 0.0,
+                "roc_auc": 0.21111111111111114,
+                "pr_auc": 0.08163265306122448,
+                "false_positive_rate": 0.5777777777777777,
+                "confusion_matrix": {
+                  "tn": 38,
+                  "fp": 52,
+                  "fn": 8,
+                  "tp": 0
+                },
+                "inference_latency_ms": 0.0002571428847993363
+              }
+            },
+            "logistic_regression": {
+              "val_metrics": {
+                "n_samples": 40,
+                "positive_rate": 0.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1_score": 0.0,
+                "roc_auc": null,
+                "pr_auc": null,
+                "false_positive_rate": 0.175,
+                "confusion_matrix": {
+                  "tn": 33,
+                  "fp": 7,
+                  "fn": 0,
+                  "tp": 0
+                },
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 98,
+                "positive_rate": 0.08163265306122448,
+                "precision": 0.8888888888888888,
+                "recall": 1.0,
+                "f1_score": 0.9411764705882353,
+                "roc_auc": 1.0,
+                "pr_auc": 1.0,
+                "false_positive_rate": 0.011111111111111112,
+                "confusion_matrix": {
+                  "tn": 89,
+                  "fp": 1,
+                  "fn": 0,
+                  "tp": 8
+                },
+                "inference_latency_ms": 0.004156122467604143
+              }
+            },
+            "random_forest": {
+              "val_metrics": {
+                "n_samples": 40,
+                "positive_rate": 0.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1_score": 0.0,
+                "roc_auc": null,
+                "pr_auc": null,
+                "false_positive_rate": 0.0,
+                "confusion_matrix": {
+                  "tn": 40,
+                  "fp": 0,
+                  "fn": 0,
+                  "tp": 0
+                },
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 98,
+                "positive_rate": 0.08163265306122448,
+                "precision": 0.8333333333333334,
+                "recall": 0.625,
+                "f1_score": 0.7142857142857143,
+                "roc_auc": 0.9624999999999999,
+                "pr_auc": 0.7990896358543418,
+                "false_positive_rate": 0.011111111111111112,
+                "confusion_matrix": {
+                  "tn": 89,
+                  "fp": 1,
+                  "fn": 3,
+                  "tp": 5
+                },
+                "inference_latency_ms": 0.7789061223311179
+              }
+            },
+            "hist_gradient_boosting": {
+              "val_metrics": {
+                "n_samples": 40,
+                "positive_rate": 0.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1_score": 0.0,
+                "roc_auc": null,
+                "pr_auc": null,
+                "false_positive_rate": 0.0,
+                "confusion_matrix": {
+                  "tn": 40,
+                  "fp": 0,
+                  "fn": 0,
+                  "tp": 0
+                },
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 98,
+                "positive_rate": 0.08163265306122448,
+                "precision": 0.8571428571428571,
+                "recall": 0.75,
+                "f1_score": 0.8,
+                "roc_auc": 0.8590277777777778,
+                "pr_auc": 0.8040592783505155,
+                "false_positive_rate": 0.011111111111111112,
+                "confusion_matrix": {
+                  "tn": 89,
+                  "fp": 1,
+                  "fn": 2,
+                  "tp": 6
+                },
+                "inference_latency_ms": 0.021985714348764823
+              }
+            },
+            "pytorch_gru": {
+              "val_metrics": {
+                "n_samples": 40,
+                "positive_rate": 0.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1_score": 0.0,
+                "roc_auc": null,
+                "pr_auc": null,
+                "false_positive_rate": 0.0,
+                "confusion_matrix": {
+                  "tn": 40,
+                  "fp": 0,
+                  "fn": 0,
+                  "tp": 0
+                },
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 98,
+                "positive_rate": 0.08163265306122448,
+                "precision": 1.0,
+                "recall": 0.875,
+                "f1_score": 0.9333333333333333,
+                "roc_auc": 1.0,
+                "pr_auc": 1.0,
+                "false_positive_rate": 0.0,
+                "confusion_matrix": {
+                  "tn": 90,
+                  "fp": 0,
+                  "fn": 1,
+                  "tp": 7
+                },
+                "inference_latency_ms": 0.025243877477193137
+              }
+            }
+          }
+        },
+        "future_snr_db": {
+          "task_type": "regression",
+          "best_model": "pytorch_gru",
+          "models": {
+            "persistence": {
+              "val_metrics": {
+                "n_samples": 40,
+                "mae": 3.013873243331909,
+                "rmse": 5.838765254194779,
+                "r2": 0.7222743179494431,
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 98,
+                "mae": 4.090464664357049,
+                "rmse": 8.02536814259787,
+                "r2": 0.5175836465894988,
+                "inference_latency_ms": 0.00024999997326724077
+              }
+            },
+            "ridge_regression": {
+              "val_metrics": {
+                "n_samples": 40,
+                "mae": 6.023892237246036,
+                "rmse": 8.083587797973458,
+                "r2": 0.46766829682302435,
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 98,
+                "mae": 3.9063980545924633,
+                "rmse": 4.975254939809384,
+                "r2": 0.8145944316294063,
+                "inference_latency_ms": 0.0015918366796318062
+              }
+            },
+            "random_forest": {
+              "val_metrics": {
+                "n_samples": 40,
+                "mae": 11.155824376297732,
+                "rmse": 13.02061217733664,
+                "r2": -0.38113718829993926,
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 98,
+                "mae": 3.518424252753415,
+                "rmse": 6.190504898986513,
+                "r2": 0.7129587996792154,
+                "inference_latency_ms": 0.43562959184114614
+              }
+            },
+            "hist_gradient_boosting": {
+              "val_metrics": {
+                "n_samples": 40,
+                "mae": 8.366730785745283,
+                "rmse": 13.673145829569778,
+                "r2": -0.5230385768093793,
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 98,
+                "mae": 3.762903628434473,
+                "rmse": 7.407574314896408,
+                "r2": 0.5889978170964421,
+                "inference_latency_ms": 0.01793367356389799
+              }
+            },
+            "pytorch_gru": {
+              "val_metrics": {
+                "n_samples": 40,
+                "mae": 5.605295326374471,
+                "rmse": 8.065756840477762,
+                "r2": 0.47001416486958836,
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 98,
+                "mae": 3.1880896359834137,
+                "rmse": 4.431978271053378,
+                "r2": 0.8528747075320665,
+                "inference_latency_ms": 0.009865306106358007
+              }
+            }
+          }
+        },
+        "future_delay_spread_ns": {
+          "task_type": "regression",
+          "best_model": "pytorch_gru",
+          "models": {
+            "persistence": {
+              "val_metrics": {
+                "n_samples": 40,
+                "mae": 12.727738411538303,
+                "rmse": 32.6404744147067,
+                "r2": -1.2844617910712723,
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 98,
+                "mae": 25.317406887910803,
+                "rmse": 44.27292580769035,
+                "r2": 0.07043085999989418,
+                "inference_latency_ms": 0.0002081632169856861
+              }
+            },
+            "ridge_regression": {
+              "val_metrics": {
+                "n_samples": 40,
+                "mae": 24.350063948985188,
+                "rmse": 32.100685910426364,
+                "r2": -1.209528452266774,
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 98,
+                "mae": 21.321397316699127,
+                "rmse": 29.766182230134934,
+                "r2": 0.579804378450693,
+                "inference_latency_ms": 0.0015785714209897025
+              }
+            },
+            "random_forest": {
+              "val_metrics": {
+                "n_samples": 40,
+                "mae": 45.58711638922786,
+                "rmse": 51.07785198164237,
+                "r2": -4.594177269815937,
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 98,
+                "mae": 16.810884061244373,
+                "rmse": 28.781559097639033,
+                "r2": 0.6071435550579471,
+                "inference_latency_ms": 0.4248999999729175
+              }
+            },
+            "hist_gradient_boosting": {
+              "val_metrics": {
+                "n_samples": 40,
+                "mae": 45.41201209462921,
+                "rmse": 52.418871698714185,
+                "r2": -4.8917771411032005,
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 98,
+                "mae": 18.637045337304663,
+                "rmse": 31.078900607014646,
+                "r2": 0.5419250472865407,
+                "inference_latency_ms": 0.01457346928762082
+              }
+            },
+            "pytorch_gru": {
+              "val_metrics": {
+                "n_samples": 40,
+                "mae": 8.333688776846975,
+                "rmse": 22.18067922180979,
+                "r2": -0.05492274453532353,
+                "inference_latency_ms": 0.0
+              },
+              "test_metrics": {
+                "n_samples": 98,
+                "mae": 39.35441681826297,
+                "rmse": 54.42761866988811,
+                "r2": -0.4048951624774968,
+                "inference_latency_ms": 0.01378775510713648
+              }
+            }
+          }
+        }
+      },
+      "ablation_study": []
+    }
+  }
+}

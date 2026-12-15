@@ -1,0 +1,736 @@
+{
+  "refined_geometry_version": "munich-mesh-2366m-38934t-711df398abe1",
+  "convex_geometry_version": "geom-125b-82bb271dac9f",
+  "convex_baseline_metrics": {
+    "total_rays": 29,
+    "agreement_count": 18,
+    "agreement_pct": 62.07,
+    "false_los_rate": 0.0,
+    "false_nlos_rate": 0.3793,
+    "unknown_rate": 0.0,
+    "confusion_matrix": {
+      "true_los": 4,
+      "true_nlos": 14,
+      "false_los": 0,
+      "false_nlos": 11,
+      "unknown": 0
+    },
+    "per_building": {
+      "Neues_Rathaus": {
+        "total": 20,
+        "agree": 11
+      },
+      "none": {
+        "total": 2,
+        "agree": 1
+      },
+      "Marienplatz_block": {
+        "total": 1,
+        "agree": 0
+      },
+      "northern_block": {
+        "total": 1,
+        "agree": 1
+      },
+      "city_core": {
+        "total": 2,
+        "agree": 2
+      },
+      "Heilig_Geist": {
+        "total": 2,
+        "agree": 2
+      },
+      "Frauenkirche": {
+        "total": 1,
+        "agree": 1
+      }
+    }
+  },
+  "refined_geometry_metrics": {
+    "total_rays": 29,
+    "agreement_count": 29,
+    "agreement_pct": 100.0,
+    "false_los_rate": 0.0,
+    "false_nlos_rate": 0.0,
+    "unknown_rate": 0.0,
+    "confusion_matrix": {
+      "true_los": 15,
+      "true_nlos": 14,
+      "false_los": 0,
+      "false_nlos": 0,
+      "unknown": 0
+    },
+    "per_building": {
+      "Neues_Rathaus": {
+        "total": 20,
+        "agree": 20
+      },
+      "none": {
+        "total": 2,
+        "agree": 2
+      },
+      "Marienplatz_block": {
+        "total": 1,
+        "agree": 1
+      },
+      "northern_block": {
+        "total": 1,
+        "agree": 1
+      },
+      "city_core": {
+        "total": 2,
+        "agree": 2
+      },
+      "Heilig_Geist": {
+        "total": 2,
+        "agree": 2
+      },
+      "Frauenkirche": {
+        "total": 1,
+        "agree": 1
+      }
+    }
+  },
+  "primary_courtyard_rays_agree": true,
+  "remaining_disagreements": [],
+  "records": [
+    {
+      "id": "c01_primary_courtyard_f1",
+      "category": "primary_gnb_courtyard",
+      "building_focus": "Neues_Rathaus",
+      "p0": [
+        8.5,
+        21.0,
+        27.0
+      ],
+      "p1": [
+        9.75,
+        73.5,
+        10.0
+      ],
+      "sionna_los": true,
+      "convex_status": "NLOS",
+      "convex_bldg": "Neues_Rathaus-itu_marble",
+      "refined_status": "LOS",
+      "refined_bldg": null,
+      "refined_component": null,
+      "refined_dist_obs_m": null
+    },
+    {
+      "id": "c01_primary_courtyard_f16",
+      "category": "primary_gnb_courtyard",
+      "building_focus": "Neues_Rathaus",
+      "p0": [
+        8.5,
+        21.0,
+        27.0
+      ],
+      "p1": [
+        -26.25,
+        65.5,
+        10.0
+      ],
+      "sionna_los": false,
+      "convex_status": "NLOS",
+      "convex_bldg": "Neues_Rathaus-itu_marble",
+      "refined_status": "NLOS",
+      "refined_bldg": "Neues_Rathaus",
+      "refined_component": "Neues_Rathaus-itu_metal",
+      "refined_dist_obs_m": 35.1567
+    },
+    {
+      "id": "c01_primary_courtyard_east",
+      "category": "primary_gnb_courtyard",
+      "building_focus": "Neues_Rathaus",
+      "p0": [
+        8.5,
+        21.0,
+        27.0
+      ],
+      "p1": [
+        45.0,
+        50.0,
+        28.0
+      ],
+      "sionna_los": true,
+      "convex_status": "NLOS",
+      "convex_bldg": "Neues_Rathaus-itu_marble",
+      "refined_status": "LOS",
+      "refined_bldg": null,
+      "refined_component": null,
+      "refined_dist_obs_m": null
+    },
+    {
+      "id": "c02_outdoor_los_primary",
+      "category": "clear_outdoor_los",
+      "building_focus": "none",
+      "p0": [
+        8.5,
+        21.0,
+        27.0
+      ],
+      "p1": [
+        22.0,
+        42.0,
+        22.0
+      ],
+      "sionna_los": true,
+      "convex_status": "NLOS",
+      "convex_bldg": "Neues_Rathaus-itu_marble",
+      "refined_status": "LOS",
+      "refined_bldg": null,
+      "refined_component": null,
+      "refined_dist_obs_m": null
+    },
+    {
+      "id": "c02_outdoor_los_backup",
+      "category": "clear_outdoor_los",
+      "building_focus": "none",
+      "p0": [
+        -45.0,
+        105.0,
+        28.0
+      ],
+      "p1": [
+        -20.0,
+        72.0,
+        22.0
+      ],
+      "sionna_los": true,
+      "convex_status": "LOS",
+      "convex_bldg": null,
+      "refined_status": "LOS",
+      "refined_bldg": null,
+      "refined_component": null,
+      "refined_dist_obs_m": null
+    },
+    {
+      "id": "c03_behind_bldg_primary",
+      "category": "behind_building_nlos",
+      "building_focus": "Neues_Rathaus",
+      "p0": [
+        8.5,
+        21.0,
+        27.0
+      ],
+      "p1": [
+        -35.0,
+        -45.0,
+        10.0
+      ],
+      "sionna_los": false,
+      "convex_status": "NLOS",
+      "convex_bldg": "Neues_Rathaus-itu_marble",
+      "refined_status": "NLOS",
+      "refined_bldg": "Neues_Rathaus",
+      "refined_component": "Neues_Rathaus-itu_metal",
+      "refined_dist_obs_m": 4.7561
+    },
+    {
+      "id": "c03_behind_bldg_backup",
+      "category": "behind_building_nlos",
+      "building_focus": "Marienplatz_block",
+      "p0": [
+        -45.0,
+        105.0,
+        28.0
+      ],
+      "p1": [
+        60.0,
+        10.0,
+        10.0
+      ],
+      "sionna_los": true,
+      "convex_status": "NLOS",
+      "convex_bldg": "Neues_Rathaus-itu_marble",
+      "refined_status": "LOS",
+      "refined_bldg": null,
+      "refined_component": null,
+      "refined_dist_obs_m": null
+    },
+    {
+      "id": "c04_near_edge_low",
+      "category": "building_edge",
+      "building_focus": "Neues_Rathaus",
+      "p0": [
+        8.5,
+        21.0,
+        27.0
+      ],
+      "p1": [
+        -50.0,
+        75.0,
+        14.0
+      ],
+      "sionna_los": false,
+      "convex_status": "NLOS",
+      "convex_bldg": "Neues_Rathaus-itu_marble",
+      "refined_status": "NLOS",
+      "refined_bldg": "element_251",
+      "refined_component": "element_251-itu_marble",
+      "refined_dist_obs_m": 66.9685
+    },
+    {
+      "id": "c04_near_edge_high",
+      "category": "building_edge",
+      "building_focus": "Neues_Rathaus",
+      "p0": [
+        8.5,
+        21.0,
+        27.0
+      ],
+      "p1": [
+        82.0,
+        35.0,
+        22.0
+      ],
+      "sionna_los": true,
+      "convex_status": "NLOS",
+      "convex_bldg": "Neues_Rathaus-itu_marble",
+      "refined_status": "LOS",
+      "refined_bldg": null,
+      "refined_component": null,
+      "refined_dist_obs_m": null
+    },
+    {
+      "id": "c05_above_roof_wing",
+      "category": "above_roof",
+      "building_focus": "Neues_Rathaus",
+      "p0": [
+        8.5,
+        21.0,
+        27.0
+      ],
+      "p1": [
+        -25.0,
+        -30.0,
+        36.0
+      ],
+      "sionna_los": true,
+      "convex_status": "NLOS",
+      "convex_bldg": "Neues_Rathaus-itu_marble",
+      "refined_status": "LOS",
+      "refined_bldg": null,
+      "refined_component": null,
+      "refined_dist_obs_m": null
+    },
+    {
+      "id": "c05_above_tower_88m",
+      "category": "above_roof",
+      "building_focus": "Neues_Rathaus",
+      "p0": [
+        8.5,
+        21.0,
+        27.0
+      ],
+      "p1": [
+        10.0,
+        -60.0,
+        92.0
+      ],
+      "sionna_los": true,
+      "convex_status": "NLOS",
+      "convex_bldg": "Neues_Rathaus-itu_marble",
+      "refined_status": "LOS",
+      "refined_bldg": null,
+      "refined_component": null,
+      "refined_dist_obs_m": null
+    },
+    {
+      "id": "c06_inside_courtyard_low",
+      "category": "inside_courtyard",
+      "building_focus": "Neues_Rathaus",
+      "p0": [
+        8.5,
+        21.0,
+        27.0
+      ],
+      "p1": [
+        25.0,
+        -15.0,
+        8.0
+      ],
+      "sionna_los": false,
+      "convex_status": "NLOS",
+      "convex_bldg": "Neues_Rathaus-itu_marble",
+      "refined_status": "NLOS",
+      "refined_bldg": "Neues_Rathaus",
+      "refined_component": "Neues_Rathaus-itu_metal",
+      "refined_dist_obs_m": 2.3117
+    },
+    {
+      "id": "c06_inside_courtyard_mid",
+      "category": "inside_courtyard",
+      "building_focus": "Neues_Rathaus",
+      "p0": [
+        -45.0,
+        105.0,
+        28.0
+      ],
+      "p1": [
+        25.0,
+        -15.0,
+        12.0
+      ],
+      "sionna_los": false,
+      "convex_status": "NLOS",
+      "convex_bldg": "Neues_Rathaus-itu_marble",
+      "refined_status": "NLOS",
+      "refined_bldg": "Neues_Rathaus",
+      "refined_component": "Neues_Rathaus-itu_marble",
+      "refined_dist_obs_m": 95.0393
+    },
+    {
+      "id": "c07_courtyard_opening_a",
+      "category": "courtyard_opening",
+      "building_focus": "Neues_Rathaus",
+      "p0": [
+        8.5,
+        21.0,
+        27.0
+      ],
+      "p1": [
+        12.0,
+        38.0,
+        24.0
+      ],
+      "sionna_los": true,
+      "convex_status": "NLOS",
+      "convex_bldg": "Neues_Rathaus-itu_marble",
+      "refined_status": "LOS",
+      "refined_bldg": null,
+      "refined_component": null,
+      "refined_dist_obs_m": null
+    },
+    {
+      "id": "c07_courtyard_opening_b",
+      "category": "courtyard_opening",
+      "building_focus": "Neues_Rathaus",
+      "p0": [
+        -45.0,
+        105.0,
+        28.0
+      ],
+      "p1": [
+        12.0,
+        38.0,
+        24.0
+      ],
+      "sionna_los": true,
+      "convex_status": "NLOS",
+      "convex_bldg": "Neues_Rathaus-itu_marble",
+      "refined_status": "LOS",
+      "refined_bldg": null,
+      "refined_component": null,
+      "refined_dist_obs_m": null
+    },
+    {
+      "id": "c08_grazing_rathaus_26m",
+      "category": "grazing_ray",
+      "building_focus": "Neues_Rathaus",
+      "p0": [
+        8.5,
+        21.0,
+        27.0
+      ],
+      "p1": [
+        55.0,
+        -10.0,
+        27.0
+      ],
+      "sionna_los": true,
+      "convex_status": "NLOS",
+      "convex_bldg": "Neues_Rathaus-itu_marble",
+      "refined_status": "LOS",
+      "refined_bldg": null,
+      "refined_component": null,
+      "refined_dist_obs_m": null
+    },
+    {
+      "id": "c08_grazing_backup_corridor",
+      "category": "grazing_ray",
+      "building_focus": "northern_block",
+      "p0": [
+        -45.0,
+        105.0,
+        28.0
+      ],
+      "p1": [
+        15.0,
+        105.0,
+        28.0
+      ],
+      "sionna_los": true,
+      "convex_status": "LOS",
+      "convex_bldg": null,
+      "refined_status": "LOS",
+      "refined_bldg": null,
+      "refined_component": null,
+      "refined_dist_obs_m": null
+    },
+    {
+      "id": "c09_multi_bldg_south",
+      "category": "two_building_obstruction",
+      "building_focus": "city_core",
+      "p0": [
+        -45.0,
+        105.0,
+        28.0
+      ],
+      "p1": [
+        80.0,
+        -80.0,
+        8.0
+      ],
+      "sionna_los": false,
+      "convex_status": "NLOS",
+      "convex_bldg": "Neues_Rathaus-itu_marble",
+      "refined_status": "NLOS",
+      "refined_bldg": "Neues_Rathaus",
+      "refined_component": "Neues_Rathaus-itu_marble",
+      "refined_dist_obs_m": 102.6558
+    },
+    {
+      "id": "c09_multi_bldg_east",
+      "category": "two_building_obstruction",
+      "building_focus": "city_core",
+      "p0": [
+        -90.0,
+        10.0,
+        10.0
+      ],
+      "p1": [
+        110.0,
+        40.0,
+        10.0
+      ],
+      "sionna_los": false,
+      "convex_status": "NLOS",
+      "convex_bldg": "element_438-itu_marble",
+      "refined_status": "NLOS",
+      "refined_bldg": "element_438",
+      "refined_component": "element_438-itu_marble",
+      "refined_dist_obs_m": 13.7742
+    },
+    {
+      "id": "c10_heilig_geist_direct",
+      "category": "complex_second_building",
+      "building_focus": "Heilig_Geist",
+      "p0": [
+        95.0,
+        -65.0,
+        22.0
+      ],
+      "p1": [
+        135.0,
+        -95.0,
+        22.0
+      ],
+      "sionna_los": true,
+      "convex_status": "LOS",
+      "convex_bldg": null,
+      "refined_status": "LOS",
+      "refined_bldg": null,
+      "refined_component": null,
+      "refined_dist_obs_m": null
+    },
+    {
+      "id": "c10_heilig_geist_roof_clear",
+      "category": "complex_second_building",
+      "building_focus": "Heilig_Geist",
+      "p0": [
+        95.0,
+        -65.0,
+        55.0
+      ],
+      "p1": [
+        135.0,
+        -95.0,
+        55.0
+      ],
+      "sionna_los": true,
+      "convex_status": "LOS",
+      "convex_bldg": null,
+      "refined_status": "LOS",
+      "refined_bldg": null,
+      "refined_component": null,
+      "refined_dist_obs_m": null
+    },
+    {
+      "id": "c10_frauenkirche_low",
+      "category": "complex_second_building",
+      "building_focus": "Frauenkirche",
+      "p0": [
+        -120.0,
+        -10.0,
+        18.0
+      ],
+      "p1": [
+        -40.0,
+        25.0,
+        18.0
+      ],
+      "sionna_los": false,
+      "convex_status": "NLOS",
+      "convex_bldg": "element_457-itu_marble",
+      "refined_status": "NLOS",
+      "refined_bldg": "element_457",
+      "refined_component": "element_457-itu_marble",
+      "refined_dist_obs_m": 1.0032
+    },
+    {
+      "id": "sens_height_0",
+      "category": "height_sensitivity",
+      "building_focus": "Neues_Rathaus",
+      "p0": [
+        8.5,
+        21.0,
+        27.0
+      ],
+      "p1": [
+        15.0,
+        -25.0,
+        14.0
+      ],
+      "sionna_los": false,
+      "convex_status": "NLOS",
+      "convex_bldg": "Neues_Rathaus-itu_marble",
+      "refined_status": "NLOS",
+      "refined_bldg": "Neues_Rathaus",
+      "refined_component": "Neues_Rathaus-itu_metal",
+      "refined_dist_obs_m": 3.7109
+    },
+    {
+      "id": "sens_height_1",
+      "category": "height_sensitivity",
+      "building_focus": "Neues_Rathaus",
+      "p0": [
+        8.5,
+        21.0,
+        27.0
+      ],
+      "p1": [
+        15.0,
+        -25.0,
+        18.0
+      ],
+      "sionna_los": false,
+      "convex_status": "NLOS",
+      "convex_bldg": "Neues_Rathaus-itu_marble",
+      "refined_status": "NLOS",
+      "refined_bldg": "Neues_Rathaus",
+      "refined_component": "Neues_Rathaus-itu_metal",
+      "refined_dist_obs_m": 5.2579
+    },
+    {
+      "id": "sens_height_2",
+      "category": "height_sensitivity",
+      "building_focus": "Neues_Rathaus",
+      "p0": [
+        8.5,
+        21.0,
+        27.0
+      ],
+      "p1": [
+        15.0,
+        -25.0,
+        22.0
+      ],
+      "sionna_los": false,
+      "convex_status": "NLOS",
+      "convex_bldg": "Neues_Rathaus-itu_marble",
+      "refined_status": "NLOS",
+      "refined_bldg": "Neues_Rathaus",
+      "refined_component": "Neues_Rathaus-itu_metal",
+      "refined_dist_obs_m": 9.3451
+    },
+    {
+      "id": "sens_height_3",
+      "category": "height_sensitivity",
+      "building_focus": "Neues_Rathaus",
+      "p0": [
+        8.5,
+        21.0,
+        27.0
+      ],
+      "p1": [
+        15.0,
+        -25.0,
+        28.0
+      ],
+      "sionna_los": true,
+      "convex_status": "NLOS",
+      "convex_bldg": "Neues_Rathaus-itu_marble",
+      "refined_status": "LOS",
+      "refined_bldg": null,
+      "refined_component": null,
+      "refined_dist_obs_m": null
+    },
+    {
+      "id": "sens_pos_0",
+      "category": "position_sensitivity",
+      "building_focus": "Neues_Rathaus",
+      "p0": [
+        8.5,
+        21.0,
+        27.0
+      ],
+      "p1": [
+        -20.0,
+        57.0,
+        15.0
+      ],
+      "sionna_los": false,
+      "convex_status": "NLOS",
+      "convex_bldg": "Neues_Rathaus-itu_marble",
+      "refined_status": "NLOS",
+      "refined_bldg": "Neues_Rathaus",
+      "refined_component": "Neues_Rathaus-itu_metal",
+      "refined_dist_obs_m": 40.086
+    },
+    {
+      "id": "sens_pos_1",
+      "category": "position_sensitivity",
+      "building_focus": "Neues_Rathaus",
+      "p0": [
+        8.5,
+        21.0,
+        27.0
+      ],
+      "p1": [
+        -18.0,
+        57.0,
+        15.0
+      ],
+      "sionna_los": false,
+      "convex_status": "NLOS",
+      "convex_bldg": "Neues_Rathaus-itu_marble",
+      "refined_status": "NLOS",
+      "refined_bldg": "Neues_Rathaus",
+      "refined_component": "Neues_Rathaus-itu_metal",
+      "refined_dist_obs_m": 39.0949
+    },
+    {
+      "id": "sens_pos_2",
+      "category": "position_sensitivity",
+      "building_focus": "Neues_Rathaus",
+      "p0": [
+        8.5,
+        21.0,
+        27.0
+      ],
+      "p1": [
+        -16.0,
+        57.0,
+        15.0
+      ],
+      "sionna_los": false,
+      "convex_status": "NLOS",
+      "convex_bldg": "Neues_Rathaus-itu_marble",
+      "refined_status": "NLOS",
+      "refined_bldg": "Neues_Rathaus",
+      "refined_component": "Neues_Rathaus-itu_metal",
+      "refined_dist_obs_m": 38.1528
+    }
+  ]
+}

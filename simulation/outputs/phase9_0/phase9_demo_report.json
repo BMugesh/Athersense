@@ -1,0 +1,144 @@
+{
+  "demonstrator_version": "AetherSense Phase 9.0 Integrated Demonstrator (Simulation-Based)",
+  "elapsed_s": 6.56,
+  "overall_passed": true,
+  "demo_a_proactive_handover": {
+    "passed": true,
+    "steps_executed": 36,
+    "handover_event": {
+      "sequence_id": 12,
+      "sim_time_s": 3.0,
+      "action": "SWITCH_LINK",
+      "blockage_prob": 0.991,
+      "agent_approved": "SWITCH_LINK"
+    },
+    "verified_improvement": {
+      "action_id": "rec_00005",
+      "action_type": "CHANGE_BEAM",
+      "issued_at_s": 1.25,
+      "verified_at_s": 1.5,
+      "expected_snr_db": 29.62,
+      "actual_snr_db": 29.841,
+      "counterfactual_snr_db": 24.798,
+      "pre_action_snr_db": 26.239,
+      "snr_change_db": 3.603,
+      "counterfactual_gain_db": 5.044,
+      "environmental_shift_db": -1.441,
+      "outage_before": false,
+      "outage_after": false,
+      "outage_change": 0,
+      "throughput_proxy_actual": 9.9146,
+      "throughput_proxy_counterfactual": 8.2424,
+      "throughput_proxy_change": 1.6722,
+      "switching_cost_db": 1.5,
+      "recovery_time_s": 0.25,
+      "helped": true,
+      "outcome_label": "IMPROVED",
+      "failure_attribution": "CONTROLLER_SUCCESS",
+      "verified_for_learning": true,
+      "summary": "CHANGE_BEAM -> IMPROVED (CONTROLLER_SUCCESS): actual=29.841405390954577 dB, counterfactual=24.79780361344325 dB, cf_gain=5.044 dB, env_shift=-1.441 dB."
+    },
+    "sample_timeline": [
+      {
+        "seq": 1,
+        "t_s": 0.25,
+        "observed_primary_snr_db": 17.810729929408737,
+        "observed_backup_snr_db": 14.463052353340785,
+        "predicted_blockage_prob": 0.0022,
+        "serving_gnb": "gNB_primary",
+        "recovery_action": "MAINTAIN",
+        "agent_approved_action": "MAINTAIN",
+        "llm_in_critical_loop": false,
+        "verification_label": null
+      },
+      {
+        "seq": 2,
+        "t_s": 0.5,
+        "observed_primary_snr_db": 17.991218096399933,
+        "observed_backup_snr_db": 14.463684676998255,
+        "predicted_blockage_prob": 0.0022,
+        "serving_gnb": "gNB_primary",
+        "recovery_action": "MAINTAIN",
+        "agent_approved_action": "MAINTAIN",
+        "llm_in_critical_loop": false,
+        "verification_label": null
+      },
+      {
+        "seq": 3,
+        "t_s": 0.75,
+        "observed_primary_snr_db": 17.97836801088056,
+        "observed_backup_snr_db": 14.803715775711055,
+        "predicted_blockage_prob": 0.0022,
+        "serving_gnb": "gNB_primary",
+        "recovery_action": "MAINTAIN",
+        "agent_approved_action": "MAINTAIN",
+        "llm_in_critical_loop": false,
+        "verification_label": null
+      },
+      {
+        "seq": 12,
+        "t_s": 3.0,
+        "observed_primary_snr_db": 6.751633636987975,
+        "observed_backup_snr_db": 16.491673067088186,
+        "predicted_blockage_prob": 0.991,
+        "serving_gnb": "gNB_backup",
+        "recovery_action": "SWITCH_LINK",
+        "agent_approved_action": "SWITCH_LINK",
+        "llm_in_critical_loop": false,
+        "verification_label": "IMPROVED"
+      },
+      {
+        "seq": 35,
+        "t_s": 8.75,
+        "observed_primary_snr_db": 18.380262068523578,
+        "observed_backup_snr_db": 18.074330635932498,
+        "predicted_blockage_prob": 0.0005,
+        "serving_gnb": "gNB_backup",
+        "recovery_action": "MAINTAIN",
+        "agent_approved_action": "MAINTAIN",
+        "llm_in_critical_loop": false,
+        "verification_label": "IMPROVED"
+      },
+      {
+        "seq": 36,
+        "t_s": 9.0,
+        "observed_primary_snr_db": 18.380262068523578,
+        "observed_backup_snr_db": 18.074330635932498,
+        "predicted_blockage_prob": 0.0005,
+        "serving_gnb": "gNB_backup",
+        "recovery_action": "MAINTAIN",
+        "agent_approved_action": "MAINTAIN",
+        "llm_in_critical_loop": false,
+        "verification_label": "IMPROVED"
+      }
+    ]
+  },
+  "demo_b_unsafe_rejection": {
+    "passed": true,
+    "recovery_action": "RECOVERY_MODE",
+    "serving_gnb_after": "gNB_primary",
+    "agent_approved_action": "RECOVERY_MODE",
+    "rationale": [
+      "Critical SNR (-8.50 dB): holding best available beam.",
+      "Action RECOVERY_MODE permitted under safety policy."
+    ]
+  },
+  "demo_c_multi_node_network": {
+    "passed": true,
+    "metrics": {
+      "drone_count": 4,
+      "active_gnb_count": 3,
+      "raw_obs_count": 15,
+      "fused_track_count": 4,
+      "suppressed_ghost_or_dup_count": 3,
+      "coordinated_mean_margin_db": 44.87,
+      "baseline_mean_margin_db": 45.73,
+      "coordinated_max_gnb_load": 2,
+      "baseline_max_gnb_load": 3,
+      "congestion_offload_count": 1,
+      "tick_latency_ms": 140.236
+    },
+    "raw_obs_count": 15,
+    "fused_track_count": 4
+  }
+}

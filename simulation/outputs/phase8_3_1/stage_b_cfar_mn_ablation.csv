@@ -1,0 +1,11 @@
+scenario,cfar,mn_policy,mono_fp_per_fr,mono_pd,unique_confirmed,false_confirmed_tracks,fp_track_frames,mean_false_dur,mota,motp_m,idf1,id_switches,continuity,pos_rmse_m,vel_rmse_mps
+p8_3_demo1_obstructed_drone,os_cfar@1e-06,3/4,0.4444,0.5556,3,1,3,3.0,0.5185,1.4962,0.625,1,0.6667,1.8838,2.6732
+p8_3_demo2_two_node_crossing,os_cfar@1e-06,3/4,0.4211,0.9737,4,2,16,8.0,0.4211,0.5664,0.7442,0,0.8421,0.8094,1.1755
+p8_3_demo1_obstructed_drone,os_cfar@1e-06,4/5,0.4444,0.5556,3,1,2,2.0,0.4815,1.4477,0.6222,1,0.5926,1.7984,2.2547
+p8_3_demo2_two_node_crossing,os_cfar@1e-06,4/5,0.4211,0.9737,3,1,10,10.0,0.5263,0.5503,0.7692,0,0.7895,0.6956,0.7061
+p8_3_demo1_obstructed_drone,os_cfar@1e-06,5/7,0.4444,0.5556,3,1,1,1.0,0.4444,1.3769,0.619,1,0.5185,1.6901,1.8455
+p8_3_demo2_two_node_crossing,os_cfar@1e-06,5/7,0.4211,0.9737,3,1,9,9.0,0.5,0.5569,0.7467,0,0.7368,0.7219,0.6288
+p8_3_demo1_obstructed_drone,ca_cfar@1e-06,4/5,0.5926,0.5556,2,0,5,0.0,0.5185,2.1367,0.6923,1,0.7407,2.8081,5.5468
+p8_3_demo2_two_node_crossing,ca_cfar@1e-06,4/5,0.5263,1.0,2,1,11,11.0,0.1316,0.5921,0.4923,0,0.4211,0.696,0.6555
+p8_3_demo1_obstructed_drone,os_cfar@1e-05,4/5,0.4444,0.5556,3,1,2,2.0,0.4815,1.4477,0.6222,1,0.5926,1.7984,2.2547
+p8_3_demo2_two_node_crossing,os_cfar@1e-05,4/5,0.4211,0.9737,3,1,10,10.0,0.5263,0.5503,0.7692,0,0.7895,0.6956,0.7061

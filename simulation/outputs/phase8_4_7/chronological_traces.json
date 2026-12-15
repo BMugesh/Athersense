@@ -1,0 +1,5313 @@
+{
+  "p8_3_demo1_obstructed_drone": [
+    {
+      "frame_id": 0,
+      "timestamp_s": 0.0,
+      "phase": "WARMUP",
+      "gt_pos": [
+        14.0,
+        74.0,
+        10.0
+      ],
+      "gt_los": true,
+      "gt_deg": false,
+      "gt_backup_los": true,
+      "primary_best_beam_snr_db": 29.35,
+      "backup_best_beam_snr_db": 24.568,
+      "tracks": []
+    },
+    {
+      "frame_id": 1,
+      "timestamp_s": 0.25,
+      "phase": "WARMUP",
+      "gt_pos": [
+        11.583,
+        73.25,
+        10.0
+      ],
+      "gt_los": true,
+      "gt_deg": false,
+      "gt_backup_los": true,
+      "primary_best_beam_snr_db": 29.354,
+      "backup_best_beam_snr_db": 25.297,
+      "tracks": []
+    },
+    {
+      "frame_id": 2,
+      "timestamp_s": 0.5,
+      "phase": "WARMUP",
+      "gt_pos": [
+        9.167,
+        72.5,
+        10.0
+      ],
+      "gt_los": true,
+      "gt_deg": false,
+      "gt_backup_los": true,
+      "primary_best_beam_snr_db": 29.136,
+      "backup_best_beam_snr_db": 25.645,
+      "tracks": []
+    },
+    {
+      "frame_id": 3,
+      "timestamp_s": 0.75,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        6.75,
+        71.75,
+        10.0
+      ],
+      "gt_los": true,
+      "gt_deg": false,
+      "gt_backup_los": true,
+      "serving_before": "gNB_primary B12",
+      "serving_snr_before_db": 28.673,
+      "serving_after": "gNB_primary B12",
+      "serving_snr_same_t_after_db": 28.673,
+      "primary_best_beam_snr_db": 28.673,
+      "backup_best_beam_snr_db": 26.041,
+      "iso_snr_db": 18.13,
+      "ml_forecast": {
+        "deg_prob": 0.044,
+        "out_prob": 0.0,
+        "lq_pred": 0.54,
+        "los_loss_prob": 0.425,
+        "pred_snr_db": 17.136,
+        "horizon_ms": 250
+      },
+      "tracks": [
+        {
+          "track_id": "HFUS_001",
+          "status": "CONFIRMED",
+          "pos": [
+            6.95,
+            71.91,
+            10.42
+          ],
+          "vel": [
+            -8.99,
+            -2.58,
+            1.08
+          ],
+          "pos_std_m": 1.326,
+          "conf": 0.883,
+          "contrib": "BOTH",
+          "err_to_gt_m": 0.494,
+          "is_ghost": false
+        }
+      ],
+      "advisory": {
+        "state": "NORMAL",
+        "block_prob": 0.0,
+        "ttc_s": null,
+        "backup_los_prob": 1.0,
+        "handover_rec": false,
+        "conf": 0.883,
+        "reason": "Path clear (+0.50s block_p=0.00).",
+        "flagged_false_warning_by_eval": false,
+        "future_nlos_frames_in_t_plus_6": []
+      },
+      "decision": {
+        "id": "DEC-000001",
+        "action": "MAINTAIN",
+        "target": "gNB_primary B12",
+        "cadence": "NOMINAL_4HZ",
+        "eta_s": 0.0,
+        "adaptive_margin_db": 0.0,
+        "rationale": [
+          "Active link gNB_primary B12 (28.67 dB) stable within safety bounds.",
+          "Tracks locked with low uncertainty; nominal 4 Hz Bartlett cadence saves comm bandwidth."
+        ],
+        "rejected": [
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -7.48 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 4,
+      "timestamp_s": 1.0,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        4.333,
+        71.0,
+        10.0
+      ],
+      "gt_los": true,
+      "gt_deg": false,
+      "gt_backup_los": true,
+      "serving_before": "gNB_primary B12",
+      "serving_snr_before_db": 27.952,
+      "serving_after": "gNB_primary B12",
+      "serving_snr_same_t_after_db": 27.952,
+      "primary_best_beam_snr_db": 29.092,
+      "backup_best_beam_snr_db": 26.369,
+      "iso_snr_db": 18.188,
+      "ml_forecast": {
+        "deg_prob": 0.036,
+        "out_prob": 0.0,
+        "lq_pred": 0.534,
+        "los_loss_prob": 0.452,
+        "pred_snr_db": 16.96,
+        "horizon_ms": 250
+      },
+      "tracks": [
+        {
+          "track_id": "HFUS_001",
+          "status": "CONFIRMED",
+          "pos": [
+            4.43,
+            71.09,
+            10.22
+          ],
+          "vel": [
+            -9.37,
+            -2.8,
+            0.43
+          ],
+          "pos_std_m": 1.398,
+          "conf": 0.877,
+          "contrib": "BOTH",
+          "err_to_gt_m": 0.26,
+          "is_ghost": false
+        }
+      ],
+      "advisory": {
+        "state": "NORMAL",
+        "block_prob": 0.0,
+        "ttc_s": null,
+        "backup_los_prob": 1.0,
+        "handover_rec": false,
+        "conf": 0.877,
+        "reason": "Path clear (+0.50s block_p=0.00).",
+        "flagged_false_warning_by_eval": false,
+        "future_nlos_frames_in_t_plus_6": []
+      },
+      "decision": {
+        "id": "DEC-000002",
+        "action": "MAINTAIN",
+        "target": "gNB_primary B12",
+        "cadence": "NOMINAL_4HZ",
+        "eta_s": 0.0,
+        "adaptive_margin_db": 0.0,
+        "rationale": [
+          "Active link gNB_primary B12 (27.95 dB) stable within safety bounds.",
+          "Tracks locked with low uncertainty; nominal 4 Hz Bartlett cadence saves comm bandwidth."
+        ],
+        "rejected": [
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -6.10 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 5,
+      "timestamp_s": 1.25,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        1.917,
+        70.25,
+        10.0
+      ],
+      "gt_los": true,
+      "gt_deg": false,
+      "gt_backup_los": true,
+      "serving_before": "gNB_primary B12",
+      "serving_snr_before_db": 26.901,
+      "serving_after": "gNB_primary B12",
+      "serving_snr_same_t_after_db": 26.901,
+      "primary_best_beam_snr_db": 29.691,
+      "backup_best_beam_snr_db": 26.54,
+      "iso_snr_db": 18.295,
+      "ml_forecast": {
+        "deg_prob": 0.059,
+        "out_prob": 0.004,
+        "lq_pred": 0.543,
+        "los_loss_prob": 0.036,
+        "pred_snr_db": 17.319,
+        "horizon_ms": 250
+      },
+      "tracks": [
+        {
+          "track_id": "HFUS_001",
+          "status": "CONFIRMED",
+          "pos": [
+            2.16,
+            70.42,
+            10.38
+          ],
+          "vel": [
+            -9.25,
+            -2.74,
+            0.44
+          ],
+          "pos_std_m": 1.541,
+          "conf": 0.867,
+          "contrib": "BOTH",
+          "err_to_gt_m": 0.487,
+          "is_ghost": false
+        }
+      ],
+      "advisory": {
+        "state": "NORMAL",
+        "block_prob": 0.0,
+        "ttc_s": null,
+        "backup_los_prob": 1.0,
+        "handover_rec": false,
+        "conf": 0.867,
+        "reason": "Path clear (+0.50s block_p=0.00).",
+        "flagged_false_warning_by_eval": false,
+        "future_nlos_frames_in_t_plus_6": []
+      },
+      "decision": {
+        "id": "DEC-000003",
+        "action": "MAINTAIN",
+        "target": "gNB_primary B12",
+        "cadence": "NOMINAL_4HZ",
+        "eta_s": 0.0,
+        "adaptive_margin_db": 0.0,
+        "rationale": [
+          "Active link gNB_primary B12 (26.90 dB) stable within safety bounds.",
+          "Tracks locked with low uncertainty; nominal 4 Hz Bartlett cadence saves comm bandwidth."
+        ],
+        "rejected": [
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -6.67 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 6,
+      "timestamp_s": 1.5,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        -0.5,
+        69.5,
+        10.0
+      ],
+      "gt_los": true,
+      "gt_deg": false,
+      "gt_backup_los": true,
+      "serving_before": "gNB_primary B12",
+      "serving_snr_before_db": 25.516,
+      "serving_after": "gNB_primary B12",
+      "serving_snr_same_t_after_db": 25.516,
+      "primary_best_beam_snr_db": 30.061,
+      "backup_best_beam_snr_db": 26.612,
+      "iso_snr_db": 18.342,
+      "ml_forecast": {
+        "deg_prob": 0.052,
+        "out_prob": 0.0,
+        "lq_pred": 0.524,
+        "los_loss_prob": 0.597,
+        "pred_snr_db": 16.619,
+        "horizon_ms": 250
+      },
+      "tracks": [
+        {
+          "track_id": "HFUS_001",
+          "status": "CONFIRMED",
+          "pos": [
+            -0.08,
+            69.79,
+            10.55
+          ],
+          "vel": [
+            -9.21,
+            -2.64,
+            0.49
+          ],
+          "pos_std_m": 1.748,
+          "conf": 0.851,
+          "contrib": "BOTH",
+          "err_to_gt_m": 0.754,
+          "is_ghost": false
+        }
+      ],
+      "advisory": {
+        "state": "NORMAL",
+        "block_prob": 0.0,
+        "ttc_s": null,
+        "backup_los_prob": 1.0,
+        "handover_rec": false,
+        "conf": 0.851,
+        "reason": "Path clear (+0.50s block_p=0.00).",
+        "flagged_false_warning_by_eval": false,
+        "future_nlos_frames_in_t_plus_6": []
+      },
+      "decision": {
+        "id": "DEC-000004",
+        "action": "MAINTAIN",
+        "target": "gNB_primary B12",
+        "cadence": "NOMINAL_4HZ",
+        "eta_s": 0.0,
+        "adaptive_margin_db": 0.0,
+        "rationale": [
+          "Active link gNB_primary B12 (25.52 dB) stable within safety bounds.",
+          "Tracks locked with low uncertainty; nominal 4 Hz Bartlett cadence saves comm bandwidth."
+        ],
+        "rejected": [
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -6.23 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 7,
+      "timestamp_s": 1.75,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        -2.917,
+        68.75,
+        10.0
+      ],
+      "gt_los": true,
+      "gt_deg": false,
+      "gt_backup_los": true,
+      "serving_before": "gNB_primary B12",
+      "serving_snr_before_db": 23.875,
+      "serving_after": "gNB_backup B12",
+      "serving_snr_same_t_after_db": 26.532,
+      "primary_best_beam_snr_db": 30.254,
+      "backup_best_beam_snr_db": 26.532,
+      "iso_snr_db": 18.497,
+      "ml_forecast": {
+        "deg_prob": 0.043,
+        "out_prob": 0.0,
+        "lq_pred": 0.519,
+        "los_loss_prob": 0.936,
+        "pred_snr_db": 16.321,
+        "horizon_ms": 250
+      },
+      "tracks": [
+        {
+          "track_id": "HFUS_001",
+          "status": "LOST",
+          "pos": [
+            -2.38,
+            69.13,
+            10.68
+          ],
+          "vel": [
+            -9.21,
+            -2.64,
+            0.49
+          ],
+          "pos_std_m": 2.164,
+          "conf": 0.452,
+          "contrib": "COASTING",
+          "err_to_gt_m": 0.943,
+          "is_ghost": false
+        }
+      ],
+      "advisory": {
+        "state": "CAUTION",
+        "block_prob": 0.0,
+        "ttc_s": 1.25,
+        "backup_los_prob": 1.0,
+        "handover_rec": false,
+        "conf": 0.271,
+        "reason": "CAUTION: uncertainty/confidence gate blocked handover (conf=0.27, unc=2.7m).",
+        "flagged_false_warning_by_eval": false,
+        "future_nlos_frames_in_t_plus_6": [
+          12
+        ]
+      },
+      "decision": {
+        "id": "DEC-000005",
+        "action": "SWITCH_LINK",
+        "target": "gNB_backup B12",
+        "cadence": "PRIORITY_HIGH_CONF",
+        "eta_s": 0.08,
+        "adaptive_margin_db": 0.0,
+        "rationale": [
+          "Channel ML predicts 2.18 dB forward SNR drop (P_deg=0.04).",
+          "Handover net utility +11.53 dB (adaptive margin=0.00 dB) exceeds switching cost -> gNB_backup B12.",
+          "Track HFUS_001 uncertainty=2.16 m; prioritizing dual-node music_2d refinement."
+        ],
+        "rejected": [
+          {
+            "action": "SENSING_TRIGGERED_HANDOVER",
+            "reason": "Safety gate blocked: advisory_state=CAUTION (CAUTION: uncertainty/confidence gate blocked handover (conf=0.27, unc=2.7m).)."
+          }
+        ]
+      },
+      "post_action_verification": {
+        "verified_at_timestamp_s": 2.0,
+        "pre_action_snr_db": 23.88,
+        "post_action_snr_db": 26.26,
+        "delta_snr_db": 2.39,
+        "outage_occurred": false,
+        "outcome_label": "IMPROVED",
+        "adaptation_applied": null
+      }
+    },
+    {
+      "frame_id": 8,
+      "timestamp_s": 2.0,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        -5.333,
+        68.0,
+        10.0
+      ],
+      "gt_los": true,
+      "gt_deg": false,
+      "gt_backup_los": true,
+      "serving_before": "gNB_backup B12",
+      "serving_snr_before_db": 26.264,
+      "serving_after": "gNB_backup B12",
+      "serving_snr_same_t_after_db": 26.264,
+      "primary_best_beam_snr_db": 30.216,
+      "backup_best_beam_snr_db": 26.264,
+      "iso_snr_db": 18.359,
+      "ml_forecast": {
+        "deg_prob": 0.04,
+        "out_prob": 0.0,
+        "lq_pred": 0.521,
+        "los_loss_prob": 0.24,
+        "pred_snr_db": 16.612,
+        "horizon_ms": 250
+      },
+      "tracks": [
+        {
+          "track_id": "HFUS_001",
+          "status": "LOST",
+          "pos": [
+            -4.69,
+            68.47,
+            10.8
+          ],
+          "vel": [
+            -7.83,
+            -2.24,
+            0.42
+          ],
+          "pos_std_m": 2.646,
+          "conf": 0.435,
+          "contrib": "COASTING",
+          "err_to_gt_m": 1.132,
+          "is_ghost": false
+        }
+      ],
+      "advisory": {
+        "state": "CAUTION",
+        "block_prob": 0.0,
+        "ttc_s": 1.25,
+        "backup_los_prob": 1.0,
+        "handover_rec": false,
+        "conf": 0.261,
+        "reason": "CAUTION: uncertainty/confidence gate blocked handover (conf=0.26, unc=3.1m).",
+        "flagged_false_warning_by_eval": false,
+        "future_nlos_frames_in_t_plus_6": [
+          12,
+          13
+        ]
+      },
+      "decision": {
+        "id": "DEC-000006",
+        "action": "MAINTAIN",
+        "target": "gNB_backup B12",
+        "cadence": "PRIORITY_HIGH_CONF",
+        "eta_s": 0.08,
+        "adaptive_margin_db": 0.0,
+        "rationale": [
+          "Active link gNB_backup B12 (26.26 dB) stable within safety bounds.",
+          "Track HFUS_001 uncertainty=2.65 m; prioritizing dual-node music_2d refinement."
+        ],
+        "rejected": [
+          {
+            "action": "SENSING_TRIGGERED_HANDOVER",
+            "reason": "Safety gate blocked: advisory_state=CAUTION (CAUTION: uncertainty/confidence gate blocked handover (conf=0.26, unc=3.1m).)."
+          },
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -3.72 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 9,
+      "timestamp_s": 2.25,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        -7.75,
+        67.25,
+        10.0
+      ],
+      "gt_los": true,
+      "gt_deg": false,
+      "gt_backup_los": true,
+      "serving_before": "gNB_backup B12",
+      "serving_snr_before_db": 25.759,
+      "serving_after": "gNB_backup B12",
+      "serving_snr_same_t_after_db": 25.759,
+      "primary_best_beam_snr_db": 30.005,
+      "backup_best_beam_snr_db": 25.992,
+      "iso_snr_db": 18.532,
+      "ml_forecast": {
+        "deg_prob": 0.041,
+        "out_prob": 0.007,
+        "lq_pred": 0.508,
+        "los_loss_prob": 0.923,
+        "pred_snr_db": 16.108,
+        "horizon_ms": 250
+      },
+      "tracks": [
+        {
+          "track_id": "HFUS_001",
+          "status": "CONFIRMED",
+          "pos": [
+            -6.74,
+            67.84,
+            10.69
+          ],
+          "vel": [
+            -7.94,
+            -2.15,
+            0.21
+          ],
+          "pos_std_m": 2.704,
+          "conf": 0.787,
+          "contrib": "PRIMARY_ONLY",
+          "err_to_gt_m": 1.358,
+          "is_ghost": false
+        }
+      ],
+      "advisory": {
+        "state": "CAUTION",
+        "block_prob": 0.0,
+        "ttc_s": 1.0,
+        "backup_los_prob": 1.0,
+        "handover_rec": false,
+        "conf": 0.787,
+        "reason": "CAUTION: blockage risk during cooldown (0.50s remaining).",
+        "flagged_false_warning_by_eval": false,
+        "future_nlos_frames_in_t_plus_6": [
+          12,
+          13,
+          14
+        ]
+      },
+      "decision": {
+        "id": "DEC-000007",
+        "action": "MAINTAIN",
+        "target": "gNB_backup B12",
+        "cadence": "PRIORITY_HIGH_CONF",
+        "eta_s": 0.08,
+        "adaptive_margin_db": 0.0,
+        "rationale": [
+          "Channel ML predicts 2.42 dB forward SNR drop (P_deg=0.04).",
+          "Advisory=CAUTION; keeping heightened dual-node sensing cadence."
+        ],
+        "rejected": [
+          {
+            "action": "SENSING_TRIGGERED_HANDOVER",
+            "reason": "Safety gate blocked: advisory_state=CAUTION (CAUTION: blockage risk during cooldown (0.50s remaining).)."
+          },
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -17.00 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 10,
+      "timestamp_s": 2.5,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        -10.167,
+        66.5,
+        10.0
+      ],
+      "gt_los": true,
+      "gt_deg": false,
+      "gt_backup_los": true,
+      "serving_before": "gNB_backup B12",
+      "serving_snr_before_db": 24.978,
+      "serving_after": "gNB_backup B12",
+      "serving_snr_same_t_after_db": 24.978,
+      "primary_best_beam_snr_db": 29.457,
+      "backup_best_beam_snr_db": 26.871,
+      "iso_snr_db": 18.393,
+      "ml_forecast": {
+        "deg_prob": 0.033,
+        "out_prob": 0.007,
+        "lq_pred": 0.497,
+        "los_loss_prob": 0.979,
+        "pred_snr_db": 15.672,
+        "horizon_ms": 250
+      },
+      "tracks": [
+        {
+          "track_id": "HFUS_001",
+          "status": "CONFIRMED",
+          "pos": [
+            -9.59,
+            66.66,
+            9.81
+          ],
+          "vel": [
+            -8.54,
+            -2.52,
+            -0.32
+          ],
+          "pos_std_m": 2.634,
+          "conf": 0.792,
+          "contrib": "PRIMARY_ONLY",
+          "err_to_gt_m": 0.626,
+          "is_ghost": false
+        }
+      ],
+      "advisory": {
+        "state": "CAUTION",
+        "block_prob": 0.714,
+        "ttc_s": 0.5,
+        "backup_los_prob": 1.0,
+        "handover_rec": false,
+        "conf": 0.792,
+        "reason": "CAUTION: blockage risk during cooldown (0.25s remaining).",
+        "flagged_false_warning_by_eval": false,
+        "future_nlos_frames_in_t_plus_6": [
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "decision": {
+        "id": "DEC-000008",
+        "action": "MAINTAIN",
+        "target": "gNB_backup B12",
+        "cadence": "PRIORITY_HIGH_CONF",
+        "eta_s": 0.08,
+        "adaptive_margin_db": 0.0,
+        "rationale": [
+          "Channel ML predicts 2.72 dB forward SNR drop (P_deg=0.03).",
+          "Advisory=CAUTION; keeping heightened dual-node sensing cadence."
+        ],
+        "rejected": [
+          {
+            "action": "SENSING_TRIGGERED_HANDOVER",
+            "reason": "Safety gate blocked: advisory_state=CAUTION (CAUTION: blockage risk during cooldown (0.25s remaining).)."
+          },
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -18.11 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 11,
+      "timestamp_s": 2.75,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        -12.583,
+        65.75,
+        10.0
+      ],
+      "gt_los": true,
+      "gt_deg": false,
+      "gt_backup_los": true,
+      "serving_before": "gNB_backup B12",
+      "serving_snr_before_db": 23.835,
+      "serving_after": "gNB_backup B12",
+      "serving_snr_same_t_after_db": 23.835,
+      "primary_best_beam_snr_db": 28.921,
+      "backup_best_beam_snr_db": 27.542,
+      "iso_snr_db": 17.97,
+      "ml_forecast": {
+        "deg_prob": 0.216,
+        "out_prob": 0.007,
+        "lq_pred": 0.473,
+        "los_loss_prob": 0.994,
+        "pred_snr_db": 14.804,
+        "horizon_ms": 250
+      },
+      "tracks": [
+        {
+          "track_id": "HFUS_001",
+          "status": "CONFIRMED",
+          "pos": [
+            -12.08,
+            65.83,
+            9.58
+          ],
+          "vel": [
+            -8.79,
+            -2.65,
+            -0.35
+          ],
+          "pos_std_m": 2.496,
+          "conf": 0.8,
+          "contrib": "PRIMARY_ONLY",
+          "err_to_gt_m": 0.662,
+          "is_ghost": false
+        }
+      ],
+      "advisory": {
+        "state": "CRITICAL",
+        "block_prob": 1.0,
+        "ttc_s": 0.25,
+        "backup_los_prob": 1.0,
+        "handover_rec": true,
+        "conf": 0.8,
+        "reason": "CRITICAL blockage in ~0.25s (block_p=1.00, backup_los=1.00, margin=3.71dB).",
+        "flagged_false_warning_by_eval": false,
+        "future_nlos_frames_in_t_plus_6": [
+          12,
+          13,
+          14,
+          15,
+          16
+        ]
+      },
+      "decision": {
+        "id": "DEC-000009",
+        "action": "MAINTAIN",
+        "target": "gNB_backup B12",
+        "cadence": "PRIORITY_HIGH_CONF",
+        "eta_s": 0.08,
+        "adaptive_margin_db": 0.0,
+        "rationale": [
+          "CRITICAL blockage risk=1.00 (ttc=0.25s); backup LoS=1.00.",
+          "Channel ML predicts 3.17 dB forward SNR drop (P_deg=0.22).",
+          "Advisory=CRITICAL; keeping heightened dual-node sensing cadence."
+        ],
+        "rejected": [
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -19.12 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 12,
+      "timestamp_s": 3.0,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        -15.0,
+        65.0,
+        10.0
+      ],
+      "gt_los": false,
+      "gt_deg": true,
+      "gt_backup_los": true,
+      "serving_before": "gNB_backup B12",
+      "serving_snr_before_db": 22.211,
+      "serving_after": "gNB_backup B12",
+      "serving_snr_same_t_after_db": 22.211,
+      "primary_best_beam_snr_db": 20.923,
+      "backup_best_beam_snr_db": 27.996,
+      "iso_snr_db": 9.645,
+      "ml_forecast": {
+        "deg_prob": 0.698,
+        "out_prob": 0.105,
+        "lq_pred": 0.263,
+        "los_loss_prob": 0.075,
+        "pred_snr_db": 7.125,
+        "horizon_ms": 250
+      },
+      "tracks": [
+        {
+          "track_id": "HFUS_001",
+          "status": "LOST",
+          "pos": [
+            -14.28,
+            65.17,
+            9.49
+          ],
+          "vel": [
+            -8.79,
+            -2.65,
+            -0.35
+          ],
+          "pos_std_m": 2.937,
+          "conf": 0.425,
+          "contrib": "COASTING",
+          "err_to_gt_m": 0.901,
+          "is_ghost": false
+        }
+      ],
+      "advisory": {
+        "state": "CAUTION",
+        "block_prob": 1.0,
+        "ttc_s": 0.25,
+        "backup_los_prob": 1.0,
+        "handover_rec": false,
+        "conf": 0.255,
+        "reason": "CAUTION: uncertainty/confidence gate blocked handover (conf=0.26, unc=3.4m).",
+        "flagged_false_warning_by_eval": false,
+        "future_nlos_frames_in_t_plus_6": [
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ]
+      },
+      "decision": {
+        "id": "DEC-000010",
+        "action": "MAINTAIN",
+        "target": "gNB_backup B12",
+        "cadence": "PRIORITY_HIGH_CONF",
+        "eta_s": 0.08,
+        "adaptive_margin_db": 0.0,
+        "rationale": [
+          "Channel ML predicts 2.52 dB forward SNR drop (P_deg=0.70).",
+          "Track HFUS_001 uncertainty=2.94 m; prioritizing dual-node music_2d refinement."
+        ],
+        "rejected": [
+          {
+            "action": "SENSING_TRIGGERED_HANDOVER",
+            "reason": "Safety gate blocked: advisory_state=CAUTION (CAUTION: uncertainty/confidence gate blocked handover (conf=0.26, unc=3.4m).)."
+          },
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -15.37 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 13,
+      "timestamp_s": 3.25,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        -15.833,
+        64.5,
+        10.0
+      ],
+      "gt_los": false,
+      "gt_deg": true,
+      "gt_backup_los": true,
+      "serving_before": "gNB_backup B12",
+      "serving_snr_before_db": 21.357,
+      "serving_after": "gNB_backup B12",
+      "serving_snr_same_t_after_db": 21.357,
+      "primary_best_beam_snr_db": 16.771,
+      "backup_best_beam_snr_db": 28.069,
+      "iso_snr_db": 6.329,
+      "ml_forecast": {
+        "deg_prob": 0.889,
+        "out_prob": 0.139,
+        "lq_pred": 0.289,
+        "los_loss_prob": 0.058,
+        "pred_snr_db": 7.591,
+        "horizon_ms": 250
+      },
+      "tracks": [
+        {
+          "track_id": "HFUS_001",
+          "status": "LOST",
+          "pos": [
+            -16.47,
+            64.51,
+            9.41
+          ],
+          "vel": [
+            -7.47,
+            -2.25,
+            -0.29
+          ],
+          "pos_std_m": 3.446,
+          "conf": 0.409,
+          "contrib": "COASTING",
+          "err_to_gt_m": 0.872,
+          "is_ghost": false
+        }
+      ],
+      "advisory": {
+        "state": "CAUTION",
+        "block_prob": 1.0,
+        "ttc_s": 0.25,
+        "backup_los_prob": 0.571,
+        "handover_rec": false,
+        "conf": 0.245,
+        "reason": "CAUTION: uncertainty/confidence gate blocked handover (conf=0.25, unc=3.8m).",
+        "flagged_false_warning_by_eval": false,
+        "future_nlos_frames_in_t_plus_6": [
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ]
+      },
+      "decision": {
+        "id": "DEC-000011",
+        "action": "MAINTAIN",
+        "target": "gNB_backup B12",
+        "cadence": "PRIORITY_HIGH_CONF",
+        "eta_s": 0.08,
+        "adaptive_margin_db": 0.0,
+        "rationale": [
+          "Active link gNB_backup B12 (21.36 dB) stable within safety bounds.",
+          "Track HFUS_001 uncertainty=3.45 m; prioritizing dual-node music_2d refinement."
+        ],
+        "rejected": [
+          {
+            "action": "SENSING_TRIGGERED_HANDOVER",
+            "reason": "Safety gate blocked: advisory_state=CAUTION (CAUTION: uncertainty/confidence gate blocked handover (conf=0.25, unc=3.8m).)."
+          },
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -17.25 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 14,
+      "timestamp_s": 3.5,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        -16.667,
+        64.0,
+        10.0
+      ],
+      "gt_los": false,
+      "gt_deg": true,
+      "gt_backup_los": true,
+      "serving_before": "gNB_backup B12",
+      "serving_snr_before_db": 20.388,
+      "serving_after": "gNB_backup B12",
+      "serving_snr_same_t_after_db": 20.388,
+      "primary_best_beam_snr_db": 17.624,
+      "backup_best_beam_snr_db": 28.115,
+      "iso_snr_db": 7.312,
+      "ml_forecast": {
+        "deg_prob": 0.868,
+        "out_prob": 0.098,
+        "lq_pred": 0.328,
+        "los_loss_prob": 0.007,
+        "pred_snr_db": 9.49,
+        "horizon_ms": 250
+      },
+      "tracks": [],
+      "advisory": {
+        "state": null,
+        "block_prob": null,
+        "ttc_s": null,
+        "backup_los_prob": null,
+        "handover_rec": null,
+        "conf": null,
+        "reason": null,
+        "flagged_false_warning_by_eval": false,
+        "future_nlos_frames_in_t_plus_6": [
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ]
+      },
+      "decision": {
+        "id": "DEC-000012",
+        "action": "MAINTAIN",
+        "target": "gNB_backup B12",
+        "cadence": "PRIORITY_HIGH_CONF",
+        "eta_s": 0.08,
+        "adaptive_margin_db": 0.0,
+        "rationale": [
+          "Active link gNB_backup B12 (20.39 dB) stable within safety bounds.",
+          "No active confirmed track; elevate sensing cadence for acquisition."
+        ],
+        "rejected": [
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -14.99 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 15,
+      "timestamp_s": 3.75,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        -17.5,
+        63.5,
+        10.0
+      ],
+      "gt_los": false,
+      "gt_deg": true,
+      "gt_backup_los": true,
+      "serving_before": "gNB_backup B12",
+      "serving_snr_before_db": 19.32,
+      "serving_after": "gNB_backup B12",
+      "serving_snr_same_t_after_db": 19.32,
+      "primary_best_beam_snr_db": 19.07,
+      "backup_best_beam_snr_db": 28.121,
+      "iso_snr_db": 8.467,
+      "ml_forecast": {
+        "deg_prob": 0.728,
+        "out_prob": 0.073,
+        "lq_pred": 0.367,
+        "los_loss_prob": 0.029,
+        "pred_snr_db": 10.782,
+        "horizon_ms": 250
+      },
+      "tracks": [],
+      "advisory": {
+        "state": null,
+        "block_prob": null,
+        "ttc_s": null,
+        "backup_los_prob": null,
+        "handover_rec": null,
+        "conf": null,
+        "reason": null,
+        "flagged_false_warning_by_eval": false,
+        "future_nlos_frames_in_t_plus_6": [
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ]
+      },
+      "decision": {
+        "id": "DEC-000013",
+        "action": "MAINTAIN",
+        "target": "gNB_backup B12",
+        "cadence": "PRIORITY_HIGH_CONF",
+        "eta_s": 0.08,
+        "adaptive_margin_db": 0.0,
+        "rationale": [
+          "Active link gNB_backup B12 (19.32 dB) stable within safety bounds.",
+          "No active confirmed track; elevate sensing cadence for acquisition."
+        ],
+        "rejected": [
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -13.55 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 16,
+      "timestamp_s": 4.0,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        -18.333,
+        63.0,
+        10.0
+      ],
+      "gt_los": false,
+      "gt_deg": true,
+      "gt_backup_los": true,
+      "serving_before": "gNB_backup B12",
+      "serving_snr_before_db": 18.061,
+      "serving_after": "gNB_backup B12",
+      "serving_snr_same_t_after_db": 18.061,
+      "primary_best_beam_snr_db": 18.866,
+      "backup_best_beam_snr_db": 28.106,
+      "iso_snr_db": 8.278,
+      "ml_forecast": {
+        "deg_prob": 0.731,
+        "out_prob": 0.067,
+        "lq_pred": 0.37,
+        "los_loss_prob": 0.231,
+        "pred_snr_db": 11.104,
+        "horizon_ms": 250
+      },
+      "tracks": [
+        {
+          "track_id": "HFUS_001",
+          "status": "CONFIRMED",
+          "pos": [
+            -20.77,
+            63.41,
+            9.39
+          ],
+          "vel": [
+            -5.15,
+            -1.45,
+            -0.17
+          ],
+          "pos_std_m": 4.707,
+          "conf": 0.68,
+          "contrib": "BACKUP_ONLY",
+          "err_to_gt_m": 2.545,
+          "is_ghost": false
+        }
+      ],
+      "advisory": {
+        "state": "CAUTION",
+        "block_prob": 1.0,
+        "ttc_s": 0.25,
+        "backup_los_prob": 0.286,
+        "handover_rec": false,
+        "conf": 0.68,
+        "reason": "CAUTION: uncertainty/confidence gate blocked handover (conf=0.68, unc=5.0m).",
+        "flagged_false_warning_by_eval": false,
+        "future_nlos_frames_in_t_plus_6": [
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ]
+      },
+      "decision": {
+        "id": "DEC-000014",
+        "action": "MAINTAIN",
+        "target": "gNB_backup B12",
+        "cadence": "PRIORITY_HIGH_CONF",
+        "eta_s": 0.08,
+        "adaptive_margin_db": 0.0,
+        "rationale": [
+          "Active link gNB_backup B12 (18.06 dB) stable within safety bounds.",
+          "Track HFUS_001 uncertainty=4.71 m; prioritizing dual-node music_2d refinement."
+        ],
+        "rejected": [
+          {
+            "action": "SENSING_TRIGGERED_HANDOVER",
+            "reason": "Safety gate blocked: advisory_state=CAUTION (CAUTION: uncertainty/confidence gate blocked handover (conf=0.68, unc=5.0m).)."
+          },
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -13.81 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 17,
+      "timestamp_s": 4.25,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        -19.167,
+        62.5,
+        10.0
+      ],
+      "gt_los": false,
+      "gt_deg": true,
+      "gt_backup_los": true,
+      "serving_before": "gNB_backup B12",
+      "serving_snr_before_db": 16.63,
+      "serving_after": "gNB_backup B12",
+      "serving_snr_same_t_after_db": 16.63,
+      "primary_best_beam_snr_db": 18.786,
+      "backup_best_beam_snr_db": 28.202,
+      "iso_snr_db": 8.214,
+      "ml_forecast": {
+        "deg_prob": 0.721,
+        "out_prob": 0.062,
+        "lq_pred": 0.377,
+        "los_loss_prob": 0.136,
+        "pred_snr_db": 11.191,
+        "horizon_ms": 250
+      },
+      "tracks": [
+        {
+          "track_id": "HFUS_001",
+          "status": "LOST",
+          "pos": [
+            -22.06,
+            63.05,
+            9.35
+          ],
+          "vel": [
+            -5.15,
+            -1.45,
+            -0.17
+          ],
+          "pos_std_m": 5.382,
+          "conf": 0.358,
+          "contrib": "COASTING",
+          "err_to_gt_m": 3.012,
+          "is_ghost": false
+        }
+      ],
+      "advisory": {
+        "state": "CAUTION",
+        "block_prob": 1.0,
+        "ttc_s": 0.25,
+        "backup_los_prob": 0.0,
+        "handover_rec": false,
+        "conf": 0.215,
+        "reason": "CAUTION: uncertainty/confidence gate blocked handover (conf=0.21, unc=5.6m).",
+        "flagged_false_warning_by_eval": false,
+        "future_nlos_frames_in_t_plus_6": [
+          17,
+          18,
+          19,
+          20,
+          21
+        ]
+      },
+      "decision": {
+        "id": "DEC-000015",
+        "action": "MAINTAIN",
+        "target": "gNB_backup B12",
+        "cadence": "PRIORITY_HIGH_CONF",
+        "eta_s": 0.08,
+        "adaptive_margin_db": 0.0,
+        "rationale": [
+          "Active link gNB_backup B12 (16.63 dB) stable within safety bounds.",
+          "Track HFUS_001 uncertainty=5.38 m; prioritizing dual-node music_2d refinement."
+        ],
+        "rejected": [
+          {
+            "action": "SENSING_TRIGGERED_HANDOVER",
+            "reason": "Safety gate blocked: advisory_state=CAUTION (CAUTION: uncertainty/confidence gate blocked handover (conf=0.21, unc=5.6m).)."
+          },
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -13.94 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 18,
+      "timestamp_s": 4.5,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        -20.0,
+        62.0,
+        10.0
+      ],
+      "gt_los": false,
+      "gt_deg": true,
+      "gt_backup_los": true,
+      "serving_before": "gNB_backup B12",
+      "serving_snr_before_db": 14.817,
+      "serving_after": "gNB_backup B12",
+      "serving_snr_same_t_after_db": 14.817,
+      "primary_best_beam_snr_db": 18.802,
+      "backup_best_beam_snr_db": 27.889,
+      "iso_snr_db": 8.129,
+      "ml_forecast": {
+        "deg_prob": 0.708,
+        "out_prob": 0.06,
+        "lq_pred": 0.37,
+        "los_loss_prob": 0.544,
+        "pred_snr_db": 10.958,
+        "horizon_ms": 250
+      },
+      "tracks": [
+        {
+          "track_id": "HFUS_001",
+          "status": "LOST",
+          "pos": [
+            -23.34,
+            62.69,
+            9.31
+          ],
+          "vel": [
+            -4.37,
+            -1.23,
+            -0.14
+          ],
+          "pos_std_m": 6.11,
+          "conf": 0.341,
+          "contrib": "COASTING",
+          "err_to_gt_m": 3.482,
+          "is_ghost": false
+        }
+      ],
+      "advisory": {
+        "state": "CAUTION",
+        "block_prob": 1.0,
+        "ttc_s": 0.25,
+        "backup_los_prob": 0.0,
+        "handover_rec": false,
+        "conf": 0.205,
+        "reason": "CAUTION: uncertainty/confidence gate blocked handover (conf=0.20, unc=6.3m).",
+        "flagged_false_warning_by_eval": false,
+        "future_nlos_frames_in_t_plus_6": [
+          18,
+          19,
+          20,
+          21
+        ]
+      },
+      "decision": {
+        "id": "DEC-000016",
+        "action": "MAINTAIN",
+        "target": "gNB_backup B12",
+        "cadence": "PRIORITY_HIGH_CONF",
+        "eta_s": 0.08,
+        "adaptive_margin_db": 0.0,
+        "rationale": [
+          "Active link gNB_backup B12 (14.82 dB) stable within safety bounds.",
+          "Track HFUS_001 uncertainty=6.11 m; prioritizing dual-node music_2d refinement."
+        ],
+        "rejected": [
+          {
+            "action": "SENSING_TRIGGERED_HANDOVER",
+            "reason": "Safety gate blocked: advisory_state=CAUTION (CAUTION: uncertainty/confidence gate blocked handover (conf=0.20, unc=6.3m).)."
+          },
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -13.48 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 19,
+      "timestamp_s": 4.75,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        -19.0,
+        64.5,
+        10.0
+      ],
+      "gt_los": false,
+      "gt_deg": false,
+      "gt_backup_los": true,
+      "serving_before": "gNB_backup B12",
+      "serving_snr_before_db": 18.715,
+      "serving_after": "gNB_backup B12",
+      "serving_snr_same_t_after_db": 18.715,
+      "primary_best_beam_snr_db": 22.064,
+      "backup_best_beam_snr_db": 28.373,
+      "iso_snr_db": 10.688,
+      "ml_forecast": {
+        "deg_prob": 0.56,
+        "out_prob": 0.057,
+        "lq_pred": 0.444,
+        "los_loss_prob": 0.0,
+        "pred_snr_db": 13.507,
+        "horizon_ms": 250
+      },
+      "tracks": [],
+      "advisory": {
+        "state": null,
+        "block_prob": null,
+        "ttc_s": null,
+        "backup_los_prob": null,
+        "handover_rec": null,
+        "conf": null,
+        "reason": null,
+        "flagged_false_warning_by_eval": false,
+        "future_nlos_frames_in_t_plus_6": [
+          19,
+          20,
+          21
+        ]
+      },
+      "decision": {
+        "id": "DEC-000017",
+        "action": "MAINTAIN",
+        "target": "gNB_backup B12",
+        "cadence": "PRIORITY_HIGH_CONF",
+        "eta_s": 0.08,
+        "adaptive_margin_db": 0.0,
+        "rationale": [
+          "Active link gNB_backup B12 (18.72 dB) stable within safety bounds.",
+          "No active confirmed track; elevate sensing cadence for acquisition."
+        ],
+        "rejected": [
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -10.81 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 20,
+      "timestamp_s": 5.0,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        -18.0,
+        67.0,
+        10.0
+      ],
+      "gt_los": false,
+      "gt_deg": true,
+      "gt_backup_los": true,
+      "serving_before": "gNB_backup B12",
+      "serving_snr_before_db": 21.683,
+      "serving_after": "gNB_backup B12",
+      "serving_snr_same_t_after_db": 21.683,
+      "primary_best_beam_snr_db": 14.498,
+      "backup_best_beam_snr_db": 28.648,
+      "iso_snr_db": 3.131,
+      "ml_forecast": {
+        "deg_prob": 0.936,
+        "out_prob": 0.194,
+        "lq_pred": 0.227,
+        "los_loss_prob": 0.0,
+        "pred_snr_db": 5.331,
+        "horizon_ms": 250
+      },
+      "tracks": [],
+      "advisory": {
+        "state": null,
+        "block_prob": null,
+        "ttc_s": null,
+        "backup_los_prob": null,
+        "handover_rec": null,
+        "conf": null,
+        "reason": null,
+        "flagged_false_warning_by_eval": false,
+        "future_nlos_frames_in_t_plus_6": [
+          20,
+          21
+        ]
+      },
+      "decision": {
+        "id": "DEC-000018",
+        "action": "MAINTAIN",
+        "target": "gNB_backup B12",
+        "cadence": "PRIORITY_HIGH_CONF",
+        "eta_s": 0.08,
+        "adaptive_margin_db": 0.0,
+        "rationale": [
+          "Active link gNB_backup B12 (21.68 dB) stable within safety bounds.",
+          "No active confirmed track; elevate sensing cadence for acquisition."
+        ],
+        "rejected": [
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -18.65 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 21,
+      "timestamp_s": 5.25,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        -17.0,
+        69.5,
+        10.0
+      ],
+      "gt_los": false,
+      "gt_deg": true,
+      "gt_backup_los": true,
+      "serving_before": "gNB_backup B12",
+      "serving_snr_before_db": 24.057,
+      "serving_after": "gNB_backup B12",
+      "serving_snr_same_t_after_db": 24.057,
+      "primary_best_beam_snr_db": 13.218,
+      "backup_best_beam_snr_db": 28.684,
+      "iso_snr_db": 2.42,
+      "ml_forecast": {
+        "deg_prob": 0.912,
+        "out_prob": 0.116,
+        "lq_pred": 0.265,
+        "los_loss_prob": 0.0,
+        "pred_snr_db": 7.275,
+        "horizon_ms": 250
+      },
+      "tracks": [],
+      "advisory": {
+        "state": null,
+        "block_prob": null,
+        "ttc_s": null,
+        "backup_los_prob": null,
+        "handover_rec": null,
+        "conf": null,
+        "reason": null,
+        "flagged_false_warning_by_eval": false,
+        "future_nlos_frames_in_t_plus_6": [
+          21
+        ]
+      },
+      "decision": {
+        "id": "DEC-000019",
+        "action": "MAINTAIN",
+        "target": "gNB_backup B12",
+        "cadence": "PRIORITY_HIGH_CONF",
+        "eta_s": 0.08,
+        "adaptive_margin_db": 0.0,
+        "rationale": [
+          "Active link gNB_backup B12 (24.06 dB) stable within safety bounds.",
+          "No active confirmed track; elevate sensing cadence for acquisition."
+        ],
+        "rejected": [
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -20.41 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 22,
+      "timestamp_s": 5.5,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        -16.0,
+        72.0,
+        10.0
+      ],
+      "gt_los": true,
+      "gt_deg": false,
+      "gt_backup_los": true,
+      "serving_before": "gNB_backup B12",
+      "serving_snr_before_db": 25.978,
+      "serving_after": "gNB_backup B12",
+      "serving_snr_same_t_after_db": 25.978,
+      "primary_best_beam_snr_db": 30.137,
+      "backup_best_beam_snr_db": 28.414,
+      "iso_snr_db": 18.626,
+      "ml_forecast": {
+        "deg_prob": 0.124,
+        "out_prob": 0.055,
+        "lq_pred": 0.527,
+        "los_loss_prob": 0.0,
+        "pred_snr_db": 16.529,
+        "horizon_ms": 250
+      },
+      "tracks": [],
+      "advisory": {
+        "state": null,
+        "block_prob": null,
+        "ttc_s": null,
+        "backup_los_prob": null,
+        "handover_rec": null,
+        "conf": null,
+        "reason": null,
+        "flagged_false_warning_by_eval": false,
+        "future_nlos_frames_in_t_plus_6": []
+      },
+      "decision": {
+        "id": "DEC-000020",
+        "action": "MAINTAIN",
+        "target": "gNB_backup B12",
+        "cadence": "PRIORITY_HIGH_CONF",
+        "eta_s": 0.08,
+        "adaptive_margin_db": 0.0,
+        "rationale": [
+          "Channel ML predicts 2.10 dB forward SNR drop (P_deg=0.12).",
+          "No active confirmed track; elevate sensing cadence for acquisition."
+        ],
+        "rejected": [
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -4.78 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 23,
+      "timestamp_s": 5.75,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        -15.0,
+        74.5,
+        10.0
+      ],
+      "gt_los": true,
+      "gt_deg": false,
+      "gt_backup_los": true,
+      "serving_before": "gNB_backup B12",
+      "serving_snr_before_db": 27.48,
+      "serving_after": "gNB_backup B12",
+      "serving_snr_same_t_after_db": 27.48,
+      "primary_best_beam_snr_db": 28.651,
+      "backup_best_beam_snr_db": 27.785,
+      "iso_snr_db": 17.692,
+      "ml_forecast": {
+        "deg_prob": 0.177,
+        "out_prob": 0.063,
+        "lq_pred": 0.492,
+        "los_loss_prob": 0.006,
+        "pred_snr_db": 15.168,
+        "horizon_ms": 250
+      },
+      "tracks": [],
+      "advisory": {
+        "state": null,
+        "block_prob": null,
+        "ttc_s": null,
+        "backup_los_prob": null,
+        "handover_rec": null,
+        "conf": null,
+        "reason": null,
+        "flagged_false_warning_by_eval": false,
+        "future_nlos_frames_in_t_plus_6": []
+      },
+      "decision": {
+        "id": "DEC-000021",
+        "action": "MAINTAIN",
+        "target": "gNB_backup B12",
+        "cadence": "PRIORITY_HIGH_CONF",
+        "eta_s": 0.08,
+        "adaptive_margin_db": 0.0,
+        "rationale": [
+          "Channel ML predicts 2.52 dB forward SNR drop (P_deg=0.18).",
+          "No active confirmed track; elevate sensing cadence for acquisition."
+        ],
+        "rejected": [
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -7.87 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 24,
+      "timestamp_s": 6.0,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        -14.0,
+        77.0,
+        10.0
+      ],
+      "gt_los": true,
+      "gt_deg": false,
+      "gt_backup_los": true,
+      "serving_before": "gNB_backup B12",
+      "serving_snr_before_db": 28.603,
+      "serving_after": "gNB_backup B12",
+      "serving_snr_same_t_after_db": 28.603,
+      "primary_best_beam_snr_db": 28.315,
+      "backup_best_beam_snr_db": 28.603,
+      "iso_snr_db": 17.598,
+      "ml_forecast": {
+        "deg_prob": 0.099,
+        "out_prob": 0.01,
+        "lq_pred": 0.498,
+        "los_loss_prob": 0.006,
+        "pred_snr_db": 15.398,
+        "horizon_ms": 250
+      },
+      "tracks": [],
+      "advisory": {
+        "state": null,
+        "block_prob": null,
+        "ttc_s": null,
+        "backup_los_prob": null,
+        "handover_rec": null,
+        "conf": null,
+        "reason": null,
+        "flagged_false_warning_by_eval": false,
+        "future_nlos_frames_in_t_plus_6": []
+      },
+      "decision": {
+        "id": "DEC-000022",
+        "action": "MAINTAIN",
+        "target": "gNB_backup B12",
+        "cadence": "PRIORITY_HIGH_CONF",
+        "eta_s": 0.08,
+        "adaptive_margin_db": 0.0,
+        "rationale": [
+          "Channel ML predicts 2.20 dB forward SNR drop (P_deg=0.10).",
+          "No active confirmed track; elevate sensing cadence for acquisition."
+        ],
+        "rejected": [
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -8.60 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 25,
+      "timestamp_s": 6.25,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        -13.0,
+        79.5,
+        10.0
+      ],
+      "gt_los": true,
+      "gt_deg": false,
+      "gt_backup_los": true,
+      "serving_before": "gNB_backup B12",
+      "serving_snr_before_db": 29.314,
+      "serving_after": "gNB_backup B12",
+      "serving_snr_same_t_after_db": 29.314,
+      "primary_best_beam_snr_db": 27.737,
+      "backup_best_beam_snr_db": 29.314,
+      "iso_snr_db": 17.129,
+      "ml_forecast": {
+        "deg_prob": 0.171,
+        "out_prob": 0.007,
+        "lq_pred": 0.463,
+        "los_loss_prob": 0.005,
+        "pred_snr_db": 14.089,
+        "horizon_ms": 250
+      },
+      "tracks": [
+        {
+          "track_id": "HFUS_006",
+          "status": "CONFIRMED",
+          "pos": [
+            -13.61,
+            78.44,
+            6.83
+          ],
+          "vel": [
+            -0.01,
+            7.62,
+            -3.18
+          ],
+          "pos_std_m": 3.021,
+          "conf": 0.768,
+          "contrib": "BOTH",
+          "err_to_gt_m": 3.393,
+          "is_ghost": false
+        },
+        {
+          "track_id": "HFUS_007",
+          "status": "CONFIRMED",
+          "pos": [
+            -29.5,
+            83.86,
+            9.09
+          ],
+          "vel": [
+            -5.04,
+            5.29,
+            -2.45
+          ],
+          "pos_std_m": 6.636,
+          "conf": 0.601,
+          "contrib": "PRIMARY_ONLY",
+          "err_to_gt_m": 17.092,
+          "is_ghost": true
+        }
+      ],
+      "advisory": {
+        "state": "NORMAL",
+        "block_prob": 0.0,
+        "ttc_s": null,
+        "backup_los_prob": 0.0,
+        "handover_rec": false,
+        "conf": 0.768,
+        "reason": "Path clear (+0.50s block_p=0.00).",
+        "flagged_false_warning_by_eval": false,
+        "future_nlos_frames_in_t_plus_6": []
+      },
+      "decision": {
+        "id": "DEC-000023",
+        "action": "MAINTAIN",
+        "target": "gNB_backup B12",
+        "cadence": "NOMINAL_4HZ",
+        "eta_s": 0.0,
+        "adaptive_margin_db": 0.0,
+        "rationale": [
+          "Channel ML predicts 3.04 dB forward SNR drop (P_deg=0.17).",
+          "Tracks locked with low uncertainty; nominal 4 Hz Bartlett cadence saves comm bandwidth."
+        ],
+        "rejected": [
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -10.70 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 26,
+      "timestamp_s": 6.5,
+      "phase": "FINAL",
+      "gt_pos": [
+        -12.0,
+        82.0,
+        10.0
+      ],
+      "gt_los": true,
+      "gt_deg": false,
+      "gt_backup_los": true,
+      "primary_best_beam_snr_db": 27.483,
+      "backup_best_beam_snr_db": 29.651,
+      "tracks": [
+        {
+          "track_id": "HFUS_006",
+          "status": "CONFIRMED",
+          "pos": [
+            -11.98,
+            81.62,
+            7.79
+          ],
+          "vel": [
+            2.16,
+            9.03,
+            -1.94
+          ],
+          "pos_std_m": 2.837,
+          "conf": 0.779,
+          "contrib": "BACKUP_ONLY",
+          "err_to_gt_m": 2.241,
+          "is_ghost": false
+        },
+        {
+          "track_id": "HFUS_007",
+          "status": "CONFIRMED",
+          "pos": [
+            -27.66,
+            87.03,
+            8.07
+          ],
+          "vel": [
+            -2.07,
+            7.42,
+            -2.93
+          ],
+          "pos_std_m": 7.537,
+          "conf": 0.57,
+          "contrib": "PRIMARY_ONLY",
+          "err_to_gt_m": 16.56,
+          "is_ghost": true
+        }
+      ]
+    }
+  ],
+  "p8_3_demo3_blockage_advisory": [
+    {
+      "frame_id": 0,
+      "timestamp_s": 0.0,
+      "phase": "WARMUP",
+      "gt_pos": [
+        24.0,
+        78.0,
+        6.0
+      ],
+      "gt_los": true,
+      "gt_deg": false,
+      "gt_backup_los": true,
+      "primary_best_beam_snr_db": 27.826,
+      "backup_best_beam_snr_db": 24.266,
+      "tracks": []
+    },
+    {
+      "frame_id": 1,
+      "timestamp_s": 0.25,
+      "phase": "WARMUP",
+      "gt_pos": [
+        21.625,
+        77.0,
+        5.812
+      ],
+      "gt_los": true,
+      "gt_deg": false,
+      "gt_backup_los": true,
+      "primary_best_beam_snr_db": 28.346,
+      "backup_best_beam_snr_db": 23.894,
+      "tracks": []
+    },
+    {
+      "frame_id": 2,
+      "timestamp_s": 0.5,
+      "phase": "WARMUP",
+      "gt_pos": [
+        19.25,
+        76.0,
+        5.625
+      ],
+      "gt_los": true,
+      "gt_deg": false,
+      "gt_backup_los": true,
+      "primary_best_beam_snr_db": 29.004,
+      "backup_best_beam_snr_db": 23.676,
+      "tracks": []
+    },
+    {
+      "frame_id": 3,
+      "timestamp_s": 0.75,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        16.875,
+        75.0,
+        5.438
+      ],
+      "gt_los": true,
+      "gt_deg": false,
+      "gt_backup_los": true,
+      "serving_before": "gNB_primary B12",
+      "serving_snr_before_db": 29.33,
+      "serving_after": "gNB_primary B12",
+      "serving_snr_same_t_after_db": 29.33,
+      "primary_best_beam_snr_db": 29.33,
+      "backup_best_beam_snr_db": 24.276,
+      "iso_snr_db": 17.862,
+      "ml_forecast": {
+        "deg_prob": 0.036,
+        "out_prob": 0.0,
+        "lq_pred": 0.57,
+        "los_loss_prob": 0.055,
+        "pred_snr_db": 18.022,
+        "horizon_ms": 250
+      },
+      "tracks": [
+        {
+          "track_id": "HFUS_001",
+          "status": "CONFIRMED",
+          "pos": [
+            17.31,
+            75.16,
+            6.12
+          ],
+          "vel": [
+            -9.01,
+            -3.63,
+            0.15
+          ],
+          "pos_std_m": 1.696,
+          "conf": 0.855,
+          "contrib": "PRIMARY_ONLY",
+          "err_to_gt_m": 0.825,
+          "is_ghost": false
+        }
+      ],
+      "advisory": {
+        "state": "NORMAL",
+        "block_prob": 0.0,
+        "ttc_s": null,
+        "backup_los_prob": 1.0,
+        "handover_rec": false,
+        "conf": 0.855,
+        "reason": "Path clear (+0.50s block_p=0.00).",
+        "flagged_false_warning_by_eval": false,
+        "future_nlos_frames_in_t_plus_6": []
+      },
+      "decision": {
+        "id": "DEC-000001",
+        "action": "MAINTAIN",
+        "target": "gNB_primary B12",
+        "cadence": "NOMINAL_4HZ",
+        "eta_s": 0.0,
+        "adaptive_margin_db": 0.0,
+        "rationale": [
+          "Active link gNB_primary B12 (29.33 dB) stable within safety bounds.",
+          "Tracks locked with low uncertainty; nominal 4 Hz Bartlett cadence saves comm bandwidth."
+        ],
+        "rejected": [
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -11.05 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 4,
+      "timestamp_s": 1.0,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        14.5,
+        74.0,
+        5.25
+      ],
+      "gt_los": true,
+      "gt_deg": false,
+      "gt_backup_los": true,
+      "serving_before": "gNB_primary B12",
+      "serving_snr_before_db": 29.64,
+      "serving_after": "gNB_primary B12",
+      "serving_snr_same_t_after_db": 29.64,
+      "primary_best_beam_snr_db": 29.64,
+      "backup_best_beam_snr_db": 24.467,
+      "iso_snr_db": 17.656,
+      "ml_forecast": {
+        "deg_prob": 0.031,
+        "out_prob": 0.0,
+        "lq_pred": 0.572,
+        "los_loss_prob": 0.054,
+        "pred_snr_db": 18.026,
+        "horizon_ms": 250
+      },
+      "tracks": [
+        {
+          "track_id": "HFUS_001",
+          "status": "CONFIRMED",
+          "pos": [
+            14.51,
+            73.93,
+            5.14
+          ],
+          "vel": [
+            -9.73,
+            -4.07,
+            -1.09
+          ],
+          "pos_std_m": 1.361,
+          "conf": 0.88,
+          "contrib": "BOTH",
+          "err_to_gt_m": 0.125,
+          "is_ghost": false
+        }
+      ],
+      "advisory": {
+        "state": "NORMAL",
+        "block_prob": 0.0,
+        "ttc_s": null,
+        "backup_los_prob": 1.0,
+        "handover_rec": false,
+        "conf": 0.88,
+        "reason": "Path clear (+0.50s block_p=0.00).",
+        "flagged_false_warning_by_eval": false,
+        "future_nlos_frames_in_t_plus_6": []
+      },
+      "decision": {
+        "id": "DEC-000002",
+        "action": "MAINTAIN",
+        "target": "gNB_primary B12",
+        "cadence": "NOMINAL_4HZ",
+        "eta_s": 0.0,
+        "adaptive_margin_db": 0.0,
+        "rationale": [
+          "Active link gNB_primary B12 (29.64 dB) stable within safety bounds.",
+          "Tracks locked with low uncertainty; nominal 4 Hz Bartlett cadence saves comm bandwidth."
+        ],
+        "rejected": [
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -11.17 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 5,
+      "timestamp_s": 1.25,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        12.125,
+        73.0,
+        5.062
+      ],
+      "gt_los": true,
+      "gt_deg": false,
+      "gt_backup_los": true,
+      "serving_before": "gNB_primary B12",
+      "serving_snr_before_db": 29.559,
+      "serving_after": "gNB_primary B12",
+      "serving_snr_same_t_after_db": 29.559,
+      "primary_best_beam_snr_db": 29.559,
+      "backup_best_beam_snr_db": 25.43,
+      "iso_snr_db": 17.577,
+      "ml_forecast": {
+        "deg_prob": 0.026,
+        "out_prob": 0.0,
+        "lq_pred": 0.586,
+        "los_loss_prob": 0.002,
+        "pred_snr_db": 18.508,
+        "horizon_ms": 250
+      },
+      "tracks": [
+        {
+          "track_id": "HFUS_001",
+          "status": "CONFIRMED",
+          "pos": [
+            12.24,
+            72.98,
+            5.13
+          ],
+          "vel": [
+            -9.53,
+            -4.0,
+            -0.81
+          ],
+          "pos_std_m": 1.219,
+          "conf": 0.891,
+          "contrib": "BOTH",
+          "err_to_gt_m": 0.136,
+          "is_ghost": false
+        },
+        {
+          "track_id": "HFUS_004",
+          "status": "CONFIRMED",
+          "pos": [
+            13.51,
+            3.94,
+            3.26
+          ],
+          "vel": [
+            -7.72,
+            5.56,
+            0.7
+          ],
+          "pos_std_m": 6.83,
+          "conf": 0.594,
+          "contrib": "BACKUP_ONLY",
+          "err_to_gt_m": 69.094,
+          "is_ghost": true
+        },
+        {
+          "track_id": "HFUS_005",
+          "status": "CONFIRMED",
+          "pos": [
+            134.49,
+            50.64,
+            9.8
+          ],
+          "vel": [
+            1.98,
+            -3.26,
+            -1.73
+          ],
+          "pos_std_m": 14.128,
+          "conf": 0.414,
+          "contrib": "BACKUP_ONLY",
+          "err_to_gt_m": 124.477,
+          "is_ghost": true
+        }
+      ],
+      "advisory": {
+        "state": "NORMAL",
+        "block_prob": 0.0,
+        "ttc_s": null,
+        "backup_los_prob": 1.0,
+        "handover_rec": false,
+        "conf": 0.891,
+        "reason": "Path clear (+0.50s block_p=0.00).",
+        "flagged_false_warning_by_eval": false,
+        "future_nlos_frames_in_t_plus_6": []
+      },
+      "decision": {
+        "id": "DEC-000003",
+        "action": "MAINTAIN",
+        "target": "gNB_primary B12",
+        "cadence": "NOMINAL_4HZ",
+        "eta_s": 0.0,
+        "adaptive_margin_db": 0.0,
+        "rationale": [
+          "Active link gNB_primary B12 (29.56 dB) stable within safety bounds.",
+          "Tracks locked with low uncertainty; nominal 4 Hz Bartlett cadence saves comm bandwidth."
+        ],
+        "rejected": [
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -10.10 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 6,
+      "timestamp_s": 1.5,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        9.75,
+        72.0,
+        4.875
+      ],
+      "gt_los": true,
+      "gt_deg": false,
+      "gt_backup_los": true,
+      "serving_before": "gNB_primary B12",
+      "serving_snr_before_db": 29.264,
+      "serving_after": "gNB_primary B12",
+      "serving_snr_same_t_after_db": 29.264,
+      "primary_best_beam_snr_db": 29.264,
+      "backup_best_beam_snr_db": 25.938,
+      "iso_snr_db": 17.673,
+      "ml_forecast": {
+        "deg_prob": 0.072,
+        "out_prob": 0.0,
+        "lq_pred": 0.572,
+        "los_loss_prob": 0.033,
+        "pred_snr_db": 17.964,
+        "horizon_ms": 250
+      },
+      "tracks": [
+        {
+          "track_id": "HFUS_001",
+          "status": "CONFIRMED",
+          "pos": [
+            9.94,
+            72.02,
+            5.1
+          ],
+          "vel": [
+            -9.41,
+            -3.93,
+            -0.68
+          ],
+          "pos_std_m": 1.147,
+          "conf": 0.897,
+          "contrib": "BOTH",
+          "err_to_gt_m": 0.294,
+          "is_ghost": false
+        },
+        {
+          "track_id": "HFUS_004",
+          "status": "CONFIRMED",
+          "pos": [
+            11.89,
+            6.83,
+            1.65
+          ],
+          "vel": [
+            -7.43,
+            6.83,
+            -0.59
+          ],
+          "pos_std_m": 7.304,
+          "conf": 0.578,
+          "contrib": "BACKUP_ONLY",
+          "err_to_gt_m": 65.288,
+          "is_ghost": true
+        },
+        {
+          "track_id": "HFUS_005",
+          "status": "CONFIRMED",
+          "pos": [
+            134.78,
+            49.35,
+            7.63
+          ],
+          "vel": [
+            2.07,
+            -3.7,
+            -3.08
+          ],
+          "pos_std_m": 14.635,
+          "conf": 0.406,
+          "contrib": "BACKUP_ONLY",
+          "err_to_gt_m": 127.1,
+          "is_ghost": true
+        }
+      ],
+      "advisory": {
+        "state": "NORMAL",
+        "block_prob": 0.0,
+        "ttc_s": null,
+        "backup_los_prob": 1.0,
+        "handover_rec": false,
+        "conf": 0.897,
+        "reason": "Path clear (+0.50s block_p=0.00).",
+        "flagged_false_warning_by_eval": false,
+        "future_nlos_frames_in_t_plus_6": []
+      },
+      "decision": {
+        "id": "DEC-000004",
+        "action": "MAINTAIN",
+        "target": "gNB_primary B12",
+        "cadence": "NOMINAL_4HZ",
+        "eta_s": 0.0,
+        "adaptive_margin_db": 0.0,
+        "rationale": [
+          "Active link gNB_primary B12 (29.26 dB) stable within safety bounds.",
+          "Tracks locked with low uncertainty; nominal 4 Hz Bartlett cadence saves comm bandwidth."
+        ],
+        "rejected": [
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -9.22 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 7,
+      "timestamp_s": 1.75,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        7.375,
+        71.0,
+        4.688
+      ],
+      "gt_los": true,
+      "gt_deg": false,
+      "gt_backup_los": true,
+      "serving_before": "gNB_primary B12",
+      "serving_snr_before_db": 28.761,
+      "serving_after": "gNB_primary B12",
+      "serving_snr_same_t_after_db": 28.761,
+      "primary_best_beam_snr_db": 28.761,
+      "backup_best_beam_snr_db": 26.22,
+      "iso_snr_db": 17.677,
+      "ml_forecast": {
+        "deg_prob": 0.051,
+        "out_prob": 0.0,
+        "lq_pred": 0.571,
+        "los_loss_prob": 0.021,
+        "pred_snr_db": 17.949,
+        "horizon_ms": 250
+      },
+      "tracks": [
+        {
+          "track_id": "HFUS_001",
+          "status": "CONFIRMED",
+          "pos": [
+            7.4,
+            70.92,
+            4.68
+          ],
+          "vel": [
+            -9.62,
+            -4.06,
+            -0.91
+          ],
+          "pos_std_m": 1.133,
+          "conf": 0.898,
+          "contrib": "BOTH",
+          "err_to_gt_m": 0.087,
+          "is_ghost": false
+        },
+        {
+          "track_id": "HFUS_004",
+          "status": "CONFIRMED",
+          "pos": [
+            9.82,
+            8.09,
+            2.06
+          ],
+          "vel": [
+            -7.52,
+            6.64,
+            0.1
+          ],
+          "pos_std_m": 7.16,
+          "conf": 0.583,
+          "contrib": "BACKUP_ONLY",
+          "err_to_gt_m": 63.014,
+          "is_ghost": true
+        },
+        {
+          "track_id": "HFUS_005",
+          "status": "LOST",
+          "pos": [
+            135.3,
+            48.42,
+            6.86
+          ],
+          "vel": [
+            2.07,
+            -3.7,
+            -3.08
+          ],
+          "pos_std_m": 17.456,
+          "conf": 0.2,
+          "contrib": "COASTING",
+          "err_to_gt_m": 129.924,
+          "is_ghost": true
+        }
+      ],
+      "advisory": {
+        "state": "NORMAL",
+        "block_prob": 0.0,
+        "ttc_s": null,
+        "backup_los_prob": 1.0,
+        "handover_rec": false,
+        "conf": 0.898,
+        "reason": "Path clear (+0.50s block_p=0.00).",
+        "flagged_false_warning_by_eval": false,
+        "future_nlos_frames_in_t_plus_6": []
+      },
+      "decision": {
+        "id": "DEC-000005",
+        "action": "MAINTAIN",
+        "target": "gNB_primary B12",
+        "cadence": "NOMINAL_4HZ",
+        "eta_s": 0.0,
+        "adaptive_margin_db": 0.0,
+        "rationale": [
+          "Active link gNB_primary B12 (28.76 dB) stable within safety bounds.",
+          "Tracks locked with low uncertainty; nominal 4 Hz Bartlett cadence saves comm bandwidth."
+        ],
+        "rejected": [
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -8.36 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 8,
+      "timestamp_s": 2.0,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        5.0,
+        70.0,
+        4.5
+      ],
+      "gt_los": true,
+      "gt_deg": false,
+      "gt_backup_los": true,
+      "serving_before": "gNB_primary B12",
+      "serving_snr_before_db": 28.111,
+      "serving_after": "gNB_primary B12",
+      "serving_snr_same_t_after_db": 28.111,
+      "primary_best_beam_snr_db": 28.365,
+      "backup_best_beam_snr_db": 26.409,
+      "iso_snr_db": 17.815,
+      "ml_forecast": {
+        "deg_prob": 0.056,
+        "out_prob": 0.0,
+        "lq_pred": 0.553,
+        "los_loss_prob": 0.177,
+        "pred_snr_db": 17.248,
+        "horizon_ms": 250
+      },
+      "tracks": [
+        {
+          "track_id": "HFUS_001",
+          "status": "CONFIRMED",
+          "pos": [
+            4.83,
+            69.77,
+            4.21
+          ],
+          "vel": [
+            -9.86,
+            -4.2,
+            -1.05
+          ],
+          "pos_std_m": 1.176,
+          "conf": 0.895,
+          "contrib": "BOTH",
+          "err_to_gt_m": 0.406,
+          "is_ghost": false
+        },
+        {
+          "track_id": "HFUS_004",
+          "status": "CONFIRMED",
+          "pos": [
+            7.72,
+            10.18,
+            1.5
+          ],
+          "vel": [
+            -7.66,
+            6.95,
+            -0.16
+          ],
+          "pos_std_m": 7.575,
+          "conf": 0.569,
+          "contrib": "BACKUP_ONLY",
+          "err_to_gt_m": 59.959,
+          "is_ghost": true
+        },
+        {
+          "track_id": "HFUS_005",
+          "status": "LOST",
+          "pos": [
+            135.82,
+            47.5,
+            6.09
+          ],
+          "vel": [
+            1.76,
+            -3.15,
+            -2.62
+          ],
+          "pos_std_m": 20.318,
+          "conf": 0.181,
+          "contrib": "COASTING",
+          "err_to_gt_m": 132.753,
+          "is_ghost": true
+        }
+      ],
+      "advisory": {
+        "state": "NORMAL",
+        "block_prob": 0.0,
+        "ttc_s": null,
+        "backup_los_prob": 1.0,
+        "handover_rec": false,
+        "conf": 0.895,
+        "reason": "Path clear (+0.50s block_p=0.00).",
+        "flagged_false_warning_by_eval": false,
+        "future_nlos_frames_in_t_plus_6": []
+      },
+      "decision": {
+        "id": "DEC-000006",
+        "action": "MAINTAIN",
+        "target": "gNB_primary B12",
+        "cadence": "NOMINAL_4HZ",
+        "eta_s": 0.0,
+        "adaptive_margin_db": 0.0,
+        "rationale": [
+          "Active link gNB_primary B12 (28.11 dB) stable within safety bounds.",
+          "Tracks locked with low uncertainty; nominal 4 Hz Bartlett cadence saves comm bandwidth."
+        ],
+        "rejected": [
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -6.91 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 9,
+      "timestamp_s": 2.25,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        2.625,
+        69.0,
+        4.312
+      ],
+      "gt_los": true,
+      "gt_deg": false,
+      "gt_backup_los": true,
+      "serving_before": "gNB_primary B12",
+      "serving_snr_before_db": 27.278,
+      "serving_after": "gNB_primary B12",
+      "serving_snr_same_t_after_db": 27.278,
+      "primary_best_beam_snr_db": 29.041,
+      "backup_best_beam_snr_db": 26.416,
+      "iso_snr_db": 17.917,
+      "ml_forecast": {
+        "deg_prob": 0.051,
+        "out_prob": 0.0,
+        "lq_pred": 0.557,
+        "los_loss_prob": 0.065,
+        "pred_snr_db": 17.339,
+        "horizon_ms": 250
+      },
+      "tracks": [
+        {
+          "track_id": "HFUS_001",
+          "status": "CONFIRMED",
+          "pos": [
+            2.56,
+            68.81,
+            4.14
+          ],
+          "vel": [
+            -9.67,
+            -4.11,
+            -0.89
+          ],
+          "pos_std_m": 1.275,
+          "conf": 0.887,
+          "contrib": "BOTH",
+          "err_to_gt_m": 0.26,
+          "is_ghost": false
+        },
+        {
+          "track_id": "HFUS_004",
+          "status": "LOST",
+          "pos": [
+            5.8,
+            11.91,
+            1.46
+          ],
+          "vel": [
+            -7.66,
+            6.95,
+            -0.16
+          ],
+          "pos_std_m": 8.743,
+          "conf": 0.293,
+          "contrib": "COASTING",
+          "err_to_gt_m": 57.246,
+          "is_ghost": true
+        }
+      ],
+      "advisory": {
+        "state": "NORMAL",
+        "block_prob": 0.0,
+        "ttc_s": null,
+        "backup_los_prob": 1.0,
+        "handover_rec": false,
+        "conf": 0.887,
+        "reason": "Path clear (+0.50s block_p=0.00).",
+        "flagged_false_warning_by_eval": false,
+        "future_nlos_frames_in_t_plus_6": []
+      },
+      "decision": {
+        "id": "DEC-000007",
+        "action": "MAINTAIN",
+        "target": "gNB_primary B12",
+        "cadence": "NOMINAL_4HZ",
+        "eta_s": 0.0,
+        "adaptive_margin_db": 0.0,
+        "rationale": [
+          "Active link gNB_primary B12 (27.28 dB) stable within safety bounds.",
+          "Tracks locked with low uncertainty; nominal 4 Hz Bartlett cadence saves comm bandwidth."
+        ],
+        "rejected": [
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -6.55 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 10,
+      "timestamp_s": 2.5,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        0.25,
+        68.0,
+        4.125
+      ],
+      "gt_los": true,
+      "gt_deg": false,
+      "gt_backup_los": true,
+      "serving_before": "gNB_primary B12",
+      "serving_snr_before_db": 26.268,
+      "serving_after": "gNB_primary B12",
+      "serving_snr_same_t_after_db": 26.268,
+      "primary_best_beam_snr_db": 29.595,
+      "backup_best_beam_snr_db": 26.312,
+      "iso_snr_db": 18.256,
+      "ml_forecast": {
+        "deg_prob": 0.05,
+        "out_prob": 0.0,
+        "lq_pred": 0.548,
+        "los_loss_prob": 0.323,
+        "pred_snr_db": 16.929,
+        "horizon_ms": 250
+      },
+      "tracks": [
+        {
+          "track_id": "HFUS_001",
+          "status": "CONFIRMED",
+          "pos": [
+            0.16,
+            67.83,
+            3.99
+          ],
+          "vel": [
+            -9.64,
+            -4.08,
+            -0.82
+          ],
+          "pos_std_m": 1.437,
+          "conf": 0.874,
+          "contrib": "BOTH",
+          "err_to_gt_m": 0.237,
+          "is_ghost": false
+        },
+        {
+          "track_id": "HFUS_004",
+          "status": "LOST",
+          "pos": [
+            3.89,
+            13.65,
+            1.42
+          ],
+          "vel": [
+            -6.51,
+            5.9,
+            -0.14
+          ],
+          "pos_std_m": 9.963,
+          "conf": 0.276,
+          "contrib": "COASTING",
+          "err_to_gt_m": 54.539,
+          "is_ghost": true
+        }
+      ],
+      "advisory": {
+        "state": "NORMAL",
+        "block_prob": 0.0,
+        "ttc_s": null,
+        "backup_los_prob": 1.0,
+        "handover_rec": false,
+        "conf": 0.874,
+        "reason": "Path clear (+0.50s block_p=0.00).",
+        "flagged_false_warning_by_eval": false,
+        "future_nlos_frames_in_t_plus_6": []
+      },
+      "decision": {
+        "id": "DEC-000008",
+        "action": "MAINTAIN",
+        "target": "gNB_primary B12",
+        "cadence": "NOMINAL_4HZ",
+        "eta_s": 0.0,
+        "adaptive_margin_db": 0.0,
+        "rationale": [
+          "Active link gNB_primary B12 (26.27 dB) stable within safety bounds.",
+          "Tracks locked with low uncertainty; nominal 4 Hz Bartlett cadence saves comm bandwidth."
+        ],
+        "rejected": [
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -6.49 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 11,
+      "timestamp_s": 2.75,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        -2.125,
+        67.0,
+        3.938
+      ],
+      "gt_los": true,
+      "gt_deg": false,
+      "gt_backup_los": true,
+      "serving_before": "gNB_primary B12",
+      "serving_snr_before_db": 24.767,
+      "serving_after": "gNB_primary B12",
+      "serving_snr_same_t_after_db": 24.767,
+      "primary_best_beam_snr_db": 29.8,
+      "backup_best_beam_snr_db": 26.036,
+      "iso_snr_db": 18.47,
+      "ml_forecast": {
+        "deg_prob": 0.048,
+        "out_prob": 0.007,
+        "lq_pred": 0.567,
+        "los_loss_prob": 0.016,
+        "pred_snr_db": 17.607,
+        "horizon_ms": 250
+      },
+      "tracks": [
+        {
+          "track_id": "HFUS_001",
+          "status": "LOST",
+          "pos": [
+            -2.25,
+            66.81,
+            3.79
+          ],
+          "vel": [
+            -9.64,
+            -4.08,
+            -0.82
+          ],
+          "pos_std_m": 1.753,
+          "conf": 0.468,
+          "contrib": "COASTING",
+          "err_to_gt_m": 0.277,
+          "is_ghost": false
+        }
+      ],
+      "advisory": {
+        "state": "CAUTION",
+        "block_prob": 0.0,
+        "ttc_s": 1.25,
+        "backup_los_prob": 1.0,
+        "handover_rec": false,
+        "conf": 0.281,
+        "reason": "CAUTION: uncertainty/confidence gate blocked handover (conf=0.28, unc=2.4m).",
+        "flagged_false_warning_by_eval": false,
+        "future_nlos_frames_in_t_plus_6": [
+          16
+        ]
+      },
+      "decision": {
+        "id": "DEC-000009",
+        "action": "MAINTAIN",
+        "target": "gNB_primary B12",
+        "cadence": "PRIORITY_HIGH_CONF",
+        "eta_s": 0.08,
+        "adaptive_margin_db": 0.0,
+        "rationale": [
+          "Active link gNB_primary B12 (24.77 dB) stable within safety bounds.",
+          "Track HFUS_001 uncertainty=1.75 m; prioritizing dual-node music_2d refinement."
+        ],
+        "rejected": [
+          {
+            "action": "SENSING_TRIGGERED_HANDOVER",
+            "reason": "Safety gate blocked: advisory_state=CAUTION (CAUTION: uncertainty/confidence gate blocked handover (conf=0.28, unc=2.4m).)."
+          },
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -7.50 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 12,
+      "timestamp_s": 3.0,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        -4.5,
+        66.0,
+        3.75
+      ],
+      "gt_los": true,
+      "gt_deg": false,
+      "gt_backup_los": true,
+      "serving_before": "gNB_primary B12",
+      "serving_snr_before_db": 22.779,
+      "serving_after": "gNB_primary B12",
+      "serving_snr_same_t_after_db": 22.779,
+      "primary_best_beam_snr_db": 29.534,
+      "backup_best_beam_snr_db": 25.565,
+      "iso_snr_db": 18.402,
+      "ml_forecast": {
+        "deg_prob": 0.075,
+        "out_prob": 0.0,
+        "lq_pred": 0.543,
+        "los_loss_prob": 0.504,
+        "pred_snr_db": 16.793,
+        "horizon_ms": 250
+      },
+      "tracks": [
+        {
+          "track_id": "HFUS_001",
+          "status": "CONFIRMED",
+          "pos": [
+            -4.74,
+            65.74,
+            3.53
+          ],
+          "vel": [
+            -9.7,
+            -4.13,
+            -0.84
+          ],
+          "pos_std_m": 2.071,
+          "conf": 0.828,
+          "contrib": "BACKUP_ONLY",
+          "err_to_gt_m": 0.414,
+          "is_ghost": false
+        }
+      ],
+      "advisory": {
+        "state": "CAUTION",
+        "block_prob": 0.0,
+        "ttc_s": 1.0,
+        "backup_los_prob": 0.571,
+        "handover_rec": false,
+        "conf": 0.828,
+        "reason": "CAUTION: blockage risk (block_p=0.00) but backup link lacks LoS/SNR advantage (bk_los=0.57).",
+        "flagged_false_warning_by_eval": false,
+        "future_nlos_frames_in_t_plus_6": [
+          16,
+          17
+        ]
+      },
+      "decision": {
+        "id": "DEC-000010",
+        "action": "MAINTAIN",
+        "target": "gNB_primary B12",
+        "cadence": "PRIORITY_HIGH_CONF",
+        "eta_s": 0.08,
+        "adaptive_margin_db": 0.0,
+        "rationale": [
+          "Active link gNB_primary B12 (22.78 dB) stable within safety bounds.",
+          "Advisory=CAUTION; keeping heightened dual-node sensing cadence."
+        ],
+        "rejected": [
+          {
+            "action": "SENSING_TRIGGERED_HANDOVER",
+            "reason": "Safety gate blocked: advisory_state=CAUTION (CAUTION: blockage risk (block_p=0.00) but backup link lacks LoS/SNR advantage (bk_los=0.57).)."
+          },
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -6.93 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 13,
+      "timestamp_s": 3.25,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        -6.875,
+        65.0,
+        3.562
+      ],
+      "gt_los": true,
+      "gt_deg": false,
+      "gt_backup_los": true,
+      "serving_before": "gNB_primary B12",
+      "serving_snr_before_db": 20.197,
+      "serving_after": "gNB_primary B12",
+      "serving_snr_same_t_after_db": 20.197,
+      "primary_best_beam_snr_db": 29.221,
+      "backup_best_beam_snr_db": 25.694,
+      "iso_snr_db": 18.206,
+      "ml_forecast": {
+        "deg_prob": 0.088,
+        "out_prob": 0.0,
+        "lq_pred": 0.546,
+        "los_loss_prob": 0.165,
+        "pred_snr_db": 16.948,
+        "horizon_ms": 250
+      },
+      "tracks": [
+        {
+          "track_id": "HFUS_001",
+          "status": "LOST",
+          "pos": [
+            -7.16,
+            64.71,
+            3.32
+          ],
+          "vel": [
+            -9.7,
+            -4.13,
+            -0.84
+          ],
+          "pos_std_m": 2.532,
+          "conf": 0.439,
+          "contrib": "COASTING",
+          "err_to_gt_m": 0.475,
+          "is_ghost": false
+        }
+      ],
+      "advisory": {
+        "state": "CAUTION",
+        "block_prob": 0.286,
+        "ttc_s": 0.75,
+        "backup_los_prob": 0.0,
+        "handover_rec": false,
+        "conf": 0.263,
+        "reason": "CAUTION: uncertainty/confidence gate blocked handover (conf=0.26, unc=3.0m).",
+        "flagged_false_warning_by_eval": false,
+        "future_nlos_frames_in_t_plus_6": [
+          16,
+          17,
+          18
+        ]
+      },
+      "decision": {
+        "id": "DEC-000011",
+        "action": "MAINTAIN",
+        "target": "gNB_primary B12",
+        "cadence": "PRIORITY_HIGH_CONF",
+        "eta_s": 0.08,
+        "adaptive_margin_db": 0.0,
+        "rationale": [
+          "Active link gNB_primary B12 (20.20 dB) stable within safety bounds.",
+          "Track HFUS_001 uncertainty=2.53 m; prioritizing dual-node music_2d refinement."
+        ],
+        "rejected": [
+          {
+            "action": "SENSING_TRIGGERED_HANDOVER",
+            "reason": "Safety gate blocked: advisory_state=CAUTION (CAUTION: uncertainty/confidence gate blocked handover (conf=0.26, unc=3.0m).)."
+          },
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -6.66 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 14,
+      "timestamp_s": 3.5,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        -9.25,
+        64.0,
+        3.375
+      ],
+      "gt_los": true,
+      "gt_deg": false,
+      "gt_backup_los": true,
+      "serving_before": "gNB_primary B12",
+      "serving_snr_before_db": 16.934,
+      "serving_after": "gNB_primary B12",
+      "serving_snr_same_t_after_db": 16.934,
+      "primary_best_beam_snr_db": 28.598,
+      "backup_best_beam_snr_db": 26.367,
+      "iso_snr_db": 18.002,
+      "ml_forecast": {
+        "deg_prob": 0.085,
+        "out_prob": 0.0,
+        "lq_pred": 0.525,
+        "los_loss_prob": 0.73,
+        "pred_snr_db": 16.18,
+        "horizon_ms": 250
+      },
+      "tracks": [
+        {
+          "track_id": "HFUS_001",
+          "status": "LOST",
+          "pos": [
+            -9.59,
+            63.68,
+            3.11
+          ],
+          "vel": [
+            -8.25,
+            -3.51,
+            -0.71
+          ],
+          "pos_std_m": 3.067,
+          "conf": 0.421,
+          "contrib": "COASTING",
+          "err_to_gt_m": 0.537,
+          "is_ghost": false
+        }
+      ],
+      "advisory": {
+        "state": "CAUTION",
+        "block_prob": 1.0,
+        "ttc_s": 0.5,
+        "backup_los_prob": 0.0,
+        "handover_rec": false,
+        "conf": 0.253,
+        "reason": "CAUTION: uncertainty/confidence gate blocked handover (conf=0.25, unc=3.5m).",
+        "flagged_false_warning_by_eval": false,
+        "future_nlos_frames_in_t_plus_6": [
+          16,
+          17,
+          18,
+          19
+        ]
+      },
+      "decision": {
+        "id": "DEC-000012",
+        "action": "MAINTAIN",
+        "target": "gNB_primary B12",
+        "cadence": "PRIORITY_HIGH_CONF",
+        "eta_s": 0.08,
+        "adaptive_margin_db": 0.0,
+        "rationale": [
+          "Active link gNB_primary B12 (16.93 dB) stable within safety bounds.",
+          "Track HFUS_001 uncertainty=3.07 m; prioritizing dual-node music_2d refinement."
+        ],
+        "rejected": [
+          {
+            "action": "SENSING_TRIGGERED_HANDOVER",
+            "reason": "Safety gate blocked: advisory_state=CAUTION (CAUTION: uncertainty/confidence gate blocked handover (conf=0.25, unc=3.5m).)."
+          },
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -4.69 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 15,
+      "timestamp_s": 3.75,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        -11.625,
+        63.0,
+        3.188
+      ],
+      "gt_los": true,
+      "gt_deg": false,
+      "gt_backup_los": false,
+      "serving_before": "gNB_primary B12",
+      "serving_snr_before_db": 14.231,
+      "serving_after": "gNB_primary B13",
+      "serving_snr_same_t_after_db": 27.204,
+      "primary_best_beam_snr_db": 27.204,
+      "backup_best_beam_snr_db": 5.812,
+      "iso_snr_db": 17.361,
+      "ml_forecast": {
+        "deg_prob": 0.372,
+        "out_prob": 0.0,
+        "lq_pred": 0.5,
+        "los_loss_prob": 0.962,
+        "pred_snr_db": 15.151,
+        "horizon_ms": 250
+      },
+      "tracks": [
+        {
+          "track_id": "HFUS_001",
+          "status": "CONFIRMED",
+          "pos": [
+            -11.4,
+            63.18,
+            3.16
+          ],
+          "vel": [
+            -8.15,
+            -3.2,
+            -0.63
+          ],
+          "pos_std_m": 2.929,
+          "conf": 0.773,
+          "contrib": "PRIMARY_ONLY",
+          "err_to_gt_m": 0.286,
+          "is_ghost": false
+        }
+      ],
+      "advisory": {
+        "state": "CAUTION",
+        "block_prob": 1.0,
+        "ttc_s": 0.25,
+        "backup_los_prob": 0.0,
+        "handover_rec": false,
+        "conf": 0.773,
+        "reason": "CAUTION: blockage risk (block_p=1.00) but backup link lacks LoS/SNR advantage (bk_los=0.00).",
+        "flagged_false_warning_by_eval": false,
+        "future_nlos_frames_in_t_plus_6": [
+          16,
+          17,
+          18,
+          19,
+          20
+        ]
+      },
+      "decision": {
+        "id": "DEC-000013",
+        "action": "CHANGE_BEAM",
+        "target": "gNB_primary B13",
+        "cadence": "PRIORITY_HIGH_CONF",
+        "eta_s": 0.08,
+        "adaptive_margin_db": 0.0,
+        "rationale": [
+          "Channel ML predicts 2.21 dB forward SNR drop (P_deg=0.37).",
+          "Beam B13 yields +11.93 dB net gain over B12.",
+          "Advisory=CAUTION; keeping heightened dual-node sensing cadence."
+        ],
+        "rejected": [
+          {
+            "action": "SENSING_TRIGGERED_HANDOVER",
+            "reason": "Safety gate blocked: advisory_state=CAUTION (CAUTION: blockage risk (block_p=1.00) but backup link lacks LoS/SNR advantage (bk_los=0.00).)."
+          }
+        ]
+      },
+      "post_action_verification": {
+        "verified_at_timestamp_s": 4.0,
+        "pre_action_snr_db": 14.23,
+        "post_action_snr_db": -1.95,
+        "delta_snr_db": -16.18,
+        "outage_occurred": true,
+        "outcome_label": "REGRESSED",
+        "adaptation_applied": null
+      }
+    },
+    {
+      "frame_id": 16,
+      "timestamp_s": 4.0,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        -14.0,
+        62.0,
+        3.0
+      ],
+      "gt_los": false,
+      "gt_deg": true,
+      "gt_backup_los": false,
+      "serving_before": "gNB_primary B13",
+      "serving_snr_before_db": -1.949,
+      "serving_after": "gNB_primary B04",
+      "serving_snr_same_t_after_db": 12.169,
+      "primary_best_beam_snr_db": 12.169,
+      "backup_best_beam_snr_db": 3.334,
+      "iso_snr_db": 1.653,
+      "ml_forecast": {
+        "deg_prob": 0.972,
+        "out_prob": 0.219,
+        "lq_pred": 0.091,
+        "los_loss_prob": 0.0,
+        "pred_snr_db": -2.322,
+        "horizon_ms": 250
+      },
+      "tracks": [
+        {
+          "track_id": "HFUS_001",
+          "status": "LOST",
+          "pos": [
+            -13.44,
+            62.38,
+            3.0
+          ],
+          "vel": [
+            -8.15,
+            -3.2,
+            -0.63
+          ],
+          "pos_std_m": 3.434,
+          "conf": 0.409,
+          "contrib": "COASTING",
+          "err_to_gt_m": 0.676,
+          "is_ghost": false
+        }
+      ],
+      "advisory": {
+        "state": "CAUTION",
+        "block_prob": 1.0,
+        "ttc_s": 0.25,
+        "backup_los_prob": 0.0,
+        "handover_rec": false,
+        "conf": 0.246,
+        "reason": "CAUTION: uncertainty/confidence gate blocked handover (conf=0.25, unc=3.8m).",
+        "flagged_false_warning_by_eval": false,
+        "future_nlos_frames_in_t_plus_6": [
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ]
+      },
+      "decision": {
+        "id": "DEC-000014",
+        "action": "RECOVERY_MODE",
+        "target": "gNB_primary B04",
+        "cadence": "PRIORITY_HIGH_CONF",
+        "eta_s": 0.08,
+        "adaptive_margin_db": 0.0,
+        "rationale": [
+          "Channel ML predicts 3.97 dB forward SNR drop (P_deg=0.97).",
+          "Serving SNR critical (-1.95 dB): emergency beam realignment to B04.",
+          "Track HFUS_001 uncertainty=3.43 m; prioritizing dual-node music_2d refinement."
+        ],
+        "rejected": [
+          {
+            "action": "SENSING_TRIGGERED_HANDOVER",
+            "reason": "Safety gate blocked: advisory_state=CAUTION (CAUTION: uncertainty/confidence gate blocked handover (conf=0.25, unc=3.8m).)."
+          }
+        ]
+      },
+      "post_action_verification": {
+        "verified_at_timestamp_s": 4.25,
+        "pre_action_snr_db": -1.95,
+        "post_action_snr_db": 15.2,
+        "delta_snr_db": 17.15,
+        "outage_occurred": false,
+        "outcome_label": "RECOVERY_SUCCESS",
+        "adaptation_applied": null
+      }
+    },
+    {
+      "frame_id": 17,
+      "timestamp_s": 4.25,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        -15.5,
+        61.938,
+        2.938
+      ],
+      "gt_los": false,
+      "gt_deg": true,
+      "gt_backup_los": false,
+      "serving_before": "gNB_primary B04",
+      "serving_snr_before_db": 15.197,
+      "serving_after": "gNB_primary B04",
+      "serving_snr_same_t_after_db": 15.197,
+      "primary_best_beam_snr_db": 15.197,
+      "backup_best_beam_snr_db": 10.02,
+      "iso_snr_db": 4.155,
+      "ml_forecast": {
+        "deg_prob": 0.986,
+        "out_prob": 0.082,
+        "lq_pred": 0.198,
+        "los_loss_prob": 0.0,
+        "pred_snr_db": 2.571,
+        "horizon_ms": 250
+      },
+      "tracks": [
+        {
+          "track_id": "HFUS_001",
+          "status": "LOST",
+          "pos": [
+            -15.48,
+            61.58,
+            2.84
+          ],
+          "vel": [
+            -6.93,
+            -2.72,
+            -0.53
+          ],
+          "pos_std_m": 3.998,
+          "conf": 0.393,
+          "contrib": "COASTING",
+          "err_to_gt_m": 0.373,
+          "is_ghost": false
+        }
+      ],
+      "advisory": {
+        "state": "CAUTION",
+        "block_prob": 1.0,
+        "ttc_s": 0.25,
+        "backup_los_prob": 0.0,
+        "handover_rec": false,
+        "conf": 0.236,
+        "reason": "CAUTION: uncertainty/confidence gate blocked handover (conf=0.24, unc=4.3m).",
+        "flagged_false_warning_by_eval": false,
+        "future_nlos_frames_in_t_plus_6": [
+          17,
+          18,
+          19,
+          20,
+          21,
+          22
+        ]
+      },
+      "decision": {
+        "id": "DEC-000015",
+        "action": "MAINTAIN",
+        "target": "gNB_primary B04",
+        "cadence": "PRIORITY_HIGH_CONF",
+        "eta_s": 0.08,
+        "adaptive_margin_db": 0.0,
+        "rationale": [
+          "Active link gNB_primary B04 (15.20 dB) stable within safety bounds.",
+          "Track HFUS_001 uncertainty=4.00 m; prioritizing dual-node music_2d refinement."
+        ],
+        "rejected": [
+          {
+            "action": "SENSING_TRIGGERED_HANDOVER",
+            "reason": "Safety gate blocked: advisory_state=CAUTION (CAUTION: uncertainty/confidence gate blocked handover (conf=0.24, unc=4.3m).)."
+          },
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -9.59 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 18,
+      "timestamp_s": 4.5,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        -17.0,
+        61.875,
+        2.875
+      ],
+      "gt_los": false,
+      "gt_deg": true,
+      "gt_backup_los": false,
+      "serving_before": "gNB_primary B04",
+      "serving_snr_before_db": 15.759,
+      "serving_after": "gNB_primary B04",
+      "serving_snr_same_t_after_db": 15.759,
+      "primary_best_beam_snr_db": 15.759,
+      "backup_best_beam_snr_db": 4.485,
+      "iso_snr_db": 4.445,
+      "ml_forecast": {
+        "deg_prob": 0.998,
+        "out_prob": 0.074,
+        "lq_pred": 0.182,
+        "los_loss_prob": 0.0,
+        "pred_snr_db": 2.237,
+        "horizon_ms": 250
+      },
+      "tracks": [],
+      "advisory": {
+        "state": null,
+        "block_prob": null,
+        "ttc_s": null,
+        "backup_los_prob": null,
+        "handover_rec": null,
+        "conf": null,
+        "reason": null,
+        "flagged_false_warning_by_eval": false,
+        "future_nlos_frames_in_t_plus_6": [
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ]
+      },
+      "decision": {
+        "id": "DEC-000016",
+        "action": "MAINTAIN",
+        "target": "gNB_primary B04",
+        "cadence": "PRIORITY_HIGH_CONF",
+        "eta_s": 0.08,
+        "adaptive_margin_db": 0.0,
+        "rationale": [
+          "Channel ML predicts 2.21 dB forward SNR drop (P_deg=1.00).",
+          "No active confirmed track; elevate sensing cadence for acquisition."
+        ],
+        "rejected": [
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -16.34 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 19,
+      "timestamp_s": 4.75,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        -18.5,
+        61.812,
+        2.812
+      ],
+      "gt_los": false,
+      "gt_deg": true,
+      "gt_backup_los": false,
+      "serving_before": "gNB_primary B04",
+      "serving_snr_before_db": 14.752,
+      "serving_after": "gNB_primary B04",
+      "serving_snr_same_t_after_db": 14.752,
+      "primary_best_beam_snr_db": 14.752,
+      "backup_best_beam_snr_db": 7.689,
+      "iso_snr_db": 3.017,
+      "ml_forecast": {
+        "deg_prob": 1.0,
+        "out_prob": 0.139,
+        "lq_pred": 0.193,
+        "los_loss_prob": 0.0,
+        "pred_snr_db": 2.592,
+        "horizon_ms": 250
+      },
+      "tracks": [],
+      "advisory": {
+        "state": null,
+        "block_prob": null,
+        "ttc_s": null,
+        "backup_los_prob": null,
+        "handover_rec": null,
+        "conf": null,
+        "reason": null,
+        "flagged_false_warning_by_eval": false,
+        "future_nlos_frames_in_t_plus_6": [
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ]
+      },
+      "decision": {
+        "id": "DEC-000017",
+        "action": "MAINTAIN",
+        "target": "gNB_primary B04",
+        "cadence": "PRIORITY_HIGH_CONF",
+        "eta_s": 0.08,
+        "adaptive_margin_db": 0.0,
+        "rationale": [
+          "Active link gNB_primary B04 (14.75 dB) stable within safety bounds.",
+          "No active confirmed track; elevate sensing cadence for acquisition."
+        ],
+        "rejected": [
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -12.29 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 20,
+      "timestamp_s": 5.0,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        -20.0,
+        61.75,
+        2.75
+      ],
+      "gt_los": false,
+      "gt_deg": true,
+      "gt_backup_los": false,
+      "serving_before": "gNB_primary B04",
+      "serving_snr_before_db": 11.329,
+      "serving_after": "gNB_primary B04",
+      "serving_snr_same_t_after_db": 11.329,
+      "primary_best_beam_snr_db": 11.329,
+      "backup_best_beam_snr_db": 9.2,
+      "iso_snr_db": -0.435,
+      "ml_forecast": {
+        "deg_prob": 1.0,
+        "out_prob": 0.576,
+        "lq_pred": 0.14,
+        "los_loss_prob": 0.0,
+        "pred_snr_db": 0.799,
+        "horizon_ms": 250
+      },
+      "tracks": [],
+      "advisory": {
+        "state": null,
+        "block_prob": null,
+        "ttc_s": null,
+        "backup_los_prob": null,
+        "handover_rec": null,
+        "conf": null,
+        "reason": null,
+        "flagged_false_warning_by_eval": false,
+        "future_nlos_frames_in_t_plus_6": [
+          20,
+          21,
+          22,
+          23,
+          24
+        ]
+      },
+      "decision": {
+        "id": "DEC-000018",
+        "action": "MAINTAIN",
+        "target": "gNB_primary B04",
+        "cadence": "PRIORITY_HIGH_CONF",
+        "eta_s": 0.08,
+        "adaptive_margin_db": 0.0,
+        "rationale": [
+          "Active link gNB_primary B04 (11.33 dB) stable within safety bounds.",
+          "No active confirmed track; elevate sensing cadence for acquisition."
+        ],
+        "rejected": [
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -5.49 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 21,
+      "timestamp_s": 5.25,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        -21.5,
+        61.688,
+        2.688
+      ],
+      "gt_los": false,
+      "gt_deg": true,
+      "gt_backup_los": false,
+      "serving_before": "gNB_primary B04",
+      "serving_snr_before_db": 11.322,
+      "serving_after": "gNB_primary B04",
+      "serving_snr_same_t_after_db": 11.322,
+      "primary_best_beam_snr_db": 11.322,
+      "backup_best_beam_snr_db": 3.062,
+      "iso_snr_db": 0.034,
+      "ml_forecast": {
+        "deg_prob": 0.999,
+        "out_prob": 0.463,
+        "lq_pred": 0.159,
+        "los_loss_prob": 0.0,
+        "pred_snr_db": 1.477,
+        "horizon_ms": 250
+      },
+      "tracks": [],
+      "advisory": {
+        "state": null,
+        "block_prob": null,
+        "ttc_s": null,
+        "backup_los_prob": null,
+        "handover_rec": null,
+        "conf": null,
+        "reason": null,
+        "flagged_false_warning_by_eval": false,
+        "future_nlos_frames_in_t_plus_6": [
+          21,
+          22,
+          23,
+          24
+        ]
+      },
+      "decision": {
+        "id": "DEC-000019",
+        "action": "MAINTAIN",
+        "target": "gNB_primary B04",
+        "cadence": "PRIORITY_HIGH_CONF",
+        "eta_s": 0.08,
+        "adaptive_margin_db": 0.0,
+        "rationale": [
+          "Active link gNB_primary B04 (11.32 dB) stable within safety bounds.",
+          "No active confirmed track; elevate sensing cadence for acquisition."
+        ],
+        "rejected": [
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -13.13 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 22,
+      "timestamp_s": 5.5,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        -23.0,
+        61.625,
+        2.625
+      ],
+      "gt_los": false,
+      "gt_deg": true,
+      "gt_backup_los": false,
+      "serving_before": "gNB_primary B04",
+      "serving_snr_before_db": 14.92,
+      "serving_after": "gNB_primary B04",
+      "serving_snr_same_t_after_db": 14.92,
+      "primary_best_beam_snr_db": 14.92,
+      "backup_best_beam_snr_db": 9.035,
+      "iso_snr_db": 3.617,
+      "ml_forecast": {
+        "deg_prob": 1.0,
+        "out_prob": 0.113,
+        "lq_pred": 0.189,
+        "los_loss_prob": 0.0,
+        "pred_snr_db": 2.779,
+        "horizon_ms": 250
+      },
+      "tracks": [],
+      "advisory": {
+        "state": null,
+        "block_prob": null,
+        "ttc_s": null,
+        "backup_los_prob": null,
+        "handover_rec": null,
+        "conf": null,
+        "reason": null,
+        "flagged_false_warning_by_eval": false,
+        "future_nlos_frames_in_t_plus_6": [
+          22,
+          23,
+          24
+        ]
+      },
+      "decision": {
+        "id": "DEC-000020",
+        "action": "MAINTAIN",
+        "target": "gNB_primary B04",
+        "cadence": "PRIORITY_HIGH_CONF",
+        "eta_s": 0.08,
+        "adaptive_margin_db": 0.0,
+        "rationale": [
+          "Active link gNB_primary B04 (14.92 dB) stable within safety bounds.",
+          "No active confirmed track; elevate sensing cadence for acquisition."
+        ],
+        "rejected": [
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -11.05 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 23,
+      "timestamp_s": 5.75,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        -24.5,
+        61.562,
+        2.562
+      ],
+      "gt_los": false,
+      "gt_deg": true,
+      "gt_backup_los": false,
+      "serving_before": "gNB_primary B04",
+      "serving_snr_before_db": 15.556,
+      "serving_after": "gNB_primary B04",
+      "serving_snr_same_t_after_db": 15.556,
+      "primary_best_beam_snr_db": 15.556,
+      "backup_best_beam_snr_db": 8.467,
+      "iso_snr_db": 3.96,
+      "ml_forecast": {
+        "deg_prob": 0.996,
+        "out_prob": 0.173,
+        "lq_pred": 0.195,
+        "los_loss_prob": 0.0,
+        "pred_snr_db": 2.894,
+        "horizon_ms": 250
+      },
+      "tracks": [],
+      "advisory": {
+        "state": null,
+        "block_prob": null,
+        "ttc_s": null,
+        "backup_los_prob": null,
+        "handover_rec": null,
+        "conf": null,
+        "reason": null,
+        "flagged_false_warning_by_eval": false,
+        "future_nlos_frames_in_t_plus_6": [
+          23,
+          24
+        ]
+      },
+      "decision": {
+        "id": "DEC-000021",
+        "action": "MAINTAIN",
+        "target": "gNB_primary B04",
+        "cadence": "PRIORITY_HIGH_CONF",
+        "eta_s": 0.08,
+        "adaptive_margin_db": 0.0,
+        "rationale": [
+          "Active link gNB_primary B04 (15.56 dB) stable within safety bounds.",
+          "No active confirmed track; elevate sensing cadence for acquisition."
+        ],
+        "rejected": [
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -12.21 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 24,
+      "timestamp_s": 6.0,
+      "phase": "FINAL",
+      "gt_pos": [
+        -26.0,
+        61.5,
+        2.5
+      ],
+      "gt_los": false,
+      "gt_deg": true,
+      "gt_backup_los": false,
+      "primary_best_beam_snr_db": 12.207,
+      "backup_best_beam_snr_db": -0.782,
+      "tracks": []
+    }
+  ],
+  "p8_3_1_heldout_backup_viable_blockage": [
+    {
+      "frame_id": 0,
+      "timestamp_s": 0.0,
+      "phase": "WARMUP",
+      "gt_pos": [
+        12.0,
+        74.0,
+        10.0
+      ],
+      "gt_los": true,
+      "gt_deg": false,
+      "gt_backup_los": true,
+      "primary_best_beam_snr_db": 29.255,
+      "backup_best_beam_snr_db": 25.028,
+      "tracks": []
+    },
+    {
+      "frame_id": 1,
+      "timestamp_s": 0.25,
+      "phase": "WARMUP",
+      "gt_pos": [
+        9.75,
+        73.5,
+        10.0
+      ],
+      "gt_los": true,
+      "gt_deg": false,
+      "gt_backup_los": true,
+      "primary_best_beam_snr_db": 29.055,
+      "backup_best_beam_snr_db": 25.548,
+      "tracks": []
+    },
+    {
+      "frame_id": 2,
+      "timestamp_s": 0.5,
+      "phase": "WARMUP",
+      "gt_pos": [
+        7.5,
+        73.0,
+        10.0
+      ],
+      "gt_los": true,
+      "gt_deg": false,
+      "gt_backup_los": true,
+      "primary_best_beam_snr_db": 28.626,
+      "backup_best_beam_snr_db": 25.917,
+      "tracks": []
+    },
+    {
+      "frame_id": 3,
+      "timestamp_s": 0.75,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        5.25,
+        72.5,
+        10.0
+      ],
+      "gt_los": true,
+      "gt_deg": false,
+      "gt_backup_los": true,
+      "serving_before": "gNB_primary B13",
+      "serving_snr_before_db": 28.537,
+      "serving_after": "gNB_primary B13",
+      "serving_snr_same_t_after_db": 28.537,
+      "primary_best_beam_snr_db": 28.537,
+      "backup_best_beam_snr_db": 26.312,
+      "iso_snr_db": 17.978,
+      "ml_forecast": {
+        "deg_prob": 0.053,
+        "out_prob": 0.0,
+        "lq_pred": 0.541,
+        "los_loss_prob": 0.057,
+        "pred_snr_db": 17.214,
+        "horizon_ms": 250
+      },
+      "tracks": [
+        {
+          "track_id": "HFUS_001",
+          "status": "CONFIRMED",
+          "pos": [
+            5.26,
+            72.4,
+            9.74
+          ],
+          "vel": [
+            -9.06,
+            -2.04,
+            -0.06
+          ],
+          "pos_std_m": 1.392,
+          "conf": 0.878,
+          "contrib": "BOTH",
+          "err_to_gt_m": 0.278,
+          "is_ghost": false
+        }
+      ],
+      "advisory": {
+        "state": "NORMAL",
+        "block_prob": 0.0,
+        "ttc_s": null,
+        "backup_los_prob": 1.0,
+        "handover_rec": false,
+        "conf": 0.878,
+        "reason": "Path clear (+0.50s block_p=0.00).",
+        "flagged_false_warning_by_eval": false,
+        "future_nlos_frames_in_t_plus_6": []
+      },
+      "decision": {
+        "id": "DEC-000001",
+        "action": "MAINTAIN",
+        "target": "gNB_primary B13",
+        "cadence": "NOMINAL_4HZ",
+        "eta_s": 0.0,
+        "adaptive_margin_db": 0.0,
+        "rationale": [
+          "Active link gNB_primary B13 (28.54 dB) stable within safety bounds.",
+          "Tracks locked with low uncertainty; nominal 4 Hz Bartlett cadence saves comm bandwidth."
+        ],
+        "rejected": [
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -7.46 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 4,
+      "timestamp_s": 1.0,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        3.0,
+        72.0,
+        10.0
+      ],
+      "gt_los": true,
+      "gt_deg": false,
+      "gt_backup_los": true,
+      "serving_before": "gNB_primary B13",
+      "serving_snr_before_db": 29.164,
+      "serving_after": "gNB_primary B13",
+      "serving_snr_same_t_after_db": 29.164,
+      "primary_best_beam_snr_db": 29.164,
+      "backup_best_beam_snr_db": 26.624,
+      "iso_snr_db": 18.011,
+      "ml_forecast": {
+        "deg_prob": 0.069,
+        "out_prob": 0.005,
+        "lq_pred": 0.526,
+        "los_loss_prob": 0.254,
+        "pred_snr_db": 16.647,
+        "horizon_ms": 250
+      },
+      "tracks": [
+        {
+          "track_id": "HFUS_001",
+          "status": "CONFIRMED",
+          "pos": [
+            3.04,
+            71.95,
+            9.83
+          ],
+          "vel": [
+            -8.97,
+            -1.98,
+            0.06
+          ],
+          "pos_std_m": 1.539,
+          "conf": 0.867,
+          "contrib": "BOTH",
+          "err_to_gt_m": 0.18,
+          "is_ghost": false
+        }
+      ],
+      "advisory": {
+        "state": "NORMAL",
+        "block_prob": 0.0,
+        "ttc_s": null,
+        "backup_los_prob": 1.0,
+        "handover_rec": false,
+        "conf": 0.867,
+        "reason": "Path clear (+0.50s block_p=0.00).",
+        "flagged_false_warning_by_eval": false,
+        "future_nlos_frames_in_t_plus_6": []
+      },
+      "decision": {
+        "id": "DEC-000002",
+        "action": "MAINTAIN",
+        "target": "gNB_primary B13",
+        "cadence": "NOMINAL_4HZ",
+        "eta_s": 0.0,
+        "adaptive_margin_db": 0.0,
+        "rationale": [
+          "Active link gNB_primary B13 (29.16 dB) stable within safety bounds.",
+          "Tracks locked with low uncertainty; nominal 4 Hz Bartlett cadence saves comm bandwidth."
+        ],
+        "rejected": [
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -7.18 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 5,
+      "timestamp_s": 1.25,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        0.75,
+        71.5,
+        10.0
+      ],
+      "gt_los": true,
+      "gt_deg": false,
+      "gt_backup_los": true,
+      "serving_before": "gNB_primary B13",
+      "serving_snr_before_db": 29.62,
+      "serving_after": "gNB_backup B12",
+      "serving_snr_same_t_after_db": 26.866,
+      "primary_best_beam_snr_db": 29.62,
+      "backup_best_beam_snr_db": 26.866,
+      "iso_snr_db": 18.199,
+      "ml_forecast": {
+        "deg_prob": 0.083,
+        "out_prob": 0.0,
+        "lq_pred": 0.512,
+        "los_loss_prob": 0.738,
+        "pred_snr_db": 16.159,
+        "horizon_ms": 250
+      },
+      "tracks": [
+        {
+          "track_id": "HFUS_001",
+          "status": "CONFIRMED",
+          "pos": [
+            0.9,
+            71.5,
+            9.94
+          ],
+          "vel": [
+            -8.86,
+            -1.88,
+            0.14
+          ],
+          "pos_std_m": 1.735,
+          "conf": 0.852,
+          "contrib": "BOTH",
+          "err_to_gt_m": 0.162,
+          "is_ghost": false
+        }
+      ],
+      "advisory": {
+        "state": "NORMAL",
+        "block_prob": 0.0,
+        "ttc_s": null,
+        "backup_los_prob": 1.0,
+        "handover_rec": false,
+        "conf": 0.852,
+        "reason": "Path clear (+0.50s block_p=0.00).",
+        "flagged_false_warning_by_eval": false,
+        "future_nlos_frames_in_t_plus_6": []
+      },
+      "decision": {
+        "id": "DEC-000003",
+        "action": "SWITCH_LINK",
+        "target": "gNB_backup B12",
+        "cadence": "NOMINAL_4HZ",
+        "eta_s": 0.0,
+        "adaptive_margin_db": 0.0,
+        "rationale": [
+          "Channel ML predicts 2.04 dB forward SNR drop (P_deg=0.08).",
+          "Handover net utility +8.12 dB (adaptive margin=0.00 dB) exceeds switching cost -> gNB_backup B12.",
+          "Tracks locked with low uncertainty; nominal 4 Hz Bartlett cadence saves comm bandwidth."
+        ],
+        "rejected": []
+      },
+      "post_action_verification": {
+        "verified_at_timestamp_s": 1.5,
+        "pre_action_snr_db": 29.62,
+        "post_action_snr_db": 26.98,
+        "delta_snr_db": -2.64,
+        "outage_occurred": false,
+        "outcome_label": "REGRESSED",
+        "adaptation_applied": "Handover regressed (-2.64 dB): increased margin 0.00->0.75 dB."
+      }
+    },
+    {
+      "frame_id": 6,
+      "timestamp_s": 1.5,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        -1.5,
+        71.0,
+        10.0
+      ],
+      "gt_los": true,
+      "gt_deg": false,
+      "gt_backup_los": true,
+      "serving_before": "gNB_backup B12",
+      "serving_snr_before_db": 26.981,
+      "serving_after": "gNB_backup B12",
+      "serving_snr_same_t_after_db": 26.981,
+      "primary_best_beam_snr_db": 29.841,
+      "backup_best_beam_snr_db": 26.981,
+      "iso_snr_db": 18.133,
+      "ml_forecast": {
+        "deg_prob": 0.047,
+        "out_prob": 0.0,
+        "lq_pred": 0.521,
+        "los_loss_prob": 0.488,
+        "pred_snr_db": 16.473,
+        "horizon_ms": 250
+      },
+      "tracks": [
+        {
+          "track_id": "HFUS_001",
+          "status": "LOST",
+          "pos": [
+            -1.31,
+            71.03,
+            9.98
+          ],
+          "vel": [
+            -8.86,
+            -1.88,
+            0.14
+          ],
+          "pos_std_m": 2.197,
+          "conf": 0.451,
+          "contrib": "COASTING",
+          "err_to_gt_m": 0.192,
+          "is_ghost": false
+        }
+      ],
+      "advisory": {
+        "state": "NORMAL",
+        "block_prob": 0.0,
+        "ttc_s": null,
+        "backup_los_prob": 1.0,
+        "handover_rec": false,
+        "conf": 0.271,
+        "reason": "Path clear (+0.50s block_p=0.00).",
+        "flagged_false_warning_by_eval": false,
+        "future_nlos_frames_in_t_plus_6": []
+      },
+      "decision": {
+        "id": "DEC-000004",
+        "action": "MAINTAIN",
+        "target": "gNB_backup B12",
+        "cadence": "PRIORITY_HIGH_CONF",
+        "eta_s": 0.08,
+        "adaptive_margin_db": 0.75,
+        "rationale": [
+          "Active link gNB_backup B12 (26.98 dB) stable within safety bounds.",
+          "Track HFUS_001 uncertainty=2.20 m; prioritizing dual-node music_2d refinement."
+        ],
+        "rejected": [
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -5.55 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 7,
+      "timestamp_s": 1.75,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        -3.75,
+        70.5,
+        10.0
+      ],
+      "gt_los": true,
+      "gt_deg": false,
+      "gt_backup_los": true,
+      "serving_before": "gNB_backup B12",
+      "serving_snr_before_db": 26.988,
+      "serving_after": "gNB_backup B12",
+      "serving_snr_same_t_after_db": 26.988,
+      "primary_best_beam_snr_db": 29.916,
+      "backup_best_beam_snr_db": 26.988,
+      "iso_snr_db": 18.097,
+      "ml_forecast": {
+        "deg_prob": 0.038,
+        "out_prob": 0.0,
+        "lq_pred": 0.518,
+        "los_loss_prob": 0.714,
+        "pred_snr_db": 16.35,
+        "horizon_ms": 250
+      },
+      "tracks": [
+        {
+          "track_id": "HFUS_001",
+          "status": "LOST",
+          "pos": [
+            -3.53,
+            70.56,
+            10.01
+          ],
+          "vel": [
+            -7.53,
+            -1.6,
+            0.12
+          ],
+          "pos_std_m": 2.725,
+          "conf": 0.432,
+          "contrib": "COASTING",
+          "err_to_gt_m": 0.232,
+          "is_ghost": false
+        }
+      ],
+      "advisory": {
+        "state": "NORMAL",
+        "block_prob": 0.0,
+        "ttc_s": null,
+        "backup_los_prob": 1.0,
+        "handover_rec": false,
+        "conf": 0.259,
+        "reason": "Path clear (+0.50s block_p=0.00).",
+        "flagged_false_warning_by_eval": false,
+        "future_nlos_frames_in_t_plus_6": [
+          12
+        ]
+      },
+      "decision": {
+        "id": "DEC-000005",
+        "action": "MAINTAIN",
+        "target": "gNB_backup B12",
+        "cadence": "PRIORITY_HIGH_CONF",
+        "eta_s": 0.08,
+        "adaptive_margin_db": 0.75,
+        "rationale": [
+          "Active link gNB_backup B12 (26.99 dB) stable within safety bounds.",
+          "Track HFUS_001 uncertainty=2.73 m; prioritizing dual-node music_2d refinement."
+        ],
+        "rejected": [
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -5.57 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 8,
+      "timestamp_s": 2.0,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        -6.0,
+        70.0,
+        10.0
+      ],
+      "gt_los": true,
+      "gt_deg": false,
+      "gt_backup_los": true,
+      "serving_before": "gNB_backup B12",
+      "serving_snr_before_db": 26.888,
+      "serving_after": "gNB_backup B12",
+      "serving_snr_same_t_after_db": 26.888,
+      "primary_best_beam_snr_db": 29.855,
+      "backup_best_beam_snr_db": 26.888,
+      "iso_snr_db": 18.102,
+      "ml_forecast": {
+        "deg_prob": 0.037,
+        "out_prob": 0.0,
+        "lq_pred": 0.521,
+        "los_loss_prob": 0.408,
+        "pred_snr_db": 16.561,
+        "horizon_ms": 250
+      },
+      "tracks": [],
+      "advisory": {
+        "state": null,
+        "block_prob": null,
+        "ttc_s": null,
+        "backup_los_prob": null,
+        "handover_rec": null,
+        "conf": null,
+        "reason": null,
+        "flagged_false_warning_by_eval": false,
+        "future_nlos_frames_in_t_plus_6": [
+          12,
+          13
+        ]
+      },
+      "decision": {
+        "id": "DEC-000006",
+        "action": "MAINTAIN",
+        "target": "gNB_backup B12",
+        "cadence": "PRIORITY_HIGH_CONF",
+        "eta_s": 0.08,
+        "adaptive_margin_db": 0.75,
+        "rationale": [
+          "Active link gNB_backup B12 (26.89 dB) stable within safety bounds.",
+          "No active confirmed track; elevate sensing cadence for acquisition."
+        ],
+        "rejected": [
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -5.31 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 9,
+      "timestamp_s": 2.25,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        -8.25,
+        69.5,
+        10.0
+      ],
+      "gt_los": true,
+      "gt_deg": false,
+      "gt_backup_los": true,
+      "serving_before": "gNB_backup B12",
+      "serving_snr_before_db": 26.538,
+      "serving_after": "gNB_backup B12",
+      "serving_snr_same_t_after_db": 26.538,
+      "primary_best_beam_snr_db": 29.51,
+      "backup_best_beam_snr_db": 26.538,
+      "iso_snr_db": 17.974,
+      "ml_forecast": {
+        "deg_prob": 0.038,
+        "out_prob": 0.007,
+        "lq_pred": 0.503,
+        "los_loss_prob": 0.833,
+        "pred_snr_db": 15.918,
+        "horizon_ms": 250
+      },
+      "tracks": [
+        {
+          "track_id": "HFUS_001",
+          "status": "CONFIRMED",
+          "pos": [
+            -7.16,
+            70.0,
+            10.1
+          ],
+          "vel": [
+            -6.61,
+            -1.03,
+            0.08
+          ],
+          "pos_std_m": 3.338,
+          "conf": 0.75,
+          "contrib": "PRIMARY_ONLY",
+          "err_to_gt_m": 1.209,
+          "is_ghost": false
+        }
+      ],
+      "advisory": {
+        "state": "CAUTION",
+        "block_prob": 0.0,
+        "ttc_s": 1.25,
+        "backup_los_prob": 1.0,
+        "handover_rec": false,
+        "conf": 0.75,
+        "reason": "CAUTION: early blockage warning (block_p=0.00, ttc=1.25, ml_deg=0.83); monitoring only.",
+        "flagged_false_warning_by_eval": false,
+        "future_nlos_frames_in_t_plus_6": [
+          12,
+          13,
+          14
+        ]
+      },
+      "decision": {
+        "id": "DEC-000007",
+        "action": "MAINTAIN",
+        "target": "gNB_backup B12",
+        "cadence": "PRIORITY_HIGH_CONF",
+        "eta_s": 0.08,
+        "adaptive_margin_db": 0.75,
+        "rationale": [
+          "Channel ML predicts 2.06 dB forward SNR drop (P_deg=0.04).",
+          "Advisory=CAUTION; keeping heightened dual-node sensing cadence."
+        ],
+        "rejected": [
+          {
+            "action": "SENSING_TRIGGERED_HANDOVER",
+            "reason": "Safety gate blocked: advisory_state=CAUTION (CAUTION: early blockage warning (block_p=0.00, ttc=1.25, ml_deg=0.83); monitoring only.)."
+          },
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -17.50 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 10,
+      "timestamp_s": 2.5,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        -10.5,
+        69.0,
+        10.0
+      ],
+      "gt_los": true,
+      "gt_deg": false,
+      "gt_backup_los": true,
+      "serving_before": "gNB_backup B12",
+      "serving_snr_before_db": 26.01,
+      "serving_after": "gNB_backup B12",
+      "serving_snr_same_t_after_db": 26.01,
+      "primary_best_beam_snr_db": 29.066,
+      "backup_best_beam_snr_db": 26.81,
+      "iso_snr_db": 17.839,
+      "ml_forecast": {
+        "deg_prob": 0.074,
+        "out_prob": 0.007,
+        "lq_pred": 0.489,
+        "los_loss_prob": 0.973,
+        "pred_snr_db": 15.349,
+        "horizon_ms": 250
+      },
+      "tracks": [
+        {
+          "track_id": "HFUS_001",
+          "status": "CONFIRMED",
+          "pos": [
+            -9.19,
+            69.47,
+            9.79
+          ],
+          "vel": [
+            -6.92,
+            -1.06,
+            -0.12
+          ],
+          "pos_std_m": 2.959,
+          "conf": 0.772,
+          "contrib": "BOTH",
+          "err_to_gt_m": 1.405,
+          "is_ghost": false
+        }
+      ],
+      "advisory": {
+        "state": "CAUTION",
+        "block_prob": 0.0,
+        "ttc_s": 1.0,
+        "backup_los_prob": 1.0,
+        "handover_rec": false,
+        "conf": 0.772,
+        "reason": "CAUTION: early blockage warning (block_p=0.00, ttc=1.0, ml_deg=0.97); monitoring only.",
+        "flagged_false_warning_by_eval": false,
+        "future_nlos_frames_in_t_plus_6": [
+          12,
+          13,
+          14
+        ]
+      },
+      "decision": {
+        "id": "DEC-000008",
+        "action": "MAINTAIN",
+        "target": "gNB_backup B12",
+        "cadence": "PRIORITY_HIGH_CONF",
+        "eta_s": 0.08,
+        "adaptive_margin_db": 0.75,
+        "rationale": [
+          "Channel ML predicts 2.49 dB forward SNR drop (P_deg=0.07).",
+          "Advisory=CAUTION; keeping heightened dual-node sensing cadence."
+        ],
+        "rejected": [
+          {
+            "action": "SENSING_TRIGGERED_HANDOVER",
+            "reason": "Safety gate blocked: advisory_state=CAUTION (CAUTION: early blockage warning (block_p=0.00, ttc=1.0, ml_deg=0.97); monitoring only.)."
+          },
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -19.66 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 11,
+      "timestamp_s": 2.75,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        -12.75,
+        68.5,
+        10.0
+      ],
+      "gt_los": true,
+      "gt_deg": false,
+      "gt_backup_los": true,
+      "serving_before": "gNB_backup B12",
+      "serving_snr_before_db": 25.229,
+      "serving_after": "gNB_backup B12",
+      "serving_snr_same_t_after_db": 25.229,
+      "primary_best_beam_snr_db": 28.572,
+      "backup_best_beam_snr_db": 27.586,
+      "iso_snr_db": 17.61,
+      "ml_forecast": {
+        "deg_prob": 0.212,
+        "out_prob": 0.0,
+        "lq_pred": 0.47,
+        "los_loss_prob": 0.995,
+        "pred_snr_db": 14.622,
+        "horizon_ms": 250
+      },
+      "tracks": [
+        {
+          "track_id": "HFUS_001",
+          "status": "CONFIRMED",
+          "pos": [
+            -11.21,
+            69.1,
+            9.78
+          ],
+          "vel": [
+            -7.19,
+            -1.02,
+            -0.1
+          ],
+          "pos_std_m": 2.747,
+          "conf": 0.784,
+          "contrib": "BOTH",
+          "err_to_gt_m": 1.672,
+          "is_ghost": false
+        }
+      ],
+      "advisory": {
+        "state": "CAUTION",
+        "block_prob": 0.286,
+        "ttc_s": 0.75,
+        "backup_los_prob": 1.0,
+        "handover_rec": false,
+        "conf": 0.784,
+        "reason": "CAUTION: early blockage warning (block_p=0.29, ttc=0.75, ml_deg=0.99); monitoring only.",
+        "flagged_false_warning_by_eval": false,
+        "future_nlos_frames_in_t_plus_6": [
+          12,
+          13,
+          14
+        ]
+      },
+      "decision": {
+        "id": "DEC-000009",
+        "action": "MAINTAIN",
+        "target": "gNB_backup B12",
+        "cadence": "PRIORITY_HIGH_CONF",
+        "eta_s": 0.08,
+        "adaptive_margin_db": 0.75,
+        "rationale": [
+          "Channel ML predicts 2.99 dB forward SNR drop (P_deg=0.21).",
+          "Advisory=CAUTION; keeping heightened dual-node sensing cadence."
+        ],
+        "rejected": [
+          {
+            "action": "SENSING_TRIGGERED_HANDOVER",
+            "reason": "Safety gate blocked: advisory_state=CAUTION (CAUTION: early blockage warning (block_p=0.29, ttc=0.75, ml_deg=0.99); monitoring only.)."
+          },
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -20.26 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 12,
+      "timestamp_s": 3.0,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        -15.0,
+        68.0,
+        10.0
+      ],
+      "gt_los": false,
+      "gt_deg": true,
+      "gt_backup_los": true,
+      "serving_before": "gNB_backup B12",
+      "serving_snr_before_db": 24.101,
+      "serving_after": "gNB_backup B12",
+      "serving_snr_same_t_after_db": 24.101,
+      "primary_best_beam_snr_db": 16.479,
+      "backup_best_beam_snr_db": 28.186,
+      "iso_snr_db": 6.752,
+      "ml_forecast": {
+        "deg_prob": 0.936,
+        "out_prob": 0.111,
+        "lq_pred": 0.24,
+        "los_loss_prob": 0.751,
+        "pred_snr_db": 4.118,
+        "horizon_ms": 250
+      },
+      "tracks": [
+        {
+          "track_id": "HFUS_001",
+          "status": "CONFIRMED",
+          "pos": [
+            -13.13,
+            68.76,
+            9.67
+          ],
+          "vel": [
+            -7.26,
+            -1.08,
+            -0.13
+          ],
+          "pos_std_m": 3.025,
+          "conf": 0.768,
+          "contrib": "BACKUP_ONLY",
+          "err_to_gt_m": 2.043,
+          "is_ghost": false
+        }
+      ],
+      "advisory": {
+        "state": "CRITICAL",
+        "block_prob": 0.857,
+        "ttc_s": 0.25,
+        "backup_los_prob": 1.0,
+        "handover_rec": true,
+        "conf": 0.768,
+        "reason": "CRITICAL blockage in ~0.25s (block_p=0.86, backup_los=1.00, margin=4.08dB).",
+        "flagged_false_warning_by_eval": false,
+        "future_nlos_frames_in_t_plus_6": [
+          12,
+          13,
+          14
+        ]
+      },
+      "decision": {
+        "id": "DEC-000010",
+        "action": "MAINTAIN",
+        "target": "gNB_backup B12",
+        "cadence": "PRIORITY_HIGH_CONF",
+        "eta_s": 0.08,
+        "adaptive_margin_db": 0.75,
+        "rationale": [
+          "CRITICAL blockage risk=0.86 (ttc=0.25s); backup LoS=1.00.",
+          "Channel ML predicts 2.63 dB forward SNR drop (P_deg=0.94).",
+          "Advisory=CRITICAL; keeping heightened dual-node sensing cadence."
+        ],
+        "rejected": [
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -34.39 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 13,
+      "timestamp_s": 3.25,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        -15.375,
+        69.0,
+        10.0
+      ],
+      "gt_los": false,
+      "gt_deg": true,
+      "gt_backup_los": true,
+      "serving_before": "gNB_backup B12",
+      "serving_snr_before_db": 24.531,
+      "serving_after": "gNB_backup B12",
+      "serving_snr_same_t_after_db": 24.531,
+      "primary_best_beam_snr_db": 18.717,
+      "backup_best_beam_snr_db": 28.296,
+      "iso_snr_db": 8.445,
+      "ml_forecast": {
+        "deg_prob": 0.542,
+        "out_prob": 0.062,
+        "lq_pred": 0.381,
+        "los_loss_prob": 0.0,
+        "pred_snr_db": 10.0,
+        "horizon_ms": 250
+      },
+      "tracks": [
+        {
+          "track_id": "HFUS_001",
+          "status": "CONFIRMED",
+          "pos": [
+            -14.71,
+            68.64,
+            9.74
+          ],
+          "vel": [
+            -7.12,
+            -0.98,
+            -0.1
+          ],
+          "pos_std_m": 3.314,
+          "conf": 0.751,
+          "contrib": "BACKUP_ONLY",
+          "err_to_gt_m": 0.801,
+          "is_ghost": false
+        }
+      ],
+      "advisory": {
+        "state": "CRITICAL",
+        "block_prob": 1.0,
+        "ttc_s": 0.25,
+        "backup_los_prob": 0.857,
+        "handover_rec": true,
+        "conf": 0.751,
+        "reason": "CRITICAL blockage in ~0.25s (block_p=1.00, backup_los=0.86, margin=3.76dB).",
+        "flagged_false_warning_by_eval": false,
+        "future_nlos_frames_in_t_plus_6": [
+          13,
+          14
+        ]
+      },
+      "decision": {
+        "id": "DEC-000011",
+        "action": "MAINTAIN",
+        "target": "gNB_backup B12",
+        "cadence": "PRIORITY_HIGH_CONF",
+        "eta_s": 0.08,
+        "adaptive_margin_db": 0.75,
+        "rationale": [
+          "CRITICAL blockage risk=1.00 (ttc=0.25s); backup LoS=0.86.",
+          "Advisory=CRITICAL; keeping heightened dual-node sensing cadence."
+        ],
+        "rejected": [
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -28.83 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 14,
+      "timestamp_s": 3.5,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        -15.75,
+        70.0,
+        10.0
+      ],
+      "gt_los": false,
+      "gt_deg": false,
+      "gt_backup_los": true,
+      "serving_before": "gNB_backup B12",
+      "serving_snr_before_db": 24.964,
+      "serving_after": "gNB_backup B12",
+      "serving_snr_same_t_after_db": 24.964,
+      "primary_best_beam_snr_db": 20.981,
+      "backup_best_beam_snr_db": 28.399,
+      "iso_snr_db": 10.16,
+      "ml_forecast": {
+        "deg_prob": 0.257,
+        "out_prob": 0.053,
+        "lq_pred": 0.415,
+        "los_loss_prob": 0.006,
+        "pred_snr_db": 11.707,
+        "horizon_ms": 250
+      },
+      "tracks": [
+        {
+          "track_id": "HFUS_001",
+          "status": "LOST",
+          "pos": [
+            -16.49,
+            68.4,
+            9.72
+          ],
+          "vel": [
+            -7.12,
+            -0.98,
+            -0.1
+          ],
+          "pos_std_m": 3.855,
+          "conf": 0.397,
+          "contrib": "COASTING",
+          "err_to_gt_m": 1.788,
+          "is_ghost": false
+        }
+      ],
+      "advisory": {
+        "state": "CAUTION",
+        "block_prob": 1.0,
+        "ttc_s": 0.25,
+        "backup_los_prob": 0.571,
+        "handover_rec": false,
+        "conf": 0.238,
+        "reason": "CAUTION: uncertainty/confidence gate blocked handover (conf=0.24, unc=4.2m).",
+        "flagged_false_warning_by_eval": false,
+        "future_nlos_frames_in_t_plus_6": [
+          14
+        ]
+      },
+      "decision": {
+        "id": "DEC-000012",
+        "action": "MAINTAIN",
+        "target": "gNB_backup B12",
+        "cadence": "PRIORITY_HIGH_CONF",
+        "eta_s": 0.08,
+        "adaptive_margin_db": 0.75,
+        "rationale": [
+          "Active link gNB_backup B12 (24.96 dB) stable within safety bounds.",
+          "Track HFUS_001 uncertainty=3.85 m; prioritizing dual-node music_2d refinement."
+        ],
+        "rejected": [
+          {
+            "action": "SENSING_TRIGGERED_HANDOVER",
+            "reason": "Safety gate blocked: advisory_state=CAUTION (CAUTION: uncertainty/confidence gate blocked handover (conf=0.24, unc=4.2m).)."
+          },
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -12.67 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 15,
+      "timestamp_s": 3.75,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        -16.125,
+        71.0,
+        10.0
+      ],
+      "gt_los": true,
+      "gt_deg": false,
+      "gt_backup_los": true,
+      "serving_before": "gNB_backup B12",
+      "serving_snr_before_db": 25.387,
+      "serving_after": "gNB_backup B12",
+      "serving_snr_same_t_after_db": 25.387,
+      "primary_best_beam_snr_db": 23.213,
+      "backup_best_beam_snr_db": 28.489,
+      "iso_snr_db": 12.2,
+      "ml_forecast": {
+        "deg_prob": 0.137,
+        "out_prob": 0.041,
+        "lq_pred": 0.47,
+        "los_loss_prob": 0.197,
+        "pred_snr_db": 14.846,
+        "horizon_ms": 250
+      },
+      "tracks": [
+        {
+          "track_id": "HFUS_001",
+          "status": "CONFIRMED",
+          "pos": [
+            -18.33,
+            69.45,
+            9.75
+          ],
+          "vel": [
+            -7.6,
+            0.47,
+            -0.41
+          ],
+          "pos_std_m": 3.557,
+          "conf": 0.738,
+          "contrib": "PRIMARY_ONLY",
+          "err_to_gt_m": 2.708,
+          "is_ghost": false
+        }
+      ],
+      "advisory": {
+        "state": "CAUTION",
+        "block_prob": 1.0,
+        "ttc_s": 0.25,
+        "backup_los_prob": 0.0,
+        "handover_rec": false,
+        "conf": 0.738,
+        "reason": "CAUTION: blockage risk (block_p=1.00) but backup link lacks LoS/SNR advantage (bk_los=0.00).",
+        "flagged_false_warning_by_eval": true,
+        "future_nlos_frames_in_t_plus_6": []
+      },
+      "decision": {
+        "id": "DEC-000013",
+        "action": "MAINTAIN",
+        "target": "gNB_backup B12",
+        "cadence": "PRIORITY_HIGH_CONF",
+        "eta_s": 0.08,
+        "adaptive_margin_db": 0.75,
+        "rationale": [
+          "Active link gNB_backup B12 (25.39 dB) stable within safety bounds.",
+          "Track HFUS_001 uncertainty=3.56 m; prioritizing dual-node music_2d refinement."
+        ],
+        "rejected": [
+          {
+            "action": "SENSING_TRIGGERED_HANDOVER",
+            "reason": "Safety gate blocked: advisory_state=CAUTION (CAUTION: blockage risk (block_p=1.00) but backup link lacks LoS/SNR advantage (bk_los=0.00).)."
+          },
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -10.53 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 16,
+      "timestamp_s": 4.0,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        -16.5,
+        72.0,
+        10.0
+      ],
+      "gt_los": true,
+      "gt_deg": false,
+      "gt_backup_los": true,
+      "serving_before": "gNB_backup B12",
+      "serving_snr_before_db": 25.786,
+      "serving_after": "gNB_backup B12",
+      "serving_snr_same_t_after_db": 25.786,
+      "primary_best_beam_snr_db": 26.542,
+      "backup_best_beam_snr_db": 28.563,
+      "iso_snr_db": 15.307,
+      "ml_forecast": {
+        "deg_prob": 0.132,
+        "out_prob": 0.038,
+        "lq_pred": 0.456,
+        "los_loss_prob": 0.047,
+        "pred_snr_db": 14.052,
+        "horizon_ms": 250
+      },
+      "tracks": [
+        {
+          "track_id": "HFUS_001",
+          "status": "CONFIRMED",
+          "pos": [
+            -19.23,
+            70.33,
+            9.73
+          ],
+          "vel": [
+            -7.02,
+            0.84,
+            -0.41
+          ],
+          "pos_std_m": 3.241,
+          "conf": 0.755,
+          "contrib": "BOTH",
+          "err_to_gt_m": 3.209,
+          "is_ghost": false
+        }
+      ],
+      "advisory": {
+        "state": "CAUTION",
+        "block_prob": 1.0,
+        "ttc_s": 0.25,
+        "backup_los_prob": 0.0,
+        "handover_rec": false,
+        "conf": 0.755,
+        "reason": "CAUTION: blockage risk (block_p=1.00) but backup link lacks LoS/SNR advantage (bk_los=0.00).",
+        "flagged_false_warning_by_eval": true,
+        "future_nlos_frames_in_t_plus_6": []
+      },
+      "decision": {
+        "id": "DEC-000014",
+        "action": "MAINTAIN",
+        "target": "gNB_backup B12",
+        "cadence": "PRIORITY_HIGH_CONF",
+        "eta_s": 0.08,
+        "adaptive_margin_db": 0.75,
+        "rationale": [
+          "Active link gNB_backup B12 (25.79 dB) stable within safety bounds.",
+          "Advisory=CAUTION; keeping heightened dual-node sensing cadence."
+        ],
+        "rejected": [
+          {
+            "action": "SENSING_TRIGGERED_HANDOVER",
+            "reason": "Safety gate blocked: advisory_state=CAUTION (CAUTION: blockage risk (block_p=1.00) but backup link lacks LoS/SNR advantage (bk_los=0.00).)."
+          },
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -8.53 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 17,
+      "timestamp_s": 4.25,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        -16.875,
+        73.0,
+        10.0
+      ],
+      "gt_los": true,
+      "gt_deg": false,
+      "gt_backup_los": true,
+      "serving_before": "gNB_backup B12",
+      "serving_snr_before_db": 26.193,
+      "serving_after": "gNB_backup B12",
+      "serving_snr_same_t_after_db": 26.193,
+      "primary_best_beam_snr_db": 27.845,
+      "backup_best_beam_snr_db": 28.626,
+      "iso_snr_db": 16.621,
+      "ml_forecast": {
+        "deg_prob": 0.126,
+        "out_prob": 0.011,
+        "lq_pred": 0.461,
+        "los_loss_prob": 0.147,
+        "pred_snr_db": 14.361,
+        "horizon_ms": 250
+      },
+      "tracks": [
+        {
+          "track_id": "HFUS_001",
+          "status": "CONFIRMED",
+          "pos": [
+            -19.71,
+            71.23,
+            9.35
+          ],
+          "vel": [
+            -6.31,
+            1.21,
+            -0.59
+          ],
+          "pos_std_m": 3.155,
+          "conf": 0.76,
+          "contrib": "BOTH",
+          "err_to_gt_m": 3.41,
+          "is_ghost": false
+        }
+      ],
+      "advisory": {
+        "state": "CAUTION",
+        "block_prob": 1.0,
+        "ttc_s": 0.25,
+        "backup_los_prob": 0.0,
+        "handover_rec": false,
+        "conf": 0.76,
+        "reason": "CAUTION: blockage risk (block_p=1.00) but backup link lacks LoS/SNR advantage (bk_los=0.00).",
+        "flagged_false_warning_by_eval": true,
+        "future_nlos_frames_in_t_plus_6": []
+      },
+      "decision": {
+        "id": "DEC-000015",
+        "action": "MAINTAIN",
+        "target": "gNB_backup B12",
+        "cadence": "PRIORITY_HIGH_CONF",
+        "eta_s": 0.08,
+        "adaptive_margin_db": 0.75,
+        "rationale": [
+          "Channel ML predicts 2.26 dB forward SNR drop (P_deg=0.13).",
+          "Advisory=CAUTION; keeping heightened dual-node sensing cadence."
+        ],
+        "rejected": [
+          {
+            "action": "SENSING_TRIGGERED_HANDOVER",
+            "reason": "Safety gate blocked: advisory_state=CAUTION (CAUTION: blockage risk (block_p=1.00) but backup link lacks LoS/SNR advantage (bk_los=0.00).)."
+          },
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -8.29 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 18,
+      "timestamp_s": 4.5,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        -17.25,
+        74.0,
+        10.0
+      ],
+      "gt_los": true,
+      "gt_deg": false,
+      "gt_backup_los": true,
+      "serving_before": "gNB_backup B12",
+      "serving_snr_before_db": 26.605,
+      "serving_after": "gNB_backup B12",
+      "serving_snr_same_t_after_db": 26.605,
+      "primary_best_beam_snr_db": 28.708,
+      "backup_best_beam_snr_db": 28.665,
+      "iso_snr_db": 17.481,
+      "ml_forecast": {
+        "deg_prob": 0.103,
+        "out_prob": 0.004,
+        "lq_pred": 0.465,
+        "los_loss_prob": 0.113,
+        "pred_snr_db": 14.382,
+        "horizon_ms": 250
+      },
+      "tracks": [
+        {
+          "track_id": "HFUS_001",
+          "status": "CONFIRMED",
+          "pos": [
+            -21.27,
+            71.47,
+            9.2
+          ],
+          "vel": [
+            -6.23,
+            1.08,
+            -0.56
+          ],
+          "pos_std_m": 3.265,
+          "conf": 0.754,
+          "contrib": "PRIMARY_ONLY",
+          "err_to_gt_m": 4.814,
+          "is_ghost": false
+        }
+      ],
+      "advisory": {
+        "state": "CAUTION",
+        "block_prob": 1.0,
+        "ttc_s": 0.25,
+        "backup_los_prob": 0.0,
+        "handover_rec": false,
+        "conf": 0.754,
+        "reason": "CAUTION: blockage risk (block_p=1.00) but backup link lacks LoS/SNR advantage (bk_los=0.00).",
+        "flagged_false_warning_by_eval": true,
+        "future_nlos_frames_in_t_plus_6": []
+      },
+      "decision": {
+        "id": "DEC-000016",
+        "action": "MAINTAIN",
+        "target": "gNB_backup B12",
+        "cadence": "PRIORITY_HIGH_CONF",
+        "eta_s": 0.08,
+        "adaptive_margin_db": 0.75,
+        "rationale": [
+          "Channel ML predicts 3.10 dB forward SNR drop (P_deg=0.10).",
+          "Advisory=CAUTION; keeping heightened dual-node sensing cadence."
+        ],
+        "rejected": [
+          {
+            "action": "SENSING_TRIGGERED_HANDOVER",
+            "reason": "Safety gate blocked: advisory_state=CAUTION (CAUTION: blockage risk (block_p=1.00) but backup link lacks LoS/SNR advantage (bk_los=0.00).)."
+          },
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -8.31 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 19,
+      "timestamp_s": 4.75,
+      "phase": "ACTIVE",
+      "gt_pos": [
+        -17.625,
+        75.0,
+        10.0
+      ],
+      "gt_los": true,
+      "gt_deg": false,
+      "gt_backup_los": true,
+      "serving_before": "gNB_backup B12",
+      "serving_snr_before_db": 26.995,
+      "serving_after": "gNB_backup B12",
+      "serving_snr_same_t_after_db": 26.995,
+      "primary_best_beam_snr_db": 29.514,
+      "backup_best_beam_snr_db": 28.683,
+      "iso_snr_db": 18.2,
+      "ml_forecast": {
+        "deg_prob": 0.09,
+        "out_prob": 0.011,
+        "lq_pred": 0.469,
+        "los_loss_prob": 0.055,
+        "pred_snr_db": 14.609,
+        "horizon_ms": 250
+      },
+      "tracks": [
+        {
+          "track_id": "HFUS_001",
+          "status": "CONFIRMED",
+          "pos": [
+            -21.02,
+            73.11,
+            9.55
+          ],
+          "vel": [
+            -5.25,
+            1.87,
+            -0.33
+          ],
+          "pos_std_m": 2.996,
+          "conf": 0.769,
+          "contrib": "BOTH",
+          "err_to_gt_m": 3.913,
+          "is_ghost": false
+        },
+        {
+          "track_id": "HFUS_005",
+          "status": "CONFIRMED",
+          "pos": [
+            -27.74,
+            80.27,
+            9.93
+          ],
+          "vel": [
+            -0.06,
+            2.07,
+            -1.38
+          ],
+          "pos_std_m": 5.892,
+          "conf": 0.629,
+          "contrib": "PRIMARY_ONLY",
+          "err_to_gt_m": 11.403,
+          "is_ghost": false
+        }
+      ],
+      "advisory": {
+        "state": "CAUTION",
+        "block_prob": 1.0,
+        "ttc_s": 0.25,
+        "backup_los_prob": 0.0,
+        "handover_rec": false,
+        "conf": 0.769,
+        "reason": "CAUTION: blockage risk (block_p=1.00) but backup link lacks LoS/SNR advantage (bk_los=0.00).",
+        "flagged_false_warning_by_eval": true,
+        "future_nlos_frames_in_t_plus_6": []
+      },
+      "decision": {
+        "id": "DEC-000017",
+        "action": "MAINTAIN",
+        "target": "gNB_backup B12",
+        "cadence": "PRIORITY_HIGH_CONF",
+        "eta_s": 0.08,
+        "adaptive_margin_db": 0.75,
+        "rationale": [
+          "Channel ML predicts 3.59 dB forward SNR drop (P_deg=0.09).",
+          "Advisory=CAUTION; keeping heightened dual-node sensing cadence."
+        ],
+        "rejected": [
+          {
+            "action": "SENSING_TRIGGERED_HANDOVER",
+            "reason": "Safety gate blocked: advisory_state=CAUTION (CAUTION: blockage risk (block_p=1.00) but backup link lacks LoS/SNR advantage (bk_los=0.00).)."
+          },
+          {
+            "action": "SWITCH_LINK",
+            "reason": "Expected net gain -8.01 dB <= 0 after hysteresis/switching cost."
+          }
+        ]
+      },
+      "post_action_verification": null
+    },
+    {
+      "frame_id": 20,
+      "timestamp_s": 5.0,
+      "phase": "FINAL",
+      "gt_pos": [
+        -18.0,
+        76.0,
+        10.0
+      ],
+      "gt_los": true,
+      "gt_deg": false,
+      "gt_backup_los": true,
+      "primary_best_beam_snr_db": 29.706,
+      "backup_best_beam_snr_db": 28.681,
+      "tracks": [
+        {
+          "track_id": "HFUS_001",
+          "status": "CONFIRMED",
+          "pos": [
+            -21.37,
+            74.23,
+            9.63
+          ],
+          "vel": [
+            -4.66,
+            2.18,
+            -0.22
+          ],
+          "pos_std_m": 2.935,
+          "conf": 0.773,
+          "contrib": "BOTH",
+          "err_to_gt_m": 3.822,
+          "is_ghost": false
+        },
+        {
+          "track_id": "HFUS_005",
+          "status": "CONFIRMED",
+          "pos": [
+            -27.17,
+            81.06,
+            9.21
+          ],
+          "vel": [
+            0.55,
+            2.33,
+            -1.72
+          ],
+          "pos_std_m": 5.998,
+          "conf": 0.625,
+          "contrib": "PRIMARY_ONLY",
+          "err_to_gt_m": 10.503,
+          "is_ghost": false
+        }
+      ]
+    }
+  ]
+}

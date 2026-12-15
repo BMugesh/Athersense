@@ -1,0 +1,346 @@
+{
+  "coordinate_convention": {
+    "sionna_and_simulation_and_map2d": "Munich local right-handed ENU (+X East, +Y North, +Z Up in meters)",
+    "dashboard_threejs_mapping": "munichToScene([x,y,z]) -> [x, z, -y] (Y-up Three.js)",
+    "gNB_primary_enu": [
+      8.5,
+      21.0,
+      27.0
+    ],
+    "gNB_backup_enu": [
+      -45.0,
+      105.0,
+      28.0
+    ]
+  },
+  "source_counts": {
+    "munich_2d_map_buildings": 125,
+    "sionna_all_meshes": 2366,
+    "sionna_roi_meshes": 240
+  },
+  "neues_rathaus_2d_map": [
+    {
+      "id": "Neues_Rathaus-itu_marble",
+      "base_name": "Neues_Rathaus",
+      "min_x": -57.44551467895508,
+      "min_y": -108.90657043457031,
+      "max_x": 79.86839294433594,
+      "max_y": 56.970558166503906,
+      "min_z": 0.0,
+      "max_z": 85.0,
+      "height_m": 85.0,
+      "polygon": [
+        [
+          69.11,
+          32.78
+        ],
+        [
+          -18.41,
+          56.97
+        ],
+        [
+          -18.61,
+          56.9
+        ],
+        [
+          -18.8,
+          56.81
+        ],
+        [
+          -21.94,
+          53.24
+        ],
+        [
+          -36.51,
+          7.29
+        ],
+        [
+          -55.66,
+          -62.65
+        ],
+        [
+          -57.45,
+          -71.69
+        ],
+        [
+          -35.23,
+          -106.91
+        ],
+        [
+          -29.15,
+          -108.91
+        ],
+        [
+          14.86,
+          -95.1
+        ],
+        [
+          42.73,
+          -82.67
+        ],
+        [
+          78.65,
+          -1.82
+        ],
+        [
+          79.87,
+          27.1
+        ],
+        [
+          79.78,
+          29.43
+        ]
+      ]
+    }
+  ],
+  "meshes_containing_or_named_rathaus": [
+    {
+      "id": "Altes_Rathaus-itu_marble",
+      "base_name": "Altes_Rathaus",
+      "n_vertices": 26,
+      "n_faces": 28,
+      "min_xyz": [
+        71.513,
+        -155.248,
+        0.0
+      ],
+      "max_xyz": [
+        116.324,
+        -110.364,
+        25.0
+      ],
+      "in_roi": false,
+      "p_gnb_inside_bbox": false,
+      "verts_within_15m_of_gnb_count": 0,
+      "verts_within_15m_of_gnb_z_min_max": null,
+      "unique_z_quantiles": [
+        0.0,
+        0.0,
+        12.6,
+        20.0,
+        23.0,
+        25.0
+      ]
+    },
+    {
+      "id": "Altes_Rathaus-itu_metal",
+      "base_name": "Altes_Rathaus",
+      "n_vertices": 16,
+      "n_faces": 12,
+      "min_xyz": [
+        71.513,
+        -155.248,
+        12.5
+      ],
+      "max_xyz": [
+        116.324,
+        -110.364,
+        25.0
+      ],
+      "in_roi": false,
+      "p_gnb_inside_bbox": false,
+      "verts_within_15m_of_gnb_count": 0,
+      "verts_within_15m_of_gnb_z_min_max": null,
+      "unique_z_quantiles": [
+        12.5,
+        13.09,
+        17.11,
+        20.8,
+        24.0,
+        25.0
+      ]
+    },
+    {
+      "id": "Neues_Rathaus-itu_marble",
+      "base_name": "Neues_Rathaus",
+      "n_vertices": 763,
+      "n_faces": 821,
+      "min_xyz": [
+        -57.446,
+        -108.907,
+        0.0
+      ],
+      "max_xyz": [
+        79.868,
+        56.971,
+        85.0
+      ],
+      "in_roi": true,
+      "p_gnb_inside_bbox": true,
+      "verts_within_15m_of_gnb_count": 5,
+      "verts_within_15m_of_gnb_z_min_max": [
+        0.0,
+        26.0
+      ],
+      "unique_z_quantiles": [
+        0.0,
+        0.0,
+        16.86,
+        26.0,
+        59.0,
+        85.0
+      ]
+    },
+    {
+      "id": "Neues_Rathaus-itu_metal",
+      "base_name": "Neues_Rathaus",
+      "n_vertices": 348,
+      "n_faces": 369,
+      "min_xyz": [
+        -57.446,
+        -108.907,
+        0.0
+      ],
+      "max_xyz": [
+        79.868,
+        56.971,
+        63.0
+      ],
+      "in_roi": true,
+      "p_gnb_inside_bbox": true,
+      "verts_within_15m_of_gnb_count": 3,
+      "verts_within_15m_of_gnb_z_min_max": [
+        17.95,
+        26.0
+      ],
+      "unique_z_quantiles": [
+        0.0,
+        16.86,
+        16.86,
+        26.0,
+        59.0,
+        63.0
+      ]
+    }
+  ],
+  "p_gnb_to_drone_f1_mitsuba": {
+    "p0": [
+      8.5,
+      21.0,
+      27.0
+    ],
+    "p1": [
+      9.75,
+      73.5,
+      10.0
+    ],
+    "dist_m": 55.1979,
+    "mitsuba_obstructed": false,
+    "hit_t_m": null,
+    "hit_pt": null
+  },
+  "b_gnb_to_drone_f1_mitsuba": {
+    "p0": [
+      -45.0,
+      105.0,
+      28.0
+    ],
+    "p1": [
+      9.75,
+      73.5,
+      10.0
+    ],
+    "dist_m": 65.6796,
+    "mitsuba_obstructed": false,
+    "hit_t_m": null,
+    "hit_pt": null
+  },
+  "p_gnb_vertical_up_check": {
+    "p0": [
+      8.5,
+      21.0,
+      27.0
+    ],
+    "p1": [
+      8.5,
+      21.0,
+      107.0
+    ],
+    "dist_m": 80.0,
+    "mitsuba_obstructed": false,
+    "hit_t_m": null,
+    "hit_pt": null
+  },
+  "p_gnb_vertical_down_check": {
+    "p0": [
+      8.5,
+      21.0,
+      27.0
+    ],
+    "p1": [
+      8.5,
+      21.0,
+      0.0
+    ],
+    "dist_m": 27.0,
+    "mitsuba_obstructed": true,
+    "hit_t_m": 1.0,
+    "hit_pt": [
+      8.5,
+      21.0,
+      26.0
+    ]
+  },
+  "p_gnb_courtyard_radial_27m": [
+    {
+      "azimuth_deg": 0,
+      "wall_hit_dist_m": null,
+      "obstructed_within_60m": false
+    },
+    {
+      "azimuth_deg": 30,
+      "wall_hit_dist_m": null,
+      "obstructed_within_60m": false
+    },
+    {
+      "azimuth_deg": 60,
+      "wall_hit_dist_m": null,
+      "obstructed_within_60m": false
+    },
+    {
+      "azimuth_deg": 90,
+      "wall_hit_dist_m": null,
+      "obstructed_within_60m": false
+    },
+    {
+      "azimuth_deg": 120,
+      "wall_hit_dist_m": null,
+      "obstructed_within_60m": false
+    },
+    {
+      "azimuth_deg": 150,
+      "wall_hit_dist_m": null,
+      "obstructed_within_60m": false
+    },
+    {
+      "azimuth_deg": 180,
+      "wall_hit_dist_m": null,
+      "obstructed_within_60m": false
+    },
+    {
+      "azimuth_deg": 210,
+      "wall_hit_dist_m": null,
+      "obstructed_within_60m": false
+    },
+    {
+      "azimuth_deg": 240,
+      "wall_hit_dist_m": null,
+      "obstructed_within_60m": false
+    },
+    {
+      "azimuth_deg": 270,
+      "wall_hit_dist_m": null,
+      "obstructed_within_60m": false
+    },
+    {
+      "azimuth_deg": 300,
+      "wall_hit_dist_m": null,
+      "obstructed_within_60m": false
+    },
+    {
+      "azimuth_deg": 330,
+      "wall_hit_dist_m": null,
+      "obstructed_within_60m": false
+    }
+  ]
+}

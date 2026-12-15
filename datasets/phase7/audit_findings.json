@@ -1,0 +1,87 @@
+{
+  "audit_date": "2026-12-13",
+  "scope": "Complete AetherSense repository (simulation, dataset, ML models, controllers, agents, backend, dashboard, tests)",
+  "historical_tests_passed": 12,
+  "findings": [
+    {
+      "id": "AUDIT-001",
+      "severity": "Major",
+      "component": "models/training/train_predictors.py, models/saved/evaluation_report.json",
+      "title": "Persistence baseline dominance at +250 ms & unstandardized GRU regression targets",
+      "description": "At horizon_steps=1 (+250 ms), the persistence baseline achieves F1=0.9615 on degradation (matching RF=0.9615 and close to HGB=0.9709), F1=0.8214 on outage (exceeding RF=0.7353, LR=0.7692, HGB=0.8136, GRU=0.7576), and MAE=1.4175 dB on future_snr_db (exceeding Ridge=2.1965 dB and GRU=2.1962 dB). Additionally, pytorch_gru on future_delay_spread_ns achieves R2=-0.4738 (MAE=40.47 ns) because raw nanosecond targets are not standardized before MSE training. Also, los_to_nlos test split contains only 2 positive events in 104 windows.",
+      "resolution": "Preserve historical models/saved/; in Phase 7, standardize regression targets for PyTorch GRU, evaluate on an expanded multi-trajectory dataset with many transition events, report persistence vs ML deltas transparently, and optimize thresholds on validation splits."
+    },
+    {
+      "id": "AUDIT-002",
+      "severity": "Major",
+      "component": "simulation/dynamic_channel_simulator.py, configs/default_config.json, backend/services/runtime_service.py",
+      "title": "Codebook zenith/elevation angle mismatch between config and simulator",
+      "description": "configs/default_config.json specifies elevation_angles_deg=[95.0, 115.0], whereas DynamicChannelSimulator._build_codebook(), DynamicChannelSimulator.simulate_trajectory(), and AetherSenseRuntimeService.__init__() hardcode zenith_angles_deg=(84.0, 96.0).",
+      "resolution": "Update DynamicChannelSimulator and AetherSenseRuntimeService to read config.codebook.elevation_angles_deg, and align default_config.json to [84.0, 96.0] (the actual zenith angles used in Phase 3/5 NPZ files) while documenting the zenith-angle convention."
+    },
+    {
+      "id": "AUDIT-003",
+      "severity": "Major",
+      "component": "controller/controller_evaluation.py, controller/predictive_controller.py",
+      "title": "Controller latency metric excludes ML feature extraction and inference overhead",
+      "description": "Reported controller latency (0.231 ms in docs/controller_evaluation.md; 0.031 ms in controller_evaluation_report.json) measures only PredictiveController.step() decision logic, because build_causal_dataset() and predict_with_candidate() are precomputed in batch before the control loop.",
+      "resolution": "In Phase 7 benchmarking, measure and report both decision-only latency and end-to-end per-step latency (causal feature update + preprocessing + ML inference + controller step)."
+    },
+    {
+      "id": "AUDIT-004",
+      "severity": "Major",
+      "component": "models/feature_engineering.py, controller/controller_evaluation.py",
+      "title": "horizon_steps coupling in projected_distance_h_m feature",
+      "description": "build_causal_dataset() uses horizon_steps * dt_est to compute projected_distance_h_m. controller_evaluation.py and runtime_service.py pass horizon_steps=1 so the last causal step N-2 is included, which would mismatch if a predictor trained at horizon_steps > 1 were used.",
+      "resolution": "Decouple projection_horizon_steps from target-slicing horizon_steps (or pass matching horizon_steps) in Phase 7 evaluation."
+    },
+    {
+      "id": "AUDIT-005",
+      "severity": "Moderate",
+      "component": "controller/controller_evaluation.py",
+      "title": "Switching penalties applied only in decision heuristics, not in measured throughput/SNR",
+      "description": "beam_switch_cost_db (1.5 dB) and gnb_switch_cost_db (4.0 dB) act as hysteresis thresholds inside the controllers, but no handover interruption or switching loss is deducted from actual measured SNR or throughput at switch steps.",
+      "resolution": "Retain raw Sionna SNR for comparability and add a Phase 7 sensitivity benchmark that applies realistic handover interruption/switching costs."
+    },
+    {
+      "id": "AUDIT-006",
+      "severity": "Moderate",
+      "component": "agents/strategy_agent.py, agents/recovery_agent.py",
+      "title": "Missing SNR telemetry coerced to 0.0 dB",
+      "description": "float(ctrl.get('measured_snr_db', 0.0) or 0.0) converts None/missing SNR into 0.0 dB, triggering false outage/recovery warnings when telemetry is absent.",
+      "resolution": "Handle None/non-finite measured_snr_db explicitly as missing telemetry in strategy_agent.py and recovery_agent.py."
+    },
+    {
+      "id": "AUDIT-007",
+      "severity": "Moderate",
+      "component": "dashboard/src/api/client.js, backend/services/runtime_service.py",
+      "title": "No WebSocket auto-reconnect and unguarded concurrent Sionna simulation jobs",
+      "description": "createTelemetrySocket() in client.js does not reconnect after backend restart or socket drop. In runtime_service.py, start_mode(mode='new_simulation') does not reject duplicate concurrent GPU simulation jobs.",
+      "resolution": "Add bounded exponential-backoff WebSocket reconnection in client.js and guard concurrent new_simulation jobs in runtime_service.py."
+    },
+    {
+      "id": "AUDIT-008",
+      "severity": "Moderate",
+      "component": "controller/predictive_controller.py",
+      "title": "Hardcoded predictive thresholds and asymmetric handover cost",
+      "description": "PredictiveController uses hardcoded thresholds (0.44, 0.90, 14.0 dB, 2.0 dB, 0.70, 12.0 dB) and reduces gNB switch cost from 6.0 dB to 1.5 dB during los_loss_warning.",
+      "resolution": "Benchmark threshold sensitivity across expanded scenarios in Workstream D7."
+    },
+    {
+      "id": "AUDIT-009",
+      "severity": "Informational",
+      "component": "simulation/channel_feature_extractor.py",
+      "title": "Isotropic labels vs beamformed control",
+      "description": "degradation_label and outage_label are defined on single-element isotropic CFR (element 0), whereas controllers evaluate 16-beam steered SNRs (array gain up to ~12 dBi).",
+      "resolution": "Document explicitly in phase7_scientific_assumptions.md."
+    },
+    {
+      "id": "AUDIT-010",
+      "severity": "Informational",
+      "component": "simulation/scene_utils.py",
+      "title": "Geometry clearance vs aviation safety",
+      "description": "validate_trajectory_geometry checks 1.0 m clearance against modeled Munich meshes; it is not an aviation or regulatory flight-safety certification.",
+      "resolution": "Document explicitly in phase7_scientific_assumptions.md."
+    }
+  ]
+}

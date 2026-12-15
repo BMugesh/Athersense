@@ -1,0 +1,88 @@
+{
+  "optimized_profile": [
+    {
+      "fleet_size": 2,
+      "isac_synthesis_mean_ms": 0.238,
+      "gnss_imu_mean_ms": 0.637,
+      "sensor_to_track_mean_ms": 0.082,
+      "validation_mean_ms": 0.062,
+      "fusion_total_mean_ms": 0.932,
+      "orchestrator_mean_ms": 26.74,
+      "complete_tick_mean_ms": 30.941,
+      "complete_tick_p95_ms": 38.99,
+      "complete_tick_max_ms": 41.852,
+      "mean_observation_count": 7.59,
+      "mean_track_count": 2.0
+    },
+    {
+      "fleet_size": 3,
+      "isac_synthesis_mean_ms": 0.335,
+      "gnss_imu_mean_ms": 0.989,
+      "sensor_to_track_mean_ms": 0.134,
+      "validation_mean_ms": 0.088,
+      "fusion_total_mean_ms": 1.213,
+      "orchestrator_mean_ms": 36.588,
+      "complete_tick_mean_ms": 42.861,
+      "complete_tick_p95_ms": 53.474,
+      "complete_tick_max_ms": 55.614,
+      "mean_observation_count": 11.38,
+      "mean_track_count": 3.0
+    },
+    {
+      "fleet_size": 4,
+      "isac_synthesis_mean_ms": 0.358,
+      "gnss_imu_mean_ms": 1.202,
+      "sensor_to_track_mean_ms": 0.156,
+      "validation_mean_ms": 0.106,
+      "fusion_total_mean_ms": 1.937,
+      "orchestrator_mean_ms": 43.864,
+      "complete_tick_mean_ms": 52.006,
+      "complete_tick_p95_ms": 60.861,
+      "complete_tick_max_ms": 61.955,
+      "mean_observation_count": 15.16,
+      "mean_track_count": 4.0
+    },
+    {
+      "fleet_size": 6,
+      "isac_synthesis_mean_ms": 0.502,
+      "gnss_imu_mean_ms": 1.805,
+      "sensor_to_track_mean_ms": 0.237,
+      "validation_mean_ms": 0.145,
+      "fusion_total_mean_ms": 2.706,
+      "orchestrator_mean_ms": 61.824,
+      "complete_tick_mean_ms": 74.455,
+      "complete_tick_p95_ms": 97.95,
+      "complete_tick_max_ms": 107.367,
+      "mean_observation_count": 22.75,
+      "mean_track_count": 6.0
+    },
+    {
+      "fleet_size": 8,
+      "isac_synthesis_mean_ms": 0.889,
+      "gnss_imu_mean_ms": 2.479,
+      "sensor_to_track_mean_ms": 0.591,
+      "validation_mean_ms": 0.313,
+      "fusion_total_mean_ms": 5.523,
+      "orchestrator_mean_ms": 88.848,
+      "complete_tick_mean_ms": 112.155,
+      "complete_tick_p95_ms": 129.679,
+      "complete_tick_max_ms": 131.252,
+      "mean_observation_count": 46.25,
+      "mean_track_count": 8.0
+    },
+    {
+      "fleet_size": 10,
+      "isac_synthesis_mean_ms": 0.961,
+      "gnss_imu_mean_ms": 2.758,
+      "sensor_to_track_mean_ms": 0.56,
+      "validation_mean_ms": 0.29,
+      "fusion_total_mean_ms": 6.964,
+      "orchestrator_mean_ms": 101.811,
+      "complete_tick_mean_ms": 127.888,
+      "complete_tick_p95_ms": 192.095,
+      "complete_tick_max_ms": 269.565,
+      "mean_observation_count": 57.84,
+      "mean_track_count": 10.0
+    }
+  ]
+}

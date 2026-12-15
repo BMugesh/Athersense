@@ -1,0 +1,259 @@
+{
+  "model_version": "1.0.0",
+  "random_seed": 42,
+  "dt_s": 0.25,
+  "history_steps": 4,
+  "primary_horizon_steps": 1,
+  "primary_horizon_ms": 250,
+  "feature_names": [
+    "drone_x",
+    "drone_y",
+    "drone_z",
+    "velocity_x",
+    "velocity_y",
+    "velocity_z",
+    "speed_mps",
+    "accel_mps2",
+    "heading_sin",
+    "heading_cos",
+    "distance_to_gnb_m",
+    "radial_velocity_mps",
+    "projected_distance_h_m",
+    "los_available_t",
+    "multipath_detected_t",
+    "path_count_t",
+    "diffraction_path_count_t",
+    "diffraction_ratio_t",
+    "snr_proxy_db_t",
+    "incoherent_channel_gain_db_t",
+    "wideband_cfr_mean_gain_db_t",
+    "cfr_frequency_selectivity_db_t",
+    "strongest_path_amp_db_t",
+    "rms_delay_spread_ns_t",
+    "mean_excess_delay_ns_t",
+    "excess_first_arrival_ns_t",
+    "doppler_hz_t",
+    "max_abs_doppler_hz_t",
+    "doppler_spread_hz_t",
+    "channel_variation_t",
+    "link_quality_proxy_t",
+    "degradation_label_t",
+    "outage_label_t",
+    "snr_mean_w",
+    "snr_std_w",
+    "snr_min_w",
+    "snr_delta_1",
+    "snr_slope_w",
+    "lq_mean_w",
+    "lq_delta_1",
+    "path_count_mean_w",
+    "path_count_delta_1",
+    "rms_delay_spread_mean_w",
+    "rms_delay_spread_delta_1",
+    "los_fraction_w",
+    "signed_los_streak",
+    "channel_variation_mean_w",
+    "doppler_spread_mean_w"
+  ],
+  "sequence_feature_names": [
+    "drone_x",
+    "drone_y",
+    "drone_z",
+    "velocity_x",
+    "velocity_y",
+    "velocity_z",
+    "speed_mps",
+    "accel_mps2",
+    "distance_to_gnb_m",
+    "radial_velocity_mps",
+    "los_available_f",
+    "multipath_detected_f",
+    "path_count",
+    "specular_path_count",
+    "diffraction_path_count",
+    "diffraction_ratio",
+    "snr_proxy_db",
+    "incoherent_channel_gain_db",
+    "wideband_cfr_mean_gain_db",
+    "cfr_frequency_selectivity_db",
+    "strongest_path_amp_db",
+    "rms_delay_spread_ns",
+    "mean_excess_delay_ns",
+    "excess_first_arrival_ns",
+    "doppler_hz",
+    "max_abs_doppler_hz",
+    "doppler_spread_hz",
+    "channel_variation",
+    "link_quality_proxy"
+  ],
+  "splits": {
+    "train_trajectories": [
+      "traj_01_west_shadow_entry",
+      "traj_02_nlos_to_los_recovery",
+      "traj_03_east_canyon_turn",
+      "traj_04_plaza_los_patrol",
+      "traj_05_shadow_oscillation"
+    ],
+    "val_trajectories": [
+      "traj_06_vertical_climb_val"
+    ],
+    "test_trajectories": [
+      "traj_07_test_west_transition",
+      "traj_08_test_east_descent"
+    ]
+  },
+  "target_definitions": {
+    "degradation": "1 if snr_proxy_db < 10 dB or rms_delay_spread > 200 ns or outage or sharp NLoS drop at t+h",
+    "outage": "1 if no path detected or snr_proxy_db < 0 dB at t+h",
+    "link_quality": "Normalized SNR proxy [0,1] over [-5, +35] dB at t+h",
+    "los_to_nlos": "1 if los_available(t)==True and LoS is lost within (t, t+h]",
+    "future_snr_db": "SNR proxy (dB) at t+h",
+    "future_delay_spread_ns": "RMS delay spread (ns) at t+h"
+  },
+  "tasks": {
+    "degradation": {
+      "model_name": "random_forest",
+      "model_kind": "tabular",
+      "task_type": "classification",
+      "artifact_file": "degradation_random_forest.joblib",
+      "canonical_alias": "channel_degradation_model.joblib",
+      "horizon_steps": 1,
+      "horizon_ms": 250,
+      "test_metrics": {
+        "n_samples": 104,
+        "positive_rate": 0.5,
+        "precision": 0.9615384615384616,
+        "recall": 0.9615384615384616,
+        "f1_score": 0.9615384615384616,
+        "roc_auc": 0.9951923076923077,
+        "pr_auc": 0.9955801369425878,
+        "false_positive_rate": 0.038461538461538464,
+        "confusion_matrix": {
+          "tn": 50,
+          "fp": 2,
+          "fn": 2,
+          "tp": 50
+        },
+        "inference_latency_ms": 0.8118365385598736,
+        "event_timing": {
+          "total_events": 2,
+          "detected_events": 2,
+          "missed_events": 0,
+          "false_alarms": 0,
+          "mean_lead_time_s": 0.0,
+          "max_lead_time_s": 0.0,
+          "mean_detection_delay_s": 0.0
+        }
+      }
+    },
+    "outage": {
+      "model_name": "random_forest",
+      "model_kind": "tabular",
+      "task_type": "classification",
+      "artifact_file": "outage_random_forest.joblib",
+      "canonical_alias": "outage_prediction_model.joblib",
+      "horizon_steps": 1,
+      "horizon_ms": 250,
+      "test_metrics": {
+        "n_samples": 104,
+        "positive_rate": 0.2692307692307692,
+        "precision": 0.625,
+        "recall": 0.8928571428571429,
+        "f1_score": 0.7352941176470589,
+        "roc_auc": 0.9506578947368421,
+        "pr_auc": 0.9111933706059198,
+        "false_positive_rate": 0.19736842105263158,
+        "confusion_matrix": {
+          "tn": 61,
+          "fp": 15,
+          "fn": 3,
+          "tp": 25
+        },
+        "inference_latency_ms": 0.8026576923349729,
+        "event_timing": {
+          "total_events": 5,
+          "detected_events": 5,
+          "missed_events": 0,
+          "false_alarms": 10,
+          "mean_lead_time_s": 0.1,
+          "max_lead_time_s": 0.25,
+          "mean_detection_delay_s": 0.0
+        }
+      }
+    },
+    "link_quality": {
+      "model_name": "ridge_regression",
+      "model_kind": "tabular",
+      "task_type": "regression",
+      "artifact_file": "link_quality_ridge_regression.joblib",
+      "canonical_alias": "link_quality_regressor.joblib",
+      "horizon_steps": 1,
+      "horizon_ms": 250,
+      "test_metrics": {
+        "n_samples": 104,
+        "mae": 0.041788952640042856,
+        "rmse": 0.06800479427581502,
+        "r2": 0.910614525663083,
+        "inference_latency_ms": 0.0018663460930558639
+      }
+    },
+    "los_to_nlos": {
+      "model_name": "logistic_regression",
+      "model_kind": "tabular",
+      "task_type": "classification",
+      "artifact_file": "los_to_nlos_logistic_regression.joblib",
+      "canonical_alias": "los_transition_model.joblib",
+      "horizon_steps": 1,
+      "horizon_ms": 250,
+      "test_metrics": {
+        "n_samples": 104,
+        "positive_rate": 0.019230769230769232,
+        "precision": 0.2,
+        "recall": 0.5,
+        "f1_score": 0.2857142857142857,
+        "roc_auc": 0.9754901960784313,
+        "pr_auc": 0.6428571428571428,
+        "false_positive_rate": 0.0392156862745098,
+        "confusion_matrix": {
+          "tn": 98,
+          "fp": 4,
+          "fn": 1,
+          "tp": 1
+        },
+        "inference_latency_ms": 0.0050846153429189985
+      }
+    },
+    "future_snr_db": {
+      "model_name": "ridge_regression",
+      "model_kind": "tabular",
+      "task_type": "regression",
+      "artifact_file": "future_snr_db_ridge_regression.joblib",
+      "canonical_alias": "future_snr_regressor.joblib",
+      "horizon_steps": 1,
+      "horizon_ms": 250,
+      "test_metrics": {
+        "n_samples": 104,
+        "mae": 2.196517671816624,
+        "rmse": 3.429379746008147,
+        "r2": 0.9105778516503416,
+        "inference_latency_ms": 0.002726922992643757
+      }
+    },
+    "future_delay_spread_ns": {
+      "model_name": "pytorch_gru",
+      "model_kind": "sequence",
+      "task_type": "regression",
+      "artifact_file": "future_delay_spread_ns_pytorch_gru.pt",
+      "canonical_alias": "future_delay_spread_regressor.pt",
+      "horizon_steps": 1,
+      "horizon_ms": 250,
+      "test_metrics": {
+        "n_samples": 104,
+        "mae": 40.46637612781846,
+        "rmse": 55.710894206897585,
+        "r2": -0.4738408445050333,
+        "inference_latency_ms": 0.00955384614196821
+      }
+    }
+  }
+}

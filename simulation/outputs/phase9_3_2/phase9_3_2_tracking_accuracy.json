@@ -1,0 +1,166 @@
+{
+  "accuracy_table": [
+    {
+      "fleet_size": 2,
+      "ORIGINAL": {
+        "mean_pos_error_m": 0.3227,
+        "mean_coverage_ratio": 1.0,
+        "id_switches_total": 0,
+        "ghost_tracks_total": 0,
+        "mean_snr_db": 27.379,
+        "min_snr_db": 24.786,
+        "p10_snr_db": 25.514,
+        "jains_fairness": 0.9986,
+        "capacity_violations": 0,
+        "handovers_total": 8
+      },
+      "COMBINED_OPTIMIZED": {
+        "mean_pos_error_m": 0.3227,
+        "mean_coverage_ratio": 1.0,
+        "id_switches_total": 0,
+        "ghost_tracks_total": 0,
+        "mean_snr_db": 27.379,
+        "min_snr_db": 24.786,
+        "p10_snr_db": 25.514,
+        "jains_fairness": 0.9986,
+        "capacity_violations": 0,
+        "handovers_total": 8
+      }
+    },
+    {
+      "fleet_size": 3,
+      "ORIGINAL": {
+        "mean_pos_error_m": 0.377,
+        "mean_coverage_ratio": 1.0,
+        "id_switches_total": 0,
+        "ghost_tracks_total": 0,
+        "mean_snr_db": 27.296,
+        "min_snr_db": 24.786,
+        "p10_snr_db": 25.745,
+        "jains_fairness": 0.999,
+        "capacity_violations": 0,
+        "handovers_total": 10
+      },
+      "COMBINED_OPTIMIZED": {
+        "mean_pos_error_m": 0.377,
+        "mean_coverage_ratio": 1.0,
+        "id_switches_total": 0,
+        "ghost_tracks_total": 0,
+        "mean_snr_db": 27.296,
+        "min_snr_db": 24.786,
+        "p10_snr_db": 25.745,
+        "jains_fairness": 0.999,
+        "capacity_violations": 0,
+        "handovers_total": 10
+      }
+    },
+    {
+      "fleet_size": 4,
+      "ORIGINAL": {
+        "mean_pos_error_m": 0.8115,
+        "mean_coverage_ratio": 1.0,
+        "id_switches_total": 0,
+        "ghost_tracks_total": 0,
+        "mean_snr_db": 27.152,
+        "min_snr_db": 24.786,
+        "p10_snr_db": 25.797,
+        "jains_fairness": 0.999,
+        "capacity_violations": 0,
+        "handovers_total": 10
+      },
+      "COMBINED_OPTIMIZED": {
+        "mean_pos_error_m": 0.8115,
+        "mean_coverage_ratio": 1.0,
+        "id_switches_total": 0,
+        "ghost_tracks_total": 0,
+        "mean_snr_db": 27.152,
+        "min_snr_db": 24.786,
+        "p10_snr_db": 25.797,
+        "jains_fairness": 0.999,
+        "capacity_violations": 0,
+        "handovers_total": 10
+      }
+    },
+    {
+      "fleet_size": 6,
+      "ORIGINAL": {
+        "mean_pos_error_m": 0.6806,
+        "mean_coverage_ratio": 1.0,
+        "id_switches_total": 0,
+        "ghost_tracks_total": 0,
+        "mean_snr_db": 27.706,
+        "min_snr_db": 24.786,
+        "p10_snr_db": 25.443,
+        "jains_fairness": 0.9977,
+        "capacity_violations": 20,
+        "handovers_total": 12
+      },
+      "COMBINED_OPTIMIZED": {
+        "mean_pos_error_m": 0.6806,
+        "mean_coverage_ratio": 1.0,
+        "id_switches_total": 0,
+        "ghost_tracks_total": 0,
+        "mean_snr_db": 27.706,
+        "min_snr_db": 24.786,
+        "p10_snr_db": 25.443,
+        "jains_fairness": 0.9977,
+        "capacity_violations": 20,
+        "handovers_total": 12
+      }
+    },
+    {
+      "fleet_size": 8,
+      "ORIGINAL": {
+        "mean_pos_error_m": 0.7601,
+        "mean_coverage_ratio": 1.0,
+        "id_switches_total": 0,
+        "ghost_tracks_total": 0,
+        "mean_snr_db": 28.582,
+        "min_snr_db": 5.461,
+        "p10_snr_db": 25.991,
+        "jains_fairness": 0.9928,
+        "capacity_violations": 0,
+        "handovers_total": 20
+      },
+      "COMBINED_OPTIMIZED": {
+        "mean_pos_error_m": 0.7601,
+        "mean_coverage_ratio": 1.0,
+        "id_switches_total": 0,
+        "ghost_tracks_total": 0,
+        "mean_snr_db": 28.582,
+        "min_snr_db": 5.461,
+        "p10_snr_db": 25.991,
+        "jains_fairness": 0.9928,
+        "capacity_violations": 0,
+        "handovers_total": 20
+      }
+    },
+    {
+      "fleet_size": 10,
+      "ORIGINAL": {
+        "mean_pos_error_m": 0.8408,
+        "mean_coverage_ratio": 1.0,
+        "id_switches_total": 0,
+        "ghost_tracks_total": 0,
+        "mean_snr_db": 28.23,
+        "min_snr_db": -30.0,
+        "p10_snr_db": 25.722,
+        "jains_fairness": 0.9917,
+        "capacity_violations": 20,
+        "handovers_total": 33
+      },
+      "COMBINED_OPTIMIZED": {
+        "mean_pos_error_m": 0.8408,
+        "mean_coverage_ratio": 1.0,
+        "id_switches_total": 0,
+        "ghost_tracks_total": 0,
+        "mean_snr_db": 28.343,
+        "min_snr_db": 5.461,
+        "p10_snr_db": 25.76,
+        "jains_fairness": 0.9938,
+        "capacity_violations": 20,
+        "handovers_total": 32
+      }
+    }
+  ]
+}

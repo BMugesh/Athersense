@@ -1,0 +1,1026 @@
+{
+  "datasets": {
+    "phase1_static_baseline": {
+      "exists": true,
+      "path": "datasets/static_channel_baseline.csv",
+      "rows": 2,
+      "cols": 14,
+      "column_names": [
+        "scenario",
+        "tx_x",
+        "tx_y",
+        "tx_z",
+        "rx_x",
+        "rx_y",
+        "rx_z",
+        "frequency_hz",
+        "path_count",
+        "first_arrival_ns",
+        "strongest_amplitude",
+        "mean_excess_delay_ns",
+        "rms_delay_spread_ns",
+        "maximum_delay_ns"
+      ],
+      "nan_cells_total": 0
+    },
+    "phase2_multiposition": {
+      "exists": true,
+      "path": "datasets/multiposition_channel_dataset.csv",
+      "rows": 38,
+      "cols": 18,
+      "column_names": [
+        "receiver_id",
+        "scenario",
+        "direct_los",
+        "multipath_detected",
+        "tx_x",
+        "tx_y",
+        "tx_z",
+        "rx_x",
+        "rx_y",
+        "rx_z",
+        "distance_m",
+        "frequency_hz",
+        "path_count",
+        "first_arrival_ns",
+        "strongest_amplitude",
+        "mean_excess_delay_ns",
+        "rms_delay_spread_ns",
+        "maximum_delay_ns"
+      ],
+      "nan_cells_total": 55
+    },
+    "phase2_multiposition_diffraction": {
+      "exists": true,
+      "path": "datasets/multiposition_channel_dataset_diffraction.csv",
+      "rows": 38,
+      "cols": 23,
+      "column_names": [
+        "receiver_id",
+        "x",
+        "y",
+        "z",
+        "scenario",
+        "los_detected",
+        "baseline_path_count",
+        "baseline_diffraction_path_count",
+        "baseline_first_arrival_ns",
+        "baseline_strongest_amplitude",
+        "baseline_total_channel_power",
+        "baseline_mean_excess_delay_ns",
+        "baseline_rms_delay_spread_ns",
+        "baseline_multipath_detected",
+        "diffraction_path_count",
+        "diffraction_diffraction_path_count",
+        "diffraction_first_arrival_ns",
+        "diffraction_strongest_amplitude",
+        "diffraction_total_channel_power",
+        "diffraction_mean_excess_delay_ns",
+        "diffraction_rms_delay_spread_ns",
+        "diffraction_multipath_detected",
+        "path_count_change"
+      ],
+      "nan_cells_total": 90
+    },
+    "phase2_nlos_power_analysis": {
+      "exists": true,
+      "path": "datasets/final_nlos_interaction_power_analysis.csv",
+      "rows": 8,
+      "cols": 15,
+      "column_names": [
+        "receiver_id",
+        "x",
+        "y",
+        "configuration",
+        "path_count",
+        "diffraction_path_count",
+        "non_diffraction_path_count",
+        "total_path_power",
+        "diffraction_path_power",
+        "non_diffraction_path_power",
+        "diffraction_power_fraction_percent",
+        "first_arrival_ns",
+        "strongest_amplitude",
+        "strongest_path_delay_ns",
+        "rms_delay_spread_ns"
+      ],
+      "nan_cells_total": 12
+    },
+    "phase2_nlos_receiver_cmp": {
+      "exists": true,
+      "path": "datasets/final_nlos_receiver_comparison.csv",
+      "rows": 4,
+      "cols": 10,
+      "column_names": [
+        "receiver_id",
+        "baseline_path_count",
+        "diffraction_path_count",
+        "diffraction_interaction_paths",
+        "baseline_total_path_power",
+        "diffraction_total_path_power",
+        "total_path_power_change_db",
+        "diffraction_power_fraction_percent",
+        "baseline_rms_delay_spread_ns",
+        "diffraction_rms_delay_spread_ns"
+      ],
+      "nan_cells_total": 6
+    },
+    "phase3_dynamic": {
+      "exists": true,
+      "path": "datasets/dynamic_drone_channel_dataset.csv",
+      "rows": 424,
+      "cols": 56,
+      "column_names": [
+        "scenario_id",
+        "trajectory_id",
+        "split",
+        "sample_id",
+        "timestamp_s",
+        "drone_x",
+        "drone_y",
+        "drone_z",
+        "velocity_x",
+        "velocity_y",
+        "velocity_z",
+        "speed_mps",
+        "heading_rad",
+        "accel_mps2",
+        "flight_phase",
+        "distance_to_gnb_m",
+        "los_available",
+        "multipath_detected",
+        "path_count",
+        "specular_path_count",
+        "diffraction_path_count",
+        "first_arrival_delay_ns",
+        "geometric_direct_delay_ns",
+        "excess_first_arrival_ns",
+        "strongest_path_amplitude",
+        "total_path_power_statistic",
+        "incoherent_channel_gain_db",
+        "wideband_cfr_mean_gain_db",
+        "cfr_frequency_selectivity_db",
+        "rms_delay_spread_ns",
+        "mean_excess_delay_ns",
+        "maximum_excess_delay_ns",
+        "path_amplitude_mean",
+        "path_amplitude_std",
+        "path_delay_mean_ns",
+        "path_delay_std_ns",
+        "doppler_hz",
+        "max_abs_doppler_hz",
+        "doppler_spread_hz",
+        "rx_power_proxy_dbm",
+        "snr_proxy_db",
+        "link_quality_proxy",
+        "channel_variation",
+        "best_beam_idx",
+        "best_beam_snr_db",
+        "data_validity",
+        "degradation_label",
+        "outage_label",
+        "backup_gnb_id",
+        "backup_distance_m",
+        "backup_los_available",
+        "backup_multipath_detected",
+        "backup_path_count",
+        "backup_snr_proxy_db",
+        "backup_best_beam_idx",
+        "backup_best_beam_snr_db"
+      ],
+      "nan_cells_total": 0,
+      "unique_trajectories": 8,
+      "trajectory_ids": [
+        "traj_01_west_shadow_entry",
+        "traj_02_nlos_to_los_recovery",
+        "traj_03_east_canyon_turn",
+        "traj_04_plaza_los_patrol",
+        "traj_05_shadow_oscillation",
+        "traj_06_vertical_climb_val",
+        "traj_07_test_west_transition",
+        "traj_08_test_east_descent"
+      ],
+      "split_row_counts": {
+        "train": 265,
+        "test": 112,
+        "val": 47
+      },
+      "split_trajectory_counts": {
+        "test": 2,
+        "train": 5,
+        "val": 1
+      },
+      "snr_proxy_db_stats": {
+        "min": -13.758,
+        "median": 14.35,
+        "max": 19.973,
+        "mean": 9.496
+      },
+      "los_fraction": 0.6651
+    },
+    "phase7_expanded_dynamic": {
+      "exists": true,
+      "path": "datasets/phase7/expanded_dynamic_dataset.csv",
+      "rows": 616,
+      "cols": 56,
+      "column_names": [
+        "scenario_id",
+        "trajectory_id",
+        "split",
+        "sample_id",
+        "timestamp_s",
+        "drone_x",
+        "drone_y",
+        "drone_z",
+        "velocity_x",
+        "velocity_y",
+        "velocity_z",
+        "speed_mps",
+        "heading_rad",
+        "accel_mps2",
+        "flight_phase",
+        "distance_to_gnb_m",
+        "los_available",
+        "multipath_detected",
+        "path_count",
+        "specular_path_count",
+        "diffraction_path_count",
+        "first_arrival_delay_ns",
+        "geometric_direct_delay_ns",
+        "excess_first_arrival_ns",
+        "strongest_path_amplitude",
+        "total_path_power_statistic",
+        "incoherent_channel_gain_db",
+        "wideband_cfr_mean_gain_db",
+        "cfr_frequency_selectivity_db",
+        "rms_delay_spread_ns",
+        "mean_excess_delay_ns",
+        "maximum_excess_delay_ns",
+        "path_amplitude_mean",
+        "path_amplitude_std",
+        "path_delay_mean_ns",
+        "path_delay_std_ns",
+        "doppler_hz",
+        "max_abs_doppler_hz",
+        "doppler_spread_hz",
+        "rx_power_proxy_dbm",
+        "snr_proxy_db",
+        "link_quality_proxy",
+        "channel_variation",
+        "best_beam_idx",
+        "best_beam_snr_db",
+        "data_validity",
+        "degradation_label",
+        "outage_label",
+        "backup_gnb_id",
+        "backup_distance_m",
+        "backup_los_available",
+        "backup_multipath_detected",
+        "backup_path_count",
+        "backup_snr_proxy_db",
+        "backup_best_beam_idx",
+        "backup_best_beam_snr_db"
+      ],
+      "nan_cells_total": 0,
+      "unique_trajectories": 16,
+      "trajectory_ids": [
+        "p7_traj_01_open_los_high_alt",
+        "p7_traj_02_open_los_test_low",
+        "p7_traj_03_urban_los_corridor",
+        "p7_traj_04_urban_los_val",
+        "p7_traj_05_prolonged_west_nlos",
+        "p7_traj_06_prolonged_east_nlos_test",
+        "p7_traj_07_shadow_grazing_train",
+        "p7_traj_08_shadow_grazing_test",
+        "p7_traj_09_east_reflection_canyon",
+        "p7_traj_10_east_reflection_val",
+        "p7_traj_11_sudden_blockage_train",
+        "p7_traj_12_sudden_blockage_test",
+        "p7_traj_13_backup_handover_train",
+        "p7_traj_14_backup_handover_test",
+        "p7_traj_15_high_speed_sweep_train",
+        "p7_traj_16_high_speed_test"
+      ],
+      "split_row_counts": {
+        "train": 310,
+        "test": 240,
+        "val": 66
+      },
+      "split_trajectory_counts": {
+        "test": 6,
+        "train": 8,
+        "val": 2
+      },
+      "snr_proxy_db_stats": {
+        "min": -13.996,
+        "median": 14.299,
+        "max": 23.196,
+        "mean": 10.148
+      },
+      "los_fraction": 0.6591
+    },
+    "phase8_1_ground_truth": {
+      "exists": true,
+      "path": "datasets/phase8/ground_truth/phase8_1_ground_truth.csv",
+      "rows": 149,
+      "cols": 33,
+      "column_names": [
+        "scenario_id",
+        "trajectory_id",
+        "split",
+        "scenario_type",
+        "frame_id",
+        "timestamp_s",
+        "target_id",
+        "target_model",
+        "trajectory_type",
+        "flight_phase",
+        "pos_x_m",
+        "pos_y_m",
+        "pos_z_m",
+        "vel_x_mps",
+        "vel_y_mps",
+        "vel_z_mps",
+        "accel_x_mps2",
+        "accel_y_mps2",
+        "accel_z_mps2",
+        "speed_mps",
+        "heading_rad",
+        "gt_range_m",
+        "gt_radial_vel_mps",
+        "gt_expected_doppler_hz",
+        "gt_azimuth_phi_deg",
+        "gt_zenith_theta_deg",
+        "gt_elevation_deg",
+        "gt_los_visible",
+        "min_clearance_valid",
+        "sensor_pos_x_m",
+        "sensor_pos_y_m",
+        "sensor_pos_z_m",
+        "gt_obstruction_distance_m"
+      ],
+      "nan_cells_total": 143,
+      "unique_trajectories": 6,
+      "trajectory_ids": [
+        "p8_traj_01_single_approach",
+        "p8_traj_02_single_recession",
+        "p8_traj_03_lateral_crossing",
+        "p8_traj_04_hovering_drone",
+        "p8_traj_05_los_to_nlos",
+        "p8_traj_06_multi_drone_crossing"
+      ],
+      "split_row_counts": {
+        "test": 65,
+        "train": 63,
+        "val": 21
+      },
+      "split_trajectory_counts": {
+        "test": 2,
+        "train": 3,
+        "val": 1
+      }
+    },
+    "phase8_1_obs_summary": {
+      "exists": true,
+      "path": "datasets/phase8/observations/phase8_1_observations_summary.csv",
+      "rows": 143,
+      "cols": 15,
+      "column_names": [
+        "scenario_id",
+        "trajectory_id",
+        "split",
+        "frame_id",
+        "timestamp_s",
+        "path_index",
+        "provenance_target_id",
+        "obs_delay_ns",
+        "obs_range_from_delay_m",
+        "obs_doppler_hz",
+        "obs_theta_r_deg",
+        "obs_phi_r_deg",
+        "obs_iso_gain_db",
+        "obs_total_ant_power",
+        "interaction_chain"
+      ],
+      "nan_cells_total": 0,
+      "unique_trajectories": 6,
+      "trajectory_ids": [
+        "p8_traj_01_single_approach",
+        "p8_traj_02_single_recession",
+        "p8_traj_03_lateral_crossing",
+        "p8_traj_04_hovering_drone",
+        "p8_traj_05_los_to_nlos",
+        "p8_traj_06_multi_drone_crossing"
+      ],
+      "split_row_counts": {
+        "train": 63,
+        "test": 59,
+        "val": 21
+      },
+      "split_trajectory_counts": {
+        "test": 2,
+        "train": 3,
+        "val": 1
+      }
+    },
+    "phase8_5_2_propagation": {
+      "exists": true,
+      "path": "simulation/outputs/phase8_5_2/propagation/propagation_dataset.csv",
+      "rows": 481,
+      "cols": 37,
+      "column_names": [
+        "session_id",
+        "trajectory_id",
+        "split",
+        "sequence_id",
+        "timestamp_s",
+        "entity_id",
+        "gnb_id",
+        "environment_version",
+        "pos_x_m",
+        "pos_y_m",
+        "pos_z_m",
+        "altitude_m",
+        "speed_mps",
+        "accel_mps2",
+        "heading_rad",
+        "distance_to_gnb_m",
+        "elevation_angle_deg",
+        "radial_vel_mps",
+        "tangential_vel_mps",
+        "nearest_building_dist_m",
+        "nearest_facade_dist_m",
+        "geom_los",
+        "geom_obstruction_dist_m",
+        "visibility_transition_rate_hz",
+        "reflection_candidate_count",
+        "min_reflection_excess_delay_ns",
+        "prev_verified_snr_db",
+        "prev_verified_los",
+        "missing_prev_rf",
+        "target_geom_nlos_next_1s",
+        "target_geom_los_to_nlos_transition",
+        "label_horizon_incomplete",
+        "target_sionna_los_next",
+        "target_rf_snr_db_next",
+        "target_rf_degradation_next",
+        "label_provenance",
+        "missing_rf_label"
+      ],
+      "nan_cells_total": 610,
+      "unique_trajectories": 13,
+      "trajectory_ids": [
+        "p8_3_1_heldout_backup_viable_blockage",
+        "p8_3_1_tight_crossing_fast",
+        "p8_3_demo1_obstructed_drone",
+        "p8_3_demo2_two_node_crossing",
+        "p8_3_demo3_blockage_advisory",
+        "traj_01_west_shadow_entry",
+        "traj_02_nlos_to_los_recovery",
+        "traj_03_east_canyon_turn",
+        "traj_04_plaza_los_patrol",
+        "traj_05_shadow_oscillation",
+        "traj_06_vertical_climb_val",
+        "traj_07_test_west_transition",
+        "traj_08_test_east_descent"
+      ],
+      "split_row_counts": {
+        "train": 283,
+        "dyn_test": 104,
+        "val": 77,
+        "heldout_test": 17
+      },
+      "split_trajectory_counts": {
+        "dyn_test": 2,
+        "heldout_test": 1,
+        "train": 7,
+        "val": 3
+      }
+    },
+    "phase8_6_propagation": {
+      "exists": true,
+      "path": "simulation/outputs/phase8_6/propagation_phase8_6_dataset.csv",
+      "rows": 1033,
+      "cols": 53,
+      "column_names": [
+        "session_id",
+        "trajectory_id",
+        "split",
+        "sequence_id",
+        "timestamp_s",
+        "entity_id",
+        "gnb_id",
+        "environment_version",
+        "pos_x_m",
+        "pos_y_m",
+        "pos_z_m",
+        "altitude_m",
+        "speed_mps",
+        "accel_mps2",
+        "heading_rad",
+        "distance_to_gnb_m",
+        "elevation_angle_deg",
+        "radial_vel_mps",
+        "tangential_vel_mps",
+        "nearest_building_dist_m",
+        "nearest_facade_dist_m",
+        "geom_los",
+        "geom_obstruction_dist_m",
+        "visibility_transition_rate_hz",
+        "reflection_candidate_count",
+        "min_reflection_excess_delay_ns",
+        "prev_verified_snr_db",
+        "prev_verified_los",
+        "missing_prev_rf",
+        "fspl_db_geom",
+        "prev_snr_slope_db_s",
+        "prev_delay_spread_ns",
+        "prev_doppler_hz",
+        "prev_backup_snr_db",
+        "prev_backup_los",
+        "snr_margin_primary_minus_backup_db",
+        "snr_mean_4",
+        "snr_min_4",
+        "snr_std_4",
+        "geom_los_frac_4",
+        "target_geom_nlos_next_1s",
+        "target_geom_los_to_nlos_transition",
+        "label_horizon_incomplete",
+        "target_sionna_los_next",
+        "target_rf_snr_db_next",
+        "target_rf_degradation_next",
+        "label_provenance",
+        "missing_rf_label",
+        "target_rf_outage_next",
+        "target_rf_lq_next",
+        "proj_geom_nlos_0_5s",
+        "proj_geom_nlos_1_0s",
+        "proj_obstruction_ratio"
+      ],
+      "nan_cells_total": 1403,
+      "unique_trajectories": 29,
+      "trajectory_ids": [
+        "p7_traj_01_open_los_high_alt",
+        "p7_traj_02_open_los_test_low",
+        "p7_traj_03_urban_los_corridor",
+        "p7_traj_04_urban_los_val",
+        "p7_traj_05_prolonged_west_nlos",
+        "p7_traj_06_prolonged_east_nlos_test",
+        "p7_traj_07_shadow_grazing_train",
+        "p7_traj_08_shadow_grazing_test",
+        "p7_traj_09_east_reflection_canyon",
+        "p7_traj_10_east_reflection_val",
+        "p7_traj_11_sudden_blockage_train",
+        "p7_traj_12_sudden_blockage_test",
+        "p7_traj_13_backup_handover_train",
+        "p7_traj_14_backup_handover_test",
+        "p7_traj_15_high_speed_sweep_train",
+        "p7_traj_16_high_speed_test",
+        "p8_3_1_heldout_backup_viable_blockage",
+        "p8_3_1_tight_crossing_fast",
+        "p8_3_demo1_obstructed_drone",
+        "p8_3_demo2_two_node_crossing",
+        "p8_3_demo3_blockage_advisory",
+        "traj_01_west_shadow_entry",
+        "traj_02_nlos_to_los_recovery",
+        "traj_03_east_canyon_turn",
+        "traj_04_plaza_los_patrol",
+        "traj_05_shadow_oscillation",
+        "traj_06_vertical_climb_val",
+        "traj_07_test_west_transition",
+        "traj_08_test_east_descent"
+      ],
+      "split_row_counts": {
+        "train": 561,
+        "dyn_test": 320,
+        "val": 135,
+        "heldout_test": 17
+      },
+      "split_trajectory_counts": {
+        "dyn_test": 8,
+        "heldout_test": 1,
+        "train": 15,
+        "val": 5
+      }
+    },
+    "phase3_dynamic_npz": {
+      "exists": true,
+      "path": "datasets/dynamic_drone_channel_dataset.npz",
+      "keys": {
+        "trajectory_id": [
+          424
+        ],
+        "split": [
+          424
+        ],
+        "timestamp_s": [
+          424
+        ],
+        "positions": [
+          424,
+          3
+        ],
+        "velocities": [
+          424,
+          3
+        ],
+        "los_available": [
+          424
+        ],
+        "snr_proxy_db": [
+          424
+        ],
+        "link_quality_proxy": [
+          424
+        ],
+        "degradation_label": [
+          424
+        ],
+        "outage_label": [
+          424
+        ],
+        "beam_gains": [
+          424,
+          2,
+          16
+        ],
+        "beam_snrs_db": [
+          424,
+          2,
+          16
+        ],
+        "gnb_ids": [
+          2
+        ],
+        "gnb_positions": [
+          2,
+          3
+        ]
+      }
+    },
+    "phase7_expanded_npz": {
+      "exists": true,
+      "path": "datasets/phase7/expanded_dynamic_dataset.npz",
+      "keys": {
+        "beam_snrs_db": [
+          616,
+          2,
+          16
+        ],
+        "beam_gains": [
+          616,
+          2,
+          16
+        ],
+        "gnb_ids": [
+          2
+        ],
+        "trajectory_ids": [
+          616
+        ],
+        "timestamps_s": [
+          616
+        ],
+        "positions": [
+          616,
+          3
+        ],
+        "los_available": [
+          616
+        ],
+        "degradation_label": [
+          616
+        ],
+        "outage_label": [
+          616
+        ]
+      }
+    },
+    "phase8_5_2_munich_mesh_npz": {
+      "exists": true,
+      "path": "simulation/outputs/phase8_5_2/geometry/munich_mesh_geometry.npz",
+      "keys": {
+        "comp_ids": [
+          2366
+        ],
+        "building_ids": [
+          2366
+        ],
+        "comp_min_xyz": [
+          2366,
+          3
+        ],
+        "comp_max_xyz": [
+          2366,
+          3
+        ],
+        "comp_tri_start": [
+          2366
+        ],
+        "comp_tri_count": [
+          2366
+        ],
+        "tri_v0": [
+          38934,
+          3
+        ],
+        "tri_e1": [
+          38934,
+          3
+        ],
+        "tri_e2": [
+          38934,
+          3
+        ],
+        "geometry_version": []
+      }
+    },
+    "phase8_3_1_cached_sionna_obs": {
+      "exists": true,
+      "path": "simulation/outputs/phase8_3_1/cached_sionna_obs.pkl",
+      "scenarios": {
+        "p8_3_demo1_obstructed_drone": {
+          "gt_rows": 27,
+          "obs_frames": 27
+        },
+        "p8_3_demo2_two_node_crossing": {
+          "gt_rows": 38,
+          "obs_frames": 19
+        },
+        "p8_3_demo3_blockage_advisory": {
+          "gt_rows": 25,
+          "obs_frames": 25
+        },
+        "p8_3_1_tight_crossing_fast": {
+          "gt_rows": 34,
+          "obs_frames": 17
+        },
+        "p8_3_1_heldout_backup_viable_blockage": {
+          "gt_rows": 21,
+          "obs_frames": 21
+        }
+      }
+    },
+    "phase8_4_cached_comm_scenarios": {
+      "exists": true,
+      "path": "simulation/outputs/phase8_4/cached_comm_scenarios.pkl",
+      "scenarios": {
+        "p8_3_demo1_obstructed_drone": {
+          "comm_rows": 27,
+          "beam_snrs_shape": [
+            27,
+            2,
+            16
+          ]
+        },
+        "p8_3_demo3_blockage_advisory": {
+          "comm_rows": 25,
+          "beam_snrs_shape": [
+            25,
+            2,
+            16
+          ]
+        },
+        "p8_3_1_heldout_backup_viable_blockage": {
+          "comm_rows": 21,
+          "beam_snrs_shape": [
+            21,
+            2,
+            16
+          ]
+        }
+      }
+    }
+  },
+  "geometric_and_reflection_sensing": {
+    "geometry_version": "munich-mesh-2366m-38934t-711df398abe1",
+    "facade_count": 8366,
+    "scenarios": {
+      "clear_los_plaza": {
+        "status": "LOS",
+        "blocker": null,
+        "dist_to_obstruction_m": null,
+        "path_distance_m": 40.9664,
+        "reflection_candidates": 2
+      },
+      "physical_obstruction_behind_rathaus": {
+        "status": "NLOS",
+        "blocker": "Neues_Rathaus",
+        "dist_to_obstruction_m": 32.4642,
+        "path_distance_m": 56.8529,
+        "reflection_candidates": 2
+      },
+      "courtyard_open_slot": {
+        "status": "LOS",
+        "blocker": null,
+        "dist_to_obstruction_m": null,
+        "path_distance_m": 55.1979,
+        "reflection_candidates": 4
+      },
+      "roof_clearance_low_nlos": {
+        "status": "NLOS",
+        "blocker": "Dallmayr",
+        "dist_to_obstruction_m": 103.2228,
+        "path_distance_m": 176.684,
+        "reflection_candidates": 3
+      },
+      "roof_clearance_high_los": {
+        "status": "LOS",
+        "blocker": null,
+        "dist_to_obstruction_m": null,
+        "path_distance_m": 177.1814,
+        "reflection_candidates": 0
+      },
+      "increasing_distance_far_los": {
+        "status": "LOS",
+        "blocker": null,
+        "dist_to_obstruction_m": null,
+        "path_distance_m": 160.0227,
+        "reflection_candidates": 0
+      },
+      "backup_los_when_primary_blocked": {
+        "status": "NLOS",
+        "blocker": "element_1055",
+        "dist_to_obstruction_m": 29.6796,
+        "path_distance_m": 51.0882,
+        "reflection_candidates": 1
+      },
+      "corrupted_nan_target": {
+        "status": "INVALID_GEOMETRY",
+        "blocker": null,
+        "dist_to_obstruction_m": null,
+        "path_distance_m": null,
+        "reflection_candidates": 0
+      },
+      "corrupted_negative_z": {
+        "status": "INVALID_GEOMETRY",
+        "blocker": null,
+        "dist_to_obstruction_m": null,
+        "path_distance_m": null,
+        "reflection_candidates": 0
+      },
+      "missing_none_target": {
+        "status": "INVALID_GEOMETRY",
+        "blocker": null,
+        "dist_to_obstruction_m": null,
+        "path_distance_m": null,
+        "reflection_candidates": 0
+      }
+    },
+    "shadow_edge_sweep": [
+      {
+        "x_m": 12.0,
+        "status": "LOS",
+        "blocker": null
+      },
+      {
+        "x_m": 4.0,
+        "status": "LOS",
+        "blocker": null
+      },
+      {
+        "x_m": -2.0,
+        "status": "LOS",
+        "blocker": null
+      },
+      {
+        "x_m": -8.0,
+        "status": "LOS",
+        "blocker": null
+      },
+      {
+        "x_m": -14.0,
+        "status": "NLOS",
+        "blocker": "Neues_Rathaus"
+      },
+      {
+        "x_m": -20.0,
+        "status": "NLOS",
+        "blocker": "Neues_Rathaus"
+      },
+      {
+        "x_m": -28.0,
+        "status": "NLOS",
+        "blocker": "Neues_Rathaus"
+      }
+    ]
+  },
+  "live_sionna_rt": {
+    "cold_init_plus_solve_s": 9.72,
+    "warm_single_solve_s": 5.731,
+    "los_probe": {
+      "backend_kind": "sionna_rt_gpu",
+      "primary_los": true,
+      "backup_los": true,
+      "primary_snr_db": 22.459068751962064,
+      "backup_snr_db": 13.998398331940265,
+      "primary_delay_spread_ns": 0.0,
+      "backup_delay_spread_ns": 0.0,
+      "visibility_agreement": true,
+      "gpu_memory_peak_mb": 241.0
+    },
+    "nlos_probe": {
+      "backend_kind": "sionna_rt_gpu",
+      "primary_los": false,
+      "backup_los": false,
+      "primary_snr_db": 2.8420419429929495,
+      "backup_snr_db": 3.8893459741118903,
+      "primary_delay_spread_ns": 0.0,
+      "backup_delay_spread_ns": 0.0,
+      "visibility_agreement": true,
+      "gpu_memory_peak_mb": 243.0
+    },
+    "distance_near_20m": {
+      "backend_kind": "sionna_rt_gpu",
+      "primary_los": true,
+      "backup_los": true,
+      "primary_snr_db": 26.4687978513103,
+      "backup_snr_db": 12.508662462992802,
+      "primary_delay_spread_ns": 0.0,
+      "backup_delay_spread_ns": 0.0,
+      "visibility_agreement": true,
+      "gpu_memory_peak_mb": 243.0
+    },
+    "distance_far_61m": {
+      "backend_kind": "sionna_rt_gpu",
+      "primary_los": true,
+      "backup_los": true,
+      "primary_snr_db": 17.068202875872686,
+      "backup_snr_db": 13.441531745246337,
+      "primary_delay_spread_ns": 0.0,
+      "backup_delay_spread_ns": 0.0,
+      "visibility_agreement": true,
+      "gpu_memory_peak_mb": 243.0
+    },
+    "snr_drop_on_nlos_db": 19.617,
+    "snr_drop_on_distance_db": 9.401
+  },
+  "isac_dsp_and_tracker": {
+    "scenario": "p8_3_1_heldout_backup_viable_blockage",
+    "num_frames": 21,
+    "mono_dets_per_frame_mean": 1.476,
+    "bi_dets_per_frame_mean": 1.238,
+    "tracked_frames": 17,
+    "pos_rmse_m": 2.3866,
+    "pos_max_err_m": 4.8142,
+    "vel_rmse_mps": 4.3412,
+    "track_statuses_by_frame": [
+      "NONE",
+      "NONE",
+      "NONE",
+      "CONFIRMED",
+      "CONFIRMED",
+      "CONFIRMED",
+      "LOST",
+      "LOST",
+      "NONE",
+      "CONFIRMED",
+      "CONFIRMED",
+      "CONFIRMED",
+      "CONFIRMED",
+      "CONFIRMED",
+      "LOST",
+      "CONFIRMED",
+      "CONFIRMED",
+      "CONFIRMED",
+      "CONFIRMED",
+      "CONFIRMED",
+      "CONFIRMED"
+    ],
+    "sensor_contribution_counts": {
+      "BOTH": 9,
+      "COASTING": 3,
+      "PRIMARY_ONLY": 3,
+      "BACKUP_ONLY": 2
+    },
+    "high_noise_15db_mono_dets": 1,
+    "sensor_failure_coasting_5frames": [
+      [
+        "LOST",
+        "LOST"
+      ],
+      [
+        "LOST",
+        "LOST"
+      ],
+      [],
+      [],
+      []
+    ],
+    "out_of_order_frame_tracks_returned": 0
+  },
+  "multi_node_fusion_and_faults": {
+    "nominal_tracks": 3,
+    "nominal_pos_errs_m": [
+      1.048,
+      0.534,
+      0.811
+    ],
+    "ghost_test_raw_obs": 11,
+    "ghost_test_fused_tracks": 3,
+    "ghost_test_suppressed": 2,
+    "all_sensors_outage_raw_obs": 0,
+    "all_sensors_outage_fused_tracks": 0,
+    "all_sensors_outage_assignments": 0
+  }
+}

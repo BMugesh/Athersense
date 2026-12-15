@@ -1,0 +1,265 @@
+{
+  "latency_breakdown_ms": {
+    "feature_extraction_per_step_ms": 0.9366,
+    "ml_inference_per_step_ms": 0.3611,
+    "predictive_decision_only_ms": 0.0241,
+    "end_to_end_step_ms": 1.3218
+  },
+  "main_comparison": {
+    "all_16_trajectories": {
+      "no_intervention": {
+        "policy": "no_intervention",
+        "total_steps": 568,
+        "outage_duration_s": 17.0,
+        "outage_pct": 11.972,
+        "outage_events": 11,
+        "mean_recovery_time_s": 1.5454545454545454,
+        "degradation_duration_s": 46.0,
+        "mean_snr_db": 15.134479686065365,
+        "p10_snr_db": -1.1270347427598773,
+        "mean_throughput_mbps": 382.4113145132101,
+        "beam_switches": 0,
+        "gnb_switches": 0,
+        "false_interventions": 0,
+        "decision_latency_mean_ms": 0.0,
+        "decision_latency_p95_ms": 0.0,
+        "end_to_end_latency_ms": 1.2977
+      },
+      "reactive": {
+        "policy": "reactive",
+        "total_steps": 568,
+        "outage_duration_s": 1.25,
+        "outage_pct": 0.88,
+        "outage_events": 5,
+        "mean_recovery_time_s": 0.25,
+        "degradation_duration_s": 8.75,
+        "mean_snr_db": 19.809906649958766,
+        "p10_snr_db": 11.630230336967424,
+        "mean_throughput_mbps": 474.0670676031215,
+        "beam_switches": 21,
+        "gnb_switches": 5,
+        "false_interventions": 0,
+        "decision_latency_mean_ms": 0.015212681609082738,
+        "decision_latency_p95_ms": 0.011500000255182385,
+        "end_to_end_latency_ms": 1.3129
+      },
+      "predictive": {
+        "policy": "predictive",
+        "total_steps": 568,
+        "outage_duration_s": 2.25,
+        "outage_pct": 1.585,
+        "outage_events": 8,
+        "mean_recovery_time_s": 0.28125,
+        "degradation_duration_s": 10.5,
+        "mean_snr_db": 20.581859749008395,
+        "p10_snr_db": 11.031619641327282,
+        "mean_throughput_mbps": 477.4383536411097,
+        "beam_switches": 41,
+        "gnb_switches": 24,
+        "false_interventions": 14,
+        "decision_latency_mean_ms": 0.024074818967441704,
+        "decision_latency_p95_ms": 0.045524997403845156,
+        "end_to_end_latency_ms": 1.3218
+      }
+    },
+    "held_out_test_7_trajectories": {
+      "no_intervention": {
+        "policy": "no_intervention",
+        "total_steps": 222,
+        "outage_duration_s": 6.25,
+        "outage_pct": 11.261,
+        "outage_events": 6,
+        "mean_recovery_time_s": 1.0416666666666667,
+        "degradation_duration_s": 24.25,
+        "mean_snr_db": 13.182470623108001,
+        "p10_snr_db": -0.11086434410900806,
+        "mean_throughput_mbps": 325.02185888991477,
+        "beam_switches": 0,
+        "gnb_switches": 0,
+        "false_interventions": 0,
+        "decision_latency_mean_ms": 0.0,
+        "decision_latency_p95_ms": 0.0,
+        "end_to_end_latency_ms": 1.2977
+      },
+      "reactive": {
+        "policy": "reactive",
+        "total_steps": 222,
+        "outage_duration_s": 0.5,
+        "outage_pct": 0.901,
+        "outage_events": 2,
+        "mean_recovery_time_s": 0.25,
+        "degradation_duration_s": 5.0,
+        "mean_snr_db": 18.61807504356773,
+        "p10_snr_db": 10.480713373360837,
+        "mean_throughput_mbps": 447.4432562259384,
+        "beam_switches": 9,
+        "gnb_switches": 1,
+        "false_interventions": 0,
+        "decision_latency_mean_ms": 0.005064352080808021,
+        "decision_latency_p95_ms": 0.016874997527338564,
+        "end_to_end_latency_ms": 1.3028
+      },
+      "predictive": {
+        "policy": "predictive",
+        "total_steps": 222,
+        "outage_duration_s": 1.25,
+        "outage_pct": 2.252,
+        "outage_events": 5,
+        "mean_recovery_time_s": 0.25,
+        "degradation_duration_s": 6.75,
+        "mean_snr_db": 19.53800712893382,
+        "p10_snr_db": 8.777117769497028,
+        "mean_throughput_mbps": 444.6374582552286,
+        "beam_switches": 16,
+        "gnb_switches": 10,
+        "false_interventions": 4,
+        "decision_latency_mean_ms": 0.02579490737170326,
+        "decision_latency_p95_ms": 0.049100006435764953,
+        "end_to_end_latency_ms": 1.3235
+      }
+    }
+  },
+  "paired_statistics_all_16": {
+    "n_trajectories": 16,
+    "snr_diff_pred_minus_react_mean_db": 0.5012,
+    "snr_diff_std_db": 2.0264,
+    "predictive_wins_snr_count": 6,
+    "reactive_wins_snr_count": 5,
+    "outage_diff_mean_s": 0.0625,
+    "tp_diff_mean_mbps": 2.2677
+  },
+  "stress_tests": {
+    "backup_unavailable": {
+      "reactive": {
+        "policy": "reactive",
+        "total_steps": 568,
+        "outage_duration_s": 11.25,
+        "outage_pct": 7.923,
+        "outage_events": 7,
+        "mean_recovery_time_s": 1.6071428571428572,
+        "degradation_duration_s": 21.0,
+        "mean_snr_db": 18.047070182012583,
+        "p10_snr_db": 0.7971546303282454,
+        "mean_throughput_mbps": 433.0725883398501,
+        "beam_switches": 17,
+        "gnb_switches": 0,
+        "false_interventions": 0,
+        "decision_latency_mean_ms": 0.00547065244155828,
+        "decision_latency_p95_ms": 0.014444993576034897
+      },
+      "predictive": {
+        "policy": "predictive",
+        "total_steps": 568,
+        "outage_duration_s": 11.25,
+        "outage_pct": 7.923,
+        "outage_events": 8,
+        "mean_recovery_time_s": 1.40625,
+        "degradation_duration_s": 20.5,
+        "mean_snr_db": 18.770969998038208,
+        "p10_snr_db": 0.7136343662621941,
+        "mean_throughput_mbps": 441.6789772395144,
+        "beam_switches": 29,
+        "gnb_switches": 0,
+        "false_interventions": 10,
+        "decision_latency_mean_ms": 0.02515833311654337,
+        "decision_latency_p95_ms": 0.05042500561103221
+      }
+    },
+    "handover_penalty_3dB": {
+      "reactive": {
+        "policy": "reactive",
+        "total_steps": 568,
+        "outage_duration_s": 1.25,
+        "outage_pct": 0.88,
+        "outage_events": 5,
+        "mean_recovery_time_s": 0.25,
+        "degradation_duration_s": 8.75,
+        "mean_snr_db": 19.78349819925454,
+        "p10_snr_db": 11.630230336967424,
+        "mean_throughput_mbps": 473.4202300854951,
+        "beam_switches": 21,
+        "gnb_switches": 5,
+        "false_interventions": 0,
+        "decision_latency_mean_ms": 0.004446376924929412,
+        "decision_latency_p95_ms": 0.010890003613894791
+      },
+      "predictive": {
+        "policy": "predictive",
+        "total_steps": 568,
+        "outage_duration_s": 2.25,
+        "outage_pct": 1.585,
+        "outage_events": 8,
+        "mean_recovery_time_s": 0.28125,
+        "degradation_duration_s": 10.5,
+        "mean_snr_db": 20.45509918562811,
+        "p10_snr_db": 11.031619641327282,
+        "mean_throughput_mbps": 475.69328235859126,
+        "beam_switches": 41,
+        "gnb_switches": 24,
+        "false_interventions": 14,
+        "decision_latency_mean_ms": 0.026209782542233977,
+        "decision_latency_p95_ms": 0.0495800071803387
+      }
+    }
+  },
+  "threshold_sensitivity": [
+    {
+      "degradation_prob_threshold": 0.25,
+      "outage_duration_s": 2.25,
+      "mean_snr_db": 20.5819,
+      "mean_throughput_mbps": 477.44,
+      "beam_switches": 41,
+      "gnb_switches": 24,
+      "false_interventions": 14
+    },
+    {
+      "degradation_prob_threshold": 0.35,
+      "outage_duration_s": 2.25,
+      "mean_snr_db": 20.5819,
+      "mean_throughput_mbps": 477.44,
+      "beam_switches": 41,
+      "gnb_switches": 24,
+      "false_interventions": 14
+    },
+    {
+      "degradation_prob_threshold": 0.45,
+      "outage_duration_s": 2.25,
+      "mean_snr_db": 20.5819,
+      "mean_throughput_mbps": 477.44,
+      "beam_switches": 41,
+      "gnb_switches": 24,
+      "false_interventions": 14
+    },
+    {
+      "degradation_prob_threshold": 0.55,
+      "outage_duration_s": 2.25,
+      "mean_snr_db": 20.5819,
+      "mean_throughput_mbps": 477.44,
+      "beam_switches": 41,
+      "gnb_switches": 24,
+      "false_interventions": 14
+    },
+    {
+      "degradation_prob_threshold": 0.65,
+      "outage_duration_s": 2.25,
+      "mean_snr_db": 20.5819,
+      "mean_throughput_mbps": 477.44,
+      "beam_switches": 41,
+      "gnb_switches": 24,
+      "false_interventions": 14
+    },
+    {
+      "degradation_prob_threshold": 0.75,
+      "outage_duration_s": 2.25,
+      "mean_snr_db": 20.5819,
+      "mean_throughput_mbps": 477.44,
+      "beam_switches": 41,
+      "gnb_switches": 24,
+      "false_interventions": 14
+    }
+  ],
+  "plots_saved": [
+    "C:\\Mugi\\Projects\\Athersense\\controller\\phase7\\plots\\phase7_controller_snr_outage.png",
+    "C:\\Mugi\\Projects\\Athersense\\controller\\phase7\\plots\\phase7_threshold_sensitivity.png"
+  ]
+}

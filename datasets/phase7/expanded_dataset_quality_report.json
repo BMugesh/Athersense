@@ -1,0 +1,256 @@
+{
+  "validation_passed": true,
+  "issues": [],
+  "total_rows": 616,
+  "num_trajectories": 16,
+  "trajectory_ids": [
+    "p7_traj_01_open_los_high_alt",
+    "p7_traj_02_open_los_test_low",
+    "p7_traj_03_urban_los_corridor",
+    "p7_traj_04_urban_los_val",
+    "p7_traj_05_prolonged_west_nlos",
+    "p7_traj_06_prolonged_east_nlos_test",
+    "p7_traj_07_shadow_grazing_train",
+    "p7_traj_08_shadow_grazing_test",
+    "p7_traj_09_east_reflection_canyon",
+    "p7_traj_10_east_reflection_val",
+    "p7_traj_11_sudden_blockage_train",
+    "p7_traj_12_sudden_blockage_test",
+    "p7_traj_13_backup_handover_train",
+    "p7_traj_14_backup_handover_test",
+    "p7_traj_15_high_speed_sweep_train",
+    "p7_traj_16_high_speed_test"
+  ],
+  "trajectories_per_split": {
+    "test": 6,
+    "train": 8,
+    "val": 2
+  },
+  "rows_per_split": {
+    "train": 310,
+    "test": 240,
+    "val": 66
+  },
+  "los_fraction": 0.6590909090909091,
+  "multipath_detected_fraction": 1.0,
+  "degradation_fraction": 0.33766233766233766,
+  "outage_fraction": 0.13636363636363635,
+  "data_validity_counts": {
+    "VALID": 616
+  },
+  "max_speed_mps": 42.558986563311706,
+  "duplicate_timestamps": 0,
+  "ordering_errors": 0,
+  "invalid_coordinates": 0,
+  "infinite_numeric_values": 0,
+  "missing_value_counts": {},
+  "reproducibility_sha256_prefix": "48fdbe4a818f0a09",
+  "scenario_trajectory_counts": {
+    "BACKUP_LINK_RECOVERY": 2,
+    "BUILDING_EDGE_DIFFRACTION": 2,
+    "HIGH_MOBILITY": 2,
+    "LOS_NLOS_TRANSITION": 2,
+    "OPEN_LOS": 2,
+    "REFLECTION_DOMINATED": 2,
+    "URBAN_LOS": 2,
+    "URBAN_NLOS": 2
+  },
+  "scenario_row_counts": {
+    "BACKUP_LINK_RECOVERY": 102,
+    "BUILDING_EDGE_DIFFRACTION": 84,
+    "REFLECTION_DOMINATED": 82,
+    "LOS_NLOS_TRANSITION": 78,
+    "URBAN_NLOS": 72,
+    "OPEN_LOS": 70,
+    "HIGH_MOBILITY": 66,
+    "URBAN_LOS": 62
+  },
+  "invalid_velocities": 0,
+  "label_inconsistencies": 0,
+  "min_train_test_centroid_dist_m": 2.281674028363496,
+  "feature_drift_vs_phase3": {
+    "snr_proxy_db": {
+      "phase3_mean": 9.496,
+      "phase3_std": 10.117,
+      "phase7_mean": 10.148,
+      "phase7_std": 9.278
+    },
+    "rms_delay_spread_ns": {
+      "phase3_mean": 59.819,
+      "phase3_std": 41.307,
+      "phase7_mean": 57.707,
+      "phase7_std": 43.428
+    },
+    "doppler_hz": {
+      "phase3_mean": -29.977,
+      "phase3_std": 380.329,
+      "phase7_mean": -119.884,
+      "phase7_std": 546.934
+    },
+    "speed_mps": {
+      "phase3_mean": 7.778,
+      "phase3_std": 3.596,
+      "phase7_mean": 9.607,
+      "phase7_std": 6.484
+    },
+    "distance_to_gnb_m": {
+      "phase3_mean": 70.885,
+      "phase3_std": 13.851,
+      "phase7_mean": 68.868,
+      "phase7_std": 14.925
+    }
+  },
+  "mode": "full",
+  "dt_s": 0.25,
+  "total_elapsed_s": 333.15,
+  "trajectory_geometry_validation": [
+    {
+      "trajectory_id": "p7_traj_01_open_los_high_alt",
+      "cached": false,
+      "elapsed_s": 22.533,
+      "geometry_valid": true,
+      "issues": [],
+      "scenario_id": "OPEN_LOS",
+      "gpu_memory": null
+    },
+    {
+      "trajectory_id": "p7_traj_02_open_los_test_low",
+      "cached": false,
+      "elapsed_s": 19.117,
+      "geometry_valid": true,
+      "issues": [],
+      "scenario_id": "OPEN_LOS",
+      "gpu_memory": null
+    },
+    {
+      "trajectory_id": "p7_traj_03_urban_los_corridor",
+      "cached": false,
+      "elapsed_s": 17.258,
+      "geometry_valid": true,
+      "issues": [],
+      "scenario_id": "URBAN_LOS",
+      "gpu_memory": null
+    },
+    {
+      "trajectory_id": "p7_traj_04_urban_los_val",
+      "cached": false,
+      "elapsed_s": 17.712,
+      "geometry_valid": true,
+      "issues": [],
+      "scenario_id": "URBAN_LOS",
+      "gpu_memory": null
+    },
+    {
+      "trajectory_id": "p7_traj_05_prolonged_west_nlos",
+      "cached": false,
+      "elapsed_s": 17.972,
+      "geometry_valid": true,
+      "issues": [],
+      "scenario_id": "URBAN_NLOS",
+      "gpu_memory": null
+    },
+    {
+      "trajectory_id": "p7_traj_06_prolonged_east_nlos_test",
+      "cached": false,
+      "elapsed_s": 19.86,
+      "geometry_valid": true,
+      "issues": [],
+      "scenario_id": "URBAN_NLOS",
+      "gpu_memory": null
+    },
+    {
+      "trajectory_id": "p7_traj_07_shadow_grazing_train",
+      "cached": false,
+      "elapsed_s": 19.412,
+      "geometry_valid": true,
+      "issues": [],
+      "scenario_id": "BUILDING_EDGE_DIFFRACTION",
+      "gpu_memory": null
+    },
+    {
+      "trajectory_id": "p7_traj_08_shadow_grazing_test",
+      "cached": false,
+      "elapsed_s": 19.933,
+      "geometry_valid": true,
+      "issues": [],
+      "scenario_id": "BUILDING_EDGE_DIFFRACTION",
+      "gpu_memory": null
+    },
+    {
+      "trajectory_id": "p7_traj_09_east_reflection_canyon",
+      "cached": false,
+      "elapsed_s": 19.784,
+      "geometry_valid": true,
+      "issues": [],
+      "scenario_id": "REFLECTION_DOMINATED",
+      "gpu_memory": null
+    },
+    {
+      "trajectory_id": "p7_traj_10_east_reflection_val",
+      "cached": false,
+      "elapsed_s": 19.184,
+      "geometry_valid": true,
+      "issues": [],
+      "scenario_id": "REFLECTION_DOMINATED",
+      "gpu_memory": null
+    },
+    {
+      "trajectory_id": "p7_traj_11_sudden_blockage_train",
+      "cached": false,
+      "elapsed_s": 18.691,
+      "geometry_valid": true,
+      "issues": [],
+      "scenario_id": "LOS_NLOS_TRANSITION",
+      "gpu_memory": null
+    },
+    {
+      "trajectory_id": "p7_traj_12_sudden_blockage_test",
+      "cached": false,
+      "elapsed_s": 19.24,
+      "geometry_valid": true,
+      "issues": [],
+      "scenario_id": "LOS_NLOS_TRANSITION",
+      "gpu_memory": null
+    },
+    {
+      "trajectory_id": "p7_traj_13_backup_handover_train",
+      "cached": false,
+      "elapsed_s": 19.224,
+      "geometry_valid": true,
+      "issues": [],
+      "scenario_id": "BACKUP_LINK_RECOVERY",
+      "gpu_memory": null
+    },
+    {
+      "trajectory_id": "p7_traj_14_backup_handover_test",
+      "cached": false,
+      "elapsed_s": 36.093,
+      "geometry_valid": true,
+      "issues": [],
+      "scenario_id": "BACKUP_LINK_RECOVERY",
+      "gpu_memory": null
+    },
+    {
+      "trajectory_id": "p7_traj_15_high_speed_sweep_train",
+      "cached": false,
+      "elapsed_s": 18.804,
+      "geometry_valid": true,
+      "issues": [],
+      "scenario_id": "HIGH_MOBILITY",
+      "gpu_memory": null
+    },
+    {
+      "trajectory_id": "p7_traj_16_high_speed_test",
+      "cached": false,
+      "elapsed_s": 18.774,
+      "geometry_valid": true,
+      "issues": [],
+      "scenario_id": "HIGH_MOBILITY",
+      "gpu_memory": null
+    }
+  ],
+  "plots_saved": [
+    "C:\\Mugi\\Projects\\Athersense\\simulation\\outputs\\phase7\\phase7_trajectories_2d_map.png",
+    "C:\\Mugi\\Projects\\Athersense\\simulation\\outputs\\phase7\\phase7_dataset_distribution.png"
+  ]
+}

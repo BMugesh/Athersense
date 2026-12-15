@@ -1,0 +1,13 @@
+scenario,policy,mean_snr_db,p10_snr_db,mean_throughput_raw_mbps,mean_throughput_effective_mbps,outage_duration_s,outage_events,mean_recovery_time_s,beam_switches,link_switches,unnecessary_interventions,false_interventions,caution_warnings,critical_warnings,mean_decision_latency_ms,rejected_unsafe_actions
+p8_3_demo1_obstructed_drone,comm_only_predictive,23.8341,18.2576,554.9,554.9,0.0,0,0.0,1,1,1,1,0,0,0.0352,0
+p8_3_demo1_obstructed_drone,comm_plus_sensing_advisory,23.8341,18.2576,554.9,554.9,0.0,0,0.0,1,1,1,1,9,1,0.0643,0
+p8_3_demo1_obstructed_drone,comm_plus_sensing_assisted,23.8341,18.2576,554.9,554.9,0.0,0,0.0,1,1,1,1,9,1,0.0856,0
+p8_3_demo1_obstructed_drone,closed_loop_orchestration,23.8341,18.2576,554.9,522.5,0.0,0,0.0,1,1,1,1,9,1,0.0937,0
+p8_3_demo3_blockage_advisory,comm_only_predictive,19.8278,11.4166,457.24,457.24,0.25,1,0.25,2,0,0,0,0,0,0.0337,0
+p8_3_demo3_blockage_advisory,comm_plus_sensing_advisory,19.8278,11.4166,457.24,457.24,0.25,1,0.25,2,0,0,0,7,0,0.0847,0
+p8_3_demo3_blockage_advisory,comm_plus_sensing_assisted,19.8278,11.4166,457.24,457.24,0.25,1,0.25,2,0,0,0,7,0,0.0902,0
+p8_3_demo3_blockage_advisory,closed_loop_orchestration,19.8278,11.4166,457.24,439.24,0.25,1,0.25,2,0,0,0,7,0,0.118,0
+p8_3_1_heldout_backup_viable_blockage,comm_only_predictive,26.5488,24.834,600.0,600.0,0.0,0,0.0,1,1,1,1,0,0,0.0308,0
+p8_3_1_heldout_backup_viable_blockage,comm_plus_sensing_advisory,26.5488,24.834,600.0,600.0,0.0,0,0.0,1,1,1,1,9,2,0.0818,0
+p8_3_1_heldout_backup_viable_blockage,comm_plus_sensing_assisted,26.5488,24.834,600.0,600.0,0.0,0,0.0,1,1,1,1,9,2,0.081,0
+p8_3_1_heldout_backup_viable_blockage,closed_loop_orchestration,26.5488,24.834,600.0,562.67,0.0,0,0.0,1,1,1,1,9,2,0.1202,0

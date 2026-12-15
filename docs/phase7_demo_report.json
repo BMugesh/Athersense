@@ -1,0 +1,21 @@
+{
+  "mode": "fast",
+  "steps": {
+    "fast_runtime_demo": {
+      "active_trajectory_id": "traj_07_test_west_transition",
+      "is_live_simulation": false,
+      "drone_position": [
+        41.625,
+        85.0,
+        7.4375
+      ],
+      "channel_regime": "LOS_MULTIPATH",
+      "predicted_degradation_prob": 0.019325396825396825,
+      "controller_action": "MAINTAIN",
+      "serving_gnb": "gNB_primary",
+      "serving_beam_idx": 3,
+      "agent_validation_passed": true
+    }
+  },
+  "elapsed_s": 2.104
+}

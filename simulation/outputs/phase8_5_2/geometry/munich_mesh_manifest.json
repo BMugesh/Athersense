@@ -1,0 +1,385 @@
+{
+  "geometry_version": "munich-mesh-2366m-38934t-711df398abe1",
+  "source": "rt.scene.munich (merge_shapes=False)",
+  "component_count": 2366,
+  "triangle_count": 38934,
+  "npz_file": "C:\\Mugi\\Projects\\Athersense\\simulation\\outputs\\phase8_5_2\\geometry\\munich_mesh_geometry.npz",
+  "npz_size_bytes": 645826,
+  "components_sample": [
+    {
+      "component_id": "ARTE_Immobilien_Group-itu_marble",
+      "building_id": "ARTE_Immobilien_Group",
+      "n_triangles": 10,
+      "min_xyz": [
+        351.058,
+        -404.872,
+        0.0
+      ],
+      "max_xyz": [
+        368.644,
+        -389.064,
+        18.848
+      ]
+    },
+    {
+      "component_id": "ARTE_Immobilien_Group-itu_metal",
+      "building_id": "ARTE_Immobilien_Group",
+      "n_triangles": 4,
+      "min_xyz": [
+        351.058,
+        -404.872,
+        15.948
+      ],
+      "max_xyz": [
+        368.644,
+        -389.064,
+        18.848
+      ]
+    },
+    {
+      "component_id": "Allerheiligenkirche_am_Kreuz-itu_marble",
+      "building_id": "Allerheiligenkirche_am_Kreuz",
+      "n_triangles": 20,
+      "min_xyz": [
+        -600.249,
+        -273.028,
+        0.0
+      ],
+      "max_xyz": [
+        -581.229,
+        -245.565,
+        15.699
+      ]
+    },
+    {
+      "component_id": "Allerheiligenkirche_am_Kreuz-itu_metal",
+      "building_id": "Allerheiligenkirche_am_Kreuz",
+      "n_triangles": 8,
+      "min_xyz": [
+        -600.249,
+        -273.028,
+        15.699
+      ],
+      "max_xyz": [
+        -581.229,
+        -245.565,
+        15.699
+      ]
+    },
+    {
+      "component_id": "Alte_M_nze-itu_marble",
+      "building_id": "Alte_M_nze",
+      "n_triangles": 16,
+      "min_xyz": [
+        204.432,
+        53.036,
+        0.0
+      ],
+      "max_xyz": [
+        283.004,
+        115.618,
+        14.511
+      ]
+    },
+    {
+      "component_id": "Alte_M_nze-itu_metal",
+      "building_id": "Alte_M_nze",
+      "n_triangles": 8,
+      "min_xyz": [
+        204.432,
+        53.036,
+        14.511
+      ],
+      "max_xyz": [
+        283.004,
+        115.618,
+        14.511
+      ]
+    },
+    {
+      "component_id": "Alter_Hof",
+      "building_id": "Alter_Hof",
+      "n_triangles": 30,
+      "min_xyz": [
+        129.634,
+        -7.025,
+        0.0
+      ],
+      "max_xyz": [
+        168.063,
+        61.292,
+        30.633
+      ]
+    },
+    {
+      "component_id": "Altes_Rathaus-itu_marble",
+      "building_id": "Altes_Rathaus",
+      "n_triangles": 28,
+      "min_xyz": [
+        71.513,
+        -155.248,
+        0.0
+      ],
+      "max_xyz": [
+        116.324,
+        -110.364,
+        25.0
+      ]
+    },
+    {
+      "component_id": "Altes_Rathaus-itu_metal",
+      "building_id": "Altes_Rathaus",
+      "n_triangles": 12,
+      "min_xyz": [
+        71.513,
+        -155.248,
+        12.5
+      ],
+      "max_xyz": [
+        116.324,
+        -110.364,
+        25.0
+      ]
+    },
+    {
+      "component_id": "Angerhof-itu_marble",
+      "building_id": "Angerhof",
+      "n_triangles": 22,
+      "min_xyz": [
+        -400.187,
+        -462.213,
+        0.0
+      ],
+      "max_xyz": [
+        -310.023,
+        -361.18,
+        16.234
+      ]
+    },
+    {
+      "component_id": "Angerhof-itu_metal",
+      "building_id": "Angerhof",
+      "n_triangles": 11,
+      "min_xyz": [
+        -400.187,
+        -462.213,
+        16.234
+      ],
+      "max_xyz": [
+        -310.023,
+        -361.18,
+        16.234
+      ]
+    },
+    {
+      "component_id": "Arco-Palais-itu_marble",
+      "building_id": "Arco-Palais",
+      "n_triangles": 26,
+      "min_xyz": [
+        -57.993,
+        163.091,
+        0.0
+      ],
+      "max_xyz": [
+        5.737,
+        203.556,
+        20.233
+      ]
+    },
+    {
+      "component_id": "Arco-Palais-itu_metal",
+      "building_id": "Arco-Palais",
+      "n_triangles": 12,
+      "min_xyz": [
+        -57.993,
+        163.091,
+        17.233
+      ],
+      "max_xyz": [
+        5.737,
+        203.556,
+        20.233
+      ]
+    },
+    {
+      "component_id": "Augustiner_am_Platzl-itu_marble",
+      "building_id": "Augustiner_am_Platzl",
+      "n_triangles": 8,
+      "min_xyz": [
+        260.301,
+        -60.41,
+        0.0
+      ],
+      "max_xyz": [
+        276.073,
+        -45.226,
+        16.456
+      ]
+    },
+    {
+      "component_id": "Augustiner_am_Platzl-itu_metal",
+      "building_id": "Augustiner_am_Platzl",
+      "n_triangles": 2,
+      "min_xyz": [
+        260.301,
+        -60.41,
+        16.456
+      ],
+      "max_xyz": [
+        276.073,
+        -45.226,
+        16.456
+      ]
+    },
+    {
+      "component_id": "Augustinerkirche-itu_marble",
+      "building_id": "Augustinerkirche",
+      "n_triangles": 20,
+      "min_xyz": [
+        -380.593,
+        30.842,
+        0.0
+      ],
+      "max_xyz": [
+        -305.757,
+        76.753,
+        17.158
+      ]
+    },
+    {
+      "component_id": "Augustinerkirche-itu_metal",
+      "building_id": "Augustinerkirche",
+      "n_triangles": 8,
+      "min_xyz": [
+        -380.593,
+        30.842,
+        17.158
+      ],
+      "max_xyz": [
+        -305.757,
+        76.753,
+        17.158
+      ]
+    },
+    {
+      "component_id": "B_rgersaalkirche-itu_marble",
+      "building_id": "B_rgersaalkirche",
+      "n_triangles": 8,
+      "min_xyz": [
+        -576.744,
+        87.6,
+        0.0
+      ],
+      "max_xyz": [
+        -543.475,
+        138.718,
+        12.559
+      ]
+    },
+    {
+      "component_id": "B_rgersaalkirche-itu_metal",
+      "building_id": "B_rgersaalkirche",
+      "n_triangles": 6,
+      "min_xyz": [
+        -576.744,
+        87.6,
+        12.559
+      ],
+      "max_xyz": [
+        -543.475,
+        138.718,
+        15.35
+      ]
+    },
+    {
+      "component_id": "Ballin-Haus-itu_marble",
+      "building_id": "Ballin-Haus",
+      "n_triangles": 14,
+      "min_xyz": [
+        -247.71,
+        184.67,
+        0.0
+      ],
+      "max_xyz": [
+        -223.336,
+        219.669,
+        19.111
+      ]
+    },
+    {
+      "component_id": "Ballin-Haus-itu_metal",
+      "building_id": "Ballin-Haus",
+      "n_triangles": 6,
+      "min_xyz": [
+        -247.71,
+        184.67,
+        16.111
+      ],
+      "max_xyz": [
+        -223.336,
+        219.669,
+        19.111
+      ]
+    },
+    {
+      "component_id": "Bayerisches_Nationaltheater-itu_marble",
+      "building_id": "Bayerisches_Nationaltheater",
+      "n_triangles": 16,
+      "min_xyz": [
+        213.187,
+        130.362,
+        0.0
+      ],
+      "max_xyz": [
+        339.219,
+        215.227,
+        15.86
+      ]
+    },
+    {
+      "component_id": "Bayerisches_Nationaltheater-itu_metal",
+      "building_id": "Bayerisches_Nationaltheater",
+      "n_triangles": 6,
+      "min_xyz": [
+        213.187,
+        130.362,
+        15.86
+      ],
+      "max_xyz": [
+        339.219,
+        215.227,
+        15.86
+      ]
+    },
+    {
+      "component_id": "Bayerisches_Staatsschauspiel_-_Marstall-itu_marble",
+      "building_id": "Bayerisches_Staatsschauspiel_-_Marstall",
+      "n_triangles": 8,
+      "min_xyz": [
+        402.582,
+        198.785,
+        0.0
+      ],
+      "max_xyz": [
+        467.851,
+        288.989,
+        20.972
+      ]
+    },
+    {
+      "component_id": "Bayerisches_Staatsschauspiel_-_Marstall-itu_metal",
+      "building_id": "Bayerisches_Staatsschauspiel_-_Marstall",
+      "n_triangles": 6,
+      "min_xyz": [
+        402.582,
+        198.785,
+        20.972
+      ],
+      "max_xyz": [
+        467.851,
+        288.989,
+        23.972
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1341 @@
+{
+  "phase4_saved_models": {
+    "metadata_summary": {
+      "history_steps": 4,
+      "primary_horizon_ms": 250,
+      "tasks": {
+        "degradation": {
+          "model_name": "random_forest",
+          "model_kind": "tabular",
+          "class": "RandomForestClassifier",
+          "artifact_file": "degradation_random_forest.joblib",
+          "horizon_ms": 250
+        },
+        "outage": {
+          "model_name": "random_forest",
+          "model_kind": "tabular",
+          "class": "RandomForestClassifier",
+          "artifact_file": "outage_random_forest.joblib",
+          "horizon_ms": 250
+        },
+        "link_quality": {
+          "model_name": "ridge_regression",
+          "model_kind": "tabular",
+          "class": "Ridge",
+          "artifact_file": "link_quality_ridge_regression.joblib",
+          "horizon_ms": 250
+        },
+        "los_to_nlos": {
+          "model_name": "logistic_regression",
+          "model_kind": "tabular",
+          "class": "LogisticRegression",
+          "artifact_file": "los_to_nlos_logistic_regression.joblib",
+          "horizon_ms": 250
+        },
+        "future_snr_db": {
+          "model_name": "ridge_regression",
+          "model_kind": "tabular",
+          "class": "Ridge",
+          "artifact_file": "future_snr_db_ridge_regression.joblib",
+          "horizon_ms": 250
+        },
+        "future_delay_spread_ns": {
+          "model_name": "pytorch_gru",
+          "model_kind": "sequence",
+          "class": "PyTorchGRUWrapper",
+          "artifact_file": "future_delay_spread_ns_pytorch_gru.pt",
+          "horizon_ms": 250
+        }
+      }
+    },
+    "evaluations": {
+      "phase3_test_h1_250ms": {
+        "degradation": {
+          "ai": {
+            "n": 104,
+            "positives": 52,
+            "threshold": 0.5,
+            "accuracy": 0.9615,
+            "precision": 0.9615,
+            "recall": 0.9615,
+            "f1": 0.9615,
+            "roc_auc": 0.9952,
+            "brier": 0.0339,
+            "ece": 0.0425,
+            "latency_ms_per_sample": 1.05638,
+            "transition_timing": {
+              "pre_event_total": 2,
+              "pre_event_warned": 0,
+              "pre_event_recall": 0.0,
+              "in_event_recall": 1.0,
+              "clear_false_alarm_rate": 0.0
+            }
+          },
+          "persistence": {
+            "n": 104,
+            "positives": 52,
+            "threshold": 0.5,
+            "accuracy": 0.9615,
+            "precision": 0.9615,
+            "recall": 0.9615,
+            "f1": 0.9615,
+            "roc_auc": 0.9615,
+            "brier": 0.0385,
+            "ece": 0.0385
+          }
+        },
+        "outage": {
+          "ai": {
+            "n": 104,
+            "positives": 28,
+            "threshold": 0.5,
+            "accuracy": 0.8269,
+            "precision": 0.625,
+            "recall": 0.8929,
+            "f1": 0.7353,
+            "roc_auc": 0.9507,
+            "brier": 0.096,
+            "ece": 0.0984,
+            "latency_ms_per_sample": 0.76421,
+            "transition_timing": {
+              "pre_event_total": 5,
+              "pre_event_warned": 2,
+              "pre_event_recall": 0.4,
+              "in_event_recall": 1.0,
+              "clear_false_alarm_rate": 0.1408
+            }
+          },
+          "persistence": {
+            "n": 104,
+            "positives": 28,
+            "threshold": 0.5,
+            "accuracy": 0.9038,
+            "precision": 0.8214,
+            "recall": 0.8214,
+            "f1": 0.8214,
+            "roc_auc": 0.8778,
+            "brier": 0.0962,
+            "ece": 0.0962
+          }
+        },
+        "link_quality": {
+          "ai": {
+            "n": 104,
+            "mae": 0.0418,
+            "rmse": 0.068,
+            "r2": 0.9106,
+            "latency_ms_per_sample": 0.00341
+          },
+          "persistence": {
+            "n": 104,
+            "mae": 0.0304,
+            "rmse": 0.0715,
+            "r2": 0.9012
+          },
+          "pred_min": -0.028,
+          "pred_max": 0.596
+        },
+        "los_to_nlos": {
+          "ai": {
+            "n": 104,
+            "positives": 2,
+            "threshold": 0.5,
+            "accuracy": 0.9519,
+            "precision": 0.2,
+            "recall": 0.5,
+            "f1": 0.2857,
+            "roc_auc": 0.9755,
+            "brier": 0.0285,
+            "ece": 0.0471,
+            "latency_ms_per_sample": 0.00495,
+            "transition_timing": {
+              "pre_event_total": 2,
+              "pre_event_warned": 1,
+              "pre_event_recall": 0.5,
+              "in_event_recall": null,
+              "clear_false_alarm_rate": 0.0392
+            }
+          },
+          "persistence": {
+            "n": 104,
+            "positives": 2,
+            "threshold": 0.5,
+            "accuracy": 0.9808,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "roc_auc": 0.5,
+            "brier": 0.0192,
+            "ece": 0.0192
+          }
+        },
+        "future_snr_db": {
+          "ai": {
+            "n": 104,
+            "mae": 2.1965,
+            "rmse": 3.4294,
+            "r2": 0.9106,
+            "latency_ms_per_sample": 0.00311
+          },
+          "persistence": {
+            "n": 104,
+            "mae": 1.4175,
+            "rmse": 3.323,
+            "r2": 0.916
+          },
+          "pred_min": -13.428,
+          "pred_max": 18.893
+        },
+        "future_delay_spread_ns": {
+          "ai": {
+            "n": 104,
+            "mae": 40.4664,
+            "rmse": 55.7109,
+            "r2": -0.4738,
+            "latency_ms_per_sample": 0.11675
+          },
+          "persistence": {
+            "n": 104,
+            "mae": 13.1369,
+            "rmse": 31.8576,
+            "r2": 0.5181
+          },
+          "pred_min": -0.026,
+          "pred_max": 22.895
+        }
+      },
+      "phase7_unseen_test_h1_250ms": {
+        "degradation": {
+          "ai": {
+            "n": 216,
+            "positives": 85,
+            "threshold": 0.5,
+            "accuracy": 0.963,
+            "precision": 0.9639,
+            "recall": 0.9412,
+            "f1": 0.9524,
+            "roc_auc": 0.9897,
+            "brier": 0.0334,
+            "ece": 0.0389,
+            "latency_ms_per_sample": 0.36799,
+            "transition_timing": {
+              "pre_event_total": 5,
+              "pre_event_warned": 0,
+              "pre_event_recall": 0.0,
+              "in_event_recall": 1.0,
+              "clear_false_alarm_rate": 0.0
+            }
+          },
+          "persistence": {
+            "n": 216,
+            "positives": 85,
+            "threshold": 0.5,
+            "accuracy": 0.9583,
+            "precision": 0.9524,
+            "recall": 0.9412,
+            "f1": 0.9467,
+            "roc_auc": 0.9553,
+            "brier": 0.0417,
+            "ece": 0.0417
+          }
+        },
+        "outage": {
+          "ai": {
+            "n": 216,
+            "positives": 40,
+            "threshold": 0.5,
+            "accuracy": 0.9491,
+            "precision": 0.8718,
+            "recall": 0.85,
+            "f1": 0.8608,
+            "roc_auc": 0.9765,
+            "brier": 0.0414,
+            "ece": 0.0532,
+            "latency_ms_per_sample": 0.38948,
+            "transition_timing": {
+              "pre_event_total": 7,
+              "pre_event_warned": 1,
+              "pre_event_recall": 0.1429,
+              "in_event_recall": 1.0,
+              "clear_false_alarm_rate": 0.0
+            }
+          },
+          "persistence": {
+            "n": 216,
+            "positives": 40,
+            "threshold": 0.5,
+            "accuracy": 0.9352,
+            "precision": 0.825,
+            "recall": 0.825,
+            "f1": 0.825,
+            "roc_auc": 0.8926,
+            "brier": 0.0648,
+            "ece": 0.0648
+          }
+        },
+        "link_quality": {
+          "ai": {
+            "n": 216,
+            "mae": 0.0553,
+            "rmse": 0.082,
+            "r2": 0.8444,
+            "latency_ms_per_sample": 0.0009
+          },
+          "persistence": {
+            "n": 216,
+            "mae": 0.0304,
+            "rmse": 0.0795,
+            "r2": 0.8538
+          },
+          "pred_min": -0.022,
+          "pred_max": 0.599
+        },
+        "los_to_nlos": {
+          "ai": {
+            "n": 216,
+            "positives": 5,
+            "threshold": 0.5,
+            "accuracy": 0.8426,
+            "precision": 0.1081,
+            "recall": 0.8,
+            "f1": 0.1905,
+            "roc_auc": 0.9024,
+            "brier": 0.1206,
+            "ece": 0.1506,
+            "latency_ms_per_sample": 0.00179,
+            "transition_timing": {
+              "pre_event_total": 5,
+              "pre_event_warned": 4,
+              "pre_event_recall": 0.8,
+              "in_event_recall": null,
+              "clear_false_alarm_rate": 0.1564
+            }
+          },
+          "persistence": {
+            "n": 216,
+            "positives": 5,
+            "threshold": 0.5,
+            "accuracy": 0.9769,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "roc_auc": 0.5,
+            "brier": 0.0231,
+            "ece": 0.0231
+          }
+        },
+        "future_snr_db": {
+          "ai": {
+            "n": 216,
+            "mae": 1.9797,
+            "rmse": 3.0841,
+            "r2": 0.905,
+            "latency_ms_per_sample": 0.00087
+          },
+          "persistence": {
+            "n": 216,
+            "mae": 1.3099,
+            "rmse": 3.291,
+            "r2": 0.8918
+          },
+          "pred_min": -13.36,
+          "pred_max": 18.846
+        },
+        "future_delay_spread_ns": {
+          "ai": {
+            "n": 216,
+            "mae": 39.6414,
+            "rmse": 53.6341,
+            "r2": -0.6938,
+            "latency_ms_per_sample": 0.01505
+          },
+          "persistence": {
+            "n": 216,
+            "mae": 15.9617,
+            "rmse": 33.7026,
+            "r2": 0.3312
+          },
+          "pred_min": 0.595,
+          "pred_max": 22.891
+        }
+      },
+      "phase7_unseen_all_h1_250ms": {
+        "degradation": {
+          "ai": {
+            "n": 552,
+            "positives": 202,
+            "threshold": 0.5,
+            "accuracy": 0.9583,
+            "precision": 0.9543,
+            "recall": 0.9307,
+            "f1": 0.9424,
+            "roc_auc": 0.9839,
+            "brier": 0.0364,
+            "ece": 0.0405,
+            "latency_ms_per_sample": 0.16482,
+            "transition_timing": {
+              "pre_event_total": 12,
+              "pre_event_warned": 0,
+              "pre_event_recall": 0.0,
+              "in_event_recall": 0.9895,
+              "clear_false_alarm_rate": 0.0
+            }
+          },
+          "persistence": {
+            "n": 552,
+            "positives": 202,
+            "threshold": 0.5,
+            "accuracy": 0.9601,
+            "precision": 0.95,
+            "recall": 0.9406,
+            "f1": 0.9453,
+            "roc_auc": 0.956,
+            "brier": 0.0399,
+            "ece": 0.0399
+          }
+        },
+        "outage": {
+          "ai": {
+            "n": 552,
+            "positives": 82,
+            "threshold": 0.5,
+            "accuracy": 0.913,
+            "precision": 0.6735,
+            "recall": 0.8049,
+            "f1": 0.7333,
+            "roc_auc": 0.963,
+            "brier": 0.0568,
+            "ece": 0.0576,
+            "latency_ms_per_sample": 0.14433,
+            "transition_timing": {
+              "pre_event_total": 18,
+              "pre_event_warned": 3,
+              "pre_event_recall": 0.1667,
+              "in_event_recall": 0.9844,
+              "clear_false_alarm_rate": 0.0397
+            }
+          },
+          "persistence": {
+            "n": 552,
+            "positives": 82,
+            "threshold": 0.5,
+            "accuracy": 0.9366,
+            "precision": 0.7901,
+            "recall": 0.7805,
+            "f1": 0.7853,
+            "roc_auc": 0.8722,
+            "brier": 0.0634,
+            "ece": 0.0634
+          }
+        },
+        "link_quality": {
+          "ai": {
+            "n": 552,
+            "mae": 0.0561,
+            "rmse": 0.0807,
+            "r2": 0.8382,
+            "latency_ms_per_sample": 0.00051
+          },
+          "persistence": {
+            "n": 552,
+            "mae": 0.03,
+            "rmse": 0.0754,
+            "r2": 0.8589
+          },
+          "pred_min": -0.022,
+          "pred_max": 0.664
+        },
+        "los_to_nlos": {
+          "ai": {
+            "n": 552,
+            "positives": 12,
+            "threshold": 0.5,
+            "accuracy": 0.8732,
+            "precision": 0.1282,
+            "recall": 0.8333,
+            "f1": 0.2222,
+            "roc_auc": 0.911,
+            "brier": 0.0979,
+            "ece": 0.127,
+            "latency_ms_per_sample": 0.0008,
+            "transition_timing": {
+              "pre_event_total": 12,
+              "pre_event_warned": 10,
+              "pre_event_recall": 0.8333,
+              "in_event_recall": null,
+              "clear_false_alarm_rate": 0.1259
+            }
+          },
+          "persistence": {
+            "n": 552,
+            "positives": 12,
+            "threshold": 0.5,
+            "accuracy": 0.9783,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "roc_auc": 0.5,
+            "brier": 0.0217,
+            "ece": 0.0217
+          }
+        },
+        "future_snr_db": {
+          "ai": {
+            "n": 552,
+            "mae": 2.1789,
+            "rmse": 3.2209,
+            "r2": 0.8831,
+            "latency_ms_per_sample": 0.00031
+          },
+          "persistence": {
+            "n": 552,
+            "mae": 1.2944,
+            "rmse": 3.125,
+            "r2": 0.8899
+          },
+          "pred_min": -13.36,
+          "pred_max": 21.382
+        },
+        "future_delay_spread_ns": {
+          "ai": {
+            "n": 552,
+            "mae": 39.9087,
+            "rmse": 56.31,
+            "r2": -0.6049,
+            "latency_ms_per_sample": 0.01616
+          },
+          "persistence": {
+            "n": 552,
+            "mae": 14.8958,
+            "rmse": 34.1812,
+            "r2": 0.4086
+          },
+          "pred_min": 0.595,
+          "pred_max": 22.896
+        }
+      },
+      "phase3_test_h4_1000ms_horizon_shift": {
+        "degradation": {
+          "ai": {
+            "n": 98,
+            "positives": 52,
+            "threshold": 0.5,
+            "accuracy": 0.8367,
+            "precision": 0.8462,
+            "recall": 0.8462,
+            "f1": 0.8462,
+            "roc_auc": 0.9582,
+            "brier": 0.1421,
+            "ece": 0.1335,
+            "latency_ms_per_sample": 0.77841,
+            "transition_timing": {
+              "pre_event_total": 8,
+              "pre_event_warned": 0,
+              "pre_event_recall": 0.0,
+              "in_event_recall": 1.0,
+              "clear_false_alarm_rate": 0.0
+            }
+          },
+          "persistence": {
+            "n": 98,
+            "positives": 52,
+            "threshold": 0.5,
+            "accuracy": 0.8367,
+            "precision": 0.8462,
+            "recall": 0.8462,
+            "f1": 0.8462,
+            "roc_auc": 0.8361,
+            "brier": 0.1633,
+            "ece": 0.1633
+          }
+        },
+        "outage": {
+          "ai": {
+            "n": 98,
+            "positives": 28,
+            "threshold": 0.5,
+            "accuracy": 0.7551,
+            "precision": 0.55,
+            "recall": 0.7857,
+            "f1": 0.6471,
+            "roc_auc": 0.9031,
+            "brier": 0.151,
+            "ece": 0.1598,
+            "latency_ms_per_sample": 0.59854,
+            "transition_timing": {
+              "pre_event_total": 8,
+              "pre_event_warned": 2,
+              "pre_event_recall": 0.25,
+              "in_event_recall": 1.0,
+              "clear_false_alarm_rate": 0.1613
+            }
+          },
+          "persistence": {
+            "n": 98,
+            "positives": 28,
+            "threshold": 0.5,
+            "accuracy": 0.8367,
+            "precision": 0.7143,
+            "recall": 0.7143,
+            "f1": 0.7143,
+            "roc_auc": 0.8,
+            "brier": 0.1633,
+            "ece": 0.1633
+          }
+        },
+        "link_quality": {
+          "ai": {
+            "n": 98,
+            "mae": 0.0776,
+            "rmse": 0.1407,
+            "r2": 0.6215,
+            "latency_ms_per_sample": 0.00204
+          },
+          "persistence": {
+            "n": 98,
+            "mae": 0.0832,
+            "rmse": 0.1613,
+            "r2": 0.502
+          },
+          "pred_min": -0.028,
+          "pred_max": 0.598
+        },
+        "los_to_nlos": {
+          "ai": {
+            "n": 98,
+            "positives": 8,
+            "threshold": 0.5,
+            "accuracy": 0.9286,
+            "precision": 0.6,
+            "recall": 0.375,
+            "f1": 0.4615,
+            "roc_auc": 0.9681,
+            "brier": 0.0462,
+            "ece": 0.042,
+            "latency_ms_per_sample": 0.00415,
+            "transition_timing": {
+              "pre_event_total": 8,
+              "pre_event_warned": 3,
+              "pre_event_recall": 0.375,
+              "in_event_recall": null,
+              "clear_false_alarm_rate": 0.0222
+            }
+          },
+          "persistence": {
+            "n": 98,
+            "positives": 8,
+            "threshold": 0.5,
+            "accuracy": 0.9184,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "roc_auc": 0.5,
+            "brier": 0.0816,
+            "ece": 0.0816
+          }
+        },
+        "future_snr_db": {
+          "ai": {
+            "n": 98,
+            "mae": 3.8979,
+            "rmse": 6.8632,
+            "r2": 0.6472,
+            "latency_ms_per_sample": 0.0018
+          },
+          "persistence": {
+            "n": 98,
+            "mae": 4.0905,
+            "rmse": 8.0254,
+            "r2": 0.5176
+          },
+          "pred_min": -13.43,
+          "pred_max": 18.976
+        },
+        "future_delay_spread_ns": {
+          "ai": {
+            "n": 98,
+            "mae": 39.535,
+            "rmse": 54.9941,
+            "r2": -0.4343,
+            "latency_ms_per_sample": 0.02098
+          },
+          "persistence": {
+            "n": 98,
+            "mae": 25.3174,
+            "rmse": 44.2729,
+            "r2": 0.0704
+          },
+          "pred_min": -0.026,
+          "pred_max": 22.895
+        }
+      }
+    },
+    "ood_and_nan_inputs": {
+      "degradation": {
+        "all_finite_preds": true,
+        "preds": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "probs": [
+          0.0,
+          0.3917,
+          0.7898
+        ]
+      },
+      "outage": {
+        "all_finite_preds": true,
+        "preds": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "probs": [
+          0.0,
+          0.2272,
+          0.7559
+        ]
+      },
+      "link_quality": {
+        "all_finite_preds": true,
+        "preds": [
+          0.4852,
+          616619.375,
+          -616618.5
+        ],
+        "probs": null
+      },
+      "los_to_nlos": {
+        "all_finite_preds": true,
+        "preds": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "probs": [
+          0.0307,
+          0.0,
+          1.0
+        ]
+      },
+      "future_snr_db": {
+        "all_finite_preds": true,
+        "preds": [
+          14.4292,
+          13889165.0,
+          -13889099.0
+        ],
+        "probs": null
+      },
+      "future_delay_spread_ns": {
+        "all_finite_preds": true,
+        "preds": [
+          22.8729,
+          22.8729,
+          22.8729
+        ],
+        "probs": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  },
+  "phase8_6_causal_models": {
+    "bundle_models": {
+      "blockage_model": "Pipeline",
+      "blockage_threshold": 0.25,
+      "degradation_model": "CalibratedClassifierCV",
+      "degradation_threshold": 0.45,
+      "outage_model": "CalibratedClassifierCV",
+      "outage_threshold": 0.2,
+      "snr_model": "Pipeline",
+      "lq_model": "Pipeline"
+    },
+    "dataset_audit": {
+      "total_complete_rows": 1033,
+      "unique_trajectories": 29,
+      "train_eval_overlap": [],
+      "unique_dt_s_values": [
+        0.25
+      ]
+    },
+    "threshold_selection_audit": {
+      "saved_blockage_threshold": 0.25,
+      "insample_train_opt_threshold": 0.25,
+      "oof_5fold_opt_threshold": 0.05
+    },
+    "evaluations_by_split": {
+      "val": {
+        "blockage_1s": {
+          "ai": {
+            "n": 135,
+            "positives": 51,
+            "threshold": 0.25,
+            "accuracy": 0.9852,
+            "precision": 0.9623,
+            "recall": 1.0,
+            "f1": 0.9808,
+            "roc_auc": 0.9965,
+            "brier": 0.017,
+            "ece": 0.0185,
+            "transition_timing": {
+              "pre_event_total": 8,
+              "pre_event_warned": 8,
+              "pre_event_recall": 1.0,
+              "in_event_recall": 1.0,
+              "clear_false_alarm_rate": 0.0122
+            }
+          },
+          "persistence": {
+            "n": 135,
+            "positives": 51,
+            "threshold": 0.5,
+            "accuracy": 0.9259,
+            "precision": 0.9556,
+            "recall": 0.8431,
+            "f1": 0.8958,
+            "roc_auc": 0.9097,
+            "brier": 0.0741,
+            "ece": 0.0741,
+            "transition_timing": {
+              "pre_event_total": 8,
+              "pre_event_warned": 0,
+              "pre_event_recall": 0.0,
+              "in_event_recall": 1.0,
+              "clear_false_alarm_rate": 0.0
+            }
+          }
+        },
+        "rf_degradation_1s": {
+          "ai": {
+            "n": 118,
+            "positives": 44,
+            "threshold": 0.45,
+            "accuracy": 0.9492,
+            "precision": 0.88,
+            "recall": 1.0,
+            "f1": 0.9362,
+            "roc_auc": 0.9975,
+            "brier": 0.0332,
+            "ece": 0.0431,
+            "transition_timing": {
+              "pre_event_total": 10,
+              "pre_event_warned": 10,
+              "pre_event_recall": 1.0,
+              "in_event_recall": 1.0,
+              "clear_false_alarm_rate": 0.0156
+            }
+          },
+          "persistence": {
+            "n": 118,
+            "positives": 44,
+            "threshold": 0.5,
+            "accuracy": 0.8305,
+            "precision": 0.7727,
+            "recall": 0.7727,
+            "f1": 0.7727,
+            "roc_auc": 0.8188,
+            "brier": 0.1695,
+            "ece": 0.1695
+          }
+        },
+        "rf_outage_1s": {
+          "ai": {
+            "n": 118,
+            "positives": 32,
+            "threshold": 0.2,
+            "accuracy": 0.8983,
+            "precision": 0.75,
+            "recall": 0.9375,
+            "f1": 0.8333,
+            "roc_auc": 0.9727,
+            "brier": 0.0617,
+            "ece": 0.0533,
+            "transition_timing": {
+              "pre_event_total": 6,
+              "pre_event_warned": 4,
+              "pre_event_recall": 0.6667,
+              "in_event_recall": 1.0,
+              "clear_false_alarm_rate": 0.0
+            }
+          },
+          "persistence": {
+            "n": 118,
+            "positives": 32,
+            "threshold": 0.5,
+            "accuracy": 0.8644,
+            "precision": 0.7222,
+            "recall": 0.8125,
+            "f1": 0.7647,
+            "roc_auc": 0.8481,
+            "brier": 0.1356,
+            "ece": 0.1356
+          }
+        },
+        "future_snr_1s": {
+          "ai": {
+            "n": 118,
+            "mae": 1.7713,
+            "rmse": 3.1378,
+            "r2": 0.9273
+          },
+          "persistence": {
+            "n": 118,
+            "mae": 4.605,
+            "rmse": 8.4364,
+            "r2": 0.4744
+          }
+        },
+        "link_quality_1s": {
+          "n": 118,
+          "mae": 0.0546,
+          "rmse": 0.0977,
+          "r2": 0.8261
+        }
+      },
+      "dyn_test": {
+        "blockage_1s": {
+          "ai": {
+            "n": 320,
+            "positives": 156,
+            "threshold": 0.25,
+            "accuracy": 0.9844,
+            "precision": 0.9748,
+            "recall": 0.9936,
+            "f1": 0.9841,
+            "roc_auc": 0.9984,
+            "brier": 0.0137,
+            "ece": 0.0151,
+            "transition_timing": {
+              "pre_event_total": 30,
+              "pre_event_warned": 30,
+              "pre_event_recall": 1.0,
+              "in_event_recall": 0.9921,
+              "clear_false_alarm_rate": 0.0
+            }
+          },
+          "persistence": {
+            "n": 320,
+            "positives": 156,
+            "threshold": 0.5,
+            "accuracy": 0.8875,
+            "precision": 0.9545,
+            "recall": 0.8077,
+            "f1": 0.875,
+            "roc_auc": 0.8856,
+            "brier": 0.1125,
+            "ece": 0.1125,
+            "transition_timing": {
+              "pre_event_total": 30,
+              "pre_event_warned": 0,
+              "pre_event_recall": 0.0,
+              "in_event_recall": 1.0,
+              "clear_false_alarm_rate": 0.0
+            }
+          }
+        },
+        "rf_degradation_1s": {
+          "ai": {
+            "n": 312,
+            "positives": 136,
+            "threshold": 0.45,
+            "accuracy": 0.9776,
+            "precision": 0.951,
+            "recall": 1.0,
+            "f1": 0.9749,
+            "roc_auc": 0.9952,
+            "brier": 0.0179,
+            "ece": 0.0395,
+            "transition_timing": {
+              "pre_event_total": 37,
+              "pre_event_warned": 37,
+              "pre_event_recall": 1.0,
+              "in_event_recall": 1.0,
+              "clear_false_alarm_rate": 0.0
+            }
+          },
+          "persistence": {
+            "n": 312,
+            "positives": 136,
+            "threshold": 0.5,
+            "accuracy": 0.7917,
+            "precision": 0.7795,
+            "recall": 0.7279,
+            "f1": 0.7529,
+            "roc_auc": 0.7844,
+            "brier": 0.2083,
+            "ece": 0.2083
+          }
+        },
+        "rf_outage_1s": {
+          "ai": {
+            "n": 312,
+            "positives": 67,
+            "threshold": 0.2,
+            "accuracy": 0.9199,
+            "precision": 0.8088,
+            "recall": 0.8209,
+            "f1": 0.8148,
+            "roc_auc": 0.9554,
+            "brier": 0.0641,
+            "ece": 0.048,
+            "transition_timing": {
+              "pre_event_total": 20,
+              "pre_event_warned": 9,
+              "pre_event_recall": 0.45,
+              "in_event_recall": 0.9787,
+              "clear_false_alarm_rate": 0.0218
+            }
+          },
+          "persistence": {
+            "n": 312,
+            "positives": 67,
+            "threshold": 0.5,
+            "accuracy": 0.8846,
+            "precision": 0.746,
+            "recall": 0.7015,
+            "f1": 0.7231,
+            "roc_auc": 0.8181,
+            "brier": 0.1154,
+            "ece": 0.1154
+          }
+        },
+        "future_snr_1s": {
+          "ai": {
+            "n": 312,
+            "mae": 1.8802,
+            "rmse": 3.4625,
+            "r2": 0.8925
+          },
+          "persistence": {
+            "n": 312,
+            "mae": 4.4776,
+            "rmse": 8.0624,
+            "r2": 0.4174
+          }
+        },
+        "link_quality_1s": {
+          "n": 312,
+          "mae": 0.0417,
+          "rmse": 0.0656,
+          "r2": 0.9075
+        }
+      },
+      "heldout_test": {
+        "blockage_1s": {
+          "ai": {
+            "n": 17,
+            "positives": 6,
+            "threshold": 0.25,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "roc_auc": 1.0,
+            "brier": 0.03,
+            "ece": 0.0543,
+            "transition_timing": {
+              "pre_event_total": 4,
+              "pre_event_warned": 4,
+              "pre_event_recall": 1.0,
+              "in_event_recall": 1.0,
+              "clear_false_alarm_rate": 0.0
+            }
+          },
+          "persistence": {
+            "n": 17,
+            "positives": 6,
+            "threshold": 0.5,
+            "accuracy": 0.7059,
+            "precision": 0.6667,
+            "recall": 0.3333,
+            "f1": 0.4444,
+            "roc_auc": 0.6212,
+            "brier": 0.2941,
+            "ece": 0.2941,
+            "transition_timing": {
+              "pre_event_total": 4,
+              "pre_event_warned": 0,
+              "pre_event_recall": 0.0,
+              "in_event_recall": 1.0,
+              "clear_false_alarm_rate": 0.0
+            }
+          }
+        },
+        "rf_degradation_1s": {
+          "ai": {
+            "n": 16,
+            "positives": 2,
+            "threshold": 0.45,
+            "accuracy": 0.8125,
+            "precision": 0.4,
+            "recall": 1.0,
+            "f1": 0.5714,
+            "roc_auc": 0.7857,
+            "brier": 0.1556,
+            "ece": 0.1657,
+            "transition_timing": {
+              "pre_event_total": 2,
+              "pre_event_warned": 2,
+              "pre_event_recall": 1.0,
+              "in_event_recall": null,
+              "clear_false_alarm_rate": 0.25
+            }
+          },
+          "persistence": {
+            "n": 16,
+            "positives": 2,
+            "threshold": 0.5,
+            "accuracy": 0.75,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "roc_auc": 0.4286,
+            "brier": 0.25,
+            "ece": 0.25
+          }
+        },
+        "rf_outage_1s": {
+          "ai": {
+            "n": 16,
+            "positives": 0,
+            "threshold": 0.2,
+            "accuracy": 1.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "roc_auc": null,
+            "brier": 0.0014,
+            "ece": 0.0306,
+            "transition_timing": {
+              "pre_event_total": 0,
+              "pre_event_warned": 0,
+              "pre_event_recall": null,
+              "in_event_recall": null,
+              "clear_false_alarm_rate": 0.0
+            }
+          },
+          "persistence": {
+            "n": 16,
+            "positives": 0,
+            "threshold": 0.5,
+            "accuracy": 1.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "roc_auc": null,
+            "brier": 0.0,
+            "ece": 0.0
+          }
+        },
+        "future_snr_1s": {
+          "ai": {
+            "n": 16,
+            "mae": 1.5014,
+            "rmse": 2.1999,
+            "r2": 0.6636
+          },
+          "persistence": {
+            "n": 16,
+            "mae": 4.488,
+            "rmse": 6.1378,
+            "r2": -1.619
+          }
+        },
+        "link_quality_1s": {
+          "n": 16,
+          "mae": 0.0612,
+          "rmse": 0.1098,
+          "r2": -0.3405
+        }
+      },
+      "all_unseen": {
+        "blockage_1s": {
+          "ai": {
+            "n": 472,
+            "positives": 213,
+            "threshold": 0.25,
+            "accuracy": 0.9852,
+            "precision": 0.9725,
+            "recall": 0.9953,
+            "f1": 0.9838,
+            "roc_auc": 0.998,
+            "brier": 0.0152,
+            "ece": 0.017,
+            "transition_timing": {
+              "pre_event_total": 42,
+              "pre_event_warned": 42,
+              "pre_event_recall": 1.0,
+              "in_event_recall": 0.9942,
+              "clear_false_alarm_rate": 0.004
+            }
+          },
+          "persistence": {
+            "n": 472,
+            "positives": 213,
+            "threshold": 0.5,
+            "accuracy": 0.8919,
+            "precision": 0.95,
+            "recall": 0.8028,
+            "f1": 0.8702,
+            "roc_auc": 0.884,
+            "brier": 0.1081,
+            "ece": 0.1081,
+            "transition_timing": {
+              "pre_event_total": 42,
+              "pre_event_warned": 0,
+              "pre_event_recall": 0.0,
+              "in_event_recall": 1.0,
+              "clear_false_alarm_rate": 0.0
+            }
+          }
+        },
+        "rf_degradation_1s": {
+          "ai": {
+            "n": 446,
+            "positives": 182,
+            "threshold": 0.45,
+            "accuracy": 0.9641,
+            "precision": 0.9192,
+            "recall": 1.0,
+            "f1": 0.9579,
+            "roc_auc": 0.9923,
+            "brier": 0.0269,
+            "ece": 0.0257,
+            "transition_timing": {
+              "pre_event_total": 49,
+              "pre_event_warned": 49,
+              "pre_event_recall": 1.0,
+              "in_event_recall": 1.0,
+              "clear_false_alarm_rate": 0.0179
+            }
+          },
+          "persistence": {
+            "n": 446,
+            "positives": 182,
+            "threshold": 0.5,
+            "accuracy": 0.8004,
+            "precision": 0.7688,
+            "recall": 0.7308,
+            "f1": 0.7493,
+            "roc_auc": 0.7896,
+            "brier": 0.1996,
+            "ece": 0.1996
+          }
+        },
+        "rf_outage_1s": {
+          "ai": {
+            "n": 446,
+            "positives": 99,
+            "threshold": 0.2,
+            "accuracy": 0.917,
+            "precision": 0.787,
+            "recall": 0.8586,
+            "f1": 0.8213,
+            "roc_auc": 0.9616,
+            "brier": 0.0612,
+            "ece": 0.0443,
+            "transition_timing": {
+              "pre_event_total": 26,
+              "pre_event_warned": 13,
+              "pre_event_recall": 0.5,
+              "in_event_recall": 0.9863,
+              "clear_false_alarm_rate": 0.0156
+            }
+          },
+          "persistence": {
+            "n": 446,
+            "positives": 99,
+            "threshold": 0.5,
+            "accuracy": 0.8834,
+            "precision": 0.7374,
+            "recall": 0.7374,
+            "f1": 0.7374,
+            "roc_auc": 0.8312,
+            "brier": 0.1166,
+            "ece": 0.1166
+          }
+        },
+        "future_snr_1s": {
+          "ai": {
+            "n": 446,
+            "mae": 1.8378,
+            "rmse": 3.3415,
+            "r2": 0.9042
+          },
+          "persistence": {
+            "n": 446,
+            "mae": 4.5117,
+            "rmse": 8.1028,
+            "r2": 0.4368
+          }
+        },
+        "link_quality_1s": {
+          "n": 446,
+          "mae": 0.0458,
+          "rmse": 0.0773,
+          "r2": 0.8767
+        }
+      }
+    },
+    "runtime_feature_mismatch_audit": {
+      "twin_hardcoded_15m_max_blockage_prob_diff": 0.2411,
+      "twin_hardcoded_15m_max_deg_prob_diff": 0.0066,
+      "twin_hardcoded_15m_max_snr_diff_db": 0.402,
+      "bench_misspelled_keys_max_snr_diff_db": 5.059
+    },
+    "single_step_latency_ms": 81.97,
+    "ood_extreme_input_pred": {
+      "blockage_prob": 0.0082,
+      "degradation_prob": 0.0345,
+      "outage_prob": 0.0479,
+      "predicted_snr_db": 11.518,
+      "predicted_link_quality": 1.0,
+      "confidence": 0.9855,
+      "blockage_threshold": 0.25,
+      "provenance": "phase8_6_causal_ml",
+      "inference_ms": 67.2144
+    },
+    "empty_input_pred": {
+      "blockage_prob": 0.0056,
+      "degradation_prob": 0.0099,
+      "outage_prob": 0.0198,
+      "predicted_snr_db": 16.788,
+      "predicted_link_quality": 0.5025,
+      "confidence": 0.99,
+      "blockage_threshold": 0.25,
+      "provenance": "phase8_6_causal_ml",
+      "inference_ms": 77.4597
+    }
+  },
+  "trajectory_predictors": {
+    "saved_pt_files_in_repo": [
+      "models\\saved\\future_delay_spread_ns_pytorch_gru.pt",
+      "models\\saved\\future_delay_spread_regressor.pt"
+    ],
+    "gru_used_in_runtime": false,
+    "horizon_eval": {
+      "h1_250ms": {
+        "n_test_windows": 53,
+        "cv_rmse_3d_m": 0.0,
+        "ca_rmse_3d_m": 0.0,
+        "gru_rmse_3d_m": 0.8134
+      },
+      "h2_500ms": {
+        "n_test_windows": 50,
+        "cv_rmse_3d_m": 0.0,
+        "ca_rmse_3d_m": 0.0,
+        "gru_rmse_3d_m": 1.711
+      },
+      "h4_1000ms": {
+        "n_test_windows": 44,
+        "cv_rmse_3d_m": 0.0,
+        "ca_rmse_3d_m": 0.0,
+        "gru_rmse_3d_m": 3.7673
+      }
+    }
+  }
+}

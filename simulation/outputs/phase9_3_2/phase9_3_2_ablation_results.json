@@ -1,0 +1,235 @@
+{
+  "ablation_summary": [
+    {
+      "fleet_size": 4,
+      "config": "ORIGINAL",
+      "tick_mean_ms": 92.432,
+      "tick_p95_ms": 107.998,
+      "isac_mean_ms": 6.62,
+      "gnss_imu_mean_ms": 6.221,
+      "fusion_mean_ms": 3.584,
+      "orch_mean_ms": 67.903,
+      "mean_snr_db": 27.152
+    },
+    {
+      "fleet_size": 4,
+      "config": "ISAC_ONLY",
+      "tick_mean_ms": 81.224,
+      "tick_p95_ms": 103.341,
+      "isac_mean_ms": 0.355,
+      "gnss_imu_mean_ms": 6.154,
+      "fusion_mean_ms": 3.348,
+      "orch_mean_ms": 66.686,
+      "mean_snr_db": 27.152
+    },
+    {
+      "fleet_size": 4,
+      "config": "GNSS_IMU_ONLY",
+      "tick_mean_ms": 84.744,
+      "tick_p95_ms": 98.993,
+      "isac_mean_ms": 6.63,
+      "gnss_imu_mean_ms": 1.178,
+      "fusion_mean_ms": 3.364,
+      "orch_mean_ms": 68.877,
+      "mean_snr_db": 27.152
+    },
+    {
+      "fleet_size": 4,
+      "config": "EKF_ONLY",
+      "tick_mean_ms": 93.708,
+      "tick_p95_ms": 106.081,
+      "isac_mean_ms": 6.731,
+      "gnss_imu_mean_ms": 6.422,
+      "fusion_mean_ms": 2.725,
+      "orch_mean_ms": 69.253,
+      "mean_snr_db": 27.152
+    },
+    {
+      "fleet_size": 4,
+      "config": "CI_ONLY",
+      "tick_mean_ms": 90.228,
+      "tick_p95_ms": 103.693,
+      "isac_mean_ms": 6.447,
+      "gnss_imu_mean_ms": 6.093,
+      "fusion_mean_ms": 2.232,
+      "orch_mean_ms": 67.417,
+      "mean_snr_db": 27.152
+    },
+    {
+      "fleet_size": 4,
+      "config": "ASSOC_ONLY",
+      "tick_mean_ms": 92.634,
+      "tick_p95_ms": 109.037,
+      "isac_mean_ms": 6.767,
+      "gnss_imu_mean_ms": 6.306,
+      "fusion_mean_ms": 2.918,
+      "orch_mean_ms": 68.577,
+      "mean_snr_db": 27.152
+    },
+    {
+      "fleet_size": 4,
+      "config": "COMBINED_OPTIMIZED",
+      "tick_mean_ms": 52.006,
+      "tick_p95_ms": 60.861,
+      "isac_mean_ms": 0.358,
+      "gnss_imu_mean_ms": 1.202,
+      "fusion_mean_ms": 1.937,
+      "orch_mean_ms": 43.864,
+      "mean_snr_db": 27.152
+    },
+    {
+      "fleet_size": 6,
+      "config": "ORIGINAL",
+      "tick_mean_ms": 125.613,
+      "tick_p95_ms": 140.058,
+      "isac_mean_ms": 10.256,
+      "gnss_imu_mean_ms": 9.557,
+      "fusion_mean_ms": 5.008,
+      "orch_mean_ms": 87.575,
+      "mean_snr_db": 27.706
+    },
+    {
+      "fleet_size": 6,
+      "config": "ISAC_ONLY",
+      "tick_mean_ms": 114.328,
+      "tick_p95_ms": 145.785,
+      "isac_mean_ms": 0.514,
+      "gnss_imu_mean_ms": 10.066,
+      "fusion_mean_ms": 5.088,
+      "orch_mean_ms": 90.857,
+      "mean_snr_db": 27.706
+    },
+    {
+      "fleet_size": 6,
+      "config": "GNSS_IMU_ONLY",
+      "tick_mean_ms": 121.871,
+      "tick_p95_ms": 157.374,
+      "isac_mean_ms": 11.014,
+      "gnss_imu_mean_ms": 2.019,
+      "fusion_mean_ms": 5.287,
+      "orch_mean_ms": 95.745,
+      "mean_snr_db": 27.706
+    },
+    {
+      "fleet_size": 6,
+      "config": "EKF_ONLY",
+      "tick_mean_ms": 124.289,
+      "tick_p95_ms": 146.969,
+      "isac_mean_ms": 9.917,
+      "gnss_imu_mean_ms": 9.465,
+      "fusion_mean_ms": 3.73,
+      "orch_mean_ms": 88.424,
+      "mean_snr_db": 27.706
+    },
+    {
+      "fleet_size": 6,
+      "config": "CI_ONLY",
+      "tick_mean_ms": 128.476,
+      "tick_p95_ms": 147.806,
+      "isac_mean_ms": 11.302,
+      "gnss_imu_mean_ms": 10.21,
+      "fusion_mean_ms": 3.492,
+      "orch_mean_ms": 89.692,
+      "mean_snr_db": 27.706
+    },
+    {
+      "fleet_size": 6,
+      "config": "ASSOC_ONLY",
+      "tick_mean_ms": 127.148,
+      "tick_p95_ms": 191.434,
+      "isac_mean_ms": 10.204,
+      "gnss_imu_mean_ms": 9.489,
+      "fusion_mean_ms": 3.817,
+      "orch_mean_ms": 90.801,
+      "mean_snr_db": 27.706
+    },
+    {
+      "fleet_size": 6,
+      "config": "COMBINED_OPTIMIZED",
+      "tick_mean_ms": 74.455,
+      "tick_p95_ms": 97.95,
+      "isac_mean_ms": 0.502,
+      "gnss_imu_mean_ms": 1.805,
+      "fusion_mean_ms": 2.706,
+      "orch_mean_ms": 61.824,
+      "mean_snr_db": 27.706
+    },
+    {
+      "fleet_size": 10,
+      "config": "ORIGINAL",
+      "tick_mean_ms": 240.534,
+      "tick_p95_ms": 274.375,
+      "isac_mean_ms": 19.975,
+      "gnss_imu_mean_ms": 18.133,
+      "fusion_mean_ms": 13.513,
+      "orch_mean_ms": 162.066,
+      "mean_snr_db": 28.23
+    },
+    {
+      "fleet_size": 10,
+      "config": "ISAC_ONLY",
+      "tick_mean_ms": 210.687,
+      "tick_p95_ms": 311.661,
+      "isac_mean_ms": 0.992,
+      "gnss_imu_mean_ms": 18.569,
+      "fusion_mean_ms": 13.463,
+      "orch_mean_ms": 161.875,
+      "mean_snr_db": 28.23
+    },
+    {
+      "fleet_size": 10,
+      "config": "GNSS_IMU_ONLY",
+      "tick_mean_ms": 215.817,
+      "tick_p95_ms": 255.408,
+      "isac_mean_ms": 21.755,
+      "gnss_imu_mean_ms": 2.652,
+      "fusion_mean_ms": 14.367,
+      "orch_mean_ms": 161.153,
+      "mean_snr_db": 28.23
+    },
+    {
+      "fleet_size": 10,
+      "config": "EKF_ONLY",
+      "tick_mean_ms": 232.225,
+      "tick_p95_ms": 294.136,
+      "isac_mean_ms": 19.838,
+      "gnss_imu_mean_ms": 18.001,
+      "fusion_mean_ms": 11.253,
+      "orch_mean_ms": 157.891,
+      "mean_snr_db": 28.23
+    },
+    {
+      "fleet_size": 10,
+      "config": "CI_ONLY",
+      "tick_mean_ms": 231.54,
+      "tick_p95_ms": 266.646,
+      "isac_mean_ms": 19.543,
+      "gnss_imu_mean_ms": 18.044,
+      "fusion_mean_ms": 7.517,
+      "orch_mean_ms": 158.835,
+      "mean_snr_db": 28.23
+    },
+    {
+      "fleet_size": 10,
+      "config": "ASSOC_ONLY",
+      "tick_mean_ms": 234.251,
+      "tick_p95_ms": 265.579,
+      "isac_mean_ms": 20.005,
+      "gnss_imu_mean_ms": 17.734,
+      "fusion_mean_ms": 11.291,
+      "orch_mean_ms": 157.178,
+      "mean_snr_db": 28.23
+    },
+    {
+      "fleet_size": 10,
+      "config": "COMBINED_OPTIMIZED",
+      "tick_mean_ms": 127.888,
+      "tick_p95_ms": 192.095,
+      "isac_mean_ms": 0.961,
+      "gnss_imu_mean_ms": 2.758,
+      "fusion_mean_ms": 6.964,
+      "orch_mean_ms": 101.811,
+      "mean_snr_db": 28.343
+    }
+  ]
+}

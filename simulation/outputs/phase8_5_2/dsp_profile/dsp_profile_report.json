@@ -1,0 +1,102 @@
+{
+  "scenario_id": "p8_3_1_heldout_backup_viable_blockage",
+  "frames_profiled": 21,
+  "obs_pickle_load_ms": 9.432,
+  "dsp_substage_latencies": {
+    "wf_generate": {
+      "count": 21,
+      "p50_ms": 2.627,
+      "p95_ms": 4.302,
+      "p99_ms": 4.3709,
+      "max_ms": 4.3881,
+      "mean_ms": 2.7467
+    },
+    "rsm_synthesize_mono": {
+      "count": 21,
+      "p50_ms": 208.1818,
+      "p95_ms": 267.8494,
+      "p99_ms": 292.9638,
+      "max_ms": 299.2424,
+      "mean_ms": 201.6933
+    },
+    "clutter_and_rdp_mono": {
+      "count": 21,
+      "p50_ms": 341.7376,
+      "p95_ms": 430.8157,
+      "p99_ms": 446.4783,
+      "max_ms": 450.394,
+      "mean_ms": 351.811
+    },
+    "os_cfar_detect_mono": {
+      "count": 21,
+      "p50_ms": 243.7533,
+      "p95_ms": 320.0955,
+      "p99_ms": 332.8129,
+      "max_ms": 335.9923,
+      "mean_ms": 252.9154
+    },
+    "aoa_localization_mono": {
+      "count": 21,
+      "p50_ms": 0.7878,
+      "p95_ms": 1.3022,
+      "p99_ms": 1.4964,
+      "max_ms": 1.5449,
+      "mean_ms": 0.6616
+    },
+    "rsm_synthesize_bistatic": {
+      "count": 21,
+      "p50_ms": 199.7995,
+      "p95_ms": 272.6952,
+      "p99_ms": 332.2871,
+      "max_ms": 347.1851,
+      "mean_ms": 207.0366
+    },
+    "clutter_and_rdp_bistatic": {
+      "count": 21,
+      "p50_ms": 333.937,
+      "p95_ms": 500.9697,
+      "p99_ms": 576.1217,
+      "max_ms": 594.9097,
+      "mean_ms": 359.4509
+    },
+    "os_cfar_detect_bistatic": {
+      "count": 21,
+      "p50_ms": 243.2221,
+      "p95_ms": 266.6905,
+      "p99_ms": 322.6586,
+      "max_ms": 336.6506,
+      "mean_ms": 246.1444
+    },
+    "aoa_localization_bistatic": {
+      "count": 21,
+      "p50_ms": 0.7205,
+      "p95_ms": 1.0142,
+      "p99_ms": 1.0473,
+      "max_ms": 1.0556,
+      "mean_ms": 0.7245
+    }
+  },
+  "paired_cache_live_tick_before_uncached_dsp": {
+    "count": 20,
+    "p50_ms": 1590.1091,
+    "p95_ms": 1731.8455,
+    "p99_ms": 2787.4696,
+    "max_ms": 3051.3756,
+    "mean_ms": 1643.7155
+  },
+  "paired_cache_live_tick_after_safe_dsp_cache": {
+    "count": 20,
+    "p50_ms": 36.1554,
+    "p95_ms": 46.873,
+    "p99_ms": 57.4441,
+    "max_ms": 60.0869,
+    "mean_ms": 35.6127
+  },
+  "speedup_p50_x": 43.98,
+  "exact_track_and_decision_parity": true,
+  "cpu_rss_mb": {
+    "before": 537.63,
+    "after": 724.16,
+    "delta": 186.53
+  }
+}
