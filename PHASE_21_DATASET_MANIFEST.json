@@ -1,0 +1,119 @@
+{
+  "manifest_version": "phase21_dataset_manifest_v1",
+  "git_commit": "0e7a4d7571f8cd94ac486965fda41d99f9641747",
+  "config_sha256": "ee4692fe146a9a480a2e4c34793905faf2b4cebe35cee04a481c32271437f752",
+  "simulation_only": true,
+  "real_hardware": false,
+  "uav_28ghz": {
+    "frozen_files": [
+      {
+        "path": "datasets/dynamic_drone_channel_dataset.csv",
+        "size_bytes": 325161,
+        "sha256": "244ba5bf3ee827698ceb4b5c29e9f1c5dd73010ee3ca483134d877b82512baee",
+        "domain": "URBAN_UAV_28GHZ",
+        "provenance": "FROZEN_SIMULATION_DATASET"
+      },
+      {
+        "path": "datasets/phase7/expanded_dynamic_dataset.csv",
+        "size_bytes": 481590,
+        "sha256": "cf4f99ca8b08cb534a128f70cc4a12d1e5db72f8a76fc06932b910a96107a961",
+        "domain": "URBAN_UAV_28GHZ",
+        "provenance": "FROZEN_SIMULATION_DATASET"
+      },
+      {
+        "path": "simulation/outputs/phase8_6/propagation_phase8_6_dataset.csv",
+        "size_bytes": 473300,
+        "sha256": "8b81bac9868107fb5a77246da446438e6a4f5b667479b78a9cd48b3fa891a6bc",
+        "domain": "URBAN_UAV_28GHZ",
+        "provenance": "FROZEN_SIMULATION_DATASET"
+      },
+      {
+        "path": "datasets/phase8/ground_truth/phase8_1_ground_truth.csv",
+        "size_bytes": 61550,
+        "sha256": "25d737db3c4fdc100839ba1a495d97437325f14f2bef03729491a4b1d8128a9e",
+        "domain": "URBAN_UAV_28GHZ",
+        "provenance": "FROZEN_SIMULATION_DATASET"
+      },
+      {
+        "path": "datasets/static_channel_baseline.csv",
+        "size_bytes": 362,
+        "sha256": "868f6a1c6dcaaf63b6d20369461e88c6e1cb1e2d4064722a0f061ea5d6342b3c",
+        "domain": "URBAN_UAV_28GHZ",
+        "provenance": "FROZEN_SIMULATION_DATASET"
+      }
+    ],
+    "phase8_6_splits": {
+      "train": 561,
+      "dyn_test": 320,
+      "val": 135,
+      "heldout_test": 17
+    },
+    "train_eval_trajectory_overlap": [],
+    "duplicate_rows": 0
+  },
+  "indoor_5ghz_csi": {
+    "generator_module": "indoor_wifi/prediction.py:build_indoor_forecasting_dataset",
+    "deterministic_seed_method": "zlib.crc32 (process-stable, independent of PYTHONHASHSEED)",
+    "splits": {
+      "train": {
+        "layouts": [
+          "LIVING_ROOM",
+          "SMART_OFFICE",
+          "INDUSTRIAL_BAY"
+        ],
+        "seeds": [
+          11,
+          12,
+          13,
+          14
+        ]
+      },
+      "validation": {
+        "layouts": [
+          "LIVING_ROOM",
+          "SMART_OFFICE",
+          "INDUSTRIAL_BAY"
+        ],
+        "seeds": [
+          15
+        ]
+      },
+      "calibration": {
+        "layouts": [
+          "LIVING_ROOM",
+          "SMART_OFFICE",
+          "INDUSTRIAL_BAY"
+        ],
+        "seeds": [
+          16
+        ]
+      },
+      "unseen_trajectories_eval": {
+        "layouts": [
+          "LIVING_ROOM",
+          "SMART_OFFICE",
+          "INDUSTRIAL_BAY"
+        ],
+        "seeds": [
+          21,
+          22,
+          23
+        ]
+      },
+      "unseen_layouts_final_eval": {
+        "layouts": [
+          "CONFERENCE_ROOM",
+          "CORRIDOR_LAB"
+        ],
+        "seeds": [
+          31,
+          32,
+          33
+        ]
+      }
+    },
+    "layout_split_disjoint": true,
+    "layout_count": 5,
+    "exclusions": "Pure device-free CSI-only localization without auxiliary ranging detections is not included."
+  }
+}

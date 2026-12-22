@@ -592,4 +592,49 @@ export interface Phase12To19Response {
       }
     >;
   } | null;
+  phase20_generalization?: {
+    stage_20a_snr_generalization?: {
+      horizons?: Record<
+        string,
+        {
+          unseen_layouts: Record<string, { mae_db: number; r2: number }>;
+          "unseen_layouts_interference_-82dBm": Record<string, { mae_db: number; r2: number }>;
+        }
+      >;
+    };
+    stage_20b_conformal_calibration?: {
+      horizons?: Record<
+        string,
+        {
+          abs_rf_split_conformal: {
+            unseen_layouts: { empirical_coverage: number; mean_width_db: number };
+            unseen_layouts_interference: { empirical_coverage: number; mean_width_db: number };
+          };
+          delta_rf_causal_aci: {
+            unseen_layouts: { empirical_coverage: number; mean_width_db: number };
+            unseen_layouts_interference: { empirical_coverage: number; mean_width_db: number };
+          };
+        }
+      >;
+    };
+    stage_20c_sensing_comm_tradeoff?: {
+      summary_by_policy?: Record<
+        string,
+        {
+          mean_snr_db: number;
+          p10_snr_db: number;
+          total_outage_steps: number;
+          movement_f1: number;
+          movement_fpr: number;
+          mean_switches: number;
+        }
+      >;
+    };
+  } | null;
+  phase21_dataset_manifest?: {
+    manifest_version?: string;
+    git_commit?: string;
+    indoor_5ghz_csi?: { layout_split_disjoint?: boolean };
+    uav_28ghz?: { frozen_files?: Array<{ path: string }> };
+  } | null;
 }

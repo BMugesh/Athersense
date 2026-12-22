@@ -1,0 +1,37 @@
+section,variant,horizon_or_scope,primary_metric,value,secondary_metric,secondary_value,notes
+20A_SNR_UNSEEN_LAYOUT,persistence,250ms,mae_db,0.9085,r2,0.8636,bias=0.0328 dB
+20A_SNR_UNSEEN_LAYOUT,rf_absolute,250ms,mae_db,1.4441,r2,0.6949,bias=-0.0909 dB
+20A_SNR_UNSEEN_LAYOUT,ridge_delta_invariant,250ms,mae_db,1.023,r2,0.8525,bias=-0.2267 dB
+20A_SNR_UNSEEN_LAYOUT,rf_delta_invariant,250ms,mae_db,0.962,r2,0.8497,bias=-0.2724 dB
+20A_SNR_UNSEEN_LAYOUT,hgb_delta_invariant,250ms,mae_db,1.0774,r2,0.8151,bias=-0.3575 dB
+20A_SNR_UNSEEN_LAYOUT,hybrid_shrinkage,250ms,mae_db,0.962,r2,0.8497,bias=-0.2724 dB
+20B_CONFORMAL_UNSEEN_LAYOUT,abs_rf_split_conformal,250ms,coverage,0.7787,mean_width_db,4.935,target=0.90
+20B_CONFORMAL_UNSEEN_LAYOUT,delta_rf_split_conformal,250ms,coverage,0.9066,mean_width_db,4.8278,target=0.90
+20B_CONFORMAL_UNSEEN_LAYOUT,delta_rf_lolo_shift_inflated,250ms,coverage,0.9828,mean_width_db,9.4174,target=0.90
+20B_CONFORMAL_UNSEEN_LAYOUT,delta_rf_causal_aci,250ms,coverage,0.908,mean_width_db,4.4526,target=0.90
+20A_SNR_UNSEEN_LAYOUT,persistence,500ms,mae_db,1.1764,r2,0.7146,bias=0.0226 dB
+20A_SNR_UNSEEN_LAYOUT,rf_absolute,500ms,mae_db,2.0818,r2,0.4438,bias=-0.4148 dB
+20A_SNR_UNSEEN_LAYOUT,ridge_delta_invariant,500ms,mae_db,1.4133,r2,0.6868,bias=-0.5566 dB
+20A_SNR_UNSEEN_LAYOUT,rf_delta_invariant,500ms,mae_db,1.352,r2,0.6585,bias=-0.4904 dB
+20A_SNR_UNSEEN_LAYOUT,hgb_delta_invariant,500ms,mae_db,1.5743,r2,0.5766,bias=-0.7772 dB
+20A_SNR_UNSEEN_LAYOUT,hybrid_shrinkage,500ms,mae_db,1.352,r2,0.6585,bias=-0.4904 dB
+20B_CONFORMAL_UNSEEN_LAYOUT,abs_rf_split_conformal,500ms,coverage,0.8922,mean_width_db,8.987,target=0.90
+20B_CONFORMAL_UNSEEN_LAYOUT,delta_rf_split_conformal,500ms,coverage,0.9296,mean_width_db,9.0285,target=0.90
+20B_CONFORMAL_UNSEEN_LAYOUT,delta_rf_lolo_shift_inflated,500ms,coverage,0.9957,mean_width_db,18.6416,target=0.90
+20B_CONFORMAL_UNSEEN_LAYOUT,delta_rf_causal_aci,500ms,coverage,0.9066,mean_width_db,7.6886,target=0.90
+20A_SNR_UNSEEN_LAYOUT,persistence,1000ms,mae_db,1.5309,r2,0.4522,bias=-0.0495 dB
+20A_SNR_UNSEEN_LAYOUT,rf_absolute,1000ms,mae_db,2.3965,r2,0.0998,bias=0.6592 dB
+20A_SNR_UNSEEN_LAYOUT,ridge_delta_invariant,1000ms,mae_db,1.8567,r2,0.407,bias=-0.9447 dB
+20A_SNR_UNSEEN_LAYOUT,rf_delta_invariant,1000ms,mae_db,1.9998,r2,0.2714,bias=-1.1067 dB
+20A_SNR_UNSEEN_LAYOUT,hgb_delta_invariant,1000ms,mae_db,2.1269,r2,0.1889,bias=-0.9667 dB
+20A_SNR_UNSEEN_LAYOUT,hybrid_shrinkage,1000ms,mae_db,1.9998,r2,0.2714,bias=-1.1067 dB
+20B_CONFORMAL_UNSEEN_LAYOUT,abs_rf_split_conformal,1000ms,coverage,0.8448,mean_width_db,10.4616,target=0.90
+20B_CONFORMAL_UNSEEN_LAYOUT,delta_rf_split_conformal,1000ms,coverage,0.9037,mean_width_db,10.972,target=0.90
+20B_CONFORMAL_UNSEEN_LAYOUT,delta_rf_lolo_shift_inflated,1000ms,coverage,0.9914,mean_width_db,23.9371,target=0.90
+20B_CONFORMAL_UNSEEN_LAYOUT,delta_rf_causal_aci,1000ms,coverage,0.9009,mean_width_db,11.0909,target=0.90
+20C_SENSING_COMM_TRADEOFF,STATIC,6_cases_x_5_seeds,mean_snr_db,35.7082,movement_f1,0.8328,"outages=128,fpr=0.0115,switches=0.0"
+20C_SENSING_COMM_TRADEOFF,REACTIVE,6_cases_x_5_seeds,mean_snr_db,42.3951,movement_f1,0.6518,"outages=0,fpr=0.0115,switches=0.9"
+20C_SENSING_COMM_TRADEOFF,FULL_COMM_PRIORITY,6_cases_x_5_seeds,mean_snr_db,51.3869,movement_f1,0.2448,"outages=0,fpr=0.0,switches=3.7333"
+20C_SENSING_COMM_TRADEOFF,SENSING_AWARE_BALANCED,6_cases_x_5_seeds,mean_snr_db,48.9387,movement_f1,0.5676,"outages=0,fpr=0.0115,switches=2.2667"
+20C_SENSING_COMM_TRADEOFF,SENSING_PRIORITY,6_cases_x_5_seeds,mean_snr_db,47.3191,movement_f1,0.6421,"outages=2,fpr=0.0115,switches=2.4"
+20C_SENSING_COMM_TRADEOFF,MULTI_AP_CSI_SENSING,6_cases_x_5_seeds,mean_snr_db,51.3812,movement_f1,0.9008,"outages=0,fpr=0.0115,switches=3.7667"

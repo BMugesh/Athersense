@@ -210,6 +210,20 @@ def get_phase12_19_artifacts() -> Dict[str, Any]:
         "phase15_benchmark": _read_json("PHASE_15_BENCHMARK_RESULTS.json"),
         "phase15_ablations": _read_json("PHASE_15_ABLATION_RESULTS.json"),
         "phase15_stats": _read_json("PHASE_15_STATISTICAL_ANALYSIS.json"),
+        "phase20_generalization": _read_json("PHASE_20_GENERALIZATION_BENCHMARK.json"),
+        "phase21_dataset_manifest": _read_json("PHASE_21_DATASET_MANIFEST.json"),
+    }
+
+
+@research_router.get("/phase20-21")
+def get_phase20_21_artifacts() -> Dict[str, Any]:
+    """Return read-only Phase 20 scientific strengthening & Phase 21 reproducibility bundles."""
+    return {
+        "provenance": "SIMULATION_ONLY_PHASE_20_21_ARTIFACTS",
+        "real_hardware": False,
+        "phase20_generalization": _read_json("PHASE_20_GENERALIZATION_BENCHMARK.json"),
+        "phase21_dataset_manifest": _read_json("PHASE_21_DATASET_MANIFEST.json"),
+        "phase21_benchmark_results": _read_json("PHASE_21_BENCHMARK_RESULTS.json"),
     }
 
 

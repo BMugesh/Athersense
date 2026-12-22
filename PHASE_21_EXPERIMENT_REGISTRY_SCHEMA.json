@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AetherSense Experiment Registry Record",
+  "type": "object",
+  "required": [
+    "experiment_id",
+    "created_at_utc",
+    "domain",
+    "scenario_id",
+    "seed",
+    "policy",
+    "model_version",
+    "dataset_version",
+    "status",
+    "provenance",
+    "real_hardware",
+    "config",
+    "metrics"
+  ],
+  "properties": {
+    "experiment_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{4,64}$"
+    },
+    "created_at_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "git_commit": {
+      "type": "string"
+    },
+    "software_version": {
+      "type": "string"
+    },
+    "config_sha256": {
+      "type": "string"
+    },
+    "model_sha256": {
+      "type": "string"
+    },
+    "dataset_sha256": {
+      "type": "string"
+    },
+    "domain": {
+      "type": "string",
+      "enum": [
+        "URBAN_UAV_28GHZ",
+        "INDOOR_WIFI_5GHZ_CSI"
+      ]
+    },
+    "scenario_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "layout_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "seed": {
+      "type": "integer"
+    },
+    "policy": {
+      "type": "string"
+    },
+    "horizon_s": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "model_version": {
+      "type": "string"
+    },
+    "dataset_version": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "COMPLETED",
+        "RUNNING",
+        "PAUSED",
+        "FAILED",
+        "CANCELLED"
+      ]
+    },
+    "provenance": {
+      "type": "string"
+    },
+    "real_hardware": {
+      "type": "boolean",
+      "const": false
+    },
+    "config": {
+      "type": "object"
+    },
+    "metrics": {
+      "type": "object"
+    },
+    "runtime_ms": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "artifact_paths": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "event_trace_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 200
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 1000
+    }
+  },
+  "additionalProperties": true
+}

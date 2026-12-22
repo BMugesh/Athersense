@@ -123,7 +123,7 @@ export function ResearchValidationPage() {
           onClick={() => setTab("phase12_19")}
         >
           <FlaskConical size={15} />
-          <span>Phase 12–15 Evidence &amp; Runs</span>
+          <span>Phase 12–21 Evidence &amp; Runs</span>
         </button>
       </div>
 
@@ -834,6 +834,115 @@ export function ResearchValidationPage() {
                         ))}
                       </tbody>
                     </table>
+                  </div>
+                </section>
+              )}
+
+              {p1219.phase20_generalization?.stage_20a_snr_generalization?.horizons && (
+                <section className="eng-card">
+                  <div className="eng-card-header">
+                    <span>Phase 20A &amp; 20B — Shift-Invariant Delta-SNR &amp; Causal ACI Calibration</span>
+                    <span className="badge badge-emerald">CONFORMAL 90.1–90.8%</span>
+                  </div>
+                  <p style={{ margin: "0 0 8px", fontSize: 12, color: "var(--text-secondary)" }}>
+                    Absolute-SNR RF relies 76–94% on raw room signal level and collapses under <code className="inline-code">-82 dBm</code> interference.
+                    Shift-invariant Delta-SNR eliminates the collapse while causal ACI restores nominal 90% coverage. On clean unseen rooms, observed persistence still leads scalar SNR MAE.
+                  </p>
+                  <div className="table-scroll">
+                    <table className="eng-table" style={{ fontSize: 11.5 }}>
+                      <thead>
+                        <tr>
+                          <th>Horizon</th>
+                          <th>Pers MAE</th>
+                          <th>Abs-RF MAE (Intf)</th>
+                          <th>Delta-Ridge MAE (Intf)</th>
+                          <th>Abs-RF Cov UL / Intf</th>
+                          <th>Causal ACI Cov UL / Intf (Width)</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {(["250ms", "500ms", "1000ms"] as const).map((hk) => {
+                          const ha = p1219.phase20_generalization?.stage_20a_snr_generalization?.horizons?.[hk];
+                          const hb = p1219.phase20_generalization?.stage_20b_conformal_calibration?.horizons?.[hk];
+                          if (!ha || !hb) return null;
+                          return (
+                            <tr key={hk}>
+                              <td className="mono">{hk}</td>
+                              <td className="mono">{fmt(ha.unseen_layouts.persistence?.mae_db, 3, " dB")}</td>
+                              <td className="mono">
+                                {fmt(ha.unseen_layouts.rf_absolute?.mae_db, 2)} ({fmt(ha["unseen_layouts_interference_-82dBm"].rf_absolute?.mae_db, 2)})
+                              </td>
+                              <td className="mono" style={{ color: "#34d399" }}>
+                                {fmt(ha.unseen_layouts.ridge_delta_invariant?.mae_db, 2)} ({fmt(ha["unseen_layouts_interference_-82dBm"].ridge_delta_invariant?.mae_db, 2)})
+                              </td>
+                              <td className="mono">
+                                {(hb.abs_rf_split_conformal.unseen_layouts.empirical_coverage * 100).toFixed(1)}% /{" "}
+                                <span style={{ color: "#f87171" }}>
+                                  {(hb.abs_rf_split_conformal.unseen_layouts_interference.empirical_coverage * 100).toFixed(1)}%
+                                </span>
+                              </td>
+                              <td className="mono" style={{ color: "#34d399" }}>
+                                {(hb.delta_rf_causal_aci.unseen_layouts.empirical_coverage * 100).toFixed(1)}% /{" "}
+                                {(hb.delta_rf_causal_aci.unseen_layouts_interference.empirical_coverage * 100).toFixed(1)}% ({fmt(hb.delta_rf_causal_aci.unseen_layouts.mean_width_db, 2)} dB)
+                              </td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+              )}
+
+              {p1219.phase20_generalization?.stage_20c_sensing_comm_tradeoff?.summary_by_policy && (
+                <section className="eng-card">
+                  <div className="eng-card-header">
+                    <span>Phase 20C — Sensing vs. Communication Pareto Frontier</span>
+                    <span className="badge badge-domain-indoor">MULTI-AP PASSIVE SENSING</span>
+                  </div>
+                  <div className="table-scroll">
+                    <table className="eng-table" style={{ fontSize: 11.5 }}>
+                      <thead>
+                        <tr>
+                          <th>Policy</th>
+                          <th>Mean SNR (dB)</th>
+                          <th>P10 SNR (dB)</th>
+                          <th>Outage Steps</th>
+                          <th>Movement F1</th>
+                          <th>FPR</th>
+                          <th>Switches</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {Object.entries(p1219.phase20_generalization.stage_20c_sensing_comm_tradeoff.summary_by_policy).map(([pol, v]) => (
+                          <tr key={pol}>
+                            <td className="mono" style={{ color: pol === "MULTI_AP_CSI_SENSING" ? "#34d399" : undefined }}>{pol}</td>
+                            <td className="mono">{fmt(v.mean_snr_db, 2)}</td>
+                            <td className="mono">{fmt(v.p10_snr_db, 2)}</td>
+                            <td className="mono">{v.total_outage_steps}</td>
+                            <td className="mono" style={{ fontWeight: pol === "MULTI_AP_CSI_SENSING" ? 700 : 400 }}>{fmt(v.movement_f1, 4)}</td>
+                            <td className="mono">{fmt(v.movement_fpr, 4)}</td>
+                            <td className="mono">{fmt(v.mean_switches, 2)}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+              )}
+
+              {p1219.phase21_dataset_manifest && (
+                <section className="eng-card">
+                  <div className="eng-card-header">
+                    <span>Phase 21 — Frozen Dataset Manifest &amp; Reproducibility</span>
+                    <span className="badge badge-emerald">
+                      {p1219.phase21_dataset_manifest.indoor_5ghz_csi?.layout_split_disjoint ? "SPLITS DISJOINT" : "CHECK SPLITS"}
+                    </span>
+                  </div>
+                  <div className="mono" style={{ fontSize: 11.5, color: "var(--text-secondary)" }}>
+                    Manifest: {p1219.phase21_dataset_manifest.manifest_version} · Frozen UAV datasets:{" "}
+                    {p1219.phase21_dataset_manifest.uav_28ghz?.frozen_files?.length ?? 0} · Commit:{" "}
+                    {p1219.phase21_dataset_manifest.git_commit?.slice(0, 8) ?? "—"}
                   </div>
                 </section>
               )}
