@@ -271,12 +271,35 @@ class SionnaVerificationService:
         self._jobs: Dict[str, VerificationJob] = {}
         self._results: Dict[str, VerificationResult] = {}
         self._sessions: Dict[str, _SessionVerificationTrack] = {}
+        self._dedup_index: Dict[str, str] = {}
         self._running_job_id: Optional[str] = None
         self._running_future: Optional[Future] = None
         self._cancelled_job_ids: set[str] = set()
         self._shutdown = False
         self._max_observed_concurrent = 0
         self._current_concurrent = 0
+        self._max_retained_jobs = max(64, int(getattr(self.config, "max_retained_jobs", 256)))
+
+    def _prune_finished_jobs_locked(self) -> None:
+        if len(self._jobs) <= self._max_retained_jobs:
+            return
+        terminal_states = (
+            VerificationJobState.COMPLETED,
+            VerificationJobState.FAILED,
+            VerificationJobState.CANCELLED,
+        )
+        victims = [
+            jid
+            for jid, job in self._jobs.items()
+            if jid != self._running_job_id and job.state in terminal_states
+        ]
+        excess = len(self._jobs) - self._max_retained_jobs
+        for jid in victims[: max(0, excess)]:
+            job = self._jobs.pop(jid, None)
+            self._results.pop(jid, None)
+            self._cancelled_job_ids.discard(jid)
+            if job is not None and job.dedup_key and self._dedup_index.get(job.dedup_key) == jid:
+                self._dedup_index.pop(job.dedup_key, None)
 
     def register_session_state(
         self,
@@ -325,15 +348,13 @@ class SionnaVerificationService:
                 snapshot_input.session_id, snapshot_input.source_sequence_id
             )
             if self.config.deduplicate_by_sequence:
-                for existing in self._jobs.values():
-                    if (
-                        existing.dedup_key == dedup_key
-                        and existing.state
-                        in (
-                            VerificationJobState.QUEUED,
-                            VerificationJobState.RUNNING,
-                            VerificationJobState.COMPLETED,
-                        )
+                ex_jid = self._dedup_index.get(dedup_key)
+                if ex_jid is not None:
+                    existing = self._jobs.get(ex_jid)
+                    if existing is not None and existing.state in (
+                        VerificationJobState.QUEUED,
+                        VerificationJobState.RUNNING,
+                        VerificationJobState.COMPLETED,
                     ):
                         return existing
 
@@ -369,6 +390,9 @@ class SionnaVerificationService:
                     error_message="Evicted by verification queue capacity.",
                 )
             self._jobs[job.job_id] = job
+            if dedup_key:
+                self._dedup_index[dedup_key] = job.job_id
+            self._prune_finished_jobs_locked()
             self._maybe_dispatch_next_locked()
             return self._jobs[job.job_id]
 

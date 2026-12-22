@@ -1,0 +1,53 @@
+{
+  "replay_verification": {
+    "ticks_replayed": 15,
+    "exact_allocation_matches": 15,
+    "exact_safety_matches": 15,
+    "exact_commit_matches": 15,
+    "max_track_pos_diff_m": 0.0,
+    "reproducible": true,
+    "note": "operational_replay_without_ground_truth"
+  },
+  "health_sample": {
+    "health_state": "HEALTHY",
+    "session_id": "rep_bench",
+    "lifecycle_state": "RUNNING",
+    "tick": 15,
+    "sim_time_s": 3.75,
+    "last_successful_tick": 15,
+    "last_failure": null,
+    "recovery_status": "nominal",
+    "fault_recovery_duration_ticks": 4,
+    "observation_count": 12,
+    "dropped_observations": 0,
+    "invalid_observations": 0,
+    "track_counts": {
+      "active_total": 3,
+      "tentative": 0,
+      "confirmed": 3,
+      "coasting": 0,
+      "stale": 0,
+      "expired": 0,
+      "suppressed_ghosts": 0
+    },
+    "prediction_validity_ratio": 0.8222,
+    "allocation_success_rate": 1.0,
+    "safety_rejections_total": 0,
+    "rss_mb": 576.891,
+    "cache_occupancy": {
+      "vis": 684,
+      "refl": 90,
+      "pred": 50
+    },
+    "queue_occupancy": 0,
+    "active_workers": 1,
+    "pending_tasks": 0,
+    "recent_tick_ms": 38.406,
+    "rolling_p50_ms": 42.441,
+    "rolling_p95_ms": 49.584,
+    "rolling_p99_ms": 49.956,
+    "rolling_max_ms": 50.049,
+    "slowest_stage": "orchestrator_ms",
+    "ground_truth_accessed": false
+  }
+}

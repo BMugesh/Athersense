@@ -211,6 +211,38 @@ def twin_session_step(payload: Optional[Dict[str, Any]] = Body(default=None)) ->
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
+@router.post("/api/twin/start")
+def twin_session_start() -> Dict[str, Any]:
+    try:
+        return runtime_service.start_twin_session()
+    except (ValueError, RuntimeError) as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+
+
+@router.post("/api/twin/pause")
+def twin_session_pause() -> Dict[str, Any]:
+    try:
+        return runtime_service.pause_twin_session()
+    except (ValueError, RuntimeError) as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+
+
+@router.post("/api/twin/resume")
+def twin_session_resume() -> Dict[str, Any]:
+    try:
+        return runtime_service.resume_twin_session()
+    except (ValueError, RuntimeError) as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+
+
+@router.post("/api/twin/stop")
+def twin_session_stop() -> Dict[str, Any]:
+    try:
+        return runtime_service.stop_twin_session()
+    except (ValueError, RuntimeError) as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+
+
 @router.post("/api/twin/reset")
 def twin_session_reset(payload: Optional[Dict[str, Any]] = Body(default=None)) -> Dict[str, Any]:
     body = payload or {}
@@ -285,9 +317,42 @@ def multi_network_step(payload: Optional[Dict[str, Any]] = Body(default=None)) -
     )
 
 
+@router.get("/api/network/multi/scenarios")
+def multi_network_scenarios() -> Dict[str, Any]:
+    return runtime_service.get_multi_network_scenarios()
+
+
 @router.post("/api/network/multi/reset")
-def multi_network_reset() -> Dict[str, Any]:
-    return runtime_service.reset_multi_network()
+def multi_network_reset(payload: Optional[Dict[str, Any]] = Body(default=None)) -> Dict[str, Any]:
+    body = payload or {}
+    try:
+        return runtime_service.reset_multi_network(
+            scenario_id=body.get("scenario_id"),
+            fleet_size=int(body.get("fleet_size", 4)),
+            seed=int(body.get("seed", 2026)),
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@router.post("/api/network/multi/obstacles")
+def multi_network_add_obstacle(payload: Dict[str, Any] = Body(...)) -> Dict[str, Any]:
+    try:
+        return runtime_service.add_multi_network_obstacle(
+            obstacle_id=str(payload["obstacle_id"]),
+            center_m=list(payload["center_m"]),
+            half_extents_m=list(payload.get("half_extents_m", [4.0, 4.0, 16.0])),
+        )
+    except (KeyError, ValueError, TypeError) as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@router.delete("/api/network/multi/obstacles/{obstacle_id}")
+def multi_network_remove_obstacle(obstacle_id: str) -> Dict[str, Any]:
+    try:
+        return runtime_service.remove_multi_network_obstacle(obstacle_id)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
 
 
 @router.post("/api/network/multi/command")
@@ -337,6 +402,11 @@ def multi_network_despawn(payload: Dict[str, Any] = Body(...)) -> Dict[str, Any]
         return runtime_service.despawn_multi_network_drone(entity_id=str(payload["entity_id"]))
     except KeyError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@router.get("/api/phase9_4/demonstrator")
+def phase9_4_demonstrator() -> Dict[str, Any]:
+    return runtime_service.get_phase9_4_demonstrator()
 
 
 def _sanitize_json(obj: Any) -> Any:

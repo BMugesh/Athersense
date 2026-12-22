@@ -1,6 +1,6 @@
 {
   "demonstrator_version": "AetherSense Phase 9.0 Integrated Demonstrator (Simulation-Based)",
-  "elapsed_s": 6.56,
+  "elapsed_s": 9.585,
   "overall_passed": true,
   "demo_a_proactive_handover": {
     "passed": true,
@@ -136,7 +136,7 @@
       "coordinated_max_gnb_load": 2,
       "baseline_max_gnb_load": 3,
       "congestion_offload_count": 1,
-      "tick_latency_ms": 140.236
+      "tick_latency_ms": 164.65
     },
     "raw_obs_count": 15,
     "fused_track_count": 4

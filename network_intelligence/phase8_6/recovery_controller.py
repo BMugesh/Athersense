@@ -80,9 +80,11 @@ class AutonomousRecoveryController:
         self,
         gnb_ids: Sequence[str],
         policy: Optional[SafetyPolicyConfig] = None,
+        max_history: int = 256,
     ) -> None:
         self.gnb_ids = list(gnb_ids)
         self.policy = policy or SafetyPolicyConfig()
+        self.max_history = max(16, int(max_history))
         self.link_manager = LinkManager(
             gnb_ids=self.gnb_ids,
             min_dwell_steps=self.policy.min_dwell_steps,
@@ -395,6 +397,10 @@ class AutonomousRecoveryController:
             latency_ms=round((time.perf_counter() - t0) * 1000.0, 4),
         )
         self.decision_history.append(rec)
+        if len(self.decision_history) > self.max_history:
+            del self.decision_history[: -self.max_history]
+        if len(self.verification_history) > self.max_history:
+            del self.verification_history[: -self.max_history]
 
         if executed and final_action in (
             RecoveryActionType.CHANGE_BEAM.value,

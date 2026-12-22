@@ -660,7 +660,7 @@ class Phase93NetworkOrchestrator:
                             target_gnb_idx=final_g,
                             target_beam_idx=final_b,
                             reason="; ".join(sd.audit_notes) if sd.audit_notes else sd.approved_action,
-                            step_idx=len(u_st.link_state.history) + 1,
+                            step_idx=max(len(u_st.link_state.history), getattr(u_st.link_state, "total_steps", 0)) + 1,
                             timestamp_s=snapshot.timestamp_s,
                             measured_snr_db=float(snapshot.links[uid][final_g].estimated_best_beam_snr_db or -60.0),
                         )
@@ -677,7 +677,7 @@ class Phase93NetworkOrchestrator:
                             target_gnb_idx=u_st.link_state.serving_gnb_idx,
                             target_beam_idx=final_b if (switched_b and sd.approved) else u_st.link_state.serving_beam_idx,
                             reason="; ".join(sd.audit_notes) if sd.audit_notes else sd.approved_action,
-                            step_idx=len(u_st.link_state.history) + 1,
+                            step_idx=max(len(u_st.link_state.history), getattr(u_st.link_state, "total_steps", 0)) + 1,
                             timestamp_s=snapshot.timestamp_s,
                             measured_snr_db=float(snapshot.links[uid][u_st.link_state.serving_gnb_idx].estimated_best_beam_snr_db or -60.0),
                         )

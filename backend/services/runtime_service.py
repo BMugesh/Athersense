@@ -21,11 +21,22 @@ from models.degradation_predictor import predict_with_candidate
 from models.feature_engineering import build_causal_dataset
 from models.model_registry import SAVED_DIR, load_saved_predictor
 from network_intelligence.phase8_5.adapters.runtime_adapter import TwinRuntimeAdapter
-from network_intelligence.phase8_8.multi_drone_network import MultiDroneNetworkSession
+from network_intelligence.phase8_5.geometry import GeometricVisibilityKernel
+from network_intelligence.phase8_8.multi_drone_network import (
+    MultiDroneNetworkSession,
+    NetworkGnbConfig,
+)
 from network_intelligence.phase8_8.multi_node_isac import SensorNodeHealth
 from network_intelligence.phase8_8.resource_coordinator import DronePriority
 from network_intelligence.phase8_5.session.session_config import EntitySpec, WaypointNode
 from network_intelligence.phase8_5.session.trajectory_models import EntityControlCommand, MotionCommandType
+from network_intelligence.phase9_4.scenarios import (
+    ALL_SCENARIOS_D1_D8,
+    DynamicBoxObstacle,
+    DynamicObstacleVisibilityKernel,
+    Phase94ScenarioSpec,
+    build_scenario_spec,
+)
 from simulation.simulation_config import PROJECT_ROOT, load_config
 from simulation.trajectory_generator import TrajectorySpec, WaypointSegment
 
@@ -97,6 +108,10 @@ class AetherSenseRuntimeService:
         self._twin_adapter: Optional[TwinRuntimeAdapter] = None
         self._multi_net: Optional[MultiDroneNetworkSession] = None
         self._multi_net_snap: Optional[Dict[str, Any]] = None
+        self._multi_net_scenario_id: str = "DEFAULT_MUNICH_3UAV"
+        self._multi_net_spec: Optional[Phase94ScenarioSpec] = None
+        self._multi_net_dyn_vis: Optional[DynamicObstacleVisibilityKernel] = None
+        self._multi_net_user_obstacles: List[DynamicBoxObstacle] = []
 
         self._stop_event = threading.Event()
         self._playback_thread: Optional[threading.Thread] = None
@@ -981,6 +996,18 @@ class AetherSenseRuntimeService:
     def step_twin_session(self, dt_s: Optional[float] = None) -> Dict[str, Any]:
         return self._ensure_twin_adapter().step(dt_s=dt_s)
 
+    def start_twin_session(self) -> Dict[str, Any]:
+        return self._ensure_twin_adapter().start()
+
+    def pause_twin_session(self) -> Dict[str, Any]:
+        return self._ensure_twin_adapter().pause()
+
+    def resume_twin_session(self) -> Dict[str, Any]:
+        return self._ensure_twin_adapter().resume()
+
+    def stop_twin_session(self) -> Dict[str, Any]:
+        return self._ensure_twin_adapter().stop()
+
     def reset_twin_session(
         self,
         *,
@@ -1055,11 +1082,168 @@ class AetherSenseRuntimeService:
     # ------------------------------------------------------------------
     # Phase 8.8 Multi-Node, Multi-Drone Network Intelligence
     # ------------------------------------------------------------------
+    _MULTI_SCENARIO_CATALOG: List[Dict[str, Any]] = [
+        {
+            "scenario_id": "DEFAULT_MUNICH_3UAV",
+            "name": "Munich Baseline 3-UAV Fleet",
+            "category": "baseline",
+            "description": "Default 3-UAV crossing trajectories across urban Munich with 3 gNBs (max_drones=2 each).",
+            "default_fleet_size": 3,
+            "gnb_count": 3,
+        },
+        {
+            "scenario_id": "D1_OPEN_ENVIRONMENT",
+            "name": "Open Environment",
+            "category": "preset",
+            "description": "Open plaza LoS corridor with relaxed gNB capacity and zero dynamic obstruction.",
+            "default_fleet_size": 4,
+            "gnb_count": 3,
+        },
+        {
+            "scenario_id": "D2_URBAN_OBSTRUCTION",
+            "name": "Urban Environment",
+            "category": "preset",
+            "description": "Munich 3D urban building shadows forcing NLoS transitions and cooperative rerouting.",
+            "default_fleet_size": 4,
+            "gnb_count": 3,
+        },
+        {
+            "scenario_id": "D4_DENSE_NETWORK",
+            "name": "Dense Network",
+            "category": "preset",
+            "description": "Contested gNB capacity bottleneck (gNB_primary capacity=1) requiring fleet-wide load balancing.",
+            "default_fleet_size": 4,
+            "gnb_count": 3,
+        },
+        {
+            "scenario_id": "D3_DYNAMIC_OBSTRUCTION",
+            "name": "Obstruction Scenario",
+            "category": "preset",
+            "description": "Moving 3D dynamic obstacle intersecting the primary gNB LoS corridor.",
+            "default_fleet_size": 4,
+            "gnb_count": 3,
+        },
+        {
+            "scenario_id": "D6_GNB_OUTAGE",
+            "name": "gNB Outage Scenario",
+            "category": "preset",
+            "description": "Scheduled primary and secondary gNB outage events with autonomous recovery and re-entry.",
+            "default_fleet_size": 4,
+            "gnb_count": 3,
+        },
+        {
+            "scenario_id": "D5_SUDDEN_LINK_DEGRADATION",
+            "name": "Sudden Link Degradation",
+            "category": "extended",
+            "description": "Approaching 3D blocker causing rapid LoS-to-NLoS link degradation.",
+            "default_fleet_size": 4,
+            "gnb_count": 3,
+        },
+        {
+            "scenario_id": "D7_SENSOR_DEGRADATION",
+            "name": "Sensor Degradation & Clutter",
+            "category": "extended",
+            "description": "Partial ISAC and onboard GNSS/IMU dropout with elevated clutter returns.",
+            "default_fleet_size": 4,
+            "gnb_count": 3,
+        },
+        {
+            "scenario_id": "D8_COMBINED_ADVERSE",
+            "name": "Combined Adverse Stress",
+            "category": "extended",
+            "description": "Simultaneous urban blockage, dynamic obstacle, tight capacity, sensor dropout, and gNB outage.",
+            "default_fleet_size": 4,
+            "gnb_count": 3,
+        },
+    ]
+
+    def get_multi_network_scenarios(self) -> Dict[str, Any]:
+        with self._lock:
+            return {
+                "active_scenario_id": self._multi_net_scenario_id,
+                "scenarios": list(self._MULTI_SCENARIO_CATALOG),
+            }
+
+    def _annotate_multi_snap(self, snap: Dict[str, Any]) -> Dict[str, Any]:
+        snap["scenario_id"] = self._multi_net_scenario_id
+        snap["user_obstacles"] = [
+            {
+                "obstacle_id": ob.obstacle_id,
+                "center_m": list(ob.center_start_m),
+                "half_extents_m": list(ob.half_extents_m),
+            }
+            for ob in self._multi_net_user_obstacles
+        ]
+        return snap
+
+    def _sync_multi_net_obstacles_locked(self, tick: int) -> None:
+        if self._multi_net_dyn_vis is None:
+            return
+        scen_obs = list(self._multi_net_spec.dynamic_obstacles) if self._multi_net_spec else []
+        all_obs = scen_obs + list(self._multi_net_user_obstacles)
+        self._multi_net_dyn_vis.set_obstacles(tick, all_obs)
+        if self._multi_net is not None:
+            self._multi_net.phase9_3_orchestrator.bump_state_version()
+
+    def _init_multi_net_locked(
+        self,
+        scenario_id: Optional[str] = None,
+        fleet_size: int = 4,
+        seed: int = 2026,
+    ) -> Dict[str, Any]:
+        target_sid = scenario_id or "DEFAULT_MUNICH_3UAV"
+        base_vis = GeometricVisibilityKernel()
+        dyn_vis = DynamicObstacleVisibilityKernel(base_vis)
+        self._multi_net_dyn_vis = dyn_vis
+        self._multi_net_user_obstacles = []
+
+        if target_sid == "DEFAULT_MUNICH_3UAV":
+            self._multi_net_scenario_id = "DEFAULT_MUNICH_3UAV"
+            self._multi_net_spec = None
+            self._multi_net = MultiDroneNetworkSession(visibility_kernel=dyn_vis)
+        elif target_sid in ALL_SCENARIOS_D1_D8:
+            spec = build_scenario_spec(
+                target_sid,
+                fleet_size=max(1, min(10, int(fleet_size))),
+                seed=int(seed),
+                steps=24,
+                dt_s=0.25,
+            )
+            self._multi_net_scenario_id = target_sid
+            self._multi_net_spec = spec
+            gnb_objs = [
+                NetworkGnbConfig(
+                    gnb_id=str(g["gnb_id"]),
+                    position=tuple(float(v) for v in g["position"]),  # type: ignore[arg-type]
+                    look_at=tuple(float(v) for v in g["look_at"]),  # type: ignore[arg-type]
+                    tx_power_dbm=float(g.get("tx_power_dbm", 30.0)),
+                    coverage_radius_m=float(g.get("coverage_radius_m", 220.0)),
+                    is_primary=bool(g.get("is_primary", False)),
+                    sensing_capable=bool(g.get("sensing_capable", True)),
+                    max_drones=int(g.get("max_drones", 2)),
+                    health=str(g.get("health", SensorNodeHealth.ONLINE.value)),
+                    available=bool(g.get("available", True)),
+                    handover_neighbors=tuple(g.get("handover_neighbors", ())),
+                )
+                for g in spec.gnb_configs
+            ]
+            self._multi_net = MultiDroneNetworkSession(
+                drone_specs=spec.uav_specs,
+                gnb_configs=gnb_objs,
+                visibility_kernel=dyn_vis,
+            )
+        else:
+            raise ValueError(f"Unsupported multi-network scenario_id: {target_sid}")
+
+        self._sync_multi_net_obstacles_locked(0)
+        self._multi_net_snap = self._annotate_multi_snap(self._multi_net.step(0.0))
+        return self._multi_net_snap
+
     def _ensure_multi_net(self) -> MultiDroneNetworkSession:
         with self._lock:
             if self._multi_net is None:
-                self._multi_net = MultiDroneNetworkSession()
-                self._multi_net_snap = self._multi_net.step(0.0)
+                self._init_multi_net_locked("DEFAULT_MUNICH_3UAV")
+            assert self._multi_net is not None
             return self._multi_net
 
     def get_multi_network_state(self) -> Dict[str, Any]:
@@ -1071,13 +1255,94 @@ class AetherSenseRuntimeService:
     def step_multi_network(self, dt_s: float = 0.25, include_clutter_ghost: bool = False) -> Dict[str, Any]:
         with self._lock:
             net = self._ensure_multi_net()
-            self._multi_net_snap = net.step(dt_s=dt_s, include_clutter_ghost=include_clutter_ghost)
+            next_tick = net.sequence_id + 1
+            self._sync_multi_net_obstacles_locked(next_tick)
+
+            dropout_ids = None
+            clutter = bool(include_clutter_ghost)
+            if self._multi_net_spec is not None:
+                spec = self._multi_net_spec
+                if next_tick in spec.gnb_schedule:
+                    gnb_keys = list(net.gnbs.keys())
+                    for g_idx, health_str, avail_bool in spec.gnb_schedule[next_tick]:
+                        if 0 <= int(g_idx) < len(gnb_keys):
+                            net.set_gnb_health(
+                                gnb_keys[int(g_idx)],
+                                SensorNodeHealth(health_str),
+                                available=bool(avail_bool),
+                            )
+                if next_tick in spec.sensor_dropout_schedule:
+                    dropout_ids = set(spec.sensor_dropout_schedule[next_tick])
+                if spec.clutter_ghost_interval > 0 and (next_tick % spec.clutter_ghost_interval == 0):
+                    clutter = True
+
+            self._multi_net_snap = self._annotate_multi_snap(
+                net.step(
+                    dt_s=dt_s,
+                    include_clutter_ghost=clutter,
+                    dropout_uav_ids=dropout_ids,
+                )
+            )
             return self._multi_net_snap
 
-    def reset_multi_network(self) -> Dict[str, Any]:
+    def reset_multi_network(
+        self,
+        scenario_id: Optional[str] = None,
+        fleet_size: int = 4,
+        seed: int = 2026,
+    ) -> Dict[str, Any]:
         with self._lock:
-            self._multi_net = MultiDroneNetworkSession()
-            self._multi_net_snap = self._multi_net.step(0.0)
+            if self._multi_net is not None:
+                self._multi_net.close()
+            return self._init_multi_net_locked(
+                scenario_id=scenario_id,
+                fleet_size=fleet_size,
+                seed=seed,
+            )
+
+    def add_multi_network_obstacle(
+        self,
+        *,
+        obstacle_id: str,
+        center_m: List[float],
+        half_extents_m: List[float],
+    ) -> Dict[str, Any]:
+        with self._lock:
+            net = self._ensure_multi_net()
+            if len(center_m) < 3 or len(half_extents_m) < 3:
+                raise ValueError("center_m and half_extents_m must have 3 coordinates [x, y, z].")
+            cx, cy, cz = float(center_m[0]), float(center_m[1]), float(center_m[2])
+            hx, hy, hz = abs(float(half_extents_m[0])), abs(float(half_extents_m[1])), abs(float(half_extents_m[2]))
+            if min(hx, hy, hz) <= 0.1:
+                raise ValueError("Obstacle half_extents_m must be > 0.1 m.")
+            self._multi_net_user_obstacles = [
+                ob for ob in self._multi_net_user_obstacles if ob.obstacle_id != obstacle_id
+            ]
+            self._multi_net_user_obstacles.append(
+                DynamicBoxObstacle(
+                    obstacle_id=obstacle_id,
+                    center_start_m=(cx, cy, cz),
+                    center_end_m=(cx, cy, cz),
+                    half_extents_m=(hx, hy, hz),
+                    start_tick=0,
+                    end_tick=1_000_000,
+                )
+            )
+            self._sync_multi_net_obstacles_locked(net.sequence_id)
+            self._multi_net_snap = self._annotate_multi_snap(net.step(0.0))
+            return self._multi_net_snap
+
+    def remove_multi_network_obstacle(self, obstacle_id: str) -> Dict[str, Any]:
+        with self._lock:
+            net = self._ensure_multi_net()
+            before = len(self._multi_net_user_obstacles)
+            self._multi_net_user_obstacles = [
+                ob for ob in self._multi_net_user_obstacles if ob.obstacle_id != obstacle_id
+            ]
+            if len(self._multi_net_user_obstacles) == before:
+                raise KeyError(f"Unknown obstacle_id: {obstacle_id}")
+            self._sync_multi_net_obstacles_locked(net.sequence_id)
+            self._multi_net_snap = self._annotate_multi_snap(net.step(0.0))
             return self._multi_net_snap
 
     def command_multi_network_drone(
@@ -1103,14 +1368,14 @@ class AetherSenseRuntimeService:
                 smooth_turn=bool(smooth_turn),
             )
             res = net.apply_drone_command(cmd)
-            self._multi_net_snap = net.step(0.0)
+            self._multi_net_snap = self._annotate_multi_snap(net.step(0.0))
             return {"command": res, "state": self._multi_net_snap}
 
     def set_multi_network_gnb_health(self, gnb_id: str, health: str) -> Dict[str, Any]:
         with self._lock:
             net = self._ensure_multi_net()
             net.set_gnb_health(gnb_id, SensorNodeHealth(health))
-            self._multi_net_snap = net.step(0.0)
+            self._multi_net_snap = self._annotate_multi_snap(net.step(0.0))
             return self._multi_net_snap
 
     def spawn_multi_network_drone(
@@ -1131,12 +1396,84 @@ class AetherSenseRuntimeService:
                 waypoints=wps,
             )
             net.spawn_drone(spec, priority=DronePriority(priority))
-            self._multi_net_snap = net.step(0.0)
+            self._multi_net_snap = self._annotate_multi_snap(net.step(0.0))
             return self._multi_net_snap
 
     def despawn_multi_network_drone(self, entity_id: str) -> Dict[str, Any]:
         with self._lock:
             net = self._ensure_multi_net()
             net.despawn_drone(entity_id)
-            self._multi_net_snap = net.step(0.0)
+            self._multi_net_snap = self._annotate_multi_snap(net.step(0.0))
             return self._multi_net_snap
+
+    def get_phase9_4_demonstrator(self) -> Dict[str, Any]:
+        """Additive read-only Phase 9.4 backend demonstrator state (no fabricated/UI-only logic)."""
+        with self._lock:
+            multi = self.get_multi_network_state()
+            kpis_path = PROJECT_ROOT / "simulation" / "outputs" / "phase9_4" / "phase9_4_demo_kpis.json"
+            timeline_path = PROJECT_ROOT / "simulation" / "outputs" / "phase9_4" / "phase9_4_demo_timeline.json"
+            stats_path = PROJECT_ROOT / "simulation" / "outputs" / "phase9_4" / "phase9_4_statistical_analysis.json"
+            demo_kpis = json.loads(kpis_path.read_text(encoding="utf-8")) if kpis_path.exists() else None
+            demo_timeline = json.loads(timeline_path.read_text(encoding="utf-8")) if timeline_path.exists() else None
+            stats_meta = None
+            if stats_path.exists():
+                raw_s = json.loads(stats_path.read_text(encoding="utf-8"))
+                stats_meta = {
+                    "analysis_version": raw_s.get("analysis_version"),
+                    "episode_counts": raw_s.get("episode_counts"),
+                }
+            return {
+                "api_version": "phase9_4_v1",
+                "ground_truth_isolated_operationally": True,
+                "live_operational_state": {
+                    "sequence_id": multi.get("sequence_id"),
+                    "simulation_time_s": multi.get("simulation_time_s"),
+                    "coord_frame": multi.get("coord_frame"),
+                    "gnbs": multi.get("gnbs", []),
+                    "cooperative_fused_tracks": multi.get("cooperative_fused_tracks", []),
+                    "cooperative_track_counts": multi.get("cooperative_track_counts", {}),
+                    "cooperative_decision": multi.get("cooperative_decision", {}),
+                    "phase9_3_optimization": multi.get("phase9_3_optimization"),
+                    "phase9_3_commit_status": multi.get("phase9_3_commit_status"),
+                    "telemetry": multi.get("phase9_3_2_telemetry") or multi.get("phase9_3_1_telemetry"),
+                },
+                "isolated_evaluation_truth": {
+                    "provenance": "EVALUATION_TRUTH_ONLY",
+                    "ground_truth_entities": multi.get("ground_truth_entities", []),
+                    "evaluation_metrics": multi.get("evaluation_metrics", {}),
+                },
+                "demonstrator_kpis": demo_kpis,
+                "demonstrator_timeline": demo_timeline,
+                "demo_gnbs": [
+                    {
+                        "gnb_id": g.gnb_id,
+                        "position": list(g.position),
+                        "max_drones": 2,
+                    }
+                    for g in [
+                        NetworkGnbConfig(
+                            gnb_id=self.config.primary_gnb.gnb_id,
+                            position=tuple(float(x) for x in self.config.primary_gnb.position),
+                            look_at=tuple(float(x) for x in self.config.primary_gnb.look_at),
+                            is_primary=True,
+                        ),
+                        NetworkGnbConfig(
+                            gnb_id=self.config.backup_gnbs[0].gnb_id,
+                            position=tuple(float(x) for x in self.config.backup_gnbs[0].position),
+                            look_at=tuple(float(x) for x in self.config.backup_gnbs[0].look_at),
+                        ),
+                        NetworkGnbConfig(
+                            gnb_id="gNB_east",
+                            position=(78.0, 48.0, 30.0),
+                            look_at=(15.0, 62.0, 12.0),
+                        ),
+                    ]
+                ],
+                "demo_uav_corridors": {
+                    "UAV_01": {"start": [10.0, 68.0, 14.0], "end": [18.0, 74.0, 14.0]},
+                    "UAV_02": {"start": [18.0, 66.0, 16.0], "end": [24.0, 72.0, 16.0]},
+                    "UAV_03": {"start": [6.0, 71.0, 17.0], "end": [14.0, 78.0, 17.0]},
+                    "UAV_04": {"start": [22.0, 72.0, 15.0], "end": [30.0, 80.0, 15.0]},
+                },
+                "validation_study_summary": stats_meta,
+            }

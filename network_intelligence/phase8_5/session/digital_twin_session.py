@@ -370,8 +370,19 @@ class DigitalTwinSession:
             self._refresh_published_lifecycle()
             return self._lifecycle
 
+    def resume(self) -> SessionLifecycleState:
+        """Resume a PAUSED session cleanly without duplicating ticks."""
+        with self._lock:
+            if self._lifecycle != SessionLifecycleState.PAUSED:
+                raise InvalidLifecycleTransitionError(
+                    f"Cannot resume session from {self._lifecycle.value}; must be PAUSED."
+                )
+            return self.start()
+
     def stop(self) -> SessionLifecycleState:
         with self._lock:
+            if self._lifecycle == SessionLifecycleState.STOPPED:
+                return self._lifecycle
             validate_lifecycle_transition(self._lifecycle, SessionLifecycleState.STOPPED)
             self._lifecycle = SessionLifecycleState.STOPPED
             if self._verification_service is not None:
@@ -387,9 +398,78 @@ class DigitalTwinSession:
             self._refresh_published_lifecycle()
             return self._lifecycle
 
+    def fail(self, reason: str) -> SessionLifecycleState:
+        """Transition cleanly into terminal FAILED state and release owned transient caches."""
+        with self._lock:
+            self._lifecycle = SessionLifecycleState.FAILED
+            if self._verification_service is not None:
+                try:
+                    self._verification_service.reset_session(self.session_id)
+                except Exception:
+                    pass
+            self._events.record(
+                SessionEvent(
+                    sequence_id=self._clock.sequence_id,
+                    simulation_time_s=self._clock.simulation_time_s,
+                    event_type="SESSION_FAILED",
+                    severity="error",
+                    message=str(reason),
+                )
+            )
+            self._refresh_published_lifecycle()
+            self.close(preserve_failed=True)
+            return self._lifecycle
+
+    def close(self, *, preserve_failed: bool = False) -> None:
+        """Idempotently release session-owned transient caches and buffers."""
+        with self._lock:
+            if not preserve_failed and self._lifecycle not in (
+                SessionLifecycleState.STOPPED,
+                SessionLifecycleState.FAILED,
+            ):
+                if self._lifecycle in (
+                    SessionLifecycleState.CREATED,
+                    SessionLifecycleState.INITIALIZED,
+                    SessionLifecycleState.RUNNING,
+                    SessionLifecycleState.PAUSED,
+                ):
+                    self._lifecycle = SessionLifecycleState.STOPPED
+            if self._verification_service is not None:
+                try:
+                    self._verification_service.reset_session(self.session_id)
+                except Exception:
+                    pass
+            self._dsp_cache.clear()
+            self._last_tracker_tracks.clear()
+            self._snr_hist_p86.clear()
+            self._vis_hist_p86.clear()
+            self._prev_vel_by_entity.clear()
+            self._prev_comm_obs_p86 = None
+            if self._recovery_ctrl is not None:
+                self._recovery_ctrl.decision_history.clear()
+                self._recovery_ctrl.verification_history.clear()
+            if self._orchestrator is not None and hasattr(self._orchestrator, "audit_log"):
+                self._orchestrator.audit_log.clear()
+
+    def __enter__(self) -> "DigitalTwinSession":
+        if self._lifecycle == SessionLifecycleState.CREATED:
+            self.initialize()
+        return self
+
+    def __exit__(self, exc_type: Any, exc: Any, tb: Any) -> bool:
+        if exc is not None:
+            self.fail(f"{exc_type.__name__}: {exc}")
+        else:
+            self.close()
+        return False
+
     def reset(self, fault_specs: Optional[Sequence[FaultSpec]] = None) -> TwinSnapshot:
         """Reset session clock, adapters, and faults back to clean INITIALIZED state."""
         with self._lock:
+            if self._lifecycle == SessionLifecycleState.FAILED:
+                raise InvalidLifecycleTransitionError(
+                    "Cannot reset a terminal FAILED session; create a new session instance."
+                )
             if fault_specs is not None:
                 self._initial_fault_specs = tuple(fault_specs)
             self._clock.reset(initial_time_s=0.0, initial_sequence_id=0)
@@ -780,8 +860,13 @@ class DigitalTwinSession:
             saved_snr_hist = list(self._snr_hist_p86)
             saved_vis_hist = list(self._vis_hist_p86)
             saved_prev_vel = dict(self._prev_vel_by_entity)
-            saved_prev_obs = copy.deepcopy(self._prev_comm_obs_p86)
-            saved_rec_state = copy.deepcopy(self._recovery_link_state.__dict__) if self._recovery_link_state else None
+            saved_prev_obs = dict(self._prev_comm_obs_p86) if self._prev_comm_obs_p86 is not None else None
+            if self._recovery_link_state is not None:
+                saved_rec_scalars = {k: v for k, v in self._recovery_link_state.__dict__.items() if k != "history"}
+                saved_rec_hist_len = len(self._recovery_link_state.history)
+            else:
+                saved_rec_scalars = None
+                saved_rec_hist_len = 0
             try:
                 (
                     staged_snapshot,
@@ -801,8 +886,9 @@ class DigitalTwinSession:
                 self._vis_hist_p86 = saved_vis_hist
                 self._prev_vel_by_entity = saved_prev_vel
                 self._prev_comm_obs_p86 = saved_prev_obs
-                if self._recovery_link_state is not None and saved_rec_state is not None:
-                    self._recovery_link_state.__dict__.update(saved_rec_state)
+                if self._recovery_link_state is not None and saved_rec_scalars is not None:
+                    self._recovery_link_state.__dict__.update(saved_rec_scalars)
+                    del self._recovery_link_state.history[saved_rec_hist_len:]
                 raise
 
             # Atomic commit

@@ -1,0 +1,148 @@
+{
+  "fault_matrix": [
+    {
+      "category": "ISAC_DROPOUT",
+      "detected": true,
+      "all_tracks_finite": true,
+      "all_commits_valid": true,
+      "recovered": true,
+      "recovery_ticks": 3,
+      "truth_fallback_used": false
+    },
+    {
+      "category": "GNSS_DROPOUT",
+      "detected": true,
+      "all_tracks_finite": true,
+      "all_commits_valid": true,
+      "recovered": true,
+      "recovery_ticks": 3,
+      "truth_fallback_used": false
+    },
+    {
+      "category": "IMU_VEL_DROPOUT",
+      "detected": true,
+      "all_tracks_finite": true,
+      "all_commits_valid": true,
+      "recovered": true,
+      "recovery_ticks": 3,
+      "truth_fallback_used": false
+    },
+    {
+      "category": "PARTIAL_BATCH_FAILURE",
+      "detected": true,
+      "all_tracks_finite": true,
+      "all_commits_valid": true,
+      "recovered": true,
+      "recovery_ticks": 3,
+      "truth_fallback_used": false
+    },
+    {
+      "category": "DELAYED_OBSERVATIONS",
+      "detected": true,
+      "all_tracks_finite": true,
+      "all_commits_valid": true,
+      "recovered": true,
+      "recovery_ticks": 3,
+      "truth_fallback_used": false
+    },
+    {
+      "category": "OUT_OF_ORDER_TIMESTAMPS",
+      "detected": true,
+      "all_tracks_finite": true,
+      "all_commits_valid": true,
+      "recovered": true,
+      "recovery_ticks": 3,
+      "truth_fallback_used": false
+    },
+    {
+      "category": "DUPLICATE_OBSERVATIONS",
+      "detected": true,
+      "all_tracks_finite": true,
+      "all_commits_valid": true,
+      "recovered": true,
+      "recovery_ticks": 3,
+      "truth_fallback_used": false
+    },
+    {
+      "category": "INVALID_OBSERVATIONS",
+      "detected": true,
+      "all_tracks_finite": true,
+      "all_commits_valid": true,
+      "recovered": true,
+      "recovery_ticks": 3,
+      "truth_fallback_used": false
+    },
+    {
+      "category": "NAN_INF_OBSERVATIONS",
+      "detected": true,
+      "all_tracks_finite": true,
+      "all_commits_valid": true,
+      "recovered": true,
+      "recovery_ticks": 3,
+      "truth_fallback_used": false
+    },
+    {
+      "category": "UNAVAILABLE_SOURCE",
+      "detected": true,
+      "all_tracks_finite": true,
+      "all_commits_valid": true,
+      "recovered": true,
+      "recovery_ticks": 3,
+      "truth_fallback_used": false
+    },
+    {
+      "category": "SINGLE_GNB_OUTAGE",
+      "detected": true,
+      "all_tracks_finite": true,
+      "all_commits_valid": true,
+      "recovered": true,
+      "recovery_ticks": 3,
+      "truth_fallback_used": false
+    },
+    {
+      "category": "MULTI_GNB_OUTAGE",
+      "detected": true,
+      "all_tracks_finite": true,
+      "all_commits_valid": true,
+      "recovered": true,
+      "recovery_ticks": 3,
+      "truth_fallback_used": false
+    },
+    {
+      "category": "CAPACITY_EXHAUSTION",
+      "detected": true,
+      "all_tracks_finite": true,
+      "all_commits_valid": true,
+      "recovered": true,
+      "recovery_ticks": 3,
+      "truth_fallback_used": false
+    },
+    {
+      "category": "LINK_DEGRADATION",
+      "detected": true,
+      "all_tracks_finite": true,
+      "all_commits_valid": true,
+      "recovered": true,
+      "recovery_ticks": 3,
+      "truth_fallback_used": false
+    },
+    {
+      "category": "SUDDEN_RESOURCE_CHANGE",
+      "detected": true,
+      "all_tracks_finite": true,
+      "all_commits_valid": true,
+      "recovered": true,
+      "recovery_ticks": 3,
+      "truth_fallback_used": false
+    },
+    {
+      "category": "PREDICTION_TIMEOUT",
+      "detected": true,
+      "all_tracks_finite": true,
+      "all_commits_valid": true,
+      "recovered": true,
+      "recovery_ticks": 3,
+      "truth_fallback_used": false
+    }
+  ]
+}

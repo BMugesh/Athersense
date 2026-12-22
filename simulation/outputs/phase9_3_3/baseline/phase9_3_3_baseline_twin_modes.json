@@ -1,0 +1,80 @@
+{
+  "modes": [
+    {
+      "mode": "INTERACTIVE_GEOMETRIC_TWIN",
+      "ticks": 1000,
+      "overall_latency": {
+        "n": 1000,
+        "mean_ms": 85.385,
+        "p50_ms": 85.264,
+        "p95_ms": 115.603,
+        "p99_ms": 126.0,
+        "max_ms": 142.958,
+        "min_ms": 46.683
+      },
+      "steady_latency": {
+        "n": 900,
+        "mean_ms": 87.834,
+        "p50_ms": 87.023,
+        "p95_ms": 116.934,
+        "p99_ms": 126.995,
+        "max_ms": 142.958,
+        "min_ms": 51.939
+      },
+      "memory": {
+        "rss_init_mb": 558.059,
+        "rss_end_mb": 360.105,
+        "tracemalloc_end_mb": 14.5104,
+        "tracemalloc_peak_mb": 17.7597
+      },
+      "unbounded_growth_audit": {
+        "recovery_decision_history_len": 1000,
+        "recovery_verification_history_len": 7,
+        "link_state_history_len": 1000,
+        "closed_loop_audit_log_len": 0
+      },
+      "lifecycle": {
+        "valid_transitions": 7,
+        "invalid_transitions_rejected": 1
+      }
+    },
+    {
+      "mode": "PAIRED_CACHE_LIVE",
+      "ticks": 1000,
+      "overall_latency": {
+        "n": 1000,
+        "mean_ms": 516.215,
+        "p50_ms": 547.729,
+        "p95_ms": 685.325,
+        "p99_ms": 781.063,
+        "max_ms": 1238.501,
+        "min_ms": 97.607
+      },
+      "steady_latency": {
+        "n": 900,
+        "mean_ms": 538.361,
+        "p50_ms": 561.472,
+        "p95_ms": 693.616,
+        "p99_ms": 786.218,
+        "max_ms": 1238.501,
+        "min_ms": 289.522
+      },
+      "memory": {
+        "rss_init_mb": 323.965,
+        "rss_end_mb": 339.25,
+        "tracemalloc_end_mb": 20.2459,
+        "tracemalloc_peak_mb": 23.2442
+      },
+      "unbounded_growth_audit": {
+        "recovery_decision_history_len": 1000,
+        "recovery_verification_history_len": 2,
+        "link_state_history_len": 1000,
+        "closed_loop_audit_log_len": 500
+      },
+      "lifecycle": {
+        "valid_transitions": 7,
+        "invalid_transitions_rejected": 1
+      }
+    }
+  ]
+}

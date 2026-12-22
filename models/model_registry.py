@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 from typing import Any, Dict, Tuple
+import warnings
 
 import joblib
 import torch
@@ -14,6 +15,50 @@ from models.feature_engineering import CausalPreprocessor
 
 
 SAVED_DIR = Path(__file__).resolve().parent / "saved"
+
+# Explicit lifecycle registry for legacy Phase 4 artifacts (frozen files preserved for SHA-256 integrity).
+LEGACY_MODEL_STATUS: Dict[str, Dict[str, str]] = {
+    "future_delay_spread_ns": {
+        "status": "RETIRED",
+        "replacement": "None (Phase 8.6 uses geometric/RF features directly; delay-spread regression deferred)",
+        "reason": "Negative R^2 on held-out Phase 3 (-0.474) and Phase 7 (-0.69) tests; worse than mean baseline.",
+    },
+    "los_to_nlos": {
+        "status": "DEPRECATED_SUPERSEDED",
+        "replacement": "phase8_6_predictors.joblib:blockage_1s",
+        "reason": "Low precision (0.200 Phase 3, 0.108 Phase 7) and 15.6% FPR; superseded by Phase 8.6 blockage_1s (F1 0.9838).",
+    },
+    "future_snr_db": {
+        "status": "LEGACY_CLIPPED_ONLY",
+        "replacement": "phase8_6_predictors.joblib:future_snr_1s + DomainSnrCalibrator",
+        "reason": "Linear Ridge can extrapolate outside physical bounds on OOD inputs; clip to [-35, 45] dB if used.",
+    },
+    "link_quality": {
+        "status": "LEGACY_CLIPPED_ONLY",
+        "replacement": "phase8_6_predictors.joblib:link_quality_1s",
+        "reason": "Linear Ridge can extrapolate outside [0, 1] on OOD inputs; clip to [0, 1] if used.",
+    },
+    "degradation": {
+        "status": "LEGACY_BASELINE",
+        "replacement": "phase8_6_predictors.joblib:rf_degradation_1s",
+        "reason": "0.25 s horizon RF classifier had 0.0 pre-event recall; retained for historical Phase 4/7 replay only.",
+    },
+    "outage": {
+        "status": "LEGACY_BASELINE",
+        "replacement": "phase8_6_predictors.joblib:rf_outage_1s",
+        "reason": "0.25 s horizon RF classifier retained for historical Phase 4/7 replay only.",
+    },
+}
+
+
+def get_legacy_model_status(task_name: str) -> Dict[str, str]:
+    """Return lifecycle status metadata for a legacy Phase 4 task."""
+    return dict(
+        LEGACY_MODEL_STATUS.get(
+            task_name,
+            {"status": "UNKNOWN", "replacement": "Unknown", "reason": "No registry entry."},
+        )
+    )
 
 
 def save_model_artifact(
@@ -56,8 +101,24 @@ def save_model_artifact(
 def load_saved_predictor(
     task_name: str,
     save_dir: Path = SAVED_DIR,
+    allow_retired: bool = True,
 ) -> Tuple[Dict[str, Any], CausalPreprocessor, Dict[str, Any]]:
-    """Load the selected best model for `task_name`, its preprocessor, and model metadata."""
+    """Load the selected best model for `task_name`, its preprocessor, and model metadata.
+
+    Frozen legacy artifacts are preserved for reproducibility. If `task_name` is
+    marked `RETIRED` or `DEPRECATED_SUPERSEDED`, callers receive a warning (or
+    `RuntimeError` when `allow_retired=False`).
+    """
+    status_info = get_legacy_model_status(task_name)
+    if status_info["status"] in ("RETIRED", "DEPRECATED_SUPERSEDED"):
+        msg = (
+            f"Legacy Phase 4 model '{task_name}' has status {status_info['status']}: "
+            f"{status_info['reason']} Replacement: {status_info['replacement']}."
+        )
+        if not allow_retired:
+            raise RuntimeError(msg)
+        warnings.warn(msg, DeprecationWarning, stacklevel=2)
+
     meta_path = save_dir / "model_metadata.json"
     with meta_path.open("r", encoding="utf-8") as f:
         metadata = json.load(f)

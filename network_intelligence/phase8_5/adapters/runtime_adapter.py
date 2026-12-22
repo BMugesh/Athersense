@@ -108,6 +108,34 @@ class TwinRuntimeAdapter:
             snap = self._session.step(dt_s)
             return self._build_api_summary(snap)
 
+    def start(self) -> Dict[str, Any]:
+        with self._lock:
+            self._session.start()
+            snap = self._session.get_snapshot()
+            assert snap is not None
+            return self._build_api_summary(snap)
+
+    def pause(self) -> Dict[str, Any]:
+        with self._lock:
+            self._session.pause()
+            snap = self._session.get_snapshot()
+            assert snap is not None
+            return self._build_api_summary(snap)
+
+    def resume(self) -> Dict[str, Any]:
+        with self._lock:
+            self._session.resume()
+            snap = self._session.get_snapshot()
+            assert snap is not None
+            return self._build_api_summary(snap)
+
+    def stop(self) -> Dict[str, Any]:
+        with self._lock:
+            self._session.stop()
+            snap = self._session.get_snapshot()
+            assert snap is not None
+            return self._build_api_summary(snap)
+
     def reset(self) -> Dict[str, Any]:
         with self._lock:
             self._delta_serializer.reset_session(self._session.session_id)

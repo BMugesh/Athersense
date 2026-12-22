@@ -236,7 +236,8 @@ class ClosedLoopOrchestrator:
         rolled_back = False
         t_ex0 = time.perf_counter()
         if self.execution_mode == "controlled_auto":
-            snap_state = copy.deepcopy(link_state)
+            saved_ls_hist_len = len(link_state.history)
+            saved_ls_fields = {k: v for k, v in link_state.__dict__.items() if k != "history"}
             try:
                 if execute_hook is not None:
                     execute_hook(dec, link_state)
@@ -261,16 +262,17 @@ class ClosedLoopOrchestrator:
                     self._pending_verify = {
                         "rec": dec,
                         "pre_snr": cur_snr_now,
-                        "prev_g": snap_state.serving_gnb_idx,
-                        "prev_b": snap_state.serving_beam_idx,
+                        "prev_g": saved_ls_fields["serving_gnb_idx"],
+                        "prev_b": saved_ls_fields["serving_beam_idx"],
                         "steps_elapsed": 0,
                         "horizon_steps": 4 if dec.selected_action == "SWITCH_LINK" else 1,
                         "best_cf_gain": None,
                         "any_outage": False,
                     }
             except Exception as exc:
-                # Atomic rollback leaving controller state completely consistent
-                link_state.__dict__.update(snap_state.__dict__)
+                # Atomic O(1) rollback leaving controller state completely consistent without O(T^2) deepcopy
+                link_state.__dict__.update(saved_ls_fields)
+                del link_state.history[saved_ls_hist_len:]
                 dec.execution_status = "ROLLED_BACK"
                 dec.rationale_bullets.append(f"Execution failed ({exc}); LinkState atomically rolled back.")
                 rolled_back = True

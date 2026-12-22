@@ -1,0 +1,134 @@
+{
+  "manifest_version": "phase9_4_eval_manifest_v1",
+  "registered_at": "2026-12-15T22:55:00+05:30",
+  "status": "PRE_REGISTERED_BEFORE_EXECUTION",
+  "central_research_question": "Can AetherSense use simulated environmental observations, cooperative sensing, AI-based propagation prediction and autonomous optimization to identify deteriorating communication links and select better network paths or resources before communication quality becomes unacceptable?",
+  "hypotheses": {
+    "H0_primary": "Full AetherSense (cooperative fusion + Phase 8.6 ML + global fleet optimization + receding horizon + DeterministicSafetyGate) achieves statistically significant improvement in communication reliability (higher 10th-percentile SNR, higher worst-UAV SNR, higher Jain fairness, fewer capacity violations, and lower outage exposure) over Static, Reactive, and Greedy baselines across challenging D2-D8 scenarios at N=4 and across fleet sizes N=2..10.",
+    "H1_cooperative_sensing": "Under partial sensor visibility / ISAC+GNSS dropout (D7, D8), cooperative EKF + Covariance Intersection reduces tracking RMSE and improves link-state reliability compared with non-cooperative sensing.",
+    "H2_predictive_lead_time": "Phase 8.6 causal propagation inference detects approaching link degradation (>= 0.45 blockage/degradation risk) prior to outage onset (positive prediction lead time > 0 s) with lower false-negative rate than thresholded reactive observation alone (D3, D5, D8).",
+    "H3_global_optimization_fairness": "FleetWideOptimizer increases worst-UAV SNR, p10 SNR, and Jain's fairness index while eliminating avoidable gNB capacity violations compared with uncoordinated Greedy and Reactive policies under dense contention (D4, D6, D8).",
+    "H4_outage_continuity": "Proactive reallocation prevents or shortens outages during dynamic blockage and gNB failures (D3, D5, D6) relative to Reactive and Static policies without triggering gratuitous handovers in Open Environment (D1).",
+    "H5_counterfactual_verification": "CounterfactualVerifier verifies realized post-action SNR delta against the stayed-on-previous-gNB counterfactual plus switching cost, accurately distinguishing genuine improvements from environmental shifts.",
+    "H6_fault_resilience": "Under sensor dropout and gNB outages (D6, D7, D8), operational pipelines preserve safety-gate invariants, bounded latency (p95 <= 250 ms target), and zero ground-truth fallback."
+  },
+  "comparison_policies": [
+    {
+      "id": "STATIC_ALLOCATION",
+      "description": "Fixed initial gNB assignment (gNB_primary with beam-sweep maintenance only); no predictive inference, no adaptive gNB handover, no global optimization.",
+      "cooperative": false,
+      "ml_enabled": false,
+      "global_opt": false
+    },
+    {
+      "id": "REACTIVE_SELECTION",
+      "description": "Uncooperative per-UAV reactive handover using single-source observations and current geometric SNR (CooperativeNetworkCoordinator with cooperative=False, enable_ml=False).",
+      "cooperative": false,
+      "ml_enabled": false,
+      "global_opt": false
+    },
+    {
+      "id": "GREEDY_ALLOCATION",
+      "description": "Myopic greedy per-UAV best-current-SNR resource selector over cooperative fused tracks without global fleet fairness objective, horizon planning, or ML prediction.",
+      "cooperative": true,
+      "ml_enabled": false,
+      "global_opt": false
+    },
+    {
+      "id": "COOPERATIVE_REACTIVE",
+      "description": "Cooperative EKF/CI fusion with capacity-aware reactive coordinator (CooperativeNetworkCoordinator with cooperative=True, enable_ml=False), no ML prediction.",
+      "cooperative": true,
+      "ml_enabled": false,
+      "global_opt": false
+    },
+    {
+      "id": "PREDICTIVE_NON_COOPERATIVE",
+      "description": "Phase 8.6 causal ML prediction restricted to single-source non-cooperative onboard/local observations (CooperativeNetworkCoordinator with cooperative=False, enable_ml=True), retaining DeterministicSafetyGate.",
+      "cooperative": false,
+      "ml_enabled": true,
+      "global_opt": false
+    },
+    {
+      "id": "FULL_AETHERSENSE",
+      "description": "Complete Phase 9.3.3 operational pipeline: AcceleratedIsac + AcceleratedGnssImu + AcceleratedCooperativeFusionEngine + Phase 8.6 Batched Predictor + Phase 9.3 FleetWideOptimizer + RecedingHorizonPlanner + DeterministicSafetyGate + CounterfactualVerifier.",
+      "cooperative": true,
+      "ml_enabled": true,
+      "global_opt": true
+    }
+  ],
+  "scenarios": [
+    "D1_OPEN_ENVIRONMENT",
+    "D2_URBAN_OBSTRUCTION",
+    "D3_DYNAMIC_OBSTRUCTION",
+    "D4_DENSE_NETWORK",
+    "D5_SUDDEN_LINK_DEGRADATION",
+    "D6_GNB_OUTAGE",
+    "D7_SENSOR_DEGRADATION",
+    "D8_COMBINED_ADVERSE"
+  ],
+  "ablation_variants": [
+    "FULL_AETHERSENSE",
+    "ABL_NO_COOP_FUSION",
+    "ABL_NO_ML_PREDICTION",
+    "ABL_NO_GLOBAL_OPT",
+    "ABL_NO_HORIZON",
+    "ABL_NO_UNCERTAINTY_PENALTY",
+    "ABL_NO_COUNTERFACTUAL_VERIFIER",
+    "ABL_UNACCELERATED"
+  ],
+  "experimental_design": {
+    "dt_s": 0.25,
+    "outage_threshold_db": 0.0,
+    "degradation_threshold_db": 10.0,
+    "tuning_seeds_excluded": [101, 202, 303, 999],
+    "primary_n4_comparison": {
+      "fleet_size": 4,
+      "steps_per_episode": 20,
+      "seed_range": [2001, 2030],
+      "num_paired_seeds": 30,
+      "scenarios": "all_8",
+      "policies": "all_6",
+      "total_episodes": 1440
+    },
+    "fleet_scale_comparison": {
+      "fleet_sizes": [2, 3, 6, 8, 10],
+      "steps_per_episode": 16,
+      "seed_range": [3001, 3005],
+      "num_paired_seeds": 5,
+      "scenarios": [
+        "D2_URBAN_OBSTRUCTION",
+        "D4_DENSE_NETWORK",
+        "D6_GNB_OUTAGE",
+        "D8_COMBINED_ADVERSE"
+      ],
+      "policies": "all_6",
+      "total_episodes": 600,
+      "note": "N=4 scaling metrics join seamlessly from primary_n4_comparison."
+    },
+    "ablation_study": {
+      "fleet_size": 4,
+      "steps_per_episode": 20,
+      "seed_range": [4001, 4015],
+      "num_paired_seeds": 15,
+      "unaccelerated_seed_range": [4001, 4005],
+      "scenarios": [
+        "D2_URBAN_OBSTRUCTION",
+        "D3_DYNAMIC_OBSTRUCTION",
+        "D4_DENSE_NETWORK",
+        "D7_SENSOR_DEGRADATION",
+        "D8_COMBINED_ADVERSE"
+      ]
+    }
+  },
+  "statistical_methods": {
+    "summary_stats": ["mean", "std", "median", "iqr", "p5", "p95", "min", "max"],
+    "paired_inference": "Paired bootstrap confidence intervals (10,000 resamples, 95% CI), Wilcoxon signed-rank p-values, paired Cohen's d effect size, and win/tie/loss counts across identical seeds.",
+    "exclusion_rule": "No unfavorable episode may be excluded unless a documented runtime crash/exception occurred; any failed run must be reported explicitly."
+  },
+  "acceptance_criteria": {
+    "operational_gt_leakage": 0,
+    "safety_gate_bypasses": 0,
+    "p95_latency_budget_ms": 250.0,
+    "required_challenging_scenarios_improved_vs_reactive_greedy": ["D3_DYNAMIC_OBSTRUCTION", "D4_DENSE_NETWORK", "D5_SUDDEN_LINK_DEGRADATION", "D6_GNB_OUTAGE", "D8_COMBINED_ADVERSE"]
+  }
+}

@@ -15,6 +15,8 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from backend.api.routes import router
+from backend.api.indoor_routes import indoor_router
+from backend.api.research_routes import research_router
 
 logging.basicConfig(
     level=logging.INFO,
@@ -36,6 +38,8 @@ app.add_middleware(
 )
 
 app.include_router(router)
+app.include_router(indoor_router)
+app.include_router(research_router)
 
 # Serve built dashboard assets if available
 dashboard_dist = PROJECT_ROOT / "dashboard" / "dist"

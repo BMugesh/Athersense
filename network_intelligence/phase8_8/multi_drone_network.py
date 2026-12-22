@@ -6,7 +6,7 @@ from dataclasses import asdict, dataclass, field
 import math
 import threading
 import time
-from typing import Any, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
 
 from network_intelligence.phase8_5.geometry import GeometricVisibilityKernel, ReflectionKernel
 from network_intelligence.phase8_5.session.entity_controller import InteractiveEntityController
@@ -124,6 +124,32 @@ def create_default_multi_drone_specs() -> Tuple[EntitySpec, ...]:
     )
 
 
+class _FastVisProxy:
+    """Zero-copy visibility proxy routing check_visibility via AcceleratedGeometryEngine."""
+
+    def __init__(self, geom_engine: Any) -> None:
+        self._geom = geom_engine
+        self.model = geom_engine.vis.model
+
+    @property
+    def geometry_version(self) -> str:
+        return self._geom.vis.geometry_version
+
+    def check_visibility(
+        self,
+        source_id: str,
+        source_pos: Optional[Sequence[float]],
+        target_id: str,
+        target_pos: Optional[Sequence[float]],
+        ignore_building_id: Optional[str] = None,
+    ) -> Any:
+        if ignore_building_id is not None or source_pos is None or target_pos is None:
+            return self._geom.vis.check_visibility(
+                source_id, source_pos, target_id, target_pos, ignore_building_id=ignore_building_id
+            )
+        return self._geom.check_visibility_fast(source_id, source_pos, target_id, target_pos)
+
+
 class MultiDroneNetworkSession:
     """Authoritative Phase 8.8 multi-drone, multi-gNB, multi-node ISAC session."""
 
@@ -158,7 +184,12 @@ class MultiDroneNetworkSession:
             if self.phase9_3_2_pipeline is not None
             else CovarianceAwareMultiNodeFusion(self.vis, self.refl)
         )
-        self.allocator = CoordinatedResourceAllocator(self.vis)
+        self._eval_vis = (
+            _FastVisProxy(self.phase9_3_2_pipeline.geom_engine)
+            if self.phase9_3_2_pipeline is not None
+            else self.vis
+        )
+        self.allocator = CoordinatedResourceAllocator(self._eval_vis)  # type: ignore[arg-type]
         self.sensor_pipeline = (
             self.phase9_3_2_pipeline.sensor_pipeline
             if self.phase9_3_2_pipeline is not None
@@ -192,14 +223,26 @@ class MultiDroneNetworkSession:
         self.sequence_id: int = 0
         self.priorities: Dict[str, DronePriority] = {}
         self._last_snapshot: Optional[Dict[str, Any]] = None
+        self._closed: bool = False
 
     def close(self) -> None:
         with self._lock:
+            if self._closed:
+                return
+            self._closed = True
             if self.phase9_3_2_pipeline is not None:
                 self.phase9_3_2_pipeline.close()
             if hasattr(self.phase9_3_orchestrator, "reset"):
                 self.phase9_3_orchestrator.reset()
+            self._prev_eval_matches.clear()
             self._last_snapshot = None
+
+    def __enter__(self) -> "MultiDroneNetworkSession":
+        return self
+
+    def __exit__(self, exc_type: Any, exc: Any, tb: Any) -> bool:
+        self.close()
+        return False
 
     def set_gnb_health(self, gnb_id: str, health: SensorNodeHealth, available: Optional[bool] = None) -> None:
         with self._lock:
@@ -241,6 +284,7 @@ class MultiDroneNetworkSession:
         dt_s: float = 0.25,
         *,
         include_clutter_ghost: bool = False,
+        dropout_uav_ids: Optional[Set[str]] = None,
     ) -> Dict[str, Any]:
         with self._lock:
             t0 = time.perf_counter()
@@ -261,6 +305,7 @@ class MultiDroneNetworkSession:
                     gnb_list=gnb_list,
                     sensor_positions=sensor_positions,
                     include_clutter_ghost=include_clutter_ghost,
+                    dropout_uav_ids=dropout_uav_ids,
                 )
                 vis_matrix = p932_up.vis_matrix
                 raw_obs = p932_up.raw_obs
@@ -446,17 +491,27 @@ class MultiDroneNetworkSession:
                 fused_tracks=coop_tracks,
                 operational_assignments={a.uav_id: a.serving_gnb_id for a in coop_decision.actions},
                 gnb_configs=gnb_list,
-                vis_kernel=self.vis,
+                vis_kernel=self._eval_vis,
                 refl_kernel=self.refl,
                 codebook=self.allocator.codebook,
                 prev_entity_to_track=self._prev_eval_matches,
             )
 
+            active_obs_raw = getattr(self.vis, "active_obstacles", None) or {}
+            active_obstacles = [
+                {
+                    "obstacle_id": str(oid),
+                    "min_xyz": [float(v) for v in bounds[0]],
+                    "max_xyz": [float(v) for v in bounds[1]],
+                }
+                for oid, bounds in active_obs_raw.items()
+            ]
             snap = {
                 "sequence_id": self.sequence_id,
                 "simulation_time_s": self.sim_time_s,
                 "coord_frame": "munich_enu_m",
                 "environment_version": self.vis.geometry_version,
+                "dynamic_obstacles": active_obstacles,
                 "gnbs": gnb_list,
                 "ground_truth_entities": truth_entities,
                 "visibility_matrix": vis_matrix,
@@ -501,4 +556,7 @@ class MultiDroneNetworkSession:
                 },
             }
             self._last_snapshot = snap
+            self._last_accepted_obs = accepted_obs
+            self._last_coop_tracks = coop_tracks
+            self._last_coop_decision = coop_decision
             return snap

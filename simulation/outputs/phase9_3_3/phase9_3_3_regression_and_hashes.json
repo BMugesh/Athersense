@@ -1,0 +1,27 @@
+{
+  "hashes": {
+    "phase8_6_model_path": "b545babd3c1ff41772fdb666f8762ad38da6f0446011966189092f46499a325f",
+    "phase9_2_benchmark": "a8661a8506e863a2a99fb82ff8bacbeea3d85c5ab39bb8ba344ab41c181ee697",
+    "phase9_3_benchmark": "59c32a4b066e70b1f0c3579e5a45963b5f448358cf37edfaf4d5f2f7417c05b0",
+    "phase9_3_1_final_report": "eec92214ed8e2f359bb42b2022e2eaad559b2c43a5bf03e0b1de1b74255b2223",
+    "phase9_3_1_benchmark": "7d6a18c3589619cc75f8c700344148c1ae3404824197e2aa179def4ce5f9c419",
+    "phase9_3_2_final_report": "2bbf9b6085d4ea6d2c3425225a474eebda77ce69604c2d6b2ab2c6cbf7434073"
+  },
+  "historical_matches": {
+    "phase8_6_model_matches_932": true,
+    "phase9_2_benchmark_matches_932": true,
+    "phase9_3_benchmark_matches_932": true,
+    "phase9_3_1_final_report_matches_932": true,
+    "phase9_3_1_benchmark_matches_932": true,
+    "phase8_4_6_json_count": 3,
+    "phase8_5_2_json_count": 3
+  },
+  "full_repo_pytest": {
+    "tests": 201,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "time_s": 254.484,
+    "exit_code": 0
+  }
+}

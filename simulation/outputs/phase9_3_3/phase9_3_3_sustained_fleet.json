@@ -1,0 +1,1386 @@
+{
+  "episodes": [
+    {
+      "fleet_size": 2,
+      "seed": 101,
+      "ticks": 1000,
+      "overall_latency": {
+        "n": 1000,
+        "mean_ms": 34.506,
+        "p50_ms": 34.13,
+        "p95_ms": 41.954,
+        "p99_ms": 47.672,
+        "max_ms": 188.208,
+        "min_ms": 21.157
+      },
+      "warmup_latency": {
+        "n": 100,
+        "mean_ms": 36.761,
+        "p50_ms": 36.387,
+        "p95_ms": 47.003,
+        "p99_ms": 53.879,
+        "max_ms": 74.906,
+        "min_ms": 25.511
+      },
+      "steady_latency": {
+        "n": 900,
+        "mean_ms": 34.256,
+        "p50_ms": 33.926,
+        "p95_ms": 41.423,
+        "p99_ms": 46.951,
+        "max_ms": 188.208,
+        "min_ms": 21.157
+      },
+      "first_10pct_p95_ms": 47.003,
+      "final_10pct_p95_ms": 39.803,
+      "p95_meets_250ms": true,
+      "outage_p95_ms": 32.105,
+      "sensor_dropout_p95_ms": 33.264,
+      "post_recovery_p95_ms": 40.23,
+      "post_pause_resume_max_ms": 43.168,
+      "rolling_200tick_windows": [
+        {
+          "tick_end": 200,
+          "p95_ms": 47.003,
+          "mean_ms": 37.299
+        },
+        {
+          "tick_end": 400,
+          "p95_ms": 42.197,
+          "mean_ms": 34.247
+        },
+        {
+          "tick_end": 600,
+          "p95_ms": 39.235,
+          "mean_ms": 33.409
+        },
+        {
+          "tick_end": 800,
+          "p95_ms": 39.126,
+          "mean_ms": 32.689
+        },
+        {
+          "tick_end": 1000,
+          "p95_ms": 40.649,
+          "mean_ms": 34.887
+        }
+      ],
+      "memory": {
+        "rss_init_mb": 523.035,
+        "rss_warmup_mb": 555.348,
+        "rss_end_mb": 558.207,
+        "rss_after_close_mb": 558.207
+      },
+      "cpu_percent": {
+        "mean": 576.51,
+        "peak": 599.6
+      },
+      "resource_occupancy": {
+        "session_id": "multi_1990913963408",
+        "link_history_entries": 256,
+        "link_history_limit": 256,
+        "recovery_history_entries": 0,
+        "recovery_history_limit": 256,
+        "verification_history_entries": 0,
+        "verification_history_limit": 256,
+        "audit_log_entries": 0,
+        "audit_log_limit": 256,
+        "vis_cache_entries": 1024,
+        "vis_cache_limit": 1024,
+        "refl_cache_entries": 256,
+        "refl_cache_limit": 256,
+        "pred_cache_entries": 512,
+        "pred_cache_limit": 512,
+        "seen_obs_entries": 1024,
+        "seen_obs_limit": 1024,
+        "expired_track_entries": 0,
+        "expired_track_limit": 64,
+        "verification_jobs_stored": 0,
+        "verification_jobs_limit": 256,
+        "active_threads": 1,
+        "all_bounded": true
+      },
+      "health_summary": {
+        "health_state": "HEALTHY",
+        "session_id": "sust_n2_s101",
+        "lifecycle_state": "RUNNING",
+        "tick": 1000,
+        "sim_time_s": 250.0,
+        "last_successful_tick": 1000,
+        "last_failure": null,
+        "recovery_status": "nominal",
+        "fault_recovery_duration_ticks": 26,
+        "observation_count": 8,
+        "dropped_observations": 0,
+        "invalid_observations": 0,
+        "track_counts": {
+          "active_total": 2,
+          "tentative": 0,
+          "confirmed": 2,
+          "coasting": 0,
+          "stale": 0,
+          "expired": 0,
+          "suppressed_ghosts": 0
+        },
+        "prediction_validity_ratio": 0.9965,
+        "allocation_success_rate": 1.0,
+        "safety_rejections_total": 0,
+        "rss_mb": 558.207,
+        "cache_occupancy": {
+          "vis": 1024,
+          "refl": 256,
+          "pred": 512
+        },
+        "queue_occupancy": 0,
+        "active_workers": 1,
+        "pending_tasks": 0,
+        "recent_tick_ms": 35.313,
+        "rolling_p50_ms": 33.519,
+        "rolling_p95_ms": 39.987,
+        "rolling_p99_ms": 42.253,
+        "rolling_max_ms": 188.178,
+        "slowest_stage": "orchestrator_ms",
+        "ground_truth_accessed": false
+      },
+      "fault_events_count": 8,
+      "recoveries_completed": 4,
+      "pause_cycles_verified": 3
+    },
+    {
+      "fleet_size": 3,
+      "seed": 202,
+      "ticks": 1000,
+      "overall_latency": {
+        "n": 1000,
+        "mean_ms": 46.11,
+        "p50_ms": 45.913,
+        "p95_ms": 54.335,
+        "p99_ms": 61.133,
+        "max_ms": 201.203,
+        "min_ms": 27.851
+      },
+      "warmup_latency": {
+        "n": 100,
+        "mean_ms": 46.725,
+        "p50_ms": 46.162,
+        "p95_ms": 57.042,
+        "p99_ms": 71.534,
+        "max_ms": 72.412,
+        "min_ms": 35.134
+      },
+      "steady_latency": {
+        "n": 900,
+        "mean_ms": 46.041,
+        "p50_ms": 45.866,
+        "p95_ms": 54.175,
+        "p99_ms": 59.914,
+        "max_ms": 201.203,
+        "min_ms": 27.851
+      },
+      "first_10pct_p95_ms": 57.042,
+      "final_10pct_p95_ms": 51.496,
+      "p95_meets_250ms": true,
+      "outage_p95_ms": 45.747,
+      "sensor_dropout_p95_ms": 42.659,
+      "post_recovery_p95_ms": 54.602,
+      "post_pause_resume_max_ms": 52.938,
+      "rolling_200tick_windows": [
+        {
+          "tick_end": 200,
+          "p95_ms": 54.35,
+          "mean_ms": 45.404
+        },
+        {
+          "tick_end": 400,
+          "p95_ms": 54.175,
+          "mean_ms": 45.541
+        },
+        {
+          "tick_end": 600,
+          "p95_ms": 54.821,
+          "mean_ms": 46.751
+        },
+        {
+          "tick_end": 800,
+          "p95_ms": 55.427,
+          "mean_ms": 46.632
+        },
+        {
+          "tick_end": 1000,
+          "p95_ms": 53.33,
+          "mean_ms": 46.221
+        }
+      ],
+      "memory": {
+        "rss_init_mb": 555.211,
+        "rss_warmup_mb": 557.098,
+        "rss_end_mb": 559.066,
+        "rss_after_close_mb": 559.066
+      },
+      "cpu_percent": {
+        "mean": 579.44,
+        "peak": 599.0
+      },
+      "resource_occupancy": {
+        "session_id": "multi_1990912788240",
+        "link_history_entries": 384,
+        "link_history_limit": 384,
+        "recovery_history_entries": 0,
+        "recovery_history_limit": 256,
+        "verification_history_entries": 0,
+        "verification_history_limit": 256,
+        "audit_log_entries": 0,
+        "audit_log_limit": 256,
+        "vis_cache_entries": 1024,
+        "vis_cache_limit": 1024,
+        "refl_cache_entries": 256,
+        "refl_cache_limit": 256,
+        "pred_cache_entries": 512,
+        "pred_cache_limit": 512,
+        "seen_obs_entries": 1024,
+        "seen_obs_limit": 1024,
+        "expired_track_entries": 1,
+        "expired_track_limit": 64,
+        "verification_jobs_stored": 0,
+        "verification_jobs_limit": 256,
+        "active_threads": 1,
+        "all_bounded": true
+      },
+      "health_summary": {
+        "health_state": "HEALTHY",
+        "session_id": "sust_n3_s202",
+        "lifecycle_state": "RUNNING",
+        "tick": 1000,
+        "sim_time_s": 250.0,
+        "last_successful_tick": 1000,
+        "last_failure": null,
+        "recovery_status": "nominal",
+        "fault_recovery_duration_ticks": 26,
+        "observation_count": 12,
+        "dropped_observations": 0,
+        "invalid_observations": 0,
+        "track_counts": {
+          "active_total": 3,
+          "tentative": 0,
+          "confirmed": 3,
+          "coasting": 0,
+          "stale": 0,
+          "expired": 0,
+          "suppressed_ghosts": 0
+        },
+        "prediction_validity_ratio": 0.996,
+        "allocation_success_rate": 1.0,
+        "safety_rejections_total": 0,
+        "rss_mb": 559.066,
+        "cache_occupancy": {
+          "vis": 1024,
+          "refl": 256,
+          "pred": 512
+        },
+        "queue_occupancy": 0,
+        "active_workers": 1,
+        "pending_tasks": 0,
+        "recent_tick_ms": 47.179,
+        "rolling_p50_ms": 45.697,
+        "rolling_p95_ms": 53.326,
+        "rolling_p99_ms": 55.391,
+        "rolling_max_ms": 56.865,
+        "slowest_stage": "orchestrator_ms",
+        "ground_truth_accessed": false
+      },
+      "fault_events_count": 8,
+      "recoveries_completed": 4,
+      "pause_cycles_verified": 3
+    },
+    {
+      "fleet_size": 4,
+      "seed": 101,
+      "ticks": 1000,
+      "overall_latency": {
+        "n": 1000,
+        "mean_ms": 59.411,
+        "p50_ms": 59.458,
+        "p95_ms": 68.329,
+        "p99_ms": 75.665,
+        "max_ms": 236.404,
+        "min_ms": 42.801
+      },
+      "warmup_latency": {
+        "n": 100,
+        "mean_ms": 60.801,
+        "p50_ms": 60.376,
+        "p95_ms": 74.961,
+        "p99_ms": 79.786,
+        "max_ms": 86.334,
+        "min_ms": 43.184
+      },
+      "steady_latency": {
+        "n": 900,
+        "mean_ms": 59.256,
+        "p50_ms": 59.351,
+        "p95_ms": 67.952,
+        "p99_ms": 73.013,
+        "max_ms": 236.404,
+        "min_ms": 42.801
+      },
+      "first_10pct_p95_ms": 74.961,
+      "final_10pct_p95_ms": 66.776,
+      "p95_meets_250ms": true,
+      "outage_p95_ms": 56.493,
+      "sensor_dropout_p95_ms": 60.956,
+      "post_recovery_p95_ms": 66.77,
+      "post_pause_resume_max_ms": 56.252,
+      "rolling_200tick_windows": [
+        {
+          "tick_end": 200,
+          "p95_ms": 70.035,
+          "mean_ms": 59.681
+        },
+        {
+          "tick_end": 400,
+          "p95_ms": 69.121,
+          "mean_ms": 58.93
+        },
+        {
+          "tick_end": 600,
+          "p95_ms": 68.984,
+          "mean_ms": 60.699
+        },
+        {
+          "tick_end": 800,
+          "p95_ms": 67.808,
+          "mean_ms": 59.096
+        },
+        {
+          "tick_end": 1000,
+          "p95_ms": 67.02,
+          "mean_ms": 58.646
+        }
+      ],
+      "memory": {
+        "rss_init_mb": 558.066,
+        "rss_warmup_mb": 559.621,
+        "rss_end_mb": 560.566,
+        "rss_after_close_mb": 560.566
+      },
+      "cpu_percent": {
+        "mean": 581.55,
+        "peak": 602.0
+      },
+      "resource_occupancy": {
+        "session_id": "multi_1990916347088",
+        "link_history_entries": 512,
+        "link_history_limit": 512,
+        "recovery_history_entries": 0,
+        "recovery_history_limit": 256,
+        "verification_history_entries": 0,
+        "verification_history_limit": 256,
+        "audit_log_entries": 0,
+        "audit_log_limit": 256,
+        "vis_cache_entries": 1024,
+        "vis_cache_limit": 1024,
+        "refl_cache_entries": 256,
+        "refl_cache_limit": 256,
+        "pred_cache_entries": 512,
+        "pred_cache_limit": 512,
+        "seen_obs_entries": 1024,
+        "seen_obs_limit": 1024,
+        "expired_track_entries": 1,
+        "expired_track_limit": 64,
+        "verification_jobs_stored": 0,
+        "verification_jobs_limit": 256,
+        "active_threads": 1,
+        "all_bounded": true
+      },
+      "health_summary": {
+        "health_state": "HEALTHY",
+        "session_id": "sust_n4_s101",
+        "lifecycle_state": "RUNNING",
+        "tick": 1000,
+        "sim_time_s": 250.0,
+        "last_successful_tick": 1000,
+        "last_failure": null,
+        "recovery_status": "nominal",
+        "fault_recovery_duration_ticks": 26,
+        "observation_count": 16,
+        "dropped_observations": 0,
+        "invalid_observations": 0,
+        "track_counts": {
+          "active_total": 4,
+          "tentative": 0,
+          "confirmed": 4,
+          "coasting": 0,
+          "stale": 0,
+          "expired": 0,
+          "suppressed_ghosts": 0
+        },
+        "prediction_validity_ratio": 0.995,
+        "allocation_success_rate": 1.0,
+        "safety_rejections_total": 0,
+        "rss_mb": 560.566,
+        "cache_occupancy": {
+          "vis": 1024,
+          "refl": 256,
+          "pred": 512
+        },
+        "queue_occupancy": 0,
+        "active_workers": 1,
+        "pending_tasks": 0,
+        "recent_tick_ms": 45.641,
+        "rolling_p50_ms": 58.207,
+        "rolling_p95_ms": 66.847,
+        "rolling_p99_ms": 70.074,
+        "rolling_max_ms": 73.78,
+        "slowest_stage": "orchestrator_ms",
+        "ground_truth_accessed": false
+      },
+      "fault_events_count": 8,
+      "recoveries_completed": 4,
+      "pause_cycles_verified": 3
+    },
+    {
+      "fleet_size": 4,
+      "seed": 202,
+      "ticks": 1000,
+      "overall_latency": {
+        "n": 1000,
+        "mean_ms": 58.415,
+        "p50_ms": 58.317,
+        "p95_ms": 67.984,
+        "p99_ms": 73.354,
+        "max_ms": 231.383,
+        "min_ms": 42.985
+      },
+      "warmup_latency": {
+        "n": 100,
+        "mean_ms": 60.46,
+        "p50_ms": 59.543,
+        "p95_ms": 71.239,
+        "p99_ms": 81.053,
+        "max_ms": 89.475,
+        "min_ms": 47.273
+      },
+      "steady_latency": {
+        "n": 900,
+        "mean_ms": 58.188,
+        "p50_ms": 58.142,
+        "p95_ms": 67.739,
+        "p99_ms": 71.968,
+        "max_ms": 231.383,
+        "min_ms": 42.985
+      },
+      "first_10pct_p95_ms": 71.239,
+      "final_10pct_p95_ms": 68.614,
+      "p95_meets_250ms": true,
+      "outage_p95_ms": 58.518,
+      "sensor_dropout_p95_ms": 53.714,
+      "post_recovery_p95_ms": 70.453,
+      "post_pause_resume_max_ms": 57.119,
+      "rolling_200tick_windows": [
+        {
+          "tick_end": 200,
+          "p95_ms": 67.642,
+          "mean_ms": 59.296
+        },
+        {
+          "tick_end": 400,
+          "p95_ms": 67.81,
+          "mean_ms": 58.441
+        },
+        {
+          "tick_end": 600,
+          "p95_ms": 68.72,
+          "mean_ms": 59.281
+        },
+        {
+          "tick_end": 800,
+          "p95_ms": 68.257,
+          "mean_ms": 58.99
+        },
+        {
+          "tick_end": 1000,
+          "p95_ms": 66.746,
+          "mean_ms": 56.066
+        }
+      ],
+      "memory": {
+        "rss_init_mb": 560.566,
+        "rss_warmup_mb": 560.68,
+        "rss_end_mb": 560.664,
+        "rss_after_close_mb": 560.664
+      },
+      "cpu_percent": {
+        "mean": 579.64,
+        "peak": 595.8
+      },
+      "resource_occupancy": {
+        "session_id": "multi_1990909775888",
+        "link_history_entries": 512,
+        "link_history_limit": 512,
+        "recovery_history_entries": 0,
+        "recovery_history_limit": 256,
+        "verification_history_entries": 0,
+        "verification_history_limit": 256,
+        "audit_log_entries": 0,
+        "audit_log_limit": 256,
+        "vis_cache_entries": 1024,
+        "vis_cache_limit": 1024,
+        "refl_cache_entries": 256,
+        "refl_cache_limit": 256,
+        "pred_cache_entries": 512,
+        "pred_cache_limit": 512,
+        "seen_obs_entries": 1024,
+        "seen_obs_limit": 1024,
+        "expired_track_entries": 1,
+        "expired_track_limit": 64,
+        "verification_jobs_stored": 0,
+        "verification_jobs_limit": 256,
+        "active_threads": 1,
+        "all_bounded": true
+      },
+      "health_summary": {
+        "health_state": "HEALTHY",
+        "session_id": "sust_n4_s202",
+        "lifecycle_state": "RUNNING",
+        "tick": 1000,
+        "sim_time_s": 250.0,
+        "last_successful_tick": 1000,
+        "last_failure": null,
+        "recovery_status": "nominal",
+        "fault_recovery_duration_ticks": 26,
+        "observation_count": 16,
+        "dropped_observations": 0,
+        "invalid_observations": 0,
+        "track_counts": {
+          "active_total": 4,
+          "tentative": 0,
+          "confirmed": 4,
+          "coasting": 0,
+          "stale": 0,
+          "expired": 0,
+          "suppressed_ghosts": 0
+        },
+        "prediction_validity_ratio": 0.995,
+        "allocation_success_rate": 1.0,
+        "safety_rejections_total": 0,
+        "rss_mb": 560.664,
+        "cache_occupancy": {
+          "vis": 1024,
+          "refl": 256,
+          "pred": 512
+        },
+        "queue_occupancy": 0,
+        "active_workers": 1,
+        "pending_tasks": 0,
+        "recent_tick_ms": 71.584,
+        "rolling_p50_ms": 56.023,
+        "rolling_p95_ms": 66.541,
+        "rolling_p99_ms": 71.376,
+        "rolling_max_ms": 73.3,
+        "slowest_stage": "orchestrator_ms",
+        "ground_truth_accessed": false
+      },
+      "fault_events_count": 8,
+      "recoveries_completed": 4,
+      "pause_cycles_verified": 3
+    },
+    {
+      "fleet_size": 6,
+      "seed": 101,
+      "ticks": 1000,
+      "overall_latency": {
+        "n": 1000,
+        "mean_ms": 86.676,
+        "p50_ms": 85.308,
+        "p95_ms": 104.174,
+        "p99_ms": 139.653,
+        "max_ms": 277.857,
+        "min_ms": 60.334
+      },
+      "warmup_latency": {
+        "n": 100,
+        "mean_ms": 99.117,
+        "p50_ms": 91.804,
+        "p95_ms": 144.82,
+        "p99_ms": 157.065,
+        "max_ms": 228.929,
+        "min_ms": 65.193
+      },
+      "steady_latency": {
+        "n": 900,
+        "mean_ms": 85.293,
+        "p50_ms": 85.085,
+        "p95_ms": 98.81,
+        "p99_ms": 110.012,
+        "max_ms": 277.857,
+        "min_ms": 60.334
+      },
+      "first_10pct_p95_ms": 144.82,
+      "final_10pct_p95_ms": 98.751,
+      "p95_meets_250ms": true,
+      "outage_p95_ms": 87.375,
+      "sensor_dropout_p95_ms": 76.711,
+      "post_recovery_p95_ms": 95.938,
+      "post_pause_resume_max_ms": 91.689,
+      "rolling_200tick_windows": [
+        {
+          "tick_end": 200,
+          "p95_ms": 138.355,
+          "mean_ms": 92.532
+        },
+        {
+          "tick_end": 400,
+          "p95_ms": 98.293,
+          "mean_ms": 86.395
+        },
+        {
+          "tick_end": 600,
+          "p95_ms": 96.869,
+          "mean_ms": 86.381
+        },
+        {
+          "tick_end": 800,
+          "p95_ms": 100.663,
+          "mean_ms": 84.353
+        },
+        {
+          "tick_end": 1000,
+          "p95_ms": 98.492,
+          "mean_ms": 83.716
+        }
+      ],
+      "memory": {
+        "rss_init_mb": 560.664,
+        "rss_warmup_mb": 560.684,
+        "rss_end_mb": 561.367,
+        "rss_after_close_mb": 561.367
+      },
+      "cpu_percent": {
+        "mean": 571.97,
+        "peak": 598.6
+      },
+      "resource_occupancy": {
+        "session_id": "multi_1990944134352",
+        "link_history_entries": 768,
+        "link_history_limit": 768,
+        "recovery_history_entries": 0,
+        "recovery_history_limit": 256,
+        "verification_history_entries": 0,
+        "verification_history_limit": 256,
+        "audit_log_entries": 0,
+        "audit_log_limit": 256,
+        "vis_cache_entries": 1024,
+        "vis_cache_limit": 1024,
+        "refl_cache_entries": 256,
+        "refl_cache_limit": 256,
+        "pred_cache_entries": 512,
+        "pred_cache_limit": 512,
+        "seen_obs_entries": 1024,
+        "seen_obs_limit": 1024,
+        "expired_track_entries": 1,
+        "expired_track_limit": 64,
+        "verification_jobs_stored": 0,
+        "verification_jobs_limit": 256,
+        "active_threads": 1,
+        "all_bounded": true
+      },
+      "health_summary": {
+        "health_state": "HEALTHY",
+        "session_id": "sust_n6_s101",
+        "lifecycle_state": "RUNNING",
+        "tick": 1000,
+        "sim_time_s": 250.0,
+        "last_successful_tick": 1000,
+        "last_failure": null,
+        "recovery_status": "nominal",
+        "fault_recovery_duration_ticks": 26,
+        "observation_count": 24,
+        "dropped_observations": 0,
+        "invalid_observations": 0,
+        "track_counts": {
+          "active_total": 6,
+          "tentative": 0,
+          "confirmed": 6,
+          "coasting": 0,
+          "stale": 0,
+          "expired": 0,
+          "suppressed_ghosts": 0
+        },
+        "prediction_validity_ratio": 0.9965,
+        "allocation_success_rate": 1.0,
+        "safety_rejections_total": 1,
+        "rss_mb": 561.367,
+        "cache_occupancy": {
+          "vis": 1024,
+          "refl": 256,
+          "pred": 512
+        },
+        "queue_occupancy": 0,
+        "active_workers": 1,
+        "pending_tasks": 0,
+        "recent_tick_ms": 78.249,
+        "rolling_p50_ms": 83.282,
+        "rolling_p95_ms": 98.348,
+        "rolling_p99_ms": 107.505,
+        "rolling_max_ms": 227.931,
+        "slowest_stage": "orchestrator_ms",
+        "ground_truth_accessed": false
+      },
+      "fault_events_count": 8,
+      "recoveries_completed": 4,
+      "pause_cycles_verified": 3
+    },
+    {
+      "fleet_size": 8,
+      "seed": 202,
+      "ticks": 1000,
+      "overall_latency": {
+        "n": 1000,
+        "mean_ms": 141.048,
+        "p50_ms": 140.121,
+        "p95_ms": 160.503,
+        "p99_ms": 180.265,
+        "max_ms": 336.564,
+        "min_ms": 94.967
+      },
+      "warmup_latency": {
+        "n": 100,
+        "mean_ms": 149.337,
+        "p50_ms": 145.748,
+        "p95_ms": 174.733,
+        "p99_ms": 196.647,
+        "max_ms": 317.931,
+        "min_ms": 114.373
+      },
+      "steady_latency": {
+        "n": 900,
+        "mean_ms": 140.127,
+        "p50_ms": 139.569,
+        "p95_ms": 156.852,
+        "p99_ms": 172.796,
+        "max_ms": 336.564,
+        "min_ms": 94.967
+      },
+      "first_10pct_p95_ms": 174.733,
+      "final_10pct_p95_ms": 153.031,
+      "p95_meets_250ms": true,
+      "outage_p95_ms": 132.149,
+      "sensor_dropout_p95_ms": 119.923,
+      "post_recovery_p95_ms": 167.108,
+      "post_pause_resume_max_ms": 145.4,
+      "rolling_200tick_windows": [
+        {
+          "tick_end": 200,
+          "p95_ms": 167.352,
+          "mean_ms": 144.656
+        },
+        {
+          "tick_end": 400,
+          "p95_ms": 156.884,
+          "mean_ms": 139.329
+        },
+        {
+          "tick_end": 600,
+          "p95_ms": 154.892,
+          "mean_ms": 139.951
+        },
+        {
+          "tick_end": 800,
+          "p95_ms": 157.048,
+          "mean_ms": 139.25
+        },
+        {
+          "tick_end": 1000,
+          "p95_ms": 157.65,
+          "mean_ms": 142.055
+        }
+      ],
+      "memory": {
+        "rss_init_mb": 561.367,
+        "rss_warmup_mb": 562.988,
+        "rss_end_mb": 565.176,
+        "rss_after_close_mb": 565.176
+      },
+      "cpu_percent": {
+        "mean": 416.85,
+        "peak": 474.1
+      },
+      "resource_occupancy": {
+        "session_id": "multi_1990911812240",
+        "link_history_entries": 1024,
+        "link_history_limit": 1024,
+        "recovery_history_entries": 0,
+        "recovery_history_limit": 256,
+        "verification_history_entries": 0,
+        "verification_history_limit": 256,
+        "audit_log_entries": 0,
+        "audit_log_limit": 256,
+        "vis_cache_entries": 1024,
+        "vis_cache_limit": 1024,
+        "refl_cache_entries": 256,
+        "refl_cache_limit": 256,
+        "pred_cache_entries": 512,
+        "pred_cache_limit": 512,
+        "seen_obs_entries": 1024,
+        "seen_obs_limit": 1024,
+        "expired_track_entries": 2,
+        "expired_track_limit": 64,
+        "verification_jobs_stored": 0,
+        "verification_jobs_limit": 256,
+        "active_threads": 1,
+        "all_bounded": true
+      },
+      "health_summary": {
+        "health_state": "HEALTHY",
+        "session_id": "sust_n8_s202",
+        "lifecycle_state": "RUNNING",
+        "tick": 1000,
+        "sim_time_s": 250.0,
+        "last_successful_tick": 1000,
+        "last_failure": null,
+        "recovery_status": "nominal",
+        "fault_recovery_duration_ticks": 26,
+        "observation_count": 48,
+        "dropped_observations": 0,
+        "invalid_observations": 0,
+        "track_counts": {
+          "active_total": 8,
+          "tentative": 0,
+          "confirmed": 8,
+          "coasting": 0,
+          "stale": 0,
+          "expired": 0,
+          "suppressed_ghosts": 0
+        },
+        "prediction_validity_ratio": 0.9822,
+        "allocation_success_rate": 1.0,
+        "safety_rejections_total": 7,
+        "rss_mb": 565.176,
+        "cache_occupancy": {
+          "vis": 1024,
+          "refl": 256,
+          "pred": 512
+        },
+        "queue_occupancy": 0,
+        "active_workers": 1,
+        "pending_tasks": 0,
+        "recent_tick_ms": 142.429,
+        "rolling_p50_ms": 139.875,
+        "rolling_p95_ms": 156.839,
+        "rolling_p99_ms": 176.085,
+        "rolling_max_ms": 333.256,
+        "slowest_stage": "orchestrator_ms",
+        "ground_truth_accessed": false
+      },
+      "fault_events_count": 8,
+      "recoveries_completed": 4,
+      "pause_cycles_verified": 3
+    },
+    {
+      "fleet_size": 10,
+      "seed": 101,
+      "ticks": 1000,
+      "overall_latency": {
+        "n": 1000,
+        "mean_ms": 185.819,
+        "p50_ms": 172.691,
+        "p95_ms": 275.601,
+        "p99_ms": 318.601,
+        "max_ms": 441.98,
+        "min_ms": 125.422
+      },
+      "warmup_latency": {
+        "n": 100,
+        "mean_ms": 171.052,
+        "p50_ms": 166.645,
+        "p95_ms": 202.996,
+        "p99_ms": 285.866,
+        "max_ms": 301.57,
+        "min_ms": 139.931
+      },
+      "steady_latency": {
+        "n": 900,
+        "mean_ms": 187.46,
+        "p50_ms": 173.286,
+        "p95_ms": 277.557,
+        "p99_ms": 318.965,
+        "max_ms": 441.98,
+        "min_ms": 125.422
+      },
+      "first_10pct_p95_ms": 202.996,
+      "final_10pct_p95_ms": 300.274,
+      "p95_meets_250ms": false,
+      "outage_p95_ms": 192.356,
+      "sensor_dropout_p95_ms": 141.181,
+      "post_recovery_p95_ms": 189.614,
+      "post_pause_resume_max_ms": 196.075,
+      "rolling_200tick_windows": [
+        {
+          "tick_end": 200,
+          "p95_ms": 191.539,
+          "mean_ms": 168.63
+        },
+        {
+          "tick_end": 400,
+          "p95_ms": 199.462,
+          "mean_ms": 172.266
+        },
+        {
+          "tick_end": 600,
+          "p95_ms": 189.307,
+          "mean_ms": 165.45
+        },
+        {
+          "tick_end": 800,
+          "p95_ms": 196.629,
+          "mean_ms": 173.683
+        },
+        {
+          "tick_end": 1000,
+          "p95_ms": 305.043,
+          "mean_ms": 249.066
+        }
+      ],
+      "memory": {
+        "rss_init_mb": 562.742,
+        "rss_warmup_mb": 562.746,
+        "rss_end_mb": 323.477,
+        "rss_after_close_mb": 323.477
+      },
+      "cpu_percent": {
+        "mean": 342.82,
+        "peak": 403.2
+      },
+      "resource_occupancy": {
+        "session_id": "multi_1990909826256",
+        "link_history_entries": 1280,
+        "link_history_limit": 1280,
+        "recovery_history_entries": 0,
+        "recovery_history_limit": 256,
+        "verification_history_entries": 0,
+        "verification_history_limit": 256,
+        "audit_log_entries": 0,
+        "audit_log_limit": 256,
+        "vis_cache_entries": 1024,
+        "vis_cache_limit": 1024,
+        "refl_cache_entries": 256,
+        "refl_cache_limit": 256,
+        "pred_cache_entries": 512,
+        "pred_cache_limit": 512,
+        "seen_obs_entries": 1024,
+        "seen_obs_limit": 1024,
+        "expired_track_entries": 3,
+        "expired_track_limit": 64,
+        "verification_jobs_stored": 0,
+        "verification_jobs_limit": 256,
+        "active_threads": 1,
+        "all_bounded": true
+      },
+      "health_summary": {
+        "health_state": "HEALTHY",
+        "session_id": "sust_n10_s101",
+        "lifecycle_state": "RUNNING",
+        "tick": 1000,
+        "sim_time_s": 250.0,
+        "last_successful_tick": 1000,
+        "last_failure": null,
+        "recovery_status": "nominal",
+        "fault_recovery_duration_ticks": 26,
+        "observation_count": 60,
+        "dropped_observations": 0,
+        "invalid_observations": 0,
+        "track_counts": {
+          "active_total": 10,
+          "tentative": 0,
+          "confirmed": 10,
+          "coasting": 0,
+          "stale": 0,
+          "expired": 0,
+          "suppressed_ghosts": 0
+        },
+        "prediction_validity_ratio": 0.994,
+        "allocation_success_rate": 1.0,
+        "safety_rejections_total": 7,
+        "rss_mb": 323.477,
+        "cache_occupancy": {
+          "vis": 1024,
+          "refl": 256,
+          "pred": 512
+        },
+        "queue_occupancy": 0,
+        "active_workers": 1,
+        "pending_tasks": 0,
+        "recent_tick_ms": 299.671,
+        "rolling_p50_ms": 240.138,
+        "rolling_p95_ms": 296.609,
+        "rolling_p99_ms": 340.681,
+        "rolling_max_ms": 441.917,
+        "slowest_stage": "orchestrator_ms",
+        "ground_truth_accessed": false
+      },
+      "fault_events_count": 8,
+      "recoveries_completed": 4,
+      "pause_cycles_verified": 3
+    },
+    {
+      "fleet_size": 10,
+      "seed": 202,
+      "ticks": 1000,
+      "overall_latency": {
+        "n": 1000,
+        "mean_ms": 242.502,
+        "p50_ms": 243.495,
+        "p95_ms": 302.555,
+        "p99_ms": 386.837,
+        "max_ms": 545.947,
+        "min_ms": 138.104
+      },
+      "warmup_latency": {
+        "n": 100,
+        "mean_ms": 266.4,
+        "p50_ms": 261.001,
+        "p95_ms": 315.825,
+        "p99_ms": 402.266,
+        "max_ms": 422.22,
+        "min_ms": 224.175
+      },
+      "steady_latency": {
+        "n": 900,
+        "mean_ms": 239.847,
+        "p50_ms": 242.055,
+        "p95_ms": 300.961,
+        "p99_ms": 373.209,
+        "max_ms": 545.947,
+        "min_ms": 138.104
+      },
+      "first_10pct_p95_ms": 315.825,
+      "final_10pct_p95_ms": 197.37,
+      "p95_meets_250ms": false,
+      "outage_p95_ms": 242.146,
+      "sensor_dropout_p95_ms": 208.293,
+      "post_recovery_p95_ms": 290.284,
+      "post_pause_resume_max_ms": 279.975,
+      "rolling_200tick_windows": [
+        {
+          "tick_end": 200,
+          "p95_ms": 298.576,
+          "mean_ms": 261.303
+        },
+        {
+          "tick_end": 400,
+          "p95_ms": 338.177,
+          "mean_ms": 258.618
+        },
+        {
+          "tick_end": 600,
+          "p95_ms": 334.215,
+          "mean_ms": 247.848
+        },
+        {
+          "tick_end": 800,
+          "p95_ms": 275.175,
+          "mean_ms": 238.472
+        },
+        {
+          "tick_end": 1000,
+          "p95_ms": 281.113,
+          "mean_ms": 206.272
+        }
+      ],
+      "memory": {
+        "rss_init_mb": 323.477,
+        "rss_warmup_mb": 323.535,
+        "rss_end_mb": 323.516,
+        "rss_after_close_mb": 323.516
+      },
+      "cpu_percent": {
+        "mean": 270.55,
+        "peak": 394.4
+      },
+      "resource_occupancy": {
+        "session_id": "multi_1990905894096",
+        "link_history_entries": 1280,
+        "link_history_limit": 1280,
+        "recovery_history_entries": 0,
+        "recovery_history_limit": 256,
+        "verification_history_entries": 0,
+        "verification_history_limit": 256,
+        "audit_log_entries": 0,
+        "audit_log_limit": 256,
+        "vis_cache_entries": 1024,
+        "vis_cache_limit": 1024,
+        "refl_cache_entries": 256,
+        "refl_cache_limit": 256,
+        "pred_cache_entries": 512,
+        "pred_cache_limit": 512,
+        "seen_obs_entries": 1024,
+        "seen_obs_limit": 1024,
+        "expired_track_entries": 3,
+        "expired_track_limit": 64,
+        "verification_jobs_stored": 0,
+        "verification_jobs_limit": 256,
+        "active_threads": 1,
+        "all_bounded": true
+      },
+      "health_summary": {
+        "health_state": "HEALTHY",
+        "session_id": "sust_n10_s202",
+        "lifecycle_state": "RUNNING",
+        "tick": 1000,
+        "sim_time_s": 250.0,
+        "last_successful_tick": 1000,
+        "last_failure": null,
+        "recovery_status": "nominal",
+        "fault_recovery_duration_ticks": 26,
+        "observation_count": 60,
+        "dropped_observations": 0,
+        "invalid_observations": 0,
+        "track_counts": {
+          "active_total": 10,
+          "tentative": 0,
+          "confirmed": 10,
+          "coasting": 0,
+          "stale": 0,
+          "expired": 0,
+          "suppressed_ghosts": 0
+        },
+        "prediction_validity_ratio": 0.994,
+        "allocation_success_rate": 1.0,
+        "safety_rejections_total": 7,
+        "rss_mb": 323.516,
+        "cache_occupancy": {
+          "vis": 1024,
+          "refl": 256,
+          "pred": 512
+        },
+        "queue_occupancy": 0,
+        "active_workers": 1,
+        "pending_tasks": 0,
+        "recent_tick_ms": 153.018,
+        "rolling_p50_ms": 221.603,
+        "rolling_p95_ms": 280.567,
+        "rolling_p99_ms": 296.391,
+        "rolling_max_ms": 429.929,
+        "slowest_stage": "orchestrator_ms",
+        "ground_truth_accessed": false
+      },
+      "fault_events_count": 8,
+      "recoveries_completed": 4,
+      "pause_cycles_verified": 3
+    }
+  ],
+  "tracemalloc_probes": [
+    {
+      "fleet_size": 4,
+      "ticks": 150,
+      "tracemalloc_warmup50_mb": 21.2344,
+      "tracemalloc_end_mb": 23.3214,
+      "tracemalloc_peak_mb": 23.9027,
+      "tracemalloc_after_close_mb": 17.4402,
+      "resource_occupancy": {
+        "session_id": "multi_2404183870224",
+        "link_history_entries": 384,
+        "link_history_limit": 384,
+        "recovery_history_entries": 0,
+        "recovery_history_limit": 256,
+        "verification_history_entries": 0,
+        "verification_history_limit": 256,
+        "audit_log_entries": 0,
+        "audit_log_limit": 256,
+        "vis_cache_entries": 1024,
+        "vis_cache_limit": 1024,
+        "refl_cache_entries": 256,
+        "refl_cache_limit": 256,
+        "pred_cache_entries": 512,
+        "pred_cache_limit": 512,
+        "seen_obs_entries": 1024,
+        "seen_obs_limit": 1024,
+        "expired_track_entries": 5,
+        "expired_track_limit": 64,
+        "verification_jobs_stored": 0,
+        "verification_jobs_limit": 256,
+        "active_threads": 1,
+        "all_bounded": true
+      }
+    },
+    {
+      "fleet_size": 10,
+      "ticks": 150,
+      "tracemalloc_warmup50_mb": 21.2529,
+      "tracemalloc_end_mb": 23.3187,
+      "tracemalloc_peak_mb": 23.9001,
+      "tracemalloc_after_close_mb": 17.4375,
+      "resource_occupancy": {
+        "session_id": "multi_2404159918480",
+        "link_history_entries": 384,
+        "link_history_limit": 384,
+        "recovery_history_entries": 0,
+        "recovery_history_limit": 256,
+        "verification_history_entries": 0,
+        "verification_history_limit": 256,
+        "audit_log_entries": 0,
+        "audit_log_limit": 256,
+        "vis_cache_entries": 1024,
+        "vis_cache_limit": 1024,
+        "refl_cache_entries": 256,
+        "refl_cache_limit": 256,
+        "pred_cache_entries": 512,
+        "pred_cache_limit": 512,
+        "seen_obs_entries": 1024,
+        "seen_obs_limit": 1024,
+        "expired_track_entries": 5,
+        "expired_track_limit": 64,
+        "verification_jobs_stored": 0,
+        "verification_jobs_limit": 256,
+        "active_threads": 1,
+        "all_bounded": true
+      }
+    }
+  ],
+  "n10_isolated_verification": {
+    "fleet_size": 10,
+    "seed": 101,
+    "ticks": 1000,
+    "overall_latency": {
+      "n": 1000,
+      "mean_ms": 159.208,
+      "p50_ms": 157.416,
+      "p95_ms": 180.481,
+      "p99_ms": 221.841,
+      "max_ms": 352.467,
+      "min_ms": 110.191
+    },
+    "warmup_latency": {
+      "n": 100,
+      "mean_ms": 163.545,
+      "p50_ms": 156.303,
+      "p95_ms": 200.022,
+      "p99_ms": 321.345,
+      "max_ms": 326.272,
+      "min_ms": 130.39
+    },
+    "steady_latency": {
+      "n": 900,
+      "mean_ms": 158.726,
+      "p50_ms": 157.506,
+      "p95_ms": 179.688,
+      "p99_ms": 188.067,
+      "max_ms": 352.467,
+      "min_ms": 110.191
+    },
+    "first_10pct_p95_ms": 200.022,
+    "final_10pct_p95_ms": 179.907,
+    "p95_meets_250ms": true,
+    "outage_p95_ms": 155.299,
+    "sensor_dropout_p95_ms": 132.737,
+    "post_recovery_p95_ms": 176.629,
+    "post_pause_resume_max_ms": 162.336,
+    "rolling_200tick_windows": [
+      {
+        "tick_end": 200,
+        "p95_ms": 186.88,
+        "mean_ms": 162.271
+      },
+      {
+        "tick_end": 400,
+        "p95_ms": 180.867,
+        "mean_ms": 158.049
+      },
+      {
+        "tick_end": 600,
+        "p95_ms": 179.695,
+        "mean_ms": 158.257
+      },
+      {
+        "tick_end": 800,
+        "p95_ms": 175.096,
+        "mean_ms": 157.753
+      },
+      {
+        "tick_end": 1000,
+        "p95_ms": 179.907,
+        "mean_ms": 159.708
+      }
+    ],
+    "memory": {
+      "rss_init_mb": 570.172,
+      "rss_warmup_mb": 581.352,
+      "rss_end_mb": 583.926,
+      "rss_after_close_mb": 583.926
+    },
+    "cpu_percent": {
+      "mean": 384.04,
+      "peak": 418.0
+    },
+    "resource_occupancy": {
+      "session_id": "multi_2404180272912",
+      "link_history_entries": 1280,
+      "link_history_limit": 1280,
+      "recovery_history_entries": 0,
+      "recovery_history_limit": 256,
+      "verification_history_entries": 0,
+      "verification_history_limit": 256,
+      "audit_log_entries": 0,
+      "audit_log_limit": 256,
+      "vis_cache_entries": 1024,
+      "vis_cache_limit": 1024,
+      "refl_cache_entries": 256,
+      "refl_cache_limit": 256,
+      "pred_cache_entries": 512,
+      "pred_cache_limit": 512,
+      "seen_obs_entries": 1024,
+      "seen_obs_limit": 1024,
+      "expired_track_entries": 3,
+      "expired_track_limit": 64,
+      "verification_jobs_stored": 0,
+      "verification_jobs_limit": 256,
+      "active_threads": 1,
+      "all_bounded": true
+    },
+    "health_summary": {
+      "health_state": "HEALTHY",
+      "session_id": "sust_n10_s101",
+      "lifecycle_state": "RUNNING",
+      "tick": 1000,
+      "sim_time_s": 250.0,
+      "last_successful_tick": 1000,
+      "last_failure": null,
+      "recovery_status": "nominal",
+      "fault_recovery_duration_ticks": 26,
+      "observation_count": 60,
+      "dropped_observations": 0,
+      "invalid_observations": 0,
+      "track_counts": {
+        "active_total": 10,
+        "tentative": 0,
+        "confirmed": 10,
+        "coasting": 0,
+        "stale": 0,
+        "expired": 0,
+        "suppressed_ghosts": 0
+      },
+      "prediction_validity_ratio": 0.994,
+      "allocation_success_rate": 1.0,
+      "safety_rejections_total": 7,
+      "rss_mb": 583.926,
+      "cache_occupancy": {
+        "vis": 1024,
+        "refl": 256,
+        "pred": 512
+      },
+      "queue_occupancy": 0,
+      "active_workers": 1,
+      "pending_tasks": 0,
+      "recent_tick_ms": 157.308,
+      "rolling_p50_ms": 155.954,
+      "rolling_p95_ms": 179.884,
+      "rolling_p99_ms": 186.641,
+      "rolling_max_ms": 338.874,
+      "slowest_stage": "orchestrator_ms",
+      "ground_truth_accessed": false
+    },
+    "fault_events_count": 8,
+    "recoveries_completed": 4,
+    "pause_cycles_verified": 3
+  }
+}

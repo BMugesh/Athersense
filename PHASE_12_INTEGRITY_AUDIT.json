@@ -1,0 +1,218 @@
+{
+  "models": [
+    {
+      "path": "models/saved/channel_degradation_model.joblib",
+      "size_bytes": 210489,
+      "sha256": "20fb9f3a2b13b8e35485641f738aed96a7ba14b87e29fe37297afadd76037304"
+    },
+    {
+      "path": "models/saved/degradation_random_forest.joblib",
+      "size_bytes": 210489,
+      "sha256": "20fb9f3a2b13b8e35485641f738aed96a7ba14b87e29fe37297afadd76037304"
+    },
+    {
+      "path": "models/saved/outage_prediction_model.joblib",
+      "size_bytes": 167129,
+      "sha256": "93f6eb50e75d2dd29c1bfbd98f25fdb3a523f4540796d9a4edef6e6bb77d2338"
+    },
+    {
+      "path": "models/saved/outage_random_forest.joblib",
+      "size_bytes": 167129,
+      "sha256": "93f6eb50e75d2dd29c1bfbd98f25fdb3a523f4540796d9a4edef6e6bb77d2338"
+    },
+    {
+      "path": "models/saved/future_snr_db_ridge_regression.joblib",
+      "size_bytes": 741,
+      "sha256": "958b50deedc540c85ec5a87d5128a300c9fd88644619a317bbf64d1bd5f8e42c"
+    },
+    {
+      "path": "models/saved/future_snr_regressor.joblib",
+      "size_bytes": 741,
+      "sha256": "958b50deedc540c85ec5a87d5128a300c9fd88644619a317bbf64d1bd5f8e42c"
+    },
+    {
+      "path": "models/saved/link_quality_regressor.joblib",
+      "size_bytes": 741,
+      "sha256": "e5af90e8485d7b0234b8f2c45419b9a2584fbbf48b5e28c2b57ff37fb830bff1"
+    },
+    {
+      "path": "models/saved/link_quality_ridge_regression.joblib",
+      "size_bytes": 741,
+      "sha256": "e5af90e8485d7b0234b8f2c45419b9a2584fbbf48b5e28c2b57ff37fb830bff1"
+    },
+    {
+      "path": "models/saved/los_to_nlos_logistic_regression.joblib",
+      "size_bytes": 1051,
+      "sha256": "86acd4efb4bdbb333827b99ecffe74126946be278750e12e4f53578b9b06521a"
+    },
+    {
+      "path": "models/saved/los_transition_model.joblib",
+      "size_bytes": 1051,
+      "sha256": "86acd4efb4bdbb333827b99ecffe74126946be278750e12e4f53578b9b06521a"
+    },
+    {
+      "path": "models/saved/future_delay_spread_ns_pytorch_gru.pt",
+      "size_bytes": 28743,
+      "sha256": "74e4e4c3e6f6890eda2566dbcceafb5466eb4bdc9137911bab9d3d91cf86c713"
+    },
+    {
+      "path": "models/saved/future_delay_spread_regressor.pt",
+      "size_bytes": 28743,
+      "sha256": "74e4e4c3e6f6890eda2566dbcceafb5466eb4bdc9137911bab9d3d91cf86c713"
+    },
+    {
+      "path": "models/saved/preprocessor.json",
+      "size_bytes": 5502,
+      "sha256": "d90ea5f727a42300c0b66d1bc3fcc51fbf625194d3cc88d2570c7ca99faefa6b"
+    },
+    {
+      "path": "models/saved/model_metadata.json",
+      "size_bytes": 7742,
+      "sha256": "20c2fe917a0ba3a833352260e790a26882e912d859c4cd0a8f17d239076b255f"
+    },
+    {
+      "path": "simulation/outputs/phase8_6/phase8_6_predictors.joblib",
+      "size_bytes": 2066754,
+      "sha256": "b545babd3c1ff41772fdb666f8762ad38da6f0446011966189092f46499a325f"
+    },
+    {
+      "path": "simulation/outputs/phase11/phase8_6_geometric_snr_calibration.json",
+      "size_bytes": 4614,
+      "sha256": "545e138eaf156550f0ea7b67ee89cde242b078443226e9b904210c6b81840d08"
+    }
+  ],
+  "datasets": {
+    "datasets/dynamic_drone_channel_dataset.csv": {
+      "rows": 424,
+      "cols": 56,
+      "sha256": "244ba5bf3ee827698ceb4b5c29e9f1c5dd73010ee3ca483134d877b82512baee",
+      "missing_cells": 0,
+      "exact_duplicate_rows": 0,
+      "columns_sample": [
+        "scenario_id",
+        "trajectory_id",
+        "split",
+        "sample_id",
+        "timestamp_s",
+        "drone_x",
+        "drone_y",
+        "drone_z",
+        "velocity_x",
+        "velocity_y",
+        "velocity_z",
+        "speed_mps"
+      ],
+      "split_counts": {
+        "train": 265,
+        "test": 112,
+        "val": 47
+      },
+      "train_eval_traj_overlap": [],
+      "degradation_label_pos_rate": 0.3349
+    },
+    "datasets/phase7/expanded_dynamic_dataset.csv": {
+      "rows": 616,
+      "cols": 56,
+      "sha256": "cf4f99ca8b08cb534a128f70cc4a12d1e5db72f8a76fc06932b910a96107a961",
+      "missing_cells": 0,
+      "exact_duplicate_rows": 0,
+      "columns_sample": [
+        "scenario_id",
+        "trajectory_id",
+        "split",
+        "sample_id",
+        "timestamp_s",
+        "drone_x",
+        "drone_y",
+        "drone_z",
+        "velocity_x",
+        "velocity_y",
+        "velocity_z",
+        "speed_mps"
+      ],
+      "split_counts": {
+        "train": 310,
+        "test": 240,
+        "val": 66
+      },
+      "train_eval_traj_overlap": [],
+      "degradation_label_pos_rate": 0.3377
+    },
+    "simulation/outputs/phase8_6/propagation_phase8_6_dataset.csv": {
+      "rows": 1033,
+      "cols": 53,
+      "sha256": "8b81bac9868107fb5a77246da446438e6a4f5b667479b78a9cd48b3fa891a6bc",
+      "missing_cells": 1403,
+      "exact_duplicate_rows": 0,
+      "columns_sample": [
+        "session_id",
+        "trajectory_id",
+        "split",
+        "sequence_id",
+        "timestamp_s",
+        "entity_id",
+        "gnb_id",
+        "environment_version",
+        "pos_x_m",
+        "pos_y_m",
+        "pos_z_m",
+        "altitude_m"
+      ],
+      "split_counts": {
+        "train": 561,
+        "dyn_test": 320,
+        "val": 135,
+        "heldout_test": 17
+      },
+      "train_eval_traj_overlap": []
+    },
+    "datasets/phase8/ground_truth/phase8_1_ground_truth.csv": {
+      "rows": 149,
+      "cols": 33,
+      "sha256": "25d737db3c4fdc100839ba1a495d97437325f14f2bef03729491a4b1d8128a9e",
+      "missing_cells": 143,
+      "exact_duplicate_rows": 0,
+      "columns_sample": [
+        "scenario_id",
+        "trajectory_id",
+        "split",
+        "scenario_type",
+        "frame_id",
+        "timestamp_s",
+        "target_id",
+        "target_model",
+        "trajectory_type",
+        "flight_phase",
+        "pos_x_m",
+        "pos_y_m"
+      ],
+      "split_counts": {
+        "test": 65,
+        "train": 63,
+        "val": 21
+      },
+      "train_eval_traj_overlap": []
+    },
+    "datasets/static_channel_baseline.csv": {
+      "rows": 2,
+      "cols": 14,
+      "sha256": "868f6a1c6dcaaf63b6d20369461e88c6e1cb1e2d4064722a0f061ea5d6342b3c",
+      "missing_cells": 0,
+      "exact_duplicate_rows": 0,
+      "columns_sample": [
+        "scenario",
+        "tx_x",
+        "tx_y",
+        "tx_z",
+        "rx_x",
+        "rx_y",
+        "rx_z",
+        "frequency_hz",
+        "path_count",
+        "first_arrival_ns",
+        "strongest_amplitude",
+        "mean_excess_delay_ns"
+      ]
+    }
+  }
+}

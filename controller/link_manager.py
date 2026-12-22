@@ -27,6 +27,8 @@ class LinkState:
     beam_switch_count: int = 0
     gnb_switch_count: int = 0
     history: List[Dict[str, Any]] = field(default_factory=list)
+    total_steps: int = 0
+    max_history: int = 128
 
 
 class LinkManager:
@@ -105,6 +107,7 @@ class LinkManager:
         state.serving_gnb_id = self.gnb_ids[next_gnb]
         state.serving_beam_idx = next_beam
 
+        state.total_steps += 1
         state.history.append(
             {
                 "step_idx": int(step_idx),
@@ -119,4 +122,6 @@ class LinkManager:
                 "reason": reason,
             }
         )
+        if state.max_history > 0 and len(state.history) > state.max_history:
+            del state.history[: -state.max_history]
         return state

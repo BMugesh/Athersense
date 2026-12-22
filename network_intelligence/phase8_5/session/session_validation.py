@@ -60,7 +60,6 @@ def validate_step_allowed(current: SessionLifecycleState) -> None:
     if current in (
         SessionLifecycleState.INITIALIZED,
         SessionLifecycleState.RUNNING,
-        SessionLifecycleState.PAUSED,
     ):
         return
     raise InvalidLifecycleTransitionError(

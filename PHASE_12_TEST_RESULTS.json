@@ -1,0 +1,34 @@
+{
+  "phase": "PHASE_12_BASELINE",
+  "date": "2026-12-22",
+  "backend_pytest": {
+    "python_env": "C:/Users/Mugi/anaconda3/envs/aethersense-rt/python.exe",
+    "python_version": "3.11.18",
+    "collected": 243,
+    "passed": 243,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": 2,
+    "warning_note": "Expected DeprecationWarning from loading legacy Phase 4 los_to_nlos for historical replay compatibility.",
+    "duration_s": 547.2,
+    "junit_xml": "simulation/outputs/phase12/phase12_pytest_baseline.xml"
+  },
+  "frontend": {
+    "node_version": "v24.12.0",
+    "npm_version": "11.6.2",
+    "typecheck": "PASS",
+    "eslint": "PASS",
+    "vitest_files_passed": 5,
+    "vitest_tests_passed": 13,
+    "vitest_tests_failed": 0,
+    "vitest_duration_s": 11.4,
+    "vite_build": "PASS",
+    "bundle_assets": {
+      "index_html_bytes": 1592,
+      "css_kb": 14.93,
+      "js_kb": 454.83
+    }
+  },
+  "secret_scan_hits": 0,
+  "verdict": "PASS"
+}

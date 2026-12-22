@@ -1,0 +1,175 @@
+{
+  "version": "phase8_6_geometric_snr_cal_v1",
+  "source_domain": "sionna_rt_channel_power_db",
+  "target_domain": "geometric_16beam_snr_db",
+  "horizon_s": 1.0,
+  "alpha": 10.0,
+  "coefficients": [
+    0.21566010179130285,
+    0.24296556839990432,
+    -2.8787620767281754
+  ],
+  "intercept": 19.82216966659692,
+  "additive_offset_db": 10.3509,
+  "clip_min_db": -35.0,
+  "clip_max_db": 45.0,
+  "train_seeds": [
+    5001,
+    5002,
+    5003
+  ],
+  "test_seeds": [
+    6001,
+    6002,
+    6003
+  ],
+  "n_train": 1454,
+  "n_test": 1450,
+  "evaluation": {
+    "train_metrics": {
+      "raw_frozen_phase8_6": {
+        "mae_db": 10.8704,
+        "rmse_db": 11.171,
+        "bias_db": -10.3509,
+        "r2": -6.0406
+      },
+      "additive_offset": {
+        "mae_db": 2.3801,
+        "rmse_db": 4.2012,
+        "bias_db": 0.0,
+        "r2": 0.0042
+      },
+      "affine_ridge": {
+        "mae_db": 2.3962,
+        "rmse_db": 4.0791,
+        "bias_db": -0.0,
+        "r2": 0.0612
+      },
+      "persistence": {
+        "mae_db": 2.32,
+        "rmse_db": 5.2265,
+        "bias_db": -0.1305,
+        "r2": -0.5412
+      }
+    },
+    "heldout_test_metrics": {
+      "raw_frozen_phase8_6": {
+        "mae_db": 10.6682,
+        "rmse_db": 10.9712,
+        "bias_db": -10.2042,
+        "r2": -6.2854
+      },
+      "additive_offset": {
+        "mae_db": 2.2777,
+        "rmse_db": 4.0327,
+        "bias_db": 0.1467,
+        "r2": 0.0157
+      },
+      "affine_ridge": {
+        "mae_db": 2.2739,
+        "rmse_db": 3.9165,
+        "bias_db": 0.0696,
+        "r2": 0.0716
+      },
+      "persistence": {
+        "mae_db": 2.1778,
+        "rmse_db": 4.8997,
+        "bias_db": -0.0419,
+        "r2": -0.4531
+      }
+    },
+    "paired_tests_heldout": {
+      "additive_vs_raw": {
+        "mae_delta_b_minus_a_db": -8.3905,
+        "ci95_low_db": -8.5868,
+        "ci95_high_db": -8.1855,
+        "wilcoxon_p": 7.813963859964943e-218,
+        "paired_cohens_d": -2.217,
+        "improved_fraction": 0.951
+      },
+      "affine_vs_raw": {
+        "mae_delta_b_minus_a_db": -8.3943,
+        "ci95_low_db": -8.5884,
+        "ci95_high_db": -8.1917,
+        "wilcoxon_p": 8.963953173976283e-216,
+        "paired_cohens_d": -2.2573,
+        "improved_fraction": 0.9566
+      },
+      "affine_vs_additive": {
+        "mae_delta_b_minus_a_db": -0.0039,
+        "ci95_low_db": -0.044,
+        "ci95_high_db": 0.0395,
+        "wilcoxon_p": 0.0308701837139533,
+        "paired_cohens_d": -0.0047,
+        "improved_fraction": 0.5407
+      },
+      "affine_vs_persistence": {
+        "mae_delta_b_minus_a_db": 0.0961,
+        "ci95_low_db": -0.0546,
+        "ci95_high_db": 0.238,
+        "wilcoxon_p": 1.2262110658070285e-35,
+        "paired_cohens_d": 0.0328,
+        "improved_fraction": 0.3345
+      }
+    },
+    "by_scenario_heldout": {
+      "D1_OPEN_ENVIRONMENT": {
+        "n": 192,
+        "raw_mae_db": 10.9572,
+        "additive_mae_db": 0.751,
+        "affine_mae_db": 1.1363,
+        "persistence_mae_db": 0.3074
+      },
+      "D2_URBAN_OBSTRUCTION": {
+        "n": 189,
+        "raw_mae_db": 11.1311,
+        "additive_mae_db": 2.4464,
+        "affine_mae_db": 2.2446,
+        "persistence_mae_db": 1.6647
+      },
+      "D3_DYNAMIC_OBSTRUCTION": {
+        "n": 187,
+        "raw_mae_db": 10.5568,
+        "additive_mae_db": 1.4903,
+        "affine_mae_db": 1.4161,
+        "persistence_mae_db": 1.4597
+      },
+      "D4_DENSE_NETWORK": {
+        "n": 184,
+        "raw_mae_db": 9.8892,
+        "additive_mae_db": 1.8794,
+        "affine_mae_db": 2.0446,
+        "persistence_mae_db": 1.5403
+      },
+      "D5_SUDDEN_LINK_DEGRADATION": {
+        "n": 187,
+        "raw_mae_db": 11.216,
+        "additive_mae_db": 4.2257,
+        "affine_mae_db": 4.0722,
+        "persistence_mae_db": 6.3715
+      },
+      "D6_GNB_OUTAGE": {
+        "n": 148,
+        "raw_mae_db": 10.457,
+        "additive_mae_db": 2.638,
+        "affine_mae_db": 2.5794,
+        "persistence_mae_db": 2.1173
+      },
+      "D7_SENSOR_DEGRADATION": {
+        "n": 189,
+        "raw_mae_db": 11.1928,
+        "additive_mae_db": 2.3762,
+        "affine_mae_db": 2.258,
+        "persistence_mae_db": 1.6837
+      },
+      "D8_COMBINED_ADVERSE": {
+        "n": 174,
+        "raw_mae_db": 9.8111,
+        "additive_mae_db": 2.5397,
+        "affine_mae_db": 2.5499,
+        "persistence_mae_db": 2.3261
+      }
+    }
+  },
+  "provenance": "SIMULATED_CALIBRATION_FROZEN_BASE_MODEL"
+}

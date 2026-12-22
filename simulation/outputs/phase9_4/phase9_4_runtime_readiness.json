@@ -1,0 +1,157 @@
+{
+  "runtime_version": "phase9_4_runtime_readiness_v1",
+  "environment": {
+    "os": "Windows-10-10.0.26300-SP0",
+    "python_version": "3.11.18",
+    "cpu_logical_count": 12,
+    "ram_total_gb": 15.23,
+    "reference_note": "Single-process isolated evaluation without ProcessPoolExecutor cross-worker contention; preserves Phase 9.3.3 laptop thermal-throttling disclosure under continuous uncooled N=10 multi-episode saturation."
+  },
+  "fleet_readiness": [
+    {
+      "fleet_size": 2,
+      "steps": 80,
+      "tick_mean_ms": 54.181,
+      "tick_p50_ms": 52.469,
+      "tick_p95_ms": 66.728,
+      "steady_p95_ms": 66.12,
+      "tick_p99_ms": 75.367,
+      "tick_max_ms": 97.503,
+      "orch_mean_ms": 39.776,
+      "rss_start_mb": 657.14,
+      "rss_after_close_mb": 660.13,
+      "cpu_percent_mean": 575.1,
+      "all_resources_bounded": true,
+      "active_threads_before_close": 1,
+      "cache_occupancy": {
+        "vis": 1024,
+        "refl": 256,
+        "pred": 320
+      },
+      "health_state": "HEALTHY",
+      "ground_truth_accessed": false,
+      "meets_250ms_p95": true
+    },
+    {
+      "fleet_size": 3,
+      "steps": 80,
+      "tick_mean_ms": 69.669,
+      "tick_p50_ms": 68.631,
+      "tick_p95_ms": 85.423,
+      "steady_p95_ms": 83.574,
+      "tick_p99_ms": 113.86,
+      "tick_max_ms": 116.204,
+      "orch_mean_ms": 49.471,
+      "rss_start_mb": 661.5,
+      "rss_after_close_mb": 662.91,
+      "cpu_percent_mean": 585.8,
+      "all_resources_bounded": true,
+      "active_threads_before_close": 1,
+      "cache_occupancy": {
+        "vis": 1024,
+        "refl": 256,
+        "pred": 480
+      },
+      "health_state": "HEALTHY",
+      "ground_truth_accessed": false,
+      "meets_250ms_p95": true
+    },
+    {
+      "fleet_size": 4,
+      "steps": 80,
+      "tick_mean_ms": 94.291,
+      "tick_p50_ms": 89.348,
+      "tick_p95_ms": 108.668,
+      "steady_p95_ms": 107.957,
+      "tick_p99_ms": 179.368,
+      "tick_max_ms": 349.166,
+      "orch_mean_ms": 64.79,
+      "rss_start_mb": 663.91,
+      "rss_after_close_mb": 663.95,
+      "cpu_percent_mean": 570.6,
+      "all_resources_bounded": true,
+      "active_threads_before_close": 1,
+      "cache_occupancy": {
+        "vis": 1024,
+        "refl": 256,
+        "pred": 512
+      },
+      "health_state": "HEALTHY",
+      "ground_truth_accessed": false,
+      "meets_250ms_p95": true
+    },
+    {
+      "fleet_size": 6,
+      "steps": 80,
+      "tick_mean_ms": 119.502,
+      "tick_p50_ms": 118.682,
+      "tick_p95_ms": 136.721,
+      "steady_p95_ms": 136.076,
+      "tick_p99_ms": 153.679,
+      "tick_max_ms": 171.088,
+      "orch_mean_ms": 80.68,
+      "rss_start_mb": 664.85,
+      "rss_after_close_mb": 665.09,
+      "cpu_percent_mean": 549.1,
+      "all_resources_bounded": true,
+      "active_threads_before_close": 1,
+      "cache_occupancy": {
+        "vis": 1024,
+        "refl": 256,
+        "pred": 512
+      },
+      "health_state": "HEALTHY",
+      "ground_truth_accessed": false,
+      "meets_250ms_p95": true
+    },
+    {
+      "fleet_size": 8,
+      "steps": 80,
+      "tick_mean_ms": 184.207,
+      "tick_p50_ms": 181.305,
+      "tick_p95_ms": 208.451,
+      "steady_p95_ms": 209.255,
+      "tick_p99_ms": 239.294,
+      "tick_max_ms": 247.723,
+      "orch_mean_ms": 115.474,
+      "rss_start_mb": 664.84,
+      "rss_after_close_mb": 668.37,
+      "cpu_percent_mean": 392.9,
+      "all_resources_bounded": true,
+      "active_threads_before_close": 1,
+      "cache_occupancy": {
+        "vis": 1024,
+        "refl": 256,
+        "pred": 512
+      },
+      "health_state": "HEALTHY",
+      "ground_truth_accessed": false,
+      "meets_250ms_p95": true
+    },
+    {
+      "fleet_size": 10,
+      "steps": 80,
+      "tick_mean_ms": 221.404,
+      "tick_p50_ms": 217.732,
+      "tick_p95_ms": 258.643,
+      "steady_p95_ms": 265.392,
+      "tick_p99_ms": 314.369,
+      "tick_max_ms": 339.875,
+      "orch_mean_ms": 138.298,
+      "rss_start_mb": 669.24,
+      "rss_after_close_mb": 669.26,
+      "cpu_percent_mean": 339.9,
+      "all_resources_bounded": true,
+      "active_threads_before_close": 1,
+      "cache_occupancy": {
+        "vis": 1024,
+        "refl": 256,
+        "pred": 512
+      },
+      "health_state": "HEALTHY",
+      "ground_truth_accessed": false,
+      "meets_250ms_p95": false
+    }
+  ],
+  "all_fleet_sizes_p95_under_250ms": false
+}

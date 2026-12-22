@@ -1,0 +1,513 @@
+{
+  "provenance": "SIMULATED_INDOOR_WIFI_CSI",
+  "real_hardware": false,
+  "runtime_seconds": 71.897,
+  "sensing_and_tracking": {
+    "movement_detector": {
+      "tp": 302,
+      "fp": 20,
+      "tn": 235,
+      "fn": 193,
+      "accuracy": 0.716,
+      "precision": 0.9379,
+      "recall": 0.6101,
+      "f1": 0.7393,
+      "fpr": 0.0784,
+      "fnr": 0.3899
+    },
+    "ekf_tracking": {
+      "mean_position_rmse_m": 0.362,
+      "mean_position_mae_m": 0.3106,
+      "mean_match_recall": 0.9631,
+      "mean_false_confirmed_tracks": 4.75
+    }
+  },
+  "forecasting": {
+    "train_layouts": [
+      "LIVING_ROOM",
+      "SMART_OFFICE",
+      "INDUSTRIAL_BAY"
+    ],
+    "heldout_layouts": [
+      "CONFERENCE_ROOM",
+      "CORRIDOR_LAB"
+    ],
+    "split_sizes": {
+      "train": 1392,
+      "unseen_trajectories": 1044,
+      "unseen_layouts": 696
+    },
+    "horizons": {
+      "250ms": {
+        "unseen_trajectories": {
+          "obstruction_classification": {
+            "persistence": {
+              "n": 1044,
+              "pos_rate": 0.3391,
+              "f1": 0.9039,
+              "precision": 0.9184,
+              "recall": 0.8898,
+              "roc_auc": 0.9246,
+              "brier": 0.0642,
+              "ece": 0.0642
+            },
+            "random_forest": {
+              "n": 1044,
+              "pos_rate": 0.3391,
+              "f1": 0.9352,
+              "precision": 0.9137,
+              "recall": 0.9576,
+              "roc_auc": 0.9919,
+              "brier": 0.0331,
+              "ece": 0.0281
+            },
+            "pytorch_gru": {
+              "n": 1044,
+              "pos_rate": 0.3391,
+              "f1": 0.9311,
+              "precision": 0.9086,
+              "recall": 0.9548,
+              "roc_auc": 0.9902,
+              "brier": 0.0382,
+              "ece": 0.0337
+            }
+          },
+          "snr_regression": {
+            "persistence": {
+              "n": 1044,
+              "mae_db": 0.6809,
+              "rmse_db": 1.8972,
+              "r2": 0.923
+            },
+            "random_forest": {
+              "n": 1044,
+              "mae_db": 0.6503,
+              "rmse_db": 1.5621,
+              "r2": 0.9478
+            },
+            "pytorch_gru": {
+              "n": 1044,
+              "mae_db": 1.0182,
+              "rmse_db": 1.7115,
+              "r2": 0.9373
+            }
+          }
+        },
+        "unseen_layouts": {
+          "obstruction_classification": {
+            "persistence": {
+              "n": 696,
+              "pos_rate": 0.3247,
+              "f1": 0.9348,
+              "precision": 0.9498,
+              "recall": 0.9204,
+              "roc_auc": 0.9485,
+              "brier": 0.0417,
+              "ece": 0.0417
+            },
+            "random_forest": {
+              "n": 696,
+              "pos_rate": 0.3247,
+              "f1": 0.9447,
+              "precision": 0.9098,
+              "recall": 0.9823,
+              "roc_auc": 0.9909,
+              "brier": 0.0452,
+              "ece": 0.1183
+            },
+            "pytorch_gru": {
+              "n": 696,
+              "pos_rate": 0.3247,
+              "f1": 0.9218,
+              "precision": 0.8826,
+              "recall": 0.9646,
+              "roc_auc": 0.9892,
+              "brier": 0.0458,
+              "ece": 0.0446
+            }
+          },
+          "snr_regression": {
+            "persistence": {
+              "n": 696,
+              "mae_db": 0.3699,
+              "rmse_db": 1.1319,
+              "r2": 0.9082
+            },
+            "random_forest": {
+              "n": 696,
+              "mae_db": 1.7145,
+              "rmse_db": 2.3489,
+              "r2": 0.6049
+            },
+            "pytorch_gru": {
+              "n": 696,
+              "mae_db": 1.1751,
+              "rmse_db": 1.6119,
+              "r2": 0.8139
+            }
+          }
+        }
+      },
+      "500ms": {
+        "unseen_trajectories": {
+          "obstruction_classification": {
+            "persistence": {
+              "n": 1044,
+              "pos_rate": 0.3487,
+              "f1": 0.8232,
+              "precision": 0.8484,
+              "recall": 0.7995,
+              "roc_auc": 0.8615,
+              "brier": 0.1197,
+              "ece": 0.1197
+            },
+            "random_forest": {
+              "n": 1044,
+              "pos_rate": 0.3487,
+              "f1": 0.8993,
+              "precision": 0.8579,
+              "recall": 0.9451,
+              "roc_auc": 0.98,
+              "brier": 0.0555,
+              "ece": 0.037
+            },
+            "pytorch_gru": {
+              "n": 1044,
+              "pos_rate": 0.3487,
+              "f1": 0.8945,
+              "precision": 0.8701,
+              "recall": 0.9203,
+              "roc_auc": 0.9736,
+              "brier": 0.0613,
+              "ece": 0.0399
+            }
+          },
+          "snr_regression": {
+            "persistence": {
+              "n": 1044,
+              "mae_db": 1.2731,
+              "rmse_db": 3.1515,
+              "r2": 0.7873
+            },
+            "random_forest": {
+              "n": 1044,
+              "mae_db": 1.0465,
+              "rmse_db": 2.3006,
+              "r2": 0.8867
+            },
+            "pytorch_gru": {
+              "n": 1044,
+              "mae_db": 1.3424,
+              "rmse_db": 2.3732,
+              "r2": 0.8794
+            }
+          }
+        },
+        "unseen_layouts": {
+          "obstruction_classification": {
+            "persistence": {
+              "n": 696,
+              "pos_rate": 0.329,
+              "f1": 0.8795,
+              "precision": 0.8995,
+              "recall": 0.8603,
+              "roc_auc": 0.9066,
+              "brier": 0.0776,
+              "ece": 0.0776
+            },
+            "random_forest": {
+              "n": 696,
+              "pos_rate": 0.329,
+              "f1": 0.9231,
+              "precision": 0.881,
+              "recall": 0.9694,
+              "roc_auc": 0.9855,
+              "brier": 0.0523,
+              "ece": 0.0991
+            },
+            "pytorch_gru": {
+              "n": 696,
+              "pos_rate": 0.329,
+              "f1": 0.9102,
+              "precision": 0.872,
+              "recall": 0.952,
+              "roc_auc": 0.9812,
+              "brier": 0.0496,
+              "ece": 0.0379
+            }
+          },
+          "snr_regression": {
+            "persistence": {
+              "n": 696,
+              "mae_db": 0.6872,
+              "rmse_db": 1.8486,
+              "r2": 0.755
+            },
+            "random_forest": {
+              "n": 696,
+              "mae_db": 2.316,
+              "rmse_db": 2.7745,
+              "r2": 0.4481
+            },
+            "pytorch_gru": {
+              "n": 696,
+              "mae_db": 1.6088,
+              "rmse_db": 2.2845,
+              "r2": 0.6258
+            }
+          }
+        }
+      },
+      "1000ms": {
+        "unseen_trajectories": {
+          "obstruction_classification": {
+            "persistence": {
+              "n": 1044,
+              "pos_rate": 0.3669,
+              "f1": 0.6942,
+              "precision": 0.7347,
+              "recall": 0.658,
+              "roc_auc": 0.7601,
+              "brier": 0.2126,
+              "ece": 0.2126
+            },
+            "random_forest": {
+              "n": 1044,
+              "pos_rate": 0.3669,
+              "f1": 0.8435,
+              "precision": 0.7775,
+              "recall": 0.9217,
+              "roc_auc": 0.9508,
+              "brier": 0.0886,
+              "ece": 0.0314
+            },
+            "pytorch_gru": {
+              "n": 1044,
+              "pos_rate": 0.3669,
+              "f1": 0.8134,
+              "precision": 0.802,
+              "recall": 0.8251,
+              "roc_auc": 0.9398,
+              "brier": 0.1066,
+              "ece": 0.0763
+            }
+          },
+          "snr_regression": {
+            "persistence": {
+              "n": 1044,
+              "mae_db": 2.0881,
+              "rmse_db": 4.3919,
+              "r2": 0.5839
+            },
+            "random_forest": {
+              "n": 1044,
+              "mae_db": 1.5216,
+              "rmse_db": 2.9053,
+              "r2": 0.8179
+            },
+            "pytorch_gru": {
+              "n": 1044,
+              "mae_db": 1.7993,
+              "rmse_db": 3.0634,
+              "r2": 0.7976
+            }
+          }
+        },
+        "unseen_layouts": {
+          "obstruction_classification": {
+            "persistence": {
+              "n": 696,
+              "pos_rate": 0.3276,
+              "f1": 0.7875,
+              "precision": 0.8037,
+              "recall": 0.7719,
+              "roc_auc": 0.84,
+              "brier": 0.1365,
+              "ece": 0.1365
+            },
+            "random_forest": {
+              "n": 696,
+              "pos_rate": 0.3276,
+              "f1": 0.8505,
+              "precision": 0.7631,
+              "recall": 0.9605,
+              "roc_auc": 0.9595,
+              "brier": 0.0786,
+              "ece": 0.0603
+            },
+            "pytorch_gru": {
+              "n": 696,
+              "pos_rate": 0.3276,
+              "f1": 0.8084,
+              "precision": 0.7177,
+              "recall": 0.9254,
+              "roc_auc": 0.9274,
+              "brier": 0.1219,
+              "ece": 0.1055
+            }
+          },
+          "snr_regression": {
+            "persistence": {
+              "n": 696,
+              "mae_db": 1.0846,
+              "rmse_db": 2.6006,
+              "r2": 0.4942
+            },
+            "random_forest": {
+              "n": 696,
+              "mae_db": 2.2732,
+              "rmse_db": 3.0979,
+              "r2": 0.2823
+            },
+            "pytorch_gru": {
+              "n": 696,
+              "mae_db": 2.3379,
+              "rmse_db": 3.2302,
+              "r2": 0.2197
+            }
+          }
+        }
+      }
+    }
+  },
+  "control_summary_by_policy": {
+    "STATIC": {
+      "episodes": 30,
+      "mean_snr_db": 46.1417,
+      "p10_snr_db": 36.9319,
+      "min_snr_db": 31.1385,
+      "pdr": 0.9999,
+      "mean_throughput_mbps": 119.8016,
+      "jains_fairness": 1.0,
+      "total_outage_device_steps": 0,
+      "mean_switches": 0.0
+    },
+    "REACTIVE": {
+      "episodes": 30,
+      "mean_snr_db": 46.1417,
+      "p10_snr_db": 36.9319,
+      "min_snr_db": 31.1385,
+      "pdr": 0.9999,
+      "mean_throughput_mbps": 119.8016,
+      "jains_fairness": 1.0,
+      "total_outage_device_steps": 0,
+      "mean_switches": 0.0
+    },
+    "GREEDY_NON_COOP": {
+      "episodes": 30,
+      "mean_snr_db": 59.2241,
+      "p10_snr_db": 56.974,
+      "min_snr_db": 51.2478,
+      "pdr": 1.0,
+      "mean_throughput_mbps": 120.0,
+      "jains_fairness": 1.0,
+      "total_outage_device_steps": 0,
+      "mean_switches": 2.9333
+    },
+    "COOPERATIVE_REACTIVE": {
+      "episodes": 30,
+      "mean_snr_db": 59.2288,
+      "p10_snr_db": 56.974,
+      "min_snr_db": 51.3421,
+      "pdr": 1.0,
+      "mean_throughput_mbps": 120.0,
+      "jains_fairness": 1.0,
+      "total_outage_device_steps": 0,
+      "mean_switches": 2.9667
+    },
+    "FULL_INDOOR_AETHERSENSE": {
+      "episodes": 30,
+      "mean_snr_db": 59.1287,
+      "p10_snr_db": 56.4142,
+      "min_snr_db": 50.8475,
+      "pdr": 1.0,
+      "mean_throughput_mbps": 120.0,
+      "jains_fairness": 1.0,
+      "total_outage_device_steps": 0,
+      "mean_switches": 3.0667
+    },
+    "ABL_NO_PREDICTION": {
+      "episodes": 30,
+      "mean_snr_db": 59.2288,
+      "p10_snr_db": 56.974,
+      "min_snr_db": 51.3421,
+      "pdr": 1.0,
+      "mean_throughput_mbps": 120.0,
+      "jains_fairness": 1.0,
+      "total_outage_device_steps": 0,
+      "mean_switches": 2.9667
+    },
+    "ABL_NO_REFLECTIONS": {
+      "episodes": 30,
+      "mean_snr_db": 58.8722,
+      "p10_snr_db": 55.9591,
+      "min_snr_db": 49.32,
+      "pdr": 1.0,
+      "mean_throughput_mbps": 120.0,
+      "jains_fairness": 1.0,
+      "total_outage_device_steps": 0,
+      "mean_switches": 3.0667
+    },
+    "ABL_NO_SAFETY_GATE": {
+      "episodes": 30,
+      "mean_snr_db": 59.168,
+      "p10_snr_db": 56.6852,
+      "min_snr_db": 50.6769,
+      "pdr": 1.0,
+      "mean_throughput_mbps": 120.0,
+      "jains_fairness": 1.0,
+      "total_outage_device_steps": 0,
+      "mean_switches": 3.3667
+    }
+  },
+  "paired_statistical_comparisons": {
+    "full_vs_static_mean_snr_db": {
+      "mean_diff_b_minus_a": 12.987,
+      "ci95_low": 11.544,
+      "ci95_high": 14.5619,
+      "wilcoxon_p": 1.712686559944352e-06,
+      "cohens_d": 3.0273
+    },
+    "full_vs_static_p10_snr_db": {
+      "mean_diff_b_minus_a": 19.4823,
+      "ci95_low": 18.2799,
+      "ci95_high": 20.7291,
+      "wilcoxon_p": 1.6912029309011076e-06,
+      "cohens_d": 5.6134
+    },
+    "full_vs_reactive_p10_snr_db": {
+      "mean_diff_b_minus_a": 19.4823,
+      "ci95_low": 18.2799,
+      "ci95_high": 20.7291,
+      "wilcoxon_p": 1.6912029309011076e-06,
+      "cohens_d": 5.6134
+    },
+    "full_vs_greedy_fairness": {
+      "mean_diff_b_minus_a": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.0,
+      "wilcoxon_p": 1.0,
+      "cohens_d": 0.0
+    },
+    "full_vs_no_reflections_mean_snr_db": {
+      "mean_diff_b_minus_a": 0.2565,
+      "ci95_low": 0.1922,
+      "ci95_high": 0.3245,
+      "wilcoxon_p": 1.8722982951146767e-06,
+      "cohens_d": 1.3661
+    },
+    "full_vs_no_safety_gate_switches": {
+      "mean_diff_b_minus_a": -0.3,
+      "ci95_low": -0.7,
+      "ci95_high": 0.0667,
+      "wilcoxon_p": 0.13460465781116093,
+      "cohens_d": -0.2843
+    }
+  },
+  "limitations": [
+    "All CSI waveforms, human shadowing, and AP handovers are physics-based software simulations (no real Wi-Fi NIC or SDR connected).",
+    "2D floor-plan ray tracing models direct and single-bounce wall reflections only (no 3D ceiling/floor scattering or diffraction).",
+    "Dedicated simulated ranging detections feed the EKF tracker alongside CSI disturbance detection; pure device-free CSI-only localization is not claimed.",
+    "External human validation in physical rooms has not been performed."
+  ]
+}

@@ -1,0 +1,661 @@
+import { useEffect, useState } from "react";
+import { AlertTriangle, Radio, Wifi } from "lucide-react";
+import { getIndoorBenchmark, getUavResearchArtifacts } from "../services/api/indoor";
+import type { IndoorBenchmarkReport, UavResearchArtifactsResponse } from "../types/indoor";
+
+type ResearchTab = "uav" | "indoor";
+
+function fmt(v: unknown, digits = 2, suffix = ""): string {
+  if (typeof v !== "number" || !Number.isFinite(v)) return "—";
+  return `${v.toFixed(digits)}${suffix}`;
+}
+
+export function ResearchValidationPage() {
+  const [tab, setTab] = useState<ResearchTab>("uav");
+  const [uavData, setUavData] = useState<UavResearchArtifactsResponse | null>(null);
+  const [indoorData, setIndoorData] = useState<IndoorBenchmarkReport | null>(null);
+  const [indoorHorizon, setIndoorHorizon] = useState<"250ms" | "500ms" | "1000ms">("500ms");
+  const [uavScenarioFilter, setUavScenarioFilter] = useState("D8_COMBINED_ADVERSE");
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let mounted = true;
+    (async () => {
+      setLoading(true);
+      setError(null);
+      const [uRes, iRes] = await Promise.allSettled([
+        getUavResearchArtifacts(),
+        getIndoorBenchmark(),
+      ]);
+      if (!mounted) return;
+      if (uRes.status === "fulfilled") setUavData(uRes.value);
+      if (iRes.status === "fulfilled") setIndoorData(iRes.value);
+      if (uRes.status === "rejected" && iRes.status === "rejected") {
+        setError("Could not reach backend research artifact endpoints. Start the FastAPI server to inspect saved benchmark reports.");
+      }
+      setLoading(false);
+    })();
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
+  const primaryScenarios = Array.from(
+    new Set((uavData?.phase9_4_stats?.primary_n4_rows ?? []).map((r) => r.scenario_id))
+  ).sort();
+  const filteredUavRows = (uavData?.phase9_4_stats?.primary_n4_rows ?? []).filter(
+    (r) => r.scenario_id === uavScenarioFilter
+  );
+
+  const horizonEval = indoorData?.forecasting?.horizons?.[indoorHorizon];
+
+  return (
+    <main className="container" style={{ paddingTop: 32, paddingBottom: 64 }}>
+      <div style={{ marginBottom: 22 }}>
+        <div className="section-kicker">SCIENTIFIC EVIDENCE &amp; DATA PROVENANCE</div>
+        <h1 className="section-title">Research &amp; Validation</h1>
+        <p className="section-lead">
+          All metrics displayed below are loaded directly from saved, unmodified simulation benchmark
+          artifacts. UAV (28 GHz urban) and Indoor (5 GHz Wi-Fi CSI) results are reported separately
+          and must never be conflated.
+        </p>
+      </div>
+
+      {/* Mandatory Global Scientific Caveats */}
+      <div className="caveat-box" style={{ marginBottom: 24 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 7, fontWeight: 600, color: "#fcd34d" }}>
+          <AlertTriangle size={15} />
+          <span>CRITICAL RESEARCH CAVEATS — SIMULATION-ONLY EVIDENCE</span>
+        </div>
+        <ul>
+          <li>All current evidence is <strong>simulation-only</strong>. No physical UAV, SDR, or Wi-Fi hardware validation has been performed.</li>
+          <li>Indoor experiments do <strong>not</strong> establish physical Wi-Fi NIC CSI performance.</li>
+          <li>Indoor closed-loop SNR improvements must <strong>not</strong> be described as outage prevention because all reported indoor policies recorded <strong>0 outages</strong>.</li>
+          <li>The Phase 8.6 SNR domain calibration adapter (<code className="inline-code">domain_calibration.py</code>) is a <strong>separate adapter</strong> and is <strong>not</strong> part of the default live Phase 9.4 predictor.</li>
+          <li>Unfinished work: physical field/room validation, pure device-free CSI-only localization without auxiliary ranging detections, and 3D ceiling/diffraction indoor ray tracing.</li>
+        </ul>
+      </div>
+
+      {/* Domain Tabs */}
+      <div className="research-tabs" role="tablist" aria-label="Research Domain Tabs">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === "uav"}
+          className={`research-tab-btn ${tab === "uav" ? "active" : ""}`}
+          onClick={() => setTab("uav")}
+        >
+          <Radio size={15} />
+          <span>UAV Research (Phase 8.6 / 9.3 / 9.3.3 / 9.4)</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === "indoor"}
+          className={`research-tab-btn indoor ${tab === "indoor" ? "active" : ""}`}
+          onClick={() => setTab("indoor")}
+        >
+          <Wifi size={15} />
+          <span>Indoor Research (indoor_wifi/)</span>
+        </button>
+      </div>
+
+      {loading && (
+        <div className="eng-card mono" style={{ color: "var(--text-muted)", fontSize: 12.5 }}>
+          Loading saved benchmark artifacts from backend...
+        </div>
+      )}
+
+      {!loading && error && (
+        <div className="eng-card" style={{ borderColor: "rgba(239, 68, 68, 0.45)", color: "#fecaca" }}>
+          {error}
+        </div>
+      )}
+
+      {/* TAB 1: UAV RESEARCH */}
+      {!loading && tab === "uav" && uavData && (
+        <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
+          <div className="grid-4">
+            <div className="eng-card">
+              <div className="eng-card-header"><span>Primary Episodes</span><span className="badge badge-domain-uav">P9.4</span></div>
+              <div className="mono" style={{ fontSize: 22, fontWeight: 700 }}>
+                {uavData.phase9_4_stats?.episode_counts?.primary_n4 ?? "—"}
+              </div>
+              <div style={{ fontSize: 11.5, color: "var(--text-muted)" }}>N=4, 30 paired seeds, D1–D8</div>
+            </div>
+            <div className="eng-card">
+              <div className="eng-card-header"><span>Ablation Episodes</span><span className="badge badge-domain-uav">P9.4</span></div>
+              <div className="mono" style={{ fontSize: 22, fontWeight: 700 }}>
+                {uavData.phase9_4_stats?.episode_counts?.ablations ?? "—"}
+              </div>
+              <div style={{ fontSize: 11.5, color: "var(--text-muted)" }}>Paired controlled removals</div>
+            </div>
+            <div className="eng-card">
+              <div className="eng-card-header"><span>Fleet Scaling Runs</span><span className="badge badge-domain-uav">P9.4</span></div>
+              <div className="mono" style={{ fontSize: 22, fontWeight: 700 }}>
+                {uavData.phase9_4_stats?.episode_counts?.fleet_scale_new ??
+                  uavData.phase9_4_stats?.episode_counts?.fleet_scaling ??
+                  "—"}
+              </div>
+              <div style={{ fontSize: 11.5, color: "var(--text-muted)" }}>Fleet sizes N = 2..10</div>
+            </div>
+            <div className="eng-card">
+              <div className="eng-card-header"><span>Hardware Status</span><span className="badge badge-amber">SIM ONLY</span></div>
+              <div className="mono" style={{ fontSize: 16, fontWeight: 700, color: "#fbbf24" }}>
+                NO HARDWARE
+              </div>
+              <div style={{ fontSize: 11.5, color: "var(--text-muted)" }}>Cached Sionna RT + 3D mesh</div>
+            </div>
+          </div>
+
+          {/* Phase 8.6 Forecasting Models */}
+          {uavData.phase8_6?.tasks && (
+            <section className="eng-card">
+              <div className="eng-card-header">
+                <span>Phase 8.6 Causal Predictors (1.0 s Horizon — Saved Benchmark)</span>
+                <span className="badge">CLASSIFICATION F1 vs SNR MAE/RMSE</span>
+              </div>
+              <p style={{ margin: "0 0 12px", fontSize: 12.5, color: "var(--text-secondary)" }}>
+                Source: <code className="inline-code">simulation/outputs/phase8_6/predictive_models_benchmark.json</code>.
+                Note: The separate domain calibration adapter (<code className="inline-code">domain_calibration.py</code>)
+                is <strong>not</strong> enabled in the default live Phase 9.4 predictor.
+              </p>
+              <div className="grid-2">
+                {Object.entries(uavData.phase8_6.tasks).map(([key, task]) => {
+                  const isReg = key === "future_snr_1s_benchmark";
+                  return (
+                    <div key={key} style={{ border: "1px solid var(--border-subtle)", borderRadius: 6, padding: 12, background: "var(--bg-panel)" }}>
+                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
+                        <span className="mono" style={{ fontSize: 11.5, fontWeight: 600 }}>{task.task}</span>
+                        <span className="badge badge-cyan">Selected: {task.selected_model}</span>
+                      </div>
+                      <div className="table-scroll">
+                        <table className="eng-table" style={{ fontSize: 11 }}>
+                          <thead>
+                            <tr>
+                              <th>Model</th>
+                              {isReg ? (
+                                <>
+                                  <th>MAE (dB)</th>
+                                  <th>RMSE (dB)</th>
+                                  <th>R²</th>
+                                </>
+                              ) : (
+                                <>
+                                  <th>F1</th>
+                                  <th>ROC-AUC</th>
+                                  <th>Brier</th>
+                                </>
+                              )}
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {task.models.map((m) => (
+                              <tr key={String(m.model)}>
+                                <td className="mono">{String(m.model)}</td>
+                                {isReg ? (
+                                  <>
+                                    <td className="mono">{fmt(m.mae_db, 3)}</td>
+                                    <td className="mono">{fmt(m.rmse_db, 3)}</td>
+                                    <td className="mono">{fmt(m.r2, 4)}</td>
+                                  </>
+                                ) : (
+                                  <>
+                                    <td className="mono">{fmt(m.f1, 4)}</td>
+                                    <td className="mono">{fmt(m.roc_auc, 4)}</td>
+                                    <td className="mono">{fmt(m.brier_score, 4)}</td>
+                                  </>
+                                )}
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          )}
+
+          {/* Phase 9.4 Primary N=4 Comparison */}
+          {uavData.phase9_4_stats?.primary_n4_rows && (
+            <section className="eng-card">
+              <div className="eng-card-header">
+                <span>Phase 9.4 Primary N=4 Policy Comparison (30 Paired Seeds)</span>
+                <select
+                  className="eng-select"
+                  style={{ width: "auto", padding: "3px 8px", fontSize: 11 }}
+                  value={uavScenarioFilter}
+                  onChange={(e) => setUavScenarioFilter(e.target.value)}
+                  aria-label="Filter UAV scenario"
+                >
+                  {primaryScenarios.map((s) => (
+                    <option key={s} value={s}>{s}</option>
+                  ))}
+                </select>
+              </div>
+              <div className="table-scroll">
+                <table className="eng-table" style={{ fontSize: 11.5 }}>
+                  <thead>
+                    <tr>
+                      <th>Policy</th>
+                      <th>Mean SNR (dB)</th>
+                      <th>P10 SNR (dB)</th>
+                      <th>Min SNR (dB)</th>
+                      <th>Worst-UAV (dB)</th>
+                      <th>Jain Fairness</th>
+                      <th>Outage Ticks</th>
+                      <th>Cap Violations</th>
+                      <th>Handovers</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {filteredUavRows.map((r) => (
+                      <tr key={`${r.scenario_id}-${r.policy}`}>
+                        <td className="mono" style={{ color: r.policy === "FULL_AETHERSENSE" ? "var(--accent-cyan)" : undefined }}>
+                          {r.policy}
+                        </td>
+                        <td className="mono">{fmt(r.mean_snr_db, 2)}</td>
+                        <td className="mono">{fmt(r.p10_snr_db, 2)}</td>
+                        <td className="mono">{fmt(r.min_snr_db, 2)}</td>
+                        <td className="mono">{fmt(r.worst_uav_snr_db, 2)}</td>
+                        <td className="mono">{fmt(r.jains_fairness, 4)}</td>
+                        <td className="mono">{fmt(r.outage_entity_ticks, 2)}</td>
+                        <td className="mono">{fmt(r.capacity_violations, 2)}</td>
+                        <td className="mono">{fmt(r.handovers, 2)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          )}
+
+          {/* Phase 9.4 Ablation Studies */}
+          {uavData.phase9_4_stats?.ablation_rows && (
+            <section className="eng-card">
+              <div className="eng-card-header">
+                <span>Phase 9.4 Controlled Ablations (FULL_AETHERSENSE − ABL_*)</span>
+                <span className="badge">PAIRED DIFFERENCES</span>
+              </div>
+              <div className="table-scroll">
+                <table className="eng-table" style={{ fontSize: 11.5 }}>
+                  <thead>
+                    <tr>
+                      <th>Comparison</th>
+                      <th>n</th>
+                      <th>Δ Mean SNR (dB)</th>
+                      <th>Δ Min SNR (dB)</th>
+                      <th>Δ Worst-UAV (dB)</th>
+                      <th>Δ Cap Violations</th>
+                      <th>Δ p95 Latency (ms)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {uavData.phase9_4_stats.ablation_rows.map((r) => (
+                      <tr key={r.comparison}>
+                        <td className="mono">{r.comparison.replace("FULL_AETHERSENSE_minus_", "− ")}</td>
+                        <td className="mono">{r.n_paired_runs ?? "—"}</td>
+                        <td className="mono">{fmt(r.mean_snr_db?.mean_diff, 3)}</td>
+                        <td className="mono">{fmt(r.min_snr_db?.mean_diff, 3)}</td>
+                        <td className="mono">{fmt(r.worst_case_uav_mean_snr_db?.mean_diff, 3)}</td>
+                        <td className="mono">{fmt(r.capacity_violations?.mean_diff, 3)}</td>
+                        <td className="mono">{fmt(r.tick_latency_p95_ms?.mean_diff, 2)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          )}
+
+          {/* Phase 9.3 Policy Summary & Phase 9.4 Runtime Readiness */}
+          <div className="grid-2">
+            {uavData.phase9_3?.policy_summary && uavData.phase9_3.policy_summary.length > 0 && (
+              <section className="eng-card">
+                <div className="eng-card-header">
+                  <span>Phase 9.3 Fleet Optimization Summary</span>
+                  <span className="badge">phase9_3_benchmark_results.json</span>
+                </div>
+                <div className="table-scroll">
+                  <table className="eng-table" style={{ fontSize: 11 }}>
+                    <thead>
+                      <tr>
+                        <th>Policy</th>
+                        <th>Mean SNR</th>
+                        <th>Min SNR</th>
+                        <th>Cap Viol.</th>
+                        <th>Jain</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {uavData.phase9_3.policy_summary.map((p, idx) => (
+                        <tr key={idx}>
+                          <td className="mono">{String(p.policy ?? "—")}</td>
+                          <td className="mono">{fmt(p.mean_snr_db, 2)}</td>
+                          <td className="mono">{fmt(p.min_snr_db_overall, 2)}</td>
+                          <td className="mono">{String(p.total_capacity_violations ?? "—")}</td>
+                          <td className="mono">{fmt(p.jains_fairness_mean, 4)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            )}
+
+            {uavData.phase9_4_runtime_readiness?.fleet_readiness && (
+              <section className="eng-card">
+                <div className="eng-card-header">
+                  <span>Phase 9.4 Uncontended Runtime Readiness (N=2..10)</span>
+                  <span className="badge badge-amber">LAPTOP CPU</span>
+                </div>
+                <div className="table-scroll">
+                  <table className="eng-table" style={{ fontSize: 11 }}>
+                    <thead>
+                      <tr>
+                        <th>Fleet N</th>
+                        <th>p50 (ms)</th>
+                        <th>p95 (ms)</th>
+                        <th>p99 (ms)</th>
+                        <th>RSS Close (MB)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {uavData.phase9_4_runtime_readiness.fleet_readiness.map((row, idx) => (
+                        <tr key={idx}>
+                          <td className="mono">N={String(row.fleet_size)}</td>
+                          <td className="mono">{fmt(row.tick_p50_ms, 1)}</td>
+                          <td className="mono" style={{ color: Number(row.tick_p95_ms) > 250 ? "#fbbf24" : undefined }}>
+                            {fmt(row.tick_p95_ms, 1)}
+                          </td>
+                          <td className="mono">{fmt(row.tick_p99_ms, 1)}</td>
+                          <td className="mono">{fmt(row.rss_after_close_mb, 1)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            )}
+          </div>
+
+          <section className="eng-card">
+            <div className="eng-card-header">
+              <span>UAV Limitations &amp; Hash Preservation</span>
+              <span className="badge">PHASE 9.3.3 &amp; 9.4</span>
+            </div>
+            <ul style={{ margin: 0, paddingLeft: 18, fontSize: 12.5, color: "var(--text-secondary)", lineHeight: 1.65 }}>
+              {uavData.caveats.map((c, i) => (
+                <li key={i}>{c}</li>
+              ))}
+            </ul>
+          </section>
+        </div>
+      )}
+
+      {/* TAB 2: INDOOR RESEARCH */}
+      {!loading && tab === "indoor" && indoorData && (
+        <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
+          <div className="grid-4">
+            <div className="eng-card">
+              <div className="eng-card-header"><span>Movement Detector F1</span><span className="badge badge-domain-indoor">CLF F1</span></div>
+              <div className="mono" style={{ fontSize: 22, fontWeight: 700, color: "#34d399" }}>
+                {indoorData.sensing_and_tracking.movement_detector.f1.toFixed(4)}
+              </div>
+              <div style={{ fontSize: 11.5, color: "var(--text-muted)" }}>
+                Prec {indoorData.sensing_and_tracking.movement_detector.precision.toFixed(3)} · Rec {indoorData.sensing_and_tracking.movement_detector.recall.toFixed(3)}
+              </div>
+            </div>
+            <div className="eng-card">
+              <div className="eng-card-header"><span>EKF Tracking RMSE</span><span className="badge badge-domain-indoor">POSITION</span></div>
+              <div className="mono" style={{ fontSize: 22, fontWeight: 700 }}>
+                {indoorData.sensing_and_tracking.ekf_tracking.mean_position_rmse_m.toFixed(3)} m
+              </div>
+              <div style={{ fontSize: 11.5, color: "var(--text-muted)" }}>
+                MAE {indoorData.sensing_and_tracking.ekf_tracking.mean_position_mae_m.toFixed(3)} m · Recall {(indoorData.sensing_and_tracking.ekf_tracking.mean_match_recall * 100).toFixed(1)}%
+              </div>
+            </div>
+            <div className="eng-card">
+              <div className="eng-card-header"><span>Train / Held-Out Splits</span><span className="badge">LAYOUTS</span></div>
+              <div className="mono" style={{ fontSize: 20, fontWeight: 700 }}>
+                {indoorData.forecasting.train_layouts.length} / {indoorData.forecasting.heldout_layouts.length}
+              </div>
+              <div style={{ fontSize: 11.5, color: "var(--text-muted)" }}>
+                Held-out: {indoorData.forecasting.heldout_layouts.join(", ")}
+              </div>
+            </div>
+            <div className="eng-card">
+              <div className="eng-card-header"><span>Outages (All Policies)</span><span className="badge badge-amber">NOTE</span></div>
+              <div className="mono" style={{ fontSize: 22, fontWeight: 700 }}>
+                0
+              </div>
+              <div style={{ fontSize: 11.5, color: "var(--text-muted)" }}>
+                SNR gains ≠ outage prevention
+              </div>
+            </div>
+          </div>
+
+          {/* Sensing & Tracking Details */}
+          <div className="grid-2">
+            <section className="eng-card">
+              <div className="eng-card-header">
+                <span>CSI Movement Detection Confusion Matrix</span>
+                <span className="badge">CLASSIFICATION</span>
+              </div>
+              <div className="kv-list">
+                <span className="kv-k">TP / FP / TN / FN</span>
+                <span className="kv-v">
+                  {indoorData.sensing_and_tracking.movement_detector.tp} /{" "}
+                  {indoorData.sensing_and_tracking.movement_detector.fp} /{" "}
+                  {indoorData.sensing_and_tracking.movement_detector.tn} /{" "}
+                  {indoorData.sensing_and_tracking.movement_detector.fn}
+                </span>
+                <span className="kv-k">Accuracy / F1</span>
+                <span className="kv-v">
+                  {indoorData.sensing_and_tracking.movement_detector.accuracy.toFixed(4)} /{" "}
+                  {indoorData.sensing_and_tracking.movement_detector.f1.toFixed(4)}
+                </span>
+                <span className="kv-k">False Positive Rate (FPR)</span>
+                <span className="kv-v">{(indoorData.sensing_and_tracking.movement_detector.fpr * 100).toFixed(2)}%</span>
+                <span className="kv-k">False Negative Rate (FNR)</span>
+                <span className="kv-v">{(indoorData.sensing_and_tracking.movement_detector.fnr * 100).toFixed(2)}%</span>
+              </div>
+            </section>
+
+            <section className="eng-card">
+              <div className="eng-card-header">
+                <span>EKF Tracking Summary</span>
+                <span className="badge">SIM_ISAC_ARRAY + CSI</span>
+              </div>
+              <div className="kv-list">
+                <span className="kv-k">Mean Position RMSE</span>
+                <span className="kv-v">{indoorData.sensing_and_tracking.ekf_tracking.mean_position_rmse_m.toFixed(4)} m</span>
+                <span className="kv-k">Mean Position MAE</span>
+                <span className="kv-v">{indoorData.sensing_and_tracking.ekf_tracking.mean_position_mae_m.toFixed(4)} m</span>
+                <span className="kv-k">Match Recall</span>
+                <span className="kv-v">{(indoorData.sensing_and_tracking.ekf_tracking.mean_match_recall * 100).toFixed(2)}%</span>
+                <span className="kv-k">Mean False Confirmed Tracks</span>
+                <span className="kv-v">{indoorData.sensing_and_tracking.ekf_tracking.mean_false_confirmed_tracks.toFixed(2)}</span>
+              </div>
+              <p style={{ margin: "10px 0 0", fontSize: 11.5, color: "var(--text-muted)" }}>
+                Dedicated simulated ranging detections feed the EKF tracker alongside CSI disturbance detection. Pure device-free CSI-only localization is not claimed.
+              </p>
+            </section>
+          </div>
+
+          {/* Forecasting — Unseen Trajectories vs Unseen Layouts */}
+          <section className="eng-card">
+            <div className="eng-card-header">
+              <span>Obstruction Classification (F1) &amp; SNR Regression (MAE/RMSE)</span>
+              <div style={{ display: "flex", gap: 6 }}>
+                {(["250ms", "500ms", "1000ms"] as const).map((h) => (
+                  <button
+                    key={h}
+                    type="button"
+                    className={`btn btn-xs ${indoorHorizon === h ? "btn-primary" : ""}`}
+                    onClick={() => setIndoorHorizon(h)}
+                  >
+                    {h}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <p style={{ margin: "0 0 12px", fontSize: 12, color: "var(--text-secondary)" }}>
+              Train layouts ({indoorData.forecasting.train_layouts.join(", ")}, n={indoorData.forecasting.split_sizes.train}) ·{" "}
+              Unseen trajectories (n={indoorData.forecasting.split_sizes.unseen_trajectories}) ·{" "}
+              Held-out unseen layouts ({indoorData.forecasting.heldout_layouts.join(", ")}, n={indoorData.forecasting.split_sizes.unseen_layouts}).
+            </p>
+
+            {horizonEval && (
+              <div className="grid-2">
+                {(["unseen_trajectories", "unseen_layouts"] as const).map((splitKey) => (
+                  <div key={splitKey} style={{ border: "1px solid var(--border-subtle)", borderRadius: 6, padding: 12, background: "var(--bg-panel)" }}>
+                    <div className="eng-card-header" style={{ marginBottom: 8 }}>
+                      <span>{splitKey === "unseen_trajectories" ? "Unseen Trajectories" : "Unseen Held-Out Layouts"}</span>
+                      <span className={`badge ${splitKey === "unseen_layouts" ? "badge-violet" : "badge-domain-indoor"}`}>
+                        {indoorHorizon}
+                      </span>
+                    </div>
+
+                    <div className="mono" style={{ fontSize: 10.5, color: "var(--text-muted)", marginBottom: 4 }}>
+                      OBSTRUCTION CLASSIFICATION (F1 / ROC-AUC / Brier / ECE)
+                    </div>
+                    <div className="table-scroll" style={{ marginBottom: 12 }}>
+                      <table className="eng-table" style={{ fontSize: 11 }}>
+                        <thead>
+                          <tr><th>Model</th><th>F1</th><th>ROC-AUC</th><th>Brier</th><th>ECE</th></tr>
+                        </thead>
+                        <tbody>
+                          {Object.entries(horizonEval[splitKey].obstruction_classification).map(([m, v]) => (
+                            <tr key={m}>
+                              <td className="mono">{m}</td>
+                              <td className="mono">{v.f1.toFixed(4)}</td>
+                              <td className="mono">{v.roc_auc.toFixed(4)}</td>
+                              <td className="mono">{v.brier.toFixed(4)}</td>
+                              <td className="mono">{v.ece.toFixed(4)}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <div className="mono" style={{ fontSize: 10.5, color: "var(--text-muted)", marginBottom: 4 }}>
+                      SNR REGRESSION (MAE dB / RMSE dB / R²)
+                    </div>
+                    <div className="table-scroll">
+                      <table className="eng-table" style={{ fontSize: 11 }}>
+                        <thead>
+                          <tr><th>Model</th><th>MAE (dB)</th><th>RMSE (dB)</th><th>R²</th></tr>
+                        </thead>
+                        <tbody>
+                          {Object.entries(horizonEval[splitKey].snr_regression).map(([m, v]) => (
+                            <tr key={m}>
+                              <td className="mono">{m}</td>
+                              <td className="mono">{v.mae_db.toFixed(4)}</td>
+                              <td className="mono">{v.rmse_db.toFixed(4)}</td>
+                              <td className="mono">{v.r2.toFixed(4)}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
+
+          {/* Closed-Loop Control & Ablations */}
+          <section className="eng-card">
+            <div className="eng-card-header">
+              <span>Closed-Loop Indoor Policy Comparison &amp; Ablations (30 Episodes Each)</span>
+              <span className="badge">SNR / PDR / OUTAGES</span>
+            </div>
+            <div className="table-scroll">
+              <table className="eng-table" style={{ fontSize: 11.5 }}>
+                <thead>
+                  <tr>
+                    <th>Policy</th>
+                    <th>Mean SNR (dB)</th>
+                    <th>P10 SNR (dB)</th>
+                    <th>Min SNR (dB)</th>
+                    <th>PDR</th>
+                    <th>Throughput (Mbps)</th>
+                    <th>Jain Fairness</th>
+                    <th>Outage Steps</th>
+                    <th>Mean Switches</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {Object.entries(indoorData.control_summary_by_policy).map(([pol, v]) => (
+                    <tr key={pol}>
+                      <td className="mono" style={{ color: pol === "FULL_INDOOR_AETHERSENSE" ? "#34d399" : undefined }}>
+                        {pol}
+                      </td>
+                      <td className="mono">{v.mean_snr_db.toFixed(2)}</td>
+                      <td className="mono">{v.p10_snr_db.toFixed(2)}</td>
+                      <td className="mono">{v.min_snr_db.toFixed(2)}</td>
+                      <td className="mono">{v.pdr.toFixed(4)}</td>
+                      <td className="mono">{v.mean_throughput_mbps.toFixed(2)}</td>
+                      <td className="mono">{v.jains_fairness.toFixed(4)}</td>
+                      <td className="mono">{v.total_outage_device_steps}</td>
+                      <td className="mono">{v.mean_switches.toFixed(2)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          {/* Paired Statistical Comparisons */}
+          <section className="eng-card">
+            <div className="eng-card-header">
+              <span>Paired Statistical Comparisons (Indoor Benchmark)</span>
+              <span className="badge">WILCOXON + 95% CI</span>
+            </div>
+            <div className="table-scroll">
+              <table className="eng-table" style={{ fontSize: 11.5 }}>
+                <thead>
+                  <tr>
+                    <th>Comparison</th>
+                    <th>Mean Diff (B − A)</th>
+                    <th>95% CI</th>
+                    <th>Wilcoxon p</th>
+                    <th>Cohen&apos;s d</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {Object.entries(indoorData.paired_statistical_comparisons).map(([name, c]) => (
+                    <tr key={name}>
+                      <td className="mono">{name}</td>
+                      <td className="mono">{c.mean_diff_b_minus_a >= 0 ? "+" : ""}{c.mean_diff_b_minus_a.toFixed(4)}</td>
+                      <td className="mono">[{c.ci95_low.toFixed(4)}, {c.ci95_high.toFixed(4)}]</td>
+                      <td className="mono">{c.wilcoxon_p < 0.001 ? c.wilcoxon_p.toExponential(2) : c.wilcoxon_p.toFixed(4)}</td>
+                      <td className="mono">{c.cohens_d.toFixed(3)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          {/* Limitations from exact JSON */}
+          <section className="eng-card">
+            <div className="eng-card-header">
+              <span>Indoor Research Limitations (Verbatim from Benchmark Report)</span>
+              <span className="badge badge-amber">SIMULATION ONLY</span>
+            </div>
+            <ul style={{ margin: 0, paddingLeft: 18, fontSize: 12.5, color: "var(--text-secondary)", lineHeight: 1.65 }}>
+              {indoorData.limitations.map((lim, i) => (
+                <li key={i}>{lim}</li>
+              ))}
+            </ul>
+          </section>
+        </div>
+      )}
+    </main>
+  );
+}
