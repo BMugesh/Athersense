@@ -21,7 +21,17 @@ def test_indoor_catalog_and_state_contracts() -> None:
     heldout = {l["layout_id"] for l in cat["layouts"] if l["is_heldout_layout"]}
     assert heldout == {"CONFERENCE_ROOM", "CORRIDOR_LAB"}
     scen_ids = {s["scenario_id"] for s in cat["scenarios"]}
-    assert {"EMPTY_ROOM", "SINGLE_PERSON_CROSSING", "MULTI_PERSON", "STATIONARY_PERSON", "SUDDEN_BLOCKAGE"} == scen_ids
+    # Preserves original 5 scenarios plus 3 Phase 13 scenarios (DOOR_OBSTRUCTION, AP_DEGRADATION, DENSE_OCCUPANCY).
+    assert {
+        "EMPTY_ROOM",
+        "SINGLE_PERSON_CROSSING",
+        "MULTI_PERSON",
+        "STATIONARY_PERSON",
+        "SUDDEN_BLOCKAGE",
+        "DOOR_OBSTRUCTION",
+        "AP_DEGRADATION",
+        "DENSE_OCCUPANCY",
+    } == scen_ids
 
     st_res = client.get("/api/indoor/state")
     assert st_res.status_code == 200

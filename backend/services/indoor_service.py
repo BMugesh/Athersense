@@ -56,7 +56,11 @@ from indoor_wifi.sensing_tracking import (
     MultiObjectEkfTracker,
     synthesize_indoor_sensor_detections,
 )
-from indoor_wifi.trajectories import generate_human_trajectory_sequence
+from indoor_wifi.trajectories import (
+    generate_ap_schedule,
+    generate_dynamic_obstacles_sequence,
+    generate_human_trajectory_sequence,
+)
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 INDOOR_BENCHMARK_PATH = PROJECT_ROOT / "indoor_wifi" / "outputs" / "indoor_wifi_benchmark_report.json"
@@ -86,6 +90,21 @@ SUPPORTED_SCENARIOS: List[Dict[str, str]] = [
         "scenario_id": "EMPTY_ROOM",
         "name": "Empty Room",
         "description": "Zero human actors present (baseline for movement detector false-positive rate and noise floor).",
+    },
+    {
+        "scenario_id": "DOOR_OBSTRUCTION",
+        "name": "Dynamic Door Obstruction",
+        "description": "A sliding metal partition/door closes across the central corridor while a subject walks through the room.",
+    },
+    {
+        "scenario_id": "AP_DEGRADATION",
+        "name": "AP Power Degradation & Outage",
+        "description": "Primary access point experiences scheduled -18 dB transmit power drop and temporary outage with failover.",
+    },
+    {
+        "scenario_id": "DENSE_OCCUPANCY",
+        "name": "Dense Occupancy (5 Subjects)",
+        "description": "Five moving subjects cross intersecting paths simultaneously, stressing CSI sensing, EKF tracking, and AP selection.",
     },
 ]
 
@@ -196,9 +215,16 @@ class IndoorWifiRuntimeService:
         self.packet_drop_prob = 0.03
         self.delay_prob = 0.05
         self.simulate_switch_failure = False
+        self.interference_dbm: Optional[float] = None
+        self.lifecycle_state: str = "INITIALIZED"
+        self.boot_epoch: str = uuid.uuid4().hex[:8]
+        self.sequence_id: int = 0
 
         self._layout: RoomLayout = get_room_layout(self.layout_id)
         self._actor_seq: List[List[HumanActor]] = []
+        self._dyn_obs_seq: List[List[Any]] = []
+        self._ap_tx_off_seq: List[Dict[str, float]] = []
+        self._ap_avail_seq: List[Dict[str, bool]] = []
         self._rng = np.random.default_rng(self.seed)
         self._detector = CsiMovementDetector()
         self._tracker = MultiObjectEkfTracker()
@@ -253,6 +279,7 @@ class IndoorWifiRuntimeService:
         include_reflections: Optional[bool] = None,
         packet_drop_prob: Optional[float] = None,
         simulate_switch_failure: Optional[bool] = None,
+        interference_dbm: Optional[float] = None,
     ) -> Dict[str, Any]:
         with self._lock:
             if layout_id is not None:
@@ -285,6 +312,12 @@ class IndoorWifiRuntimeService:
                 self.packet_drop_prob = max(0.0, min(0.35, float(packet_drop_prob)))
             if simulate_switch_failure is not None:
                 self.simulate_switch_failure = bool(simulate_switch_failure)
+            if interference_dbm is not None:
+                val = float(interference_dbm)
+                if not math.isfinite(val):
+                    self.interference_dbm = None
+                else:
+                    self.interference_dbm = max(-110.0, min(-40.0, val))
 
             self._reset_locked()
             return self._last_snapshot
@@ -298,6 +331,8 @@ class IndoorWifiRuntimeService:
         include_reflections: Optional[bool] = None,
         packet_drop_prob: Optional[float] = None,
         simulate_switch_failure: Optional[bool] = None,
+        interference_dbm: Optional[float] = None,
+        clear_interference: bool = False,
     ) -> Dict[str, Any]:
         with self._lock:
             if horizon_s is not None:
@@ -315,6 +350,10 @@ class IndoorWifiRuntimeService:
                 self.packet_drop_prob = max(0.0, min(0.35, float(packet_drop_prob)))
             if simulate_switch_failure is not None:
                 self.simulate_switch_failure = bool(simulate_switch_failure)
+            if clear_interference:
+                self.interference_dbm = None
+            elif interference_dbm is not None:
+                self.interference_dbm = max(-110.0, min(-40.0, float(interference_dbm)))
 
             # Reflect updated flags cleanly in latest snapshot metadata
             if self._last_snapshot:
@@ -326,8 +365,57 @@ class IndoorWifiRuntimeService:
                     "include_reflections": self.include_reflections,
                     "packet_drop_prob": self.packet_drop_prob,
                     "simulate_switch_failure": self.simulate_switch_failure,
+                    "interference_dbm": self.interference_dbm,
                 }
             return self._last_snapshot
+
+    def start(self) -> Dict[str, Any]:
+        with self._lock:
+            if self.lifecycle_state == "STOPPED":
+                self._reset_locked()
+            self.lifecycle_state = "RUNNING"
+            self._last_snapshot = {**self._last_snapshot, "lifecycle_state": self.lifecycle_state}
+            return self._last_snapshot
+
+    def pause(self) -> Dict[str, Any]:
+        with self._lock:
+            if self.lifecycle_state != "RUNNING":
+                raise RuntimeError(f"Cannot pause indoor session from state '{self.lifecycle_state}'.")
+            self.lifecycle_state = "PAUSED"
+            self._last_snapshot = {**self._last_snapshot, "lifecycle_state": self.lifecycle_state}
+            return self._last_snapshot
+
+    def resume(self) -> Dict[str, Any]:
+        with self._lock:
+            if self.lifecycle_state != "PAUSED":
+                raise RuntimeError(f"Cannot resume indoor session from state '{self.lifecycle_state}'.")
+            self.lifecycle_state = "RUNNING"
+            self._last_snapshot = {**self._last_snapshot, "lifecycle_state": self.lifecycle_state}
+            return self._last_snapshot
+
+    def stop(self) -> Dict[str, Any]:
+        with self._lock:
+            if self.lifecycle_state == "STOPPED":
+                raise RuntimeError("Indoor session is already STOPPED.")
+            self.lifecycle_state = "STOPPED"
+            self._last_snapshot = {**self._last_snapshot, "lifecycle_state": self.lifecycle_state}
+            return self._last_snapshot
+
+    def get_metrics(self) -> Dict[str, Any]:
+        with self._lock:
+            return {
+                "session_id": self.session_id,
+                "boot_epoch": self.boot_epoch,
+                "sequence_id": self.sequence_id,
+                "lifecycle_state": self.lifecycle_state,
+                "provenance": SIMULATION_PROVENANCE,
+                "real_hardware": False,
+                "ground_truth_accessed_in_control": False,
+                "layout_id": self.layout_id,
+                "scenario_type": self.scenario_type,
+                "tick": self.tick,
+                "metrics_summary": dict(self._last_snapshot.get("metrics_summary") or {}),
+            }
 
     def get_state(self) -> Dict[str, Any]:
         with self._lock:
@@ -347,6 +435,8 @@ class IndoorWifiRuntimeService:
 
     def _reset_locked(self) -> None:
         self.session_id = f"indoor_{uuid.uuid4().hex[:8]}"
+        self.sequence_id = 0
+        self.lifecycle_state = "INITIALIZED"
         self._layout = get_room_layout(self.layout_id)
         self._rng = np.random.default_rng(self.seed + 7919)
         self._actor_seq = generate_human_trajectory_sequence(
@@ -355,6 +445,16 @@ class IndoorWifiRuntimeService:
             num_steps=self.total_steps,
             dt_s=self.dt_s,
             seed=self.seed,
+        )
+        self._dyn_obs_seq = generate_dynamic_obstacles_sequence(
+            layout=self._layout,
+            scenario_type=self.scenario_type,
+            num_steps=self.total_steps,
+        )
+        self._ap_tx_off_seq, self._ap_avail_seq = generate_ap_schedule(
+            layout=self._layout,
+            scenario_type=self.scenario_type,
+            num_steps=self.total_steps,
         )
         self._detector.reset()
         self._tracker.reset()
@@ -394,12 +494,22 @@ class IndoorWifiRuntimeService:
 
         self._execute_tick_locked()
 
-    def _compute_coverage_grid(self, actors: List[HumanActor], cols: int = 18, rows: int = 12) -> Dict[str, Any]:
-        """Compute a physics-based coarse 2D best-AP SNR heatmap (dB) over the active room."""
+    def _compute_coverage_grid(
+        self,
+        actors: List[HumanActor],
+        extra_obstacles: List[Any] = [],
+        tx_offsets: Optional[Dict[str, float]] = None,
+        avail_ovr: Optional[Dict[str, bool]] = None,
+        cols: int = 18,
+        rows: int = 12,
+    ) -> Dict[str, Any]:
+        """Compute a physics-based coarse 2D best-AP SNR heatmap (dB) for visualization only."""
         w, d = self._layout.width_m, self._layout.depth_m
         values: List[List[float]] = []
         dx = w / cols
         dy = d / rows
+        t_off = tx_offsets or {}
+        a_ovr = avail_ovr or {}
         for r in range(rows):
             y = (r + 0.5) * dy
             row_vals: List[float] = []
@@ -407,31 +517,48 @@ class IndoorWifiRuntimeService:
                 x = (c + 0.5) * dx
                 best_snr = -10.0
                 for ap in self._layout.access_points:
-                    if not ap.available:
+                    if not a_ovr.get(ap.ap_id, ap.available):
                         continue
                     paths = compute_room_paths(
                         self._layout,
                         ap.position_m,
                         (x, y),
                         actors=actors,
+                        extra_obstacles=extra_obstacles,
                         carrier_freq_hz=ap.carrier_freq_hz,
                         include_reflections=self.include_reflections,
                     )
                     b_best = best_beam_for_path(paths[0], ap.num_beams)
                     snr_db, _, _ = evaluate_link_snr_db(
-                        ap, paths, b_best, include_reflections=self.include_reflections
+                        ap,
+                        paths,
+                        b_best,
+                        include_reflections=self.include_reflections,
+                        interference_dbm=self.interference_dbm,
+                        tx_power_offset_db=float(t_off.get(ap.ap_id, 0.0)),
                     )
                     if snr_db > best_snr:
                         best_snr = snr_db
                 row_vals.append(round(float(best_snr), 1))
             values.append(row_vals)
-        return {"cols": cols, "rows": rows, "values_snr_db": values}
+        return {
+            "cols": cols,
+            "rows": rows,
+            "values_snr_db": values,
+            "provenance": "GROUND_TRUTH_SIMULATION_OVERLAY",
+        }
 
     def _execute_tick_locked(self) -> None:
+        self.sequence_id += 1
         t_s = round(self.tick * self.dt_s, 3)
         actors = self._actor_seq[self.tick]
+        dyn_obs = self._dyn_obs_seq[self.tick] if self.tick < len(self._dyn_obs_seq) else []
+        tx_off = self._ap_tx_off_seq[self.tick] if self.tick < len(self._ap_tx_off_seq) else {}
+        avail_ovr = self._ap_avail_seq[self.tick] if self.tick < len(self._ap_avail_seq) else {}
         next_idx = min(self.total_steps - 1, self.tick + 1)
         next_actors = self._actor_seq[next_idx]
+        next_dyn_obs = self._dyn_obs_seq[next_idx] if next_idx < len(self._dyn_obs_seq) else []
+        next_tx_off = self._ap_tx_off_seq[next_idx] if next_idx < len(self._ap_tx_off_seq) else {}
         ap_by_id = {ap.ap_id: ap for ap in self._layout.access_points}
 
         # 1. Generate noisy simulated ranging detections (strictly separate from ground truth)
@@ -446,6 +573,12 @@ class IndoorWifiRuntimeService:
         )
         # 2. Update EKF tracker strictly from noisy detections
         tracks: List[IndoorTrack] = self._tracker.step(t_s, sensor_dets)
+        # Estimated actor surrogates derived ONLY from causal EKF tracks (zero GT leakage into control!)
+        est_actors: List[HumanActor] = [
+            HumanActor(actor_id=tr.track_id, position_m=tr.position_m, velocity_mps=tr.velocity_mps)
+            for tr in tracks
+            if tr.lifecycle_state in ("CONFIRMED", "COASTING")
+        ]
 
         csi_frames_out: List[Dict[str, Any]] = []
         disturbances_out: List[Dict[str, Any]] = []
@@ -479,31 +612,37 @@ class IndoorWifiRuntimeService:
                 beam_idx=prev_state.serving_beam_idx,
                 actors=actors,
                 rng=self._rng,
+                extra_obstacles=dyn_obs,
                 packet_drop_prob=self.packet_drop_prob,
                 delay_prob=self.delay_prob,
                 include_reflections=self.include_reflections,
+                interference_dbm=self.interference_dbm,
+                tx_power_offset_db=float(tx_off.get(serving_ap.ap_id, 0.0)),
             )
             dist = self._detector.process_frame(frame)
             if dist.disturbance_detected:
                 any_disturbance = True
 
-            # Actual current geometry for serving link
+            # Actual current geometry for isolated evaluation/display (never fed to optimizer!)
             cur_paths = compute_room_paths(
                 self._layout,
                 serving_ap.position_m,
                 cpos,
                 actors=actors,
+                extra_obstacles=dyn_obs,
                 carrier_freq_hz=serving_ap.carrier_freq_hz,
                 include_reflections=self.include_reflections,
             )
             noiseless_cur_snr, _, _ = evaluate_link_snr_db(
                 serving_ap, cur_paths, prev_state.serving_beam_idx,
                 include_reflections=self.include_reflections,
+                interference_dbm=self.interference_dbm,
+                tx_power_offset_db=float(tx_off.get(serving_ap.ap_id, 0.0)),
             )
-            obs_snr_for_opt = frame.snr_db if (not frame.is_missing and math.isfinite(frame.snr_db)) else noiseless_cur_snr
 
             # 4. Predict risk & evaluate physically grounded candidates
-            # Note: optimize_indoor_candidates uses EKF tracks (never ground truth) for prediction.
+            # STRICT CAUSAL ISOLATION (Phase 16): optimizer receives EKF-derived `est_actors`
+            # and `tracks`, NEVER ground-truth `actors`. Configured `horizon_s` propagates directly.
             candidates, cur_risk = optimize_indoor_candidates(
                 layout=self._layout,
                 client_id=cid,
@@ -513,24 +652,15 @@ class IndoorWifiRuntimeService:
                 ap_loads=ap_loads,
                 cfg=self.cfg,
                 timestamp_s=t_s,
+                horizon_s=self.horizon_s,
+                extra_obstacles=dyn_obs,
                 include_reflections=self.include_reflections,
                 use_prediction=self.use_prediction,
-                cur_actors_for_obs_snr=actors,
+                cur_actors_for_obs_snr=est_actors,
+                interference_dbm=self.interference_dbm,
+                ap_tx_power_offsets_db=tx_off,
+                ap_availability_override=avail_ovr,
             )
-            # Also reflect selected horizon_s cleanly in risk forecast
-            if self.horizon_s != 0.5:
-                from indoor_wifi.control import forecast_link_risk
-                cur_risk = forecast_link_risk(
-                    timestamp_s=t_s,
-                    horizon_s=self.horizon_s,
-                    layout=self._layout,
-                    ap=serving_ap,
-                    client_id=cid,
-                    client_pos=cpos,
-                    tracks=tracks,
-                    cur_snr_db=obs_snr_for_opt,
-                    include_reflections=self.include_reflections,
-                )
 
             # 5. Deterministic SafetyGate + Execution
             self._decision_counter += 1
@@ -558,19 +688,25 @@ class IndoorWifiRuntimeService:
             sel_ap = ap_by_id[next_state.serving_ap_id]
             post_sel_paths = compute_room_paths(
                 self._layout, sel_ap.position_m, cpos, actors=next_actors,
-                carrier_freq_hz=sel_ap.carrier_freq_hz, include_reflections=self.include_reflections,
+                extra_obstacles=next_dyn_obs, carrier_freq_hz=sel_ap.carrier_freq_hz,
+                include_reflections=self.include_reflections,
             )
             post_sel_snr, _, _ = evaluate_link_snr_db(
                 sel_ap, post_sel_paths, next_state.serving_beam_idx,
                 include_reflections=self.include_reflections,
+                interference_dbm=self.interference_dbm,
+                tx_power_offset_db=float(next_tx_off.get(sel_ap.ap_id, 0.0)),
             )
             post_stay_paths = compute_room_paths(
                 self._layout, serving_ap.position_m, cpos, actors=next_actors,
-                carrier_freq_hz=serving_ap.carrier_freq_hz, include_reflections=self.include_reflections,
+                extra_obstacles=next_dyn_obs, carrier_freq_hz=serving_ap.carrier_freq_hz,
+                include_reflections=self.include_reflections,
             )
             post_stay_snr, _, _ = evaluate_link_snr_db(
                 serving_ap, post_stay_paths, prev_state.serving_beam_idx,
                 include_reflections=self.include_reflections,
+                interference_dbm=self.interference_dbm,
+                tx_power_offset_db=float(next_tx_off.get(serving_ap.ap_id, 0.0)),
             )
             cf: CounterfactualOutcome = verify_counterfactual_outcome(
                 decision=decision,
@@ -584,7 +720,8 @@ class IndoorWifiRuntimeService:
             prop_ap = ap_by_id[decision.proposed_ap_id]
             prop_paths = compute_room_paths(
                 self._layout, prop_ap.position_m, cpos, actors=actors,
-                carrier_freq_hz=prop_ap.carrier_freq_hz, include_reflections=self.include_reflections,
+                extra_obstacles=dyn_obs, carrier_freq_hz=prop_ap.carrier_freq_hz,
+                include_reflections=self.include_reflections,
             )
             best_cand = candidates[0] if candidates else None
             prop_path_geom = next(
@@ -594,7 +731,8 @@ class IndoorWifiRuntimeService:
             # Serving paths after execution (for rendering actual active ray)
             exec_paths = compute_room_paths(
                 self._layout, sel_ap.position_m, cpos, actors=actors,
-                carrier_freq_hz=sel_ap.carrier_freq_hz, include_reflections=self.include_reflections,
+                extra_obstacles=dyn_obs, carrier_freq_hz=sel_ap.carrier_freq_hz,
+                include_reflections=self.include_reflections,
             )
 
             # Record stats
@@ -695,6 +833,10 @@ class IndoorWifiRuntimeService:
 
         self._last_snapshot = {
             "session_id": self.session_id,
+            "boot_epoch": self.boot_epoch,
+            "sequence_id": self.sequence_id,
+            "lifecycle_state": self.lifecycle_state,
+            "ground_truth_accessed_in_control": False,
             "provenance": SIMULATION_PROVENANCE,
             "real_hardware": False,
             "layout_id": self.layout_id,
@@ -711,6 +853,21 @@ class IndoorWifiRuntimeService:
             "include_reflections": self.include_reflections,
             "packet_drop_prob": self.packet_drop_prob,
             "simulate_switch_failure": self.simulate_switch_failure,
+            "interference_dbm": self.interference_dbm,
+            "dynamic_obstacles": [
+                {
+                    "obstacle_id": ob.obstacle_id,
+                    "x_min": ob.x_min,
+                    "y_min": ob.y_min,
+                    "x_max": ob.x_max,
+                    "y_max": ob.y_max,
+                    "material": ob.material,
+                    "is_dynamic": True,
+                }
+                for ob in dyn_obs
+            ],
+            "ap_tx_power_offsets_db": tx_off,
+            "ap_availability_override": avail_ovr,
             "layout": _serialize_layout(self._layout),
             "ap_loads": ap_loads,
             "isolated_ground_truth_actors": [
@@ -750,7 +907,7 @@ class IndoorWifiRuntimeService:
             "primary_csi_frame": primary_frame_data,
             "disturbances": disturbances_out,
             "links": links_out,
-            "coverage_grid": self._compute_coverage_grid(actors),
+            "coverage_grid": self._compute_coverage_grid(actors, extra_obstacles=dyn_obs, tx_offsets=tx_off, avail_ovr=avail_ovr),
             "history": list(self._history),
             "decision_log": list(reversed(list(self._decision_log))),
             "metrics_summary": metrics_summary,

@@ -4,12 +4,15 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Body, HTTPException
+
+from backend.services.experiment_store import ExperimentStore
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 research_router = APIRouter(prefix="/api/research", tags=["Research Artifacts"])
+experiment_store = ExperimentStore()
 
 
 def _read_json(rel_path: str) -> Any:
@@ -192,3 +195,71 @@ def get_uav_research_artifacts() -> Dict[str, Any]:
             "On the reference uncooled Windows laptop, N=10 standalone ResilientMultiDroneSession p95 reached 258.64 ms (+8.6 ms above 250 ms target) under thermal throttling, while isolated 1,000-tick MultiDroneNetworkSession achieved 180.48 ms.",
         ],
     }
+
+
+@research_router.get("/phase12-19")
+def get_phase12_19_artifacts() -> Dict[str, Any]:
+    """Return read-only Phase 12-15 evidence bundles generated from the upgraded pipeline."""
+    return {
+        "provenance": "SIMULATION_ONLY_PHASE_12_19_ARTIFACTS",
+        "real_hardware": False,
+        "phase12_tests": _read_json("PHASE_12_TEST_RESULTS.json"),
+        "phase13_catalogue": _read_json("PHASE_13_SCENARIO_CATALOGUE.json"),
+        "phase14_model_comparison": _read_json("PHASE_14_MODEL_COMPARISON.json"),
+        "phase14_calibration": _read_json("PHASE_14_PREDICTION_CALIBRATION.json"),
+        "phase15_benchmark": _read_json("PHASE_15_BENCHMARK_RESULTS.json"),
+        "phase15_ablations": _read_json("PHASE_15_ABLATION_RESULTS.json"),
+        "phase15_stats": _read_json("PHASE_15_STATISTICAL_ANALYSIS.json"),
+    }
+
+
+@research_router.get("/experiments")
+def list_experiment_runs(domain: Optional[str] = None, limit: int = 50) -> Dict[str, Any]:
+    """List persisted simulation experiment runs."""
+    try:
+        items = experiment_store.list_experiments(domain=domain, limit=limit)
+        return {"count": len(items), "experiments": items, "real_hardware": False}
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@research_router.post("/experiments")
+def create_experiment_run(payload: Dict[str, Any] = Body(...)) -> Dict[str, Any]:
+    """Persist a reproducible simulation experiment record."""
+    try:
+        return experiment_store.save_experiment(
+            domain=str(payload["domain"]),
+            scenario_id=str(payload["scenario_id"]),
+            seed=int(payload.get("seed", 2026)),
+            config=payload.get("config"),
+            policy=str(payload.get("policy", "FULL_AETHERSENSE")),
+            model_version=str(payload.get("model_version", "unspecified")),
+            dataset_version=str(payload.get("dataset_version", "unspecified")),
+            metrics=payload.get("metrics"),
+            status=str(payload.get("status", "COMPLETED")),
+            event_traces=payload.get("event_traces"),
+            notes=str(payload.get("notes", "")),
+        )
+    except (KeyError, ValueError, TypeError) as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@research_router.get("/experiments/{experiment_id}")
+def get_experiment_run(experiment_id: str) -> Dict[str, Any]:
+    try:
+        return experiment_store.get_experiment(experiment_id)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+
+@research_router.delete("/experiments/{experiment_id}")
+def delete_experiment_run(experiment_id: str) -> Dict[str, Any]:
+    try:
+        deleted = experiment_store.delete_experiment(experiment_id)
+        if not deleted:
+            raise HTTPException(status_code=404, detail=f"Experiment '{experiment_id}' not found.")
+        return {"deleted": True, "experiment_id": experiment_id}
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc

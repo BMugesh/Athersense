@@ -10,6 +10,7 @@ import json
 import math
 from pathlib import Path
 import time
+import zlib
 from typing import Any, Dict, List, Sequence, Tuple
 
 import numpy as np
@@ -79,7 +80,8 @@ def run_sensing_and_tracking_benchmark(seeds: Sequence[int] = (101, 102, 103, 10
         beam_idx = best_beam_for_path(base_paths[0], ap.num_beams)
 
         for sd in seeds:
-            rng = np.random.default_rng(sd * 31 + hash((lid, sc)) % 1000)
+            det_tag = zlib.crc32(f"{lid}:{sc}".encode("utf-8")) % 1000
+            rng = np.random.default_rng(sd * 31 + det_tag)
             actor_seq = generate_human_trajectory_sequence(
                 layout=layout, scenario_type=sc, num_steps=32, dt_s=0.25, seed=sd
             )
@@ -158,7 +160,8 @@ def _simulate_policy_episode(
     dt_s: float = 0.25,
 ) -> Dict[str, Any]:
     layout = get_room_layout(layout_id)
-    rng = np.random.default_rng(seed * 53 + hash((layout_id, scenario_type, policy)) % 10000)
+    det_tag = zlib.crc32(f"{layout_id}:{scenario_type}:{policy}".encode("utf-8")) % 10000
+    rng = np.random.default_rng(seed * 53 + det_tag)
     actor_seq = generate_human_trajectory_sequence(
         layout=layout, scenario_type=scenario_type, num_steps=steps, dt_s=dt_s, seed=seed
     )

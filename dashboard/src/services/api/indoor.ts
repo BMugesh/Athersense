@@ -3,6 +3,8 @@ import type {
   IndoorBenchmarkReport,
   IndoorCatalogResponse,
   IndoorStateResponse,
+  Phase12To19Response,
+  StoredExperimentRecord,
   UavResearchArtifactsResponse,
 } from "../../types/indoor";
 
@@ -12,6 +14,22 @@ export function getIndoorCatalog(): Promise<IndoorCatalogResponse> {
 
 export function getIndoorState(): Promise<IndoorStateResponse> {
   return apiRequest<IndoorStateResponse>("/api/indoor/state");
+}
+
+export function startIndoorSimulation(): Promise<IndoorStateResponse> {
+  return apiRequest<IndoorStateResponse>("/api/indoor/start", { method: "POST" });
+}
+
+export function pauseIndoorSimulation(): Promise<IndoorStateResponse> {
+  return apiRequest<IndoorStateResponse>("/api/indoor/pause", { method: "POST" });
+}
+
+export function resumeIndoorSimulation(): Promise<IndoorStateResponse> {
+  return apiRequest<IndoorStateResponse>("/api/indoor/resume", { method: "POST" });
+}
+
+export function stopIndoorSimulation(): Promise<IndoorStateResponse> {
+  return apiRequest<IndoorStateResponse>("/api/indoor/stop", { method: "POST" });
 }
 
 export function resetIndoorSimulation(payload: {
@@ -26,6 +44,7 @@ export function resetIndoorSimulation(payload: {
   include_reflections?: boolean;
   packet_drop_prob?: number;
   simulate_switch_failure?: boolean;
+  interference_dbm?: number | null;
 }): Promise<IndoorStateResponse> {
   return apiRequest<IndoorStateResponse>("/api/indoor/reset", {
     method: "POST",
@@ -47,6 +66,8 @@ export function updateIndoorConfig(payload: {
   include_reflections?: boolean;
   packet_drop_prob?: number;
   simulate_switch_failure?: boolean;
+  interference_dbm?: number | null;
+  clear_interference?: boolean;
 }): Promise<IndoorStateResponse> {
   return apiRequest<IndoorStateResponse>("/api/indoor/config", {
     method: "POST",
@@ -60,4 +81,13 @@ export function getIndoorBenchmark(): Promise<IndoorBenchmarkReport> {
 
 export function getUavResearchArtifacts(): Promise<UavResearchArtifactsResponse> {
   return apiRequest<UavResearchArtifactsResponse>("/api/research/uav-artifacts");
+}
+
+export function getPhase12To19Artifacts(): Promise<Phase12To19Response> {
+  return apiRequest<Phase12To19Response>("/api/research/phase12-19");
+}
+
+export function listStoredExperiments(domain?: string): Promise<{ count: number; experiments: StoredExperimentRecord[] }> {
+  const qs = domain ? `?domain=${encodeURIComponent(domain)}` : "";
+  return apiRequest<{ count: number; experiments: StoredExperimentRecord[] }>(`/api/research/experiments${qs}`);
 }

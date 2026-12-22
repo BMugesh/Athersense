@@ -1,0 +1,338 @@
+{
+  "phase": "PHASE_15_SCIENTIFIC_BENCHMARKING",
+  "provenance": "SIMULATION_ONLY_PAIRED_BENCHMARK",
+  "real_hardware": false,
+  "runtime_seconds": 97.662,
+  "indoor_experiment": {
+    "experimental_unit": "episode (matched layout, scenario, interference, seed)",
+    "seeds": [
+      301,
+      302,
+      303,
+      304,
+      305
+    ],
+    "cases": [
+      {
+        "layout_id": "LIVING_ROOM",
+        "scenario": "EMPTY_ROOM",
+        "interference_dbm": null
+      },
+      {
+        "layout_id": "LIVING_ROOM",
+        "scenario": "SINGLE_PERSON_CROSSING",
+        "interference_dbm": null
+      },
+      {
+        "layout_id": "SMART_OFFICE",
+        "scenario": "MULTI_PERSON",
+        "interference_dbm": null
+      },
+      {
+        "layout_id": "INDUSTRIAL_BAY",
+        "scenario": "DENSE_OCCUPANCY",
+        "interference_dbm": -80.0
+      },
+      {
+        "layout_id": "CONFERENCE_ROOM",
+        "scenario": "DOOR_OBSTRUCTION",
+        "interference_dbm": -78.0
+      },
+      {
+        "layout_id": "CORRIDOR_LAB",
+        "scenario": "AP_DEGRADATION",
+        "interference_dbm": -75.0
+      }
+    ],
+    "strict_no_gt_in_control": true,
+    "policy_summary": {
+      "STATIC": {
+        "episodes": 30,
+        "mean_snr_db": 35.7082,
+        "p10_snr_db": 21.0461,
+        "min_snr_db": 16.1226,
+        "pdr": 0.9092,
+        "mean_throughput_mbps": 106.3326,
+        "jains_fairness": 0.983,
+        "total_outage_device_steps": 128,
+        "mean_switches": 0.0,
+        "movement_f1": 0.842,
+        "tracking_rmse_m": 0.3177
+      },
+      "REACTIVE": {
+        "episodes": 30,
+        "mean_snr_db": 42.3973,
+        "p10_snr_db": 30.4969,
+        "min_snr_db": 23.8025,
+        "pdr": 0.9901,
+        "mean_throughput_mbps": 117.3539,
+        "jains_fairness": 0.9985,
+        "total_outage_device_steps": 0,
+        "mean_switches": 0.9,
+        "movement_f1": 0.6497,
+        "tracking_rmse_m": 0.3177
+      },
+      "GREEDY_NON_COOP": {
+        "episodes": 30,
+        "mean_snr_db": 51.3903,
+        "p10_snr_db": 47.2739,
+        "min_snr_db": 41.117,
+        "pdr": 1.0,
+        "mean_throughput_mbps": 119.9221,
+        "jains_fairness": 1.0,
+        "total_outage_device_steps": 0,
+        "mean_switches": 3.4667,
+        "movement_f1": 0.2646,
+        "tracking_rmse_m": 0.3177
+      },
+      "COOPERATIVE_REACTIVE": {
+        "episodes": 30,
+        "mean_snr_db": 51.3903,
+        "p10_snr_db": 47.2739,
+        "min_snr_db": 41.117,
+        "pdr": 1.0,
+        "mean_throughput_mbps": 119.9221,
+        "jains_fairness": 1.0,
+        "total_outage_device_steps": 0,
+        "mean_switches": 3.4667,
+        "movement_f1": 0.2646,
+        "tracking_rmse_m": 0.3177
+      },
+      "FULL_INDOOR_AETHERSENSE": {
+        "episodes": 30,
+        "mean_snr_db": 51.3545,
+        "p10_snr_db": 47.2233,
+        "min_snr_db": 41.0137,
+        "pdr": 1.0,
+        "mean_throughput_mbps": 119.9143,
+        "jains_fairness": 1.0,
+        "total_outage_device_steps": 0,
+        "mean_switches": 3.7667,
+        "movement_f1": 0.2664,
+        "tracking_rmse_m": 0.3177
+      }
+    },
+    "by_scenario": {
+      "LIVING_ROOM:EMPTY_ROOM": {
+        "interference_dbm": null,
+        "policies": {
+          "STATIC": {
+            "mean_snr_db": 49.535,
+            "p10_snr_db": 41.67,
+            "outage_steps_sum": 0,
+            "switches_mean": 0.0
+          },
+          "REACTIVE": {
+            "mean_snr_db": 49.535,
+            "p10_snr_db": 41.67,
+            "outage_steps_sum": 0,
+            "switches_mean": 0.0
+          },
+          "GREEDY_NON_COOP": {
+            "mean_snr_db": 58.884,
+            "p10_snr_db": 57.004,
+            "outage_steps_sum": 0,
+            "switches_mean": 2.0
+          },
+          "COOPERATIVE_REACTIVE": {
+            "mean_snr_db": 58.884,
+            "p10_snr_db": 57.004,
+            "outage_steps_sum": 0,
+            "switches_mean": 2.0
+          },
+          "FULL_INDOOR_AETHERSENSE": {
+            "mean_snr_db": 58.884,
+            "p10_snr_db": 57.004,
+            "outage_steps_sum": 0,
+            "switches_mean": 2.0
+          }
+        }
+      },
+      "LIVING_ROOM:SINGLE_PERSON_CROSSING": {
+        "interference_dbm": null,
+        "policies": {
+          "STATIC": {
+            "mean_snr_db": 48.462,
+            "p10_snr_db": 38.815,
+            "outage_steps_sum": 0,
+            "switches_mean": 0.0
+          },
+          "REACTIVE": {
+            "mean_snr_db": 48.462,
+            "p10_snr_db": 38.815,
+            "outage_steps_sum": 0,
+            "switches_mean": 0.0
+          },
+          "GREEDY_NON_COOP": {
+            "mean_snr_db": 58.777,
+            "p10_snr_db": 57.004,
+            "outage_steps_sum": 0,
+            "switches_mean": 2.0
+          },
+          "COOPERATIVE_REACTIVE": {
+            "mean_snr_db": 58.777,
+            "p10_snr_db": 57.004,
+            "outage_steps_sum": 0,
+            "switches_mean": 2.0
+          },
+          "FULL_INDOOR_AETHERSENSE": {
+            "mean_snr_db": 58.743,
+            "p10_snr_db": 56.775,
+            "outage_steps_sum": 0,
+            "switches_mean": 2.2
+          }
+        }
+      },
+      "SMART_OFFICE:MULTI_PERSON": {
+        "interference_dbm": null,
+        "policies": {
+          "STATIC": {
+            "mean_snr_db": 49.457,
+            "p10_snr_db": 37.245,
+            "outage_steps_sum": 0,
+            "switches_mean": 0.0
+          },
+          "REACTIVE": {
+            "mean_snr_db": 49.457,
+            "p10_snr_db": 37.245,
+            "outage_steps_sum": 0,
+            "switches_mean": 0.0
+          },
+          "GREEDY_NON_COOP": {
+            "mean_snr_db": 58.244,
+            "p10_snr_db": 56.729,
+            "outage_steps_sum": 0,
+            "switches_mean": 3.0
+          },
+          "COOPERATIVE_REACTIVE": {
+            "mean_snr_db": 58.244,
+            "p10_snr_db": 56.729,
+            "outage_steps_sum": 0,
+            "switches_mean": 3.0
+          },
+          "FULL_INDOOR_AETHERSENSE": {
+            "mean_snr_db": 58.197,
+            "p10_snr_db": 56.729,
+            "outage_steps_sum": 0,
+            "switches_mean": 3.4
+          }
+        }
+      },
+      "INDUSTRIAL_BAY:DENSE_OCCUPANCY": {
+        "interference_dbm": -80.0,
+        "policies": {
+          "STATIC": {
+            "mean_snr_db": 21.608,
+            "p10_snr_db": 12.035,
+            "outage_steps_sum": 13,
+            "switches_mean": 0.0
+          },
+          "REACTIVE": {
+            "mean_snr_db": 32.81,
+            "p10_snr_db": 24.034,
+            "outage_steps_sum": 0,
+            "switches_mean": 2.4
+          },
+          "GREEDY_NON_COOP": {
+            "mean_snr_db": 42.939,
+            "p10_snr_db": 36.266,
+            "outage_steps_sum": 0,
+            "switches_mean": 7.8
+          },
+          "COOPERATIVE_REACTIVE": {
+            "mean_snr_db": 42.939,
+            "p10_snr_db": 36.266,
+            "outage_steps_sum": 0,
+            "switches_mean": 7.8
+          },
+          "FULL_INDOOR_AETHERSENSE": {
+            "mean_snr_db": 42.802,
+            "p10_snr_db": 36.191,
+            "outage_steps_sum": 0,
+            "switches_mean": 9.0
+          }
+        }
+      },
+      "CONFERENCE_ROOM:DOOR_OBSTRUCTION": {
+        "interference_dbm": -78.0,
+        "policies": {
+          "STATIC": {
+            "mean_snr_db": 31.091,
+            "p10_snr_db": 7.878,
+            "outage_steps_sum": 0,
+            "switches_mean": 0.0
+          },
+          "REACTIVE": {
+            "mean_snr_db": 38.112,
+            "p10_snr_db": 21.604,
+            "outage_steps_sum": 0,
+            "switches_mean": 1.0
+          },
+          "GREEDY_NON_COOP": {
+            "mean_snr_db": 46.565,
+            "p10_snr_db": 45.009,
+            "outage_steps_sum": 0,
+            "switches_mean": 2.0
+          },
+          "COOPERATIVE_REACTIVE": {
+            "mean_snr_db": 46.565,
+            "p10_snr_db": 45.009,
+            "outage_steps_sum": 0,
+            "switches_mean": 2.0
+          },
+          "FULL_INDOOR_AETHERSENSE": {
+            "mean_snr_db": 46.565,
+            "p10_snr_db": 45.009,
+            "outage_steps_sum": 0,
+            "switches_mean": 2.0
+          }
+        }
+      },
+      "CORRIDOR_LAB:AP_DEGRADATION": {
+        "interference_dbm": -75.0,
+        "policies": {
+          "STATIC": {
+            "mean_snr_db": 14.096,
+            "p10_snr_db": -11.367,
+            "outage_steps_sum": 115,
+            "switches_mean": 0.0
+          },
+          "REACTIVE": {
+            "mean_snr_db": 36.007,
+            "p10_snr_db": 19.612,
+            "outage_steps_sum": 0,
+            "switches_mean": 2.0
+          },
+          "GREEDY_NON_COOP": {
+            "mean_snr_db": 42.934,
+            "p10_snr_db": 31.631,
+            "outage_steps_sum": 0,
+            "switches_mean": 4.0
+          },
+          "COOPERATIVE_REACTIVE": {
+            "mean_snr_db": 42.934,
+            "p10_snr_db": 31.631,
+            "outage_steps_sum": 0,
+            "switches_mean": 4.0
+          },
+          "FULL_INDOOR_AETHERSENSE": {
+            "mean_snr_db": 42.936,
+            "p10_snr_db": 31.631,
+            "outage_steps_sum": 0,
+            "switches_mean": 4.0
+          }
+        }
+      }
+    }
+  },
+  "uav_phase9_4_reference": {
+    "frozen_source": "simulation/outputs/phase9_4/phase9_4_statistical_analysis.json",
+    "episode_counts": {
+      "primary_n4": 1440,
+      "fleet_scale_new": 600,
+      "ablations": 535,
+      "total_new_episodes": 2575
+    },
+    "frozen_artifacts_modified": false
+  }
+}

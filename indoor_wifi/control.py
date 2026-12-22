@@ -142,22 +142,29 @@ def optimize_indoor_candidates(
     ap_loads: Dict[str, int],
     cfg: SafetyConfig,
     timestamp_s: float,
+    horizon_s: float = 0.5,
     extra_obstacles: Sequence[IndoorObstacle] = (),
     include_reflections: bool = True,
     use_prediction: bool = True,
     cur_actors_for_obs_snr: Sequence[HumanActor] = (),
+    interference_dbm: Optional[float] = None,
+    ap_tx_power_offsets_db: Optional[Dict[str, float]] = None,
+    ap_availability_override: Optional[Dict[str, bool]] = None,
 ) -> Tuple[List[PathCandidate], RiskForecast]:
     """Evaluate physically plausible (AP, beam, path) options without bending rays."""
     candidates: List[PathCandidate] = []
     cur_risk: Optional[RiskForecast] = None
+    eff_horizon = max(0.05, float(horizon_s))
+    tx_offsets = ap_tx_power_offsets_db or {}
+    avail_override = ap_availability_override or {}
 
     # Use predicted actor positions derived purely from EKF tracks (never ground truth!)
     pred_actors = [
         HumanActor(
             actor_id=tr.track_id,
             position_m=(
-                tr.position_m[0] + tr.velocity_mps[0] * 0.5,
-                tr.position_m[1] + tr.velocity_mps[1] * 0.5,
+                tr.position_m[0] + tr.velocity_mps[0] * eff_horizon,
+                tr.position_m[1] + tr.velocity_mps[1] * eff_horizon,
             ),
             velocity_mps=tr.velocity_mps,
         )
@@ -166,8 +173,10 @@ def optimize_indoor_candidates(
     ]
 
     for ap in layout.access_points:
-        if not ap.available:
+        is_avail = avail_override.get(ap.ap_id, ap.available)
+        if not is_avail:
             continue
+        tx_off = float(tx_offsets.get(ap.ap_id, 0.0))
         cur_paths = compute_room_paths(
             layout, ap.position_m, client_pos, actors=cur_actors_for_obs_snr,
             extra_obstacles=extra_obstacles, carrier_freq_hz=ap.carrier_freq_hz,
@@ -187,12 +196,22 @@ def optimize_indoor_candidates(
                 continue
             seen_beams.add(b_idx)
 
-            cur_snr, _, _ = evaluate_link_snr_db(ap, cur_paths, b_idx, include_reflections=include_reflections)
-            pred_snr, _, _ = evaluate_link_snr_db(ap, pred_paths, b_idx, include_reflections=include_reflections)
+            cur_snr, _, _ = evaluate_link_snr_db(
+                ap, cur_paths, b_idx,
+                include_reflections=include_reflections,
+                interference_dbm=interference_dbm,
+                tx_power_offset_db=tx_off,
+            )
+            pred_snr, _, _ = evaluate_link_snr_db(
+                ap, pred_paths, b_idx,
+                include_reflections=include_reflections,
+                interference_dbm=interference_dbm,
+                tx_power_offset_db=tx_off,
+            )
 
             risk = forecast_link_risk(
                 timestamp_s=timestamp_s,
-                horizon_s=0.5,
+                horizon_s=eff_horizon,
                 layout=layout,
                 ap=ap,
                 client_id=client_id,
@@ -241,7 +260,7 @@ def optimize_indoor_candidates(
     candidates.sort(key=lambda c: c.utility_score, reverse=True)
     if cur_risk is None:
         cur_risk = RiskForecast(
-            timestamp_s=timestamp_s, horizon_s=0.5, client_id=client_id, ap_id=state.serving_ap_id,
+            timestamp_s=timestamp_s, horizon_s=eff_horizon, client_id=client_id, ap_id=state.serving_ap_id,
             obstructed_prob=0.0, predicted_snr_db=0.0, expected_snr_drop_db=0.0, outage_prob=1.0,
             persistent_blockage=True, uncertainty_db=5.0, confidence=0.0, valid=False,
             model_name="indoor_ekf_fresnel_risk_v1", invalid_reason="serving_ap_unavailable",

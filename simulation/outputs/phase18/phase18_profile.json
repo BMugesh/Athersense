@@ -1,0 +1,101 @@
+{
+  "phase": "PHASE_18_PERFORMANCE_PROFILE",
+  "environment": {
+    "os": "win32",
+    "python_version": "3.11.18",
+    "cpu_logical_count": 12,
+    "ram_total_gb": 15.23
+  },
+  "rss_start_mb": 576.83,
+  "rss_end_mb": 609.93,
+  "rss_delta_mb": 33.1,
+  "api_and_step_latency": {
+    "GET /api/health": {
+      "n": 20,
+      "mean_ms": 9.753,
+      "p50_ms": 9.601,
+      "p95_ms": 12.977,
+      "max_ms": 12.998
+    },
+    "GET /api/snapshot": {
+      "n": 10,
+      "mean_ms": 187.384,
+      "p50_ms": 14.223,
+      "p95_ms": 968.808,
+      "max_ms": 1747.236
+    },
+    "GET /api/indoor/state": {
+      "n": 15,
+      "mean_ms": 11.586,
+      "p50_ms": 10.859,
+      "p95_ms": 15.667,
+      "max_ms": 20.957
+    },
+    "GET /api/research/uav-artifacts": {
+      "n": 10,
+      "mean_ms": 34.489,
+      "p50_ms": 32.885,
+      "p95_ms": 42.864,
+      "max_ms": 48.543
+    },
+    "GET /api/research/phase12-19": {
+      "n": 10,
+      "mean_ms": 16.772,
+      "p50_ms": 16.466,
+      "p95_ms": 18.812,
+      "max_ms": 19.437
+    },
+    "POST /api/indoor/step (1 tick)": {
+      "n": 20,
+      "mean_ms": 146.173,
+      "p50_ms": 144.059,
+      "p95_ms": 167.298,
+      "max_ms": 188.757
+    },
+    "POST /api/network/multi/step (N=4)": {
+      "n": 12,
+      "mean_ms": 101.668,
+      "p50_ms": 105.625,
+      "p95_ms": 112.447,
+      "max_ms": 112.636
+    }
+  },
+  "websocket_first_frame_latency": {
+    "uav_ws_telemetry_full_ms": {
+      "mean_ms": 12.298,
+      "p95_ms": 13.326
+    },
+    "indoor_ws_ms": {
+      "mean_ms": 9.037,
+      "p95_ms": 10.994
+    }
+  },
+  "preserved_n10_thermal_baseline": {
+    "fleet_size": 10,
+    "steps": 80,
+    "tick_mean_ms": 221.404,
+    "tick_p50_ms": 217.732,
+    "tick_p95_ms": 258.643,
+    "steady_p95_ms": 265.392,
+    "tick_p99_ms": 314.369,
+    "tick_max_ms": 339.875,
+    "orch_mean_ms": 138.298,
+    "rss_start_mb": 669.24,
+    "rss_after_close_mb": 669.26,
+    "cpu_percent_mean": 339.9,
+    "all_resources_bounded": true,
+    "active_threads_before_close": 1,
+    "cache_occupancy": {
+      "vis": 1024,
+      "refl": 256,
+      "pred": 512
+    },
+    "health_state": "HEALTHY",
+    "ground_truth_accessed": false,
+    "meets_250ms_p95": false
+  },
+  "notes": [
+    "Measurements run in-process via FastAPI TestClient on the reference Windows laptop.",
+    "Phase 9.4 N=10 thermal throttling disclosure (258.64 ms p95, +8.6 ms over 250 ms target) is preserved transparently."
+  ]
+}

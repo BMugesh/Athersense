@@ -13,6 +13,7 @@ Model families:
 from __future__ import annotations
 
 import math
+import zlib
 from typing import Any, Dict, List, Sequence, Tuple
 
 import numpy as np
@@ -205,8 +206,17 @@ def build_indoor_forecasting_dataset(
     scenario_types: Sequence[str] = ("SINGLE_PERSON_CROSSING", "MULTI_PERSON", "SUDDEN_BLOCKAGE", "EMPTY_ROOM"),
     steps: int = 36,
     dt_s: float = 0.25,
+    noise_std_db: float = 0.8,
+    packet_drop_prob: float = 0.04,
+    delay_prob: float = 0.0,
+    interference_dbm: float | None = None,
 ) -> List[Dict[str, Any]]:
-    """Build causal per-tick feature windows with future targets strictly separated by index."""
+    """Build strictly causal per-tick feature windows with future targets separated by index.
+
+    NOTE (Phase 14 fix): `snr_delta_1` uses the previous tick's *observed* noisy SNR
+    (`prev_obs_snr`), never ground-truth `gt_snr`. Deterministic seeding uses `zlib.crc32`
+    instead of Python's process-salted `hash()`.
+    """
     records: List[Dict[str, Any]] = []
     for lid in layout_ids:
         layout = get_room_layout(lid)
@@ -217,15 +227,18 @@ def build_indoor_forecasting_dataset(
 
         for sc in scenario_types:
             for sd in seeds:
-                rng = np.random.default_rng(int(sd) * 97 + hash((lid, sc)) % 10000)
+                det_tag = zlib.crc32(f"{lid}:{sc}".encode("utf-8")) % 10000
+                rng = np.random.default_rng(int(sd) * 97 + det_tag)
                 actor_seq = generate_human_trajectory_sequence(
                     layout=layout, scenario_type=sc, num_steps=steps, dt_s=dt_s, seed=int(sd)
                 )
                 detector = CsiMovementDetector()
                 tracker = MultiObjectEkfTracker()
                 feat_hist: List[List[float]] = []
-                snr_hist: List[float] = []
-                obs_hist: List[int] = []
+                obs_snr_hist: List[float] = []
+                obs_flag_hist: List[int] = []
+                gt_snr_hist: List[float] = []
+                gt_obs_hist: List[int] = []
                 last_valid_snr = 20.0
                 last_valid_rssi = -72.0
                 last_valid_ds = 10.0
@@ -243,7 +256,10 @@ def build_indoor_forecasting_dataset(
                         beam_idx=beam_idx,
                         actors=actors,
                         rng=rng,
-                        packet_drop_prob=0.04,
+                        noise_std_db=noise_std_db,
+                        packet_drop_prob=packet_drop_prob,
+                        delay_prob=delay_prob,
+                        interference_dbm=interference_dbm,
                     )
                     det = detector.process_frame(frame)
                     s_dets = synthesize_indoor_sensor_detections(
@@ -256,15 +272,17 @@ def build_indoor_forecasting_dataset(
                         last_valid_rssi = frame.rssi_dbm
                         last_valid_ds = frame.rms_delay_spread_ns
 
-                    # Ground-truth obstruction label computed cleanly from noiseless direct-path human loss
+                    # Ground-truth obstruction label computed strictly for future targets (never features!)
                     gt_paths = compute_room_paths(layout, ap.position_m, client_pos, actors=actors)
-                    gt_snr, _, _ = evaluate_link_snr_db(ap, gt_paths, beam_idx)
+                    gt_snr, _, _ = evaluate_link_snr_db(
+                        ap, gt_paths, beam_idx, interference_dbm=interference_dbm
+                    )
                     gt_obstructed = int(gt_paths[0].human_loss_db >= 4.0)
 
                     min_d, max_cl, min_fd, n_conf = _extract_track_ray_features(
                         tracks, ap.position_m, client_pos, horizon_s=0.5
                     )
-                    snr_delta_1 = last_valid_snr - snr_hist[-1] if snr_hist else 0.0
+                    snr_delta_1 = last_valid_snr - obs_snr_hist[-1] if obs_snr_hist else 0.0
                     feat = [
                         last_valid_snr,
                         last_valid_rssi,
@@ -280,8 +298,10 @@ def build_indoor_forecasting_dataset(
                         snr_delta_1,
                     ]
                     feat_hist.append(feat)
-                    snr_hist.append(gt_snr)
-                    obs_hist.append(gt_obstructed)
+                    obs_snr_hist.append(last_valid_snr)
+                    obs_flag_hist.append(1 if det.disturbance_detected else 0)
+                    gt_snr_hist.append(gt_snr)
+                    gt_obs_hist.append(gt_obstructed)
 
                 max_h = max(HORIZONS_STEPS.values())
                 for t_idx in range(SEQ_LEN - 1, steps - max_h):
@@ -293,12 +313,13 @@ def build_indoor_forecasting_dataset(
                         "tick": t_idx,
                         "seq_window": seq_win,
                         "tab_features": seq_win[-1],
-                        "cur_snr_db": snr_hist[t_idx],
-                        "cur_obstructed": obs_hist[t_idx],
+                        "cur_snr_db": gt_snr_hist[t_idx],
+                        "cur_obs_snr_db": obs_snr_hist[t_idx],
+                        "cur_obstructed": gt_obs_hist[t_idx],
                     }
                     for h_name, h_steps in HORIZONS_STEPS.items():
-                        rec[f"y_obs_{h_name}"] = obs_hist[t_idx + h_steps]
-                        rec[f"y_snr_{h_name}"] = snr_hist[t_idx + h_steps]
+                        rec[f"y_obs_{h_name}"] = gt_obs_hist[t_idx + h_steps]
+                        rec[f"y_snr_{h_name}"] = gt_snr_hist[t_idx + h_steps]
                     records.append(rec)
     return records
 

@@ -247,6 +247,10 @@ export interface IndoorDecisionLogEntry {
 
 export interface IndoorStateResponse {
   session_id: string;
+  boot_epoch?: string;
+  sequence_id?: number;
+  lifecycle_state?: "INITIALIZED" | "RUNNING" | "PAUSED" | "STOPPED" | string;
+  ground_truth_accessed_in_control?: boolean;
   provenance: string;
   real_hardware: boolean;
   layout_id: string;
@@ -263,6 +267,18 @@ export interface IndoorStateResponse {
   include_reflections: boolean;
   packet_drop_prob: number;
   simulate_switch_failure: boolean;
+  interference_dbm?: number | null;
+  dynamic_obstacles?: Array<{
+    obstacle_id: string;
+    x_min: number;
+    y_min: number;
+    x_max: number;
+    y_max: number;
+    material: string;
+    is_dynamic: boolean;
+  }>;
+  ap_tx_power_offsets_db?: Record<string, number>;
+  ap_availability_override?: Record<string, boolean>;
   layout: IndoorRoomLayout;
   ap_loads: Record<string, number>;
   isolated_ground_truth_actors: IndoorHumanActorTruth[];
@@ -276,6 +292,7 @@ export interface IndoorStateResponse {
     cols: number;
     rows: number;
     values_snr_db: number[][];
+    provenance?: string;
   };
   history: IndoorHistoryPoint[];
   decision_log: IndoorDecisionLogEntry[];
@@ -467,4 +484,112 @@ export interface UavResearchArtifactsResponse {
   } | null;
   phase9_4_hashes: Record<string, unknown> | null;
   caveats: string[];
+}
+
+export interface StoredExperimentRecord {
+  experiment_id: string;
+  created_at_utc: string;
+  domain: "URBAN_UAV_28GHZ" | "INDOOR_WIFI_5GHZ_CSI" | string;
+  scenario_id: string;
+  seed: number;
+  policy: string;
+  model_version: string;
+  dataset_version: string;
+  status: string;
+  provenance: string;
+  real_hardware: boolean;
+  config: Record<string, unknown>;
+  metrics: Record<string, unknown>;
+  event_trace_count: number;
+  notes: string;
+}
+
+export interface Phase12To19Response {
+  provenance: string;
+  real_hardware: boolean;
+  phase12_tests: {
+    backend_pytest?: { passed: number; failed: number; duration_s: number };
+    frontend?: { typecheck: string; eslint: string; vitest_tests_passed: number; vite_build: string };
+  } | null;
+  phase13_catalogue: {
+    uav_scenario_count: number;
+    indoor_scenario_count: number;
+    indoor_layout_count: number;
+  } | null;
+  phase14_model_comparison: {
+    leakage_fix_applied?: string;
+    indoor?: {
+      split_sizes?: Record<string, number>;
+      horizons?: Record<
+        string,
+        {
+          unseen_trajectories: {
+            obstruction_classification: Record<string, { f1: number; roc_auc: number | null; brier: number; ece: number }>;
+            snr_regression: Record<string, { mae_db: number; rmse_db: number; r2: number }>;
+          };
+          unseen_layouts: {
+            obstruction_classification: Record<string, { f1: number; roc_auc: number | null; brier: number; ece: number }>;
+            snr_regression: Record<string, { mae_db: number; rmse_db: number; r2: number }>;
+          };
+        }
+      >;
+      robustness_unseen_layouts_rf?: Record<
+        string,
+        Record<string, { obstruction_rf: { f1: number; ece: number }; snr_rf: { mae_db: number } }>
+      >;
+    };
+  } | null;
+  phase14_calibration: {
+    indoor_calibration_and_conformal?: Record<
+      string,
+      {
+        rf_conformal_90pct_unseen_trajectories?: { target_coverage: number; empirical_coverage: number; mean_interval_width_db: number };
+        rf_conformal_90pct_unseen_layouts?: { target_coverage: number; empirical_coverage: number; mean_interval_width_db: number };
+      }
+    >;
+  } | null;
+  phase15_benchmark: {
+    indoor_experiment?: {
+      strict_no_gt_in_control?: boolean;
+      policy_summary?: Record<
+        string,
+        {
+          episodes: number;
+          mean_snr_db: number;
+          p10_snr_db: number;
+          min_snr_db: number;
+          pdr: number;
+          mean_throughput_mbps: number;
+          jains_fairness: number;
+          total_outage_device_steps: number;
+          mean_switches: number;
+        }
+      >;
+    };
+  } | null;
+  phase15_ablations: Record<string, unknown> | null;
+  phase15_stats: {
+    multiple_comparison_method?: string;
+    uav_family_size_corrected?: number;
+    indoor_paired_comparisons?: Record<
+      string,
+      {
+        mean_diff_b_minus_a: number;
+        ci95_low: number;
+        ci95_high: number;
+        wilcoxon_p_raw: number;
+        wilcoxon_p_holm_bonferroni: number;
+        paired_cohens_d: number;
+      }
+    >;
+    uav_pairwise_holm_bonferroni?: Record<
+      string,
+      {
+        mean_diff_a_minus_b: number | null;
+        cohens_d: number | null;
+        wilcoxon_p_raw: number;
+        wilcoxon_p_holm_bonferroni: number;
+      }
+    >;
+  } | null;
 }

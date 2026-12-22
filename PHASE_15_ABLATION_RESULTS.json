@@ -1,0 +1,123 @@
+{
+  "phase": "PHASE_15_ABLATIONS",
+  "provenance": "SIMULATION_ONLY",
+  "real_hardware": false,
+  "indoor_ablation_summary": {
+    "FULL_INDOOR_AETHERSENSE": {
+      "episodes": 30,
+      "mean_snr_db": 51.3545,
+      "p10_snr_db": 47.2233,
+      "min_snr_db": 41.0137,
+      "pdr": 1.0,
+      "mean_throughput_mbps": 119.9143,
+      "jains_fairness": 1.0,
+      "total_outage_device_steps": 0,
+      "mean_switches": 3.7667,
+      "movement_f1": 0.2664,
+      "tracking_rmse_m": 0.3177
+    },
+    "ABL_NO_PREDICTION": {
+      "episodes": 30,
+      "mean_snr_db": 51.3903,
+      "p10_snr_db": 47.2739,
+      "min_snr_db": 41.117,
+      "pdr": 1.0,
+      "mean_throughput_mbps": 119.9221,
+      "jains_fairness": 1.0,
+      "total_outage_device_steps": 0,
+      "mean_switches": 3.4667,
+      "movement_f1": 0.2646,
+      "tracking_rmse_m": 0.3177
+    },
+    "ABL_NO_REFLECTIONS": {
+      "episodes": 30,
+      "mean_snr_db": 50.6453,
+      "p10_snr_db": 45.5429,
+      "min_snr_db": 36.6753,
+      "pdr": 0.9893,
+      "mean_throughput_mbps": 118.4905,
+      "jains_fairness": 0.9981,
+      "total_outage_device_steps": 0,
+      "mean_switches": 3.0,
+      "movement_f1": 0.2664,
+      "tracking_rmse_m": 0.3177
+    },
+    "ABL_NO_SAFETY_GATE": {
+      "episodes": 30,
+      "mean_snr_db": 51.4123,
+      "p10_snr_db": 47.1548,
+      "min_snr_db": 40.9092,
+      "pdr": 0.9999,
+      "mean_throughput_mbps": 119.8998,
+      "jains_fairness": 1.0,
+      "total_outage_device_steps": 0,
+      "mean_switches": 3.8333,
+      "movement_f1": 0.2448,
+      "tracking_rmse_m": 0.3177
+    },
+    "ABL_NO_UNCERTAINTY_PENALTY": {
+      "episodes": 30,
+      "mean_snr_db": 51.3701,
+      "p10_snr_db": 47.2233,
+      "min_snr_db": 41.0137,
+      "pdr": 1.0,
+      "mean_throughput_mbps": 119.9143,
+      "jains_fairness": 1.0,
+      "total_outage_device_steps": 0,
+      "mean_switches": 3.8,
+      "movement_f1": 0.2575,
+      "tracking_rmse_m": 0.3177
+    }
+  },
+  "uav_phase9_4_ablation_summary": {
+    "FULL_AETHERSENSE_minus_ABL_NO_COOP_FUSION": {
+      "n_paired_runs": 75,
+      "mean_snr_diff_db": 0.1031,
+      "min_snr_diff_db": 9.2344,
+      "cap_viol_diff": -1.2933,
+      "latency_p95_diff_ms": -24.1343
+    },
+    "FULL_AETHERSENSE_minus_ABL_NO_COUNTERFACTUAL_VERIFIER": {
+      "n_paired_runs": 75,
+      "mean_snr_diff_db": 0.0,
+      "min_snr_diff_db": 0.0,
+      "cap_viol_diff": 0.0,
+      "latency_p95_diff_ms": -1.9961
+    },
+    "FULL_AETHERSENSE_minus_ABL_NO_GLOBAL_OPT": {
+      "n_paired_runs": 75,
+      "mean_snr_diff_db": 0.2869,
+      "min_snr_diff_db": 6.9679,
+      "cap_viol_diff": -1.16,
+      "latency_p95_diff_ms": 10.3767
+    },
+    "FULL_AETHERSENSE_minus_ABL_NO_HORIZON": {
+      "n_paired_runs": 75,
+      "mean_snr_diff_db": -0.071,
+      "min_snr_diff_db": 2.7529,
+      "cap_viol_diff": 0.0,
+      "latency_p95_diff_ms": -15.7182
+    },
+    "FULL_AETHERSENSE_minus_ABL_NO_ML_PREDICTION": {
+      "n_paired_runs": 75,
+      "mean_snr_diff_db": -0.1023,
+      "min_snr_diff_db": -0.4837,
+      "cap_viol_diff": 0.0,
+      "latency_p95_diff_ms": 82.3321
+    },
+    "FULL_AETHERSENSE_minus_ABL_NO_UNCERTAINTY_PENALTY": {
+      "n_paired_runs": 75,
+      "mean_snr_diff_db": 0.1611,
+      "min_snr_diff_db": 0.5332,
+      "cap_viol_diff": 0.0,
+      "latency_p95_diff_ms": -3.4064
+    },
+    "FULL_AETHERSENSE_minus_ABL_UNACCELERATED": {
+      "n_paired_runs": 10,
+      "mean_snr_diff_db": 0.0436,
+      "min_snr_diff_db": 3.582,
+      "cap_viol_diff": -0.6,
+      "latency_p95_diff_ms": -182.4429
+    }
+  }
+}

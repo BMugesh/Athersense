@@ -73,12 +73,18 @@ export function IndoorIntelligencePage({ onNavigate }: IndoorIntelligencePagePro
           </span>
           <span className="badge badge-amber">SIMULATED CSI</span>
           <span className="badge badge-amber">HARDWARE NOT CONNECTED</span>
+          {state && state.ground_truth_accessed_in_control === false && (
+            <span className="badge badge-emerald">ZERO-GT CONTROL</span>
+          )}
           {state && (
             <span
               className={`badge ${state.is_heldout_layout ? "badge-violet" : "badge-domain-indoor"}`}
             >
               {state.is_heldout_layout ? "HELD-OUT EVALUATION LAYOUT" : "TRAINING / IN-DOMAIN LAYOUT"}
             </span>
+          )}
+          {state?.lifecycle_state && (
+            <span className="badge">{state.lifecycle_state}</span>
           )}
         </div>
         <button
@@ -323,6 +329,31 @@ export function IndoorIntelligencePage({ onNavigate }: IndoorIntelligencePagePro
                       onChange={(e) => void indoor.configure({ simulate_switch_failure: e.target.checked })}
                     />
                     <span>Inject Switch Failure (Rollback Test)</span>
+                  </label>
+                  <label style={{ display: "flex", flexDirection: "column", gap: 4, marginTop: 4 }}>
+                    <span className="mono" style={{ fontSize: 10.5, color: "var(--text-muted)" }}>
+                      Co-Channel Interference:{" "}
+                      {state.interference_dbm != null ? `${state.interference_dbm.toFixed(0)} dBm` : "Off (Thermal Only)"}
+                    </span>
+                    <select
+                      className="eng-select"
+                      style={{ fontSize: 11.5, padding: "4px 6px" }}
+                      value={state.interference_dbm != null ? String(Math.round(state.interference_dbm)) : "off"}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        if (val === "off") {
+                          void indoor.configure({ clear_interference: true });
+                        } else {
+                          void indoor.configure({ interference_dbm: Number(val) });
+                        }
+                      }}
+                      aria-label="Co-channel interference level"
+                    >
+                      <option value="off">Off (Thermal Noise Only)</option>
+                      <option value="-82">Moderate (-82 dBm)</option>
+                      <option value="-78">Strong (-78 dBm)</option>
+                      <option value="-72">Severe (-72 dBm)</option>
+                    </select>
                   </label>
                 </div>
               </div>

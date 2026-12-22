@@ -1,0 +1,984 @@
+{
+  "phase": "PHASE_15_STATISTICAL_ANALYSIS",
+  "multiple_comparison_method": "Holm-Bonferroni step-down",
+  "indoor_paired_comparisons": {
+    "full_vs_static_mean_snr_db": {
+      "n_paired_episodes": 30,
+      "mean_a": 35.7082,
+      "mean_b": 51.3545,
+      "mean_diff_b_minus_a": 15.6463,
+      "median_diff_b_minus_a": 12.7854,
+      "ci95_low": 13.0609,
+      "ci95_high": 18.3237,
+      "wilcoxon_p_raw": 1.712686559944352e-06,
+      "paired_cohens_d": 2.1024,
+      "wins_b": 30,
+      "ties": 0,
+      "losses_b": 0,
+      "wilcoxon_p_holm_bonferroni": 1.5278618250628917e-05
+    },
+    "full_vs_static_p10_snr_db": {
+      "n_paired_episodes": 30,
+      "mean_a": 21.0461,
+      "mean_b": 47.2233,
+      "mean_diff_b_minus_a": 26.1772,
+      "median_diff_b_minus_a": 22.1452,
+      "ci95_low": 22.5436,
+      "ci95_high": 29.9242,
+      "wilcoxon_p_raw": 1.6976242500698797e-06,
+      "paired_cohens_d": 2.4794,
+      "wins_b": 30,
+      "ties": 0,
+      "losses_b": 0,
+      "wilcoxon_p_holm_bonferroni": 1.5278618250628917e-05
+    },
+    "full_vs_reactive_mean_snr_db": {
+      "n_paired_episodes": 30,
+      "mean_a": 42.3973,
+      "mean_b": 51.3545,
+      "mean_diff_b_minus_a": 8.9572,
+      "median_diff_b_minus_a": 8.9913,
+      "ci95_low": 8.5458,
+      "ci95_high": 9.362,
+      "wilcoxon_p_raw": 1.712686559944352e-06,
+      "paired_cohens_d": 7.6224,
+      "wins_b": 30,
+      "ties": 0,
+      "losses_b": 0,
+      "wilcoxon_p_holm_bonferroni": 1.5278618250628917e-05
+    },
+    "full_vs_reactive_p10_snr_db": {
+      "n_paired_episodes": 30,
+      "mean_a": 30.4969,
+      "mean_b": 47.2233,
+      "mean_diff_b_minus_a": 16.7264,
+      "median_diff_b_minus_a": 15.3345,
+      "ci95_low": 15.2474,
+      "ci95_high": 18.2991,
+      "wilcoxon_p_raw": 1.712686559944352e-06,
+      "paired_cohens_d": 3.891,
+      "wins_b": 30,
+      "ties": 0,
+      "losses_b": 0,
+      "wilcoxon_p_holm_bonferroni": 1.5278618250628917e-05
+    },
+    "full_vs_greedy_fairness": {
+      "n_paired_episodes": 30,
+      "mean_a": 1.0,
+      "mean_b": 1.0,
+      "mean_diff_b_minus_a": -0.0,
+      "median_diff_b_minus_a": 0.0,
+      "ci95_low": -0.0,
+      "ci95_high": 0.0,
+      "wilcoxon_p_raw": 0.15729920705028502,
+      "paired_cohens_d": -0.2628,
+      "wins_b": 0,
+      "ties": 28,
+      "losses_b": 2,
+      "wilcoxon_p_holm_bonferroni": 0.4718976211508551
+    },
+    "full_vs_coop_reactive_mean_snr_db": {
+      "n_paired_episodes": 30,
+      "mean_a": 51.3903,
+      "mean_b": 51.3545,
+      "mean_diff_b_minus_a": -0.0358,
+      "median_diff_b_minus_a": 0.0,
+      "ci95_low": -0.0704,
+      "ci95_high": -0.0068,
+      "wilcoxon_p_raw": 0.0499499764547464,
+      "paired_cohens_d": -0.3835,
+      "wins_b": 2,
+      "ties": 22,
+      "losses_b": 6,
+      "wilcoxon_p_holm_bonferroni": 0.1997999058189856
+    },
+    "full_vs_no_reflections_mean_snr_db": {
+      "n_paired_episodes": 30,
+      "mean_a": 50.6453,
+      "mean_b": 51.3545,
+      "mean_diff_b_minus_a": 0.7091,
+      "median_diff_b_minus_a": 0.1253,
+      "ci95_low": 0.3055,
+      "ci95_high": 1.1499,
+      "wilcoxon_p_raw": 1.7072944035498492e-06,
+      "paired_cohens_d": 0.5812,
+      "wins_b": 30,
+      "ties": 0,
+      "losses_b": 0,
+      "wilcoxon_p_holm_bonferroni": 1.5278618250628917e-05
+    },
+    "full_vs_no_safety_gate_switches": {
+      "n_paired_episodes": 30,
+      "mean_a": 3.8333,
+      "mean_b": 3.7667,
+      "mean_diff_b_minus_a": -0.0667,
+      "median_diff_b_minus_a": 0.0,
+      "ci95_low": -0.2,
+      "ci95_high": 0.0,
+      "wilcoxon_p_raw": 0.31731050786291415,
+      "paired_cohens_d": -0.1826,
+      "wins_b": 0,
+      "ties": 29,
+      "losses_b": 1,
+      "wilcoxon_p_holm_bonferroni": 0.5700988148052255
+    },
+    "full_vs_no_uncertainty_mean_snr_db": {
+      "n_paired_episodes": 30,
+      "mean_a": 51.3701,
+      "mean_b": 51.3545,
+      "mean_diff_b_minus_a": -0.0156,
+      "median_diff_b_minus_a": 0.0,
+      "ci95_low": -0.0497,
+      "ci95_high": 0.003,
+      "wilcoxon_p_raw": 0.28504940740261275,
+      "paired_cohens_d": -0.1825,
+      "wins_b": 1,
+      "ties": 27,
+      "losses_b": 2,
+      "wilcoxon_p_holm_bonferroni": 0.5700988148052255
+    }
+  },
+  "uav_family_size_corrected": 120,
+  "uav_pairwise_holm_bonferroni": {
+    "D1_OPEN_ENVIRONMENT::FULL_AETHERSENSE_vs_STATIC_ALLOCATION::min_snr_db": {
+      "mean_diff_a_minus_b": 0.0,
+      "ci95": null,
+      "cohens_d": 0.0,
+      "wilcoxon_p_raw": 1.0,
+      "wilcoxon_p_holm_bonferroni": 1.0
+    },
+    "D1_OPEN_ENVIRONMENT::FULL_AETHERSENSE_vs_STATIC_ALLOCATION::mean_snr_db": {
+      "mean_diff_a_minus_b": 0.0,
+      "ci95": null,
+      "cohens_d": 0.0,
+      "wilcoxon_p_raw": 1.0,
+      "wilcoxon_p_holm_bonferroni": 1.0
+    },
+    "D1_OPEN_ENVIRONMENT::FULL_AETHERSENSE_vs_STATIC_ALLOCATION::capacity_violations": {
+      "mean_diff_a_minus_b": 0.0,
+      "ci95": null,
+      "cohens_d": 0.0,
+      "wilcoxon_p_raw": 1.0,
+      "wilcoxon_p_holm_bonferroni": 1.0
+    },
+    "D1_OPEN_ENVIRONMENT::FULL_AETHERSENSE_vs_REACTIVE_SELECTION::min_snr_db": {
+      "mean_diff_a_minus_b": 0.0,
+      "ci95": null,
+      "cohens_d": 0.0,
+      "wilcoxon_p_raw": 1.0,
+      "wilcoxon_p_holm_bonferroni": 1.0
+    },
+    "D1_OPEN_ENVIRONMENT::FULL_AETHERSENSE_vs_REACTIVE_SELECTION::mean_snr_db": {
+      "mean_diff_a_minus_b": 0.0,
+      "ci95": null,
+      "cohens_d": 0.0,
+      "wilcoxon_p_raw": 1.0,
+      "wilcoxon_p_holm_bonferroni": 1.0
+    },
+    "D1_OPEN_ENVIRONMENT::FULL_AETHERSENSE_vs_REACTIVE_SELECTION::capacity_violations": {
+      "mean_diff_a_minus_b": 0.0,
+      "ci95": null,
+      "cohens_d": 0.0,
+      "wilcoxon_p_raw": 1.0,
+      "wilcoxon_p_holm_bonferroni": 1.0
+    },
+    "D1_OPEN_ENVIRONMENT::FULL_AETHERSENSE_vs_GREEDY_ALLOCATION::min_snr_db": {
+      "mean_diff_a_minus_b": 0.0,
+      "ci95": null,
+      "cohens_d": 0.0,
+      "wilcoxon_p_raw": 1.0,
+      "wilcoxon_p_holm_bonferroni": 1.0
+    },
+    "D1_OPEN_ENVIRONMENT::FULL_AETHERSENSE_vs_GREEDY_ALLOCATION::mean_snr_db": {
+      "mean_diff_a_minus_b": 0.0,
+      "ci95": null,
+      "cohens_d": 0.0,
+      "wilcoxon_p_raw": 1.0,
+      "wilcoxon_p_holm_bonferroni": 1.0
+    },
+    "D1_OPEN_ENVIRONMENT::FULL_AETHERSENSE_vs_GREEDY_ALLOCATION::capacity_violations": {
+      "mean_diff_a_minus_b": 0.0,
+      "ci95": null,
+      "cohens_d": 0.0,
+      "wilcoxon_p_raw": 1.0,
+      "wilcoxon_p_holm_bonferroni": 1.0
+    },
+    "D1_OPEN_ENVIRONMENT::FULL_AETHERSENSE_vs_COOPERATIVE_REACTIVE::min_snr_db": {
+      "mean_diff_a_minus_b": 0.0,
+      "ci95": null,
+      "cohens_d": 0.0,
+      "wilcoxon_p_raw": 1.0,
+      "wilcoxon_p_holm_bonferroni": 1.0
+    },
+    "D1_OPEN_ENVIRONMENT::FULL_AETHERSENSE_vs_COOPERATIVE_REACTIVE::mean_snr_db": {
+      "mean_diff_a_minus_b": 0.0,
+      "ci95": null,
+      "cohens_d": 0.0,
+      "wilcoxon_p_raw": 1.0,
+      "wilcoxon_p_holm_bonferroni": 1.0
+    },
+    "D1_OPEN_ENVIRONMENT::FULL_AETHERSENSE_vs_COOPERATIVE_REACTIVE::capacity_violations": {
+      "mean_diff_a_minus_b": 0.0,
+      "ci95": null,
+      "cohens_d": 0.0,
+      "wilcoxon_p_raw": 1.0,
+      "wilcoxon_p_holm_bonferroni": 1.0
+    },
+    "D1_OPEN_ENVIRONMENT::FULL_AETHERSENSE_vs_PREDICTIVE_NON_COOPERATIVE::min_snr_db": {
+      "mean_diff_a_minus_b": 0.0,
+      "ci95": null,
+      "cohens_d": 0.0,
+      "wilcoxon_p_raw": 1.0,
+      "wilcoxon_p_holm_bonferroni": 1.0
+    },
+    "D1_OPEN_ENVIRONMENT::FULL_AETHERSENSE_vs_PREDICTIVE_NON_COOPERATIVE::mean_snr_db": {
+      "mean_diff_a_minus_b": 0.0,
+      "ci95": null,
+      "cohens_d": 0.0,
+      "wilcoxon_p_raw": 1.0,
+      "wilcoxon_p_holm_bonferroni": 1.0
+    },
+    "D1_OPEN_ENVIRONMENT::FULL_AETHERSENSE_vs_PREDICTIVE_NON_COOPERATIVE::capacity_violations": {
+      "mean_diff_a_minus_b": 0.0,
+      "ci95": null,
+      "cohens_d": 0.0,
+      "wilcoxon_p_raw": 1.0,
+      "wilcoxon_p_holm_bonferroni": 1.0
+    },
+    "D2_URBAN_OBSTRUCTION::FULL_AETHERSENSE_vs_STATIC_ALLOCATION::min_snr_db": {
+      "mean_diff_a_minus_b": 19.4738,
+      "ci95": null,
+      "cohens_d": 86.8588,
+      "wilcoxon_p_raw": 2e-06,
+      "wilcoxon_p_holm_bonferroni": 0.000124
+    },
+    "D2_URBAN_OBSTRUCTION::FULL_AETHERSENSE_vs_STATIC_ALLOCATION::mean_snr_db": {
+      "mean_diff_a_minus_b": 2.0271,
+      "ci95": null,
+      "cohens_d": 16.3606,
+      "wilcoxon_p_raw": 0.0,
+      "wilcoxon_p_holm_bonferroni": 0.0
+    },
+    "D2_URBAN_OBSTRUCTION::FULL_AETHERSENSE_vs_STATIC_ALLOCATION::capacity_violations": {
+      "mean_diff_a_minus_b": -40.0,
+      "ci95": null,
+      "cohens_d": -99.0,
+      "wilcoxon_p_raw": 0.0,
+      "wilcoxon_p_holm_bonferroni": 0.0
+    },
+    "D2_URBAN_OBSTRUCTION::FULL_AETHERSENSE_vs_REACTIVE_SELECTION::min_snr_db": {
+      "mean_diff_a_minus_b": 12.9681,
+      "ci95": null,
+      "cohens_d": 2.0517,
+      "wilcoxon_p_raw": 3e-06,
+      "wilcoxon_p_holm_bonferroni": 0.00016800000000000002
+    },
+    "D2_URBAN_OBSTRUCTION::FULL_AETHERSENSE_vs_REACTIVE_SELECTION::mean_snr_db": {
+      "mean_diff_a_minus_b": -0.1565,
+      "ci95": null,
+      "cohens_d": -1.1205,
+      "wilcoxon_p_raw": 0.0,
+      "wilcoxon_p_holm_bonferroni": 0.0
+    },
+    "D2_URBAN_OBSTRUCTION::FULL_AETHERSENSE_vs_REACTIVE_SELECTION::capacity_violations": {
+      "mean_diff_a_minus_b": -30.3,
+      "ci95": null,
+      "cohens_d": -65.0087,
+      "wilcoxon_p_raw": 1e-06,
+      "wilcoxon_p_holm_bonferroni": 7.8e-05
+    },
+    "D2_URBAN_OBSTRUCTION::FULL_AETHERSENSE_vs_GREEDY_ALLOCATION::min_snr_db": {
+      "mean_diff_a_minus_b": 9.2509,
+      "ci95": null,
+      "cohens_d": 1.1864,
+      "wilcoxon_p_raw": 4e-06,
+      "wilcoxon_p_holm_bonferroni": 0.000216
+    },
+    "D2_URBAN_OBSTRUCTION::FULL_AETHERSENSE_vs_GREEDY_ALLOCATION::mean_snr_db": {
+      "mean_diff_a_minus_b": -0.2027,
+      "ci95": null,
+      "cohens_d": -1.2549,
+      "wilcoxon_p_raw": 0.0,
+      "wilcoxon_p_holm_bonferroni": 0.0
+    },
+    "D2_URBAN_OBSTRUCTION::FULL_AETHERSENSE_vs_GREEDY_ALLOCATION::capacity_violations": {
+      "mean_diff_a_minus_b": -30.5667,
+      "ci95": null,
+      "cohens_d": -60.6473,
+      "wilcoxon_p_raw": 1e-06,
+      "wilcoxon_p_holm_bonferroni": 7.8e-05
+    },
+    "D2_URBAN_OBSTRUCTION::FULL_AETHERSENSE_vs_COOPERATIVE_REACTIVE::min_snr_db": {
+      "mean_diff_a_minus_b": 9.2509,
+      "ci95": null,
+      "cohens_d": 1.1864,
+      "wilcoxon_p_raw": 4e-06,
+      "wilcoxon_p_holm_bonferroni": 0.000216
+    },
+    "D2_URBAN_OBSTRUCTION::FULL_AETHERSENSE_vs_COOPERATIVE_REACTIVE::mean_snr_db": {
+      "mean_diff_a_minus_b": 0.4435,
+      "ci95": null,
+      "cohens_d": 1.4499,
+      "wilcoxon_p_raw": 0.0,
+      "wilcoxon_p_holm_bonferroni": 0.0
+    },
+    "D2_URBAN_OBSTRUCTION::FULL_AETHERSENSE_vs_COOPERATIVE_REACTIVE::capacity_violations": {
+      "mean_diff_a_minus_b": -1.0333,
+      "ci95": null,
+      "cohens_d": -1.0716,
+      "wilcoxon_p_raw": 9.4e-05,
+      "wilcoxon_p_holm_bonferroni": 0.003854
+    },
+    "D2_URBAN_OBSTRUCTION::FULL_AETHERSENSE_vs_PREDICTIVE_NON_COOPERATIVE::min_snr_db": {
+      "mean_diff_a_minus_b": 4.0108,
+      "ci95": null,
+      "cohens_d": 0.6149,
+      "wilcoxon_p_raw": 6e-06,
+      "wilcoxon_p_holm_bonferroni": 0.00030000000000000003
+    },
+    "D2_URBAN_OBSTRUCTION::FULL_AETHERSENSE_vs_PREDICTIVE_NON_COOPERATIVE::mean_snr_db": {
+      "mean_diff_a_minus_b": -0.1153,
+      "ci95": null,
+      "cohens_d": -0.7747,
+      "wilcoxon_p_raw": 1.8e-05,
+      "wilcoxon_p_holm_bonferroni": 0.0008280000000000001
+    },
+    "D2_URBAN_OBSTRUCTION::FULL_AETHERSENSE_vs_PREDICTIVE_NON_COOPERATIVE::capacity_violations": {
+      "mean_diff_a_minus_b": -29.2,
+      "ci95": null,
+      "cohens_d": -21.6404,
+      "wilcoxon_p_raw": 1e-06,
+      "wilcoxon_p_holm_bonferroni": 7.8e-05
+    },
+    "D3_DYNAMIC_OBSTRUCTION::FULL_AETHERSENSE_vs_STATIC_ALLOCATION::min_snr_db": {
+      "mean_diff_a_minus_b": 0.6185,
+      "ci95": null,
+      "cohens_d": 0.0901,
+      "wilcoxon_p_raw": 0.022908,
+      "wilcoxon_p_holm_bonferroni": 0.7559640000000001
+    },
+    "D3_DYNAMIC_OBSTRUCTION::FULL_AETHERSENSE_vs_STATIC_ALLOCATION::mean_snr_db": {
+      "mean_diff_a_minus_b": 0.8946,
+      "ci95": null,
+      "cohens_d": 1.2839,
+      "wilcoxon_p_raw": 0.0,
+      "wilcoxon_p_holm_bonferroni": 0.0
+    },
+    "D3_DYNAMIC_OBSTRUCTION::FULL_AETHERSENSE_vs_STATIC_ALLOCATION::capacity_violations": {
+      "mean_diff_a_minus_b": -40.0,
+      "ci95": null,
+      "cohens_d": -99.0,
+      "wilcoxon_p_raw": 0.0,
+      "wilcoxon_p_holm_bonferroni": 0.0
+    },
+    "D3_DYNAMIC_OBSTRUCTION::FULL_AETHERSENSE_vs_REACTIVE_SELECTION::min_snr_db": {
+      "mean_diff_a_minus_b": 0.9929,
+      "ci95": null,
+      "cohens_d": 0.1599,
+      "wilcoxon_p_raw": 0.230513,
+      "wilcoxon_p_holm_bonferroni": 1.0
+    },
+    "D3_DYNAMIC_OBSTRUCTION::FULL_AETHERSENSE_vs_REACTIVE_SELECTION::mean_snr_db": {
+      "mean_diff_a_minus_b": -0.5433,
+      "ci95": null,
+      "cohens_d": -0.8929,
+      "wilcoxon_p_raw": 3e-05,
+      "wilcoxon_p_holm_bonferroni": 0.00135
+    },
+    "D3_DYNAMIC_OBSTRUCTION::FULL_AETHERSENSE_vs_REACTIVE_SELECTION::capacity_violations": {
+      "mean_diff_a_minus_b": -17.5333,
+      "ci95": null,
+      "cohens_d": -4.4536,
+      "wilcoxon_p_raw": 2e-06,
+      "wilcoxon_p_holm_bonferroni": 0.000124
+    },
+    "D3_DYNAMIC_OBSTRUCTION::FULL_AETHERSENSE_vs_GREEDY_ALLOCATION::min_snr_db": {
+      "mean_diff_a_minus_b": -0.7949,
+      "ci95": null,
+      "cohens_d": -0.235,
+      "wilcoxon_p_raw": 0.195312,
+      "wilcoxon_p_holm_bonferroni": 1.0
+    },
+    "D3_DYNAMIC_OBSTRUCTION::FULL_AETHERSENSE_vs_GREEDY_ALLOCATION::mean_snr_db": {
+      "mean_diff_a_minus_b": -0.6132,
+      "ci95": null,
+      "cohens_d": -2.3226,
+      "wilcoxon_p_raw": 0.0,
+      "wilcoxon_p_holm_bonferroni": 0.0
+    },
+    "D3_DYNAMIC_OBSTRUCTION::FULL_AETHERSENSE_vs_GREEDY_ALLOCATION::capacity_violations": {
+      "mean_diff_a_minus_b": -16.0333,
+      "ci95": null,
+      "cohens_d": -4.4006,
+      "wilcoxon_p_raw": 2e-06,
+      "wilcoxon_p_holm_bonferroni": 0.000124
+    },
+    "D3_DYNAMIC_OBSTRUCTION::FULL_AETHERSENSE_vs_COOPERATIVE_REACTIVE::min_snr_db": {
+      "mean_diff_a_minus_b": -0.7391,
+      "ci95": null,
+      "cohens_d": -0.2193,
+      "wilcoxon_p_raw": 0.296875,
+      "wilcoxon_p_holm_bonferroni": 1.0
+    },
+    "D3_DYNAMIC_OBSTRUCTION::FULL_AETHERSENSE_vs_COOPERATIVE_REACTIVE::mean_snr_db": {
+      "mean_diff_a_minus_b": -0.0676,
+      "ci95": null,
+      "cohens_d": -0.249,
+      "wilcoxon_p_raw": 0.346685,
+      "wilcoxon_p_holm_bonferroni": 1.0
+    },
+    "D3_DYNAMIC_OBSTRUCTION::FULL_AETHERSENSE_vs_COOPERATIVE_REACTIVE::capacity_violations": {
+      "mean_diff_a_minus_b": -0.0333,
+      "ci95": null,
+      "cohens_d": -0.1826,
+      "wilcoxon_p_raw": 1.0,
+      "wilcoxon_p_holm_bonferroni": 1.0
+    },
+    "D3_DYNAMIC_OBSTRUCTION::FULL_AETHERSENSE_vs_PREDICTIVE_NON_COOPERATIVE::min_snr_db": {
+      "mean_diff_a_minus_b": 0.9929,
+      "ci95": null,
+      "cohens_d": 0.1599,
+      "wilcoxon_p_raw": 0.230513,
+      "wilcoxon_p_holm_bonferroni": 1.0
+    },
+    "D3_DYNAMIC_OBSTRUCTION::FULL_AETHERSENSE_vs_PREDICTIVE_NON_COOPERATIVE::mean_snr_db": {
+      "mean_diff_a_minus_b": -0.5433,
+      "ci95": null,
+      "cohens_d": -0.8929,
+      "wilcoxon_p_raw": 3e-05,
+      "wilcoxon_p_holm_bonferroni": 0.00135
+    },
+    "D3_DYNAMIC_OBSTRUCTION::FULL_AETHERSENSE_vs_PREDICTIVE_NON_COOPERATIVE::capacity_violations": {
+      "mean_diff_a_minus_b": -17.5333,
+      "ci95": null,
+      "cohens_d": -4.4536,
+      "wilcoxon_p_raw": 2e-06,
+      "wilcoxon_p_holm_bonferroni": 0.000124
+    },
+    "D4_DENSE_NETWORK::FULL_AETHERSENSE_vs_STATIC_ALLOCATION::min_snr_db": {
+      "mean_diff_a_minus_b": 19.3299,
+      "ci95": null,
+      "cohens_d": 62.2329,
+      "wilcoxon_p_raw": 0.0,
+      "wilcoxon_p_holm_bonferroni": 0.0
+    },
+    "D4_DENSE_NETWORK::FULL_AETHERSENSE_vs_STATIC_ALLOCATION::mean_snr_db": {
+      "mean_diff_a_minus_b": 0.968,
+      "ci95": null,
+      "cohens_d": 4.6774,
+      "wilcoxon_p_raw": 0.0,
+      "wilcoxon_p_holm_bonferroni": 0.0
+    },
+    "D4_DENSE_NETWORK::FULL_AETHERSENSE_vs_STATIC_ALLOCATION::capacity_violations": {
+      "mean_diff_a_minus_b": -60.0,
+      "ci95": null,
+      "cohens_d": -99.0,
+      "wilcoxon_p_raw": 0.0,
+      "wilcoxon_p_holm_bonferroni": 0.0
+    },
+    "D4_DENSE_NETWORK::FULL_AETHERSENSE_vs_REACTIVE_SELECTION::min_snr_db": {
+      "mean_diff_a_minus_b": 12.8242,
+      "ci95": null,
+      "cohens_d": 2.0513,
+      "wilcoxon_p_raw": 3e-06,
+      "wilcoxon_p_holm_bonferroni": 0.00016800000000000002
+    },
+    "D4_DENSE_NETWORK::FULL_AETHERSENSE_vs_REACTIVE_SELECTION::mean_snr_db": {
+      "mean_diff_a_minus_b": -1.2156,
+      "ci95": null,
+      "cohens_d": -5.3414,
+      "wilcoxon_p_raw": 0.0,
+      "wilcoxon_p_holm_bonferroni": 0.0
+    },
+    "D4_DENSE_NETWORK::FULL_AETHERSENSE_vs_REACTIVE_SELECTION::capacity_violations": {
+      "mean_diff_a_minus_b": -50.3,
+      "ci95": null,
+      "cohens_d": -107.9187,
+      "wilcoxon_p_raw": 1e-06,
+      "wilcoxon_p_holm_bonferroni": 7.8e-05
+    },
+    "D4_DENSE_NETWORK::FULL_AETHERSENSE_vs_GREEDY_ALLOCATION::min_snr_db": {
+      "mean_diff_a_minus_b": 9.107,
+      "ci95": null,
+      "cohens_d": 1.1622,
+      "wilcoxon_p_raw": 1.5e-05,
+      "wilcoxon_p_holm_bonferroni": 0.000705
+    },
+    "D4_DENSE_NETWORK::FULL_AETHERSENSE_vs_GREEDY_ALLOCATION::mean_snr_db": {
+      "mean_diff_a_minus_b": -1.2618,
+      "ci95": null,
+      "cohens_d": -4.7589,
+      "wilcoxon_p_raw": 0.0,
+      "wilcoxon_p_holm_bonferroni": 0.0
+    },
+    "D4_DENSE_NETWORK::FULL_AETHERSENSE_vs_GREEDY_ALLOCATION::capacity_violations": {
+      "mean_diff_a_minus_b": -50.5667,
+      "ci95": null,
+      "cohens_d": -100.3293,
+      "wilcoxon_p_raw": 1e-06,
+      "wilcoxon_p_holm_bonferroni": 7.8e-05
+    },
+    "D4_DENSE_NETWORK::FULL_AETHERSENSE_vs_COOPERATIVE_REACTIVE::min_snr_db": {
+      "mean_diff_a_minus_b": 9.4195,
+      "ci95": null,
+      "cohens_d": 1.2616,
+      "wilcoxon_p_raw": 2e-06,
+      "wilcoxon_p_holm_bonferroni": 0.000124
+    },
+    "D4_DENSE_NETWORK::FULL_AETHERSENSE_vs_COOPERATIVE_REACTIVE::mean_snr_db": {
+      "mean_diff_a_minus_b": 0.2942,
+      "ci95": null,
+      "cohens_d": 0.9863,
+      "wilcoxon_p_raw": 1.4e-05,
+      "wilcoxon_p_holm_bonferroni": 0.000672
+    },
+    "D4_DENSE_NETWORK::FULL_AETHERSENSE_vs_COOPERATIVE_REACTIVE::capacity_violations": {
+      "mean_diff_a_minus_b": -1.6,
+      "ci95": null,
+      "cohens_d": -1.6521,
+      "wilcoxon_p_raw": 8e-06,
+      "wilcoxon_p_holm_bonferroni": 0.000392
+    },
+    "D4_DENSE_NETWORK::FULL_AETHERSENSE_vs_PREDICTIVE_NON_COOPERATIVE::min_snr_db": {
+      "mean_diff_a_minus_b": 3.8669,
+      "ci95": null,
+      "cohens_d": 0.593,
+      "wilcoxon_p_raw": 0.000269,
+      "wilcoxon_p_holm_bonferroni": 0.010759999999999999
+    },
+    "D4_DENSE_NETWORK::FULL_AETHERSENSE_vs_PREDICTIVE_NON_COOPERATIVE::mean_snr_db": {
+      "mean_diff_a_minus_b": -1.1744,
+      "ci95": null,
+      "cohens_d": -5.0991,
+      "wilcoxon_p_raw": 0.0,
+      "wilcoxon_p_holm_bonferroni": 0.0
+    },
+    "D4_DENSE_NETWORK::FULL_AETHERSENSE_vs_PREDICTIVE_NON_COOPERATIVE::capacity_violations": {
+      "mean_diff_a_minus_b": -49.2,
+      "ci95": null,
+      "cohens_d": -36.4626,
+      "wilcoxon_p_raw": 1e-06,
+      "wilcoxon_p_holm_bonferroni": 7.8e-05
+    },
+    "D5_SUDDEN_LINK_DEGRADATION::FULL_AETHERSENSE_vs_STATIC_ALLOCATION::min_snr_db": {
+      "mean_diff_a_minus_b": -2.5349,
+      "ci95": null,
+      "cohens_d": -2.934,
+      "wilcoxon_p_raw": 0.0,
+      "wilcoxon_p_holm_bonferroni": 0.0
+    },
+    "D5_SUDDEN_LINK_DEGRADATION::FULL_AETHERSENSE_vs_STATIC_ALLOCATION::mean_snr_db": {
+      "mean_diff_a_minus_b": 0.4582,
+      "ci95": null,
+      "cohens_d": 0.7273,
+      "wilcoxon_p_raw": 0.00046,
+      "wilcoxon_p_holm_bonferroni": 0.01702
+    },
+    "D5_SUDDEN_LINK_DEGRADATION::FULL_AETHERSENSE_vs_STATIC_ALLOCATION::capacity_violations": {
+      "mean_diff_a_minus_b": -40.0,
+      "ci95": null,
+      "cohens_d": -99.0,
+      "wilcoxon_p_raw": 0.0,
+      "wilcoxon_p_holm_bonferroni": 0.0
+    },
+    "D5_SUDDEN_LINK_DEGRADATION::FULL_AETHERSENSE_vs_REACTIVE_SELECTION::min_snr_db": {
+      "mean_diff_a_minus_b": 0.3709,
+      "ci95": null,
+      "cohens_d": 0.327,
+      "wilcoxon_p_raw": 0.029578,
+      "wilcoxon_p_holm_bonferroni": 0.946496
+    },
+    "D5_SUDDEN_LINK_DEGRADATION::FULL_AETHERSENSE_vs_REACTIVE_SELECTION::mean_snr_db": {
+      "mean_diff_a_minus_b": -0.5234,
+      "ci95": null,
+      "cohens_d": -0.7308,
+      "wilcoxon_p_raw": 0.000505,
+      "wilcoxon_p_holm_bonferroni": 0.01818
+    },
+    "D5_SUDDEN_LINK_DEGRADATION::FULL_AETHERSENSE_vs_REACTIVE_SELECTION::capacity_violations": {
+      "mean_diff_a_minus_b": -12.1667,
+      "ci95": null,
+      "cohens_d": -3.6279,
+      "wilcoxon_p_raw": 1e-06,
+      "wilcoxon_p_holm_bonferroni": 7.8e-05
+    },
+    "D5_SUDDEN_LINK_DEGRADATION::FULL_AETHERSENSE_vs_GREEDY_ALLOCATION::min_snr_db": {
+      "mean_diff_a_minus_b": -0.0795,
+      "ci95": null,
+      "cohens_d": -0.1206,
+      "wilcoxon_p_raw": 0.652344,
+      "wilcoxon_p_holm_bonferroni": 1.0
+    },
+    "D5_SUDDEN_LINK_DEGRADATION::FULL_AETHERSENSE_vs_GREEDY_ALLOCATION::mean_snr_db": {
+      "mean_diff_a_minus_b": -0.4127,
+      "ci95": null,
+      "cohens_d": -0.8689,
+      "wilcoxon_p_raw": 1e-06,
+      "wilcoxon_p_holm_bonferroni": 7.8e-05
+    },
+    "D5_SUDDEN_LINK_DEGRADATION::FULL_AETHERSENSE_vs_GREEDY_ALLOCATION::capacity_violations": {
+      "mean_diff_a_minus_b": -10.0667,
+      "ci95": null,
+      "cohens_d": -3.8346,
+      "wilcoxon_p_raw": 1e-06,
+      "wilcoxon_p_holm_bonferroni": 7.8e-05
+    },
+    "D5_SUDDEN_LINK_DEGRADATION::FULL_AETHERSENSE_vs_COOPERATIVE_REACTIVE::min_snr_db": {
+      "mean_diff_a_minus_b": 0.1,
+      "ci95": null,
+      "cohens_d": 0.2403,
+      "wilcoxon_p_raw": 0.21875,
+      "wilcoxon_p_holm_bonferroni": 1.0
+    },
+    "D5_SUDDEN_LINK_DEGRADATION::FULL_AETHERSENSE_vs_COOPERATIVE_REACTIVE::mean_snr_db": {
+      "mean_diff_a_minus_b": 0.0126,
+      "ci95": null,
+      "cohens_d": 0.0287,
+      "wilcoxon_p_raw": 0.220647,
+      "wilcoxon_p_holm_bonferroni": 1.0
+    },
+    "D5_SUDDEN_LINK_DEGRADATION::FULL_AETHERSENSE_vs_COOPERATIVE_REACTIVE::capacity_violations": {
+      "mean_diff_a_minus_b": 0.0,
+      "ci95": null,
+      "cohens_d": 0.0,
+      "wilcoxon_p_raw": 1.0,
+      "wilcoxon_p_holm_bonferroni": 1.0
+    },
+    "D5_SUDDEN_LINK_DEGRADATION::FULL_AETHERSENSE_vs_PREDICTIVE_NON_COOPERATIVE::min_snr_db": {
+      "mean_diff_a_minus_b": 0.3709,
+      "ci95": null,
+      "cohens_d": 0.327,
+      "wilcoxon_p_raw": 0.029578,
+      "wilcoxon_p_holm_bonferroni": 0.946496
+    },
+    "D5_SUDDEN_LINK_DEGRADATION::FULL_AETHERSENSE_vs_PREDICTIVE_NON_COOPERATIVE::mean_snr_db": {
+      "mean_diff_a_minus_b": -0.5228,
+      "ci95": null,
+      "cohens_d": -0.7304,
+      "wilcoxon_p_raw": 0.000555,
+      "wilcoxon_p_holm_bonferroni": 0.019425
+    },
+    "D5_SUDDEN_LINK_DEGRADATION::FULL_AETHERSENSE_vs_PREDICTIVE_NON_COOPERATIVE::capacity_violations": {
+      "mean_diff_a_minus_b": -12.1667,
+      "ci95": null,
+      "cohens_d": -3.6279,
+      "wilcoxon_p_raw": 1e-06,
+      "wilcoxon_p_holm_bonferroni": 7.8e-05
+    },
+    "D6_GNB_OUTAGE::FULL_AETHERSENSE_vs_STATIC_ALLOCATION::min_snr_db": {
+      "mean_diff_a_minus_b": 52.0456,
+      "ci95": null,
+      "cohens_d": 254.6952,
+      "wilcoxon_p_raw": 0.0,
+      "wilcoxon_p_holm_bonferroni": 0.0
+    },
+    "D6_GNB_OUTAGE::FULL_AETHERSENSE_vs_STATIC_ALLOCATION::mean_snr_db": {
+      "mean_diff_a_minus_b": 15.6778,
+      "ci95": null,
+      "cohens_d": 152.2658,
+      "wilcoxon_p_raw": 0.0,
+      "wilcoxon_p_holm_bonferroni": 0.0
+    },
+    "D6_GNB_OUTAGE::FULL_AETHERSENSE_vs_STATIC_ALLOCATION::capacity_violations": {
+      "mean_diff_a_minus_b": -34.0,
+      "ci95": null,
+      "cohens_d": -99.0,
+      "wilcoxon_p_raw": 0.0,
+      "wilcoxon_p_holm_bonferroni": 0.0
+    },
+    "D6_GNB_OUTAGE::FULL_AETHERSENSE_vs_REACTIVE_SELECTION::min_snr_db": {
+      "mean_diff_a_minus_b": 12.6024,
+      "ci95": null,
+      "cohens_d": 1.9974,
+      "wilcoxon_p_raw": 0.0,
+      "wilcoxon_p_holm_bonferroni": 0.0
+    },
+    "D6_GNB_OUTAGE::FULL_AETHERSENSE_vs_REACTIVE_SELECTION::mean_snr_db": {
+      "mean_diff_a_minus_b": -0.1207,
+      "ci95": null,
+      "cohens_d": -1.1343,
+      "wilcoxon_p_raw": 0.0,
+      "wilcoxon_p_holm_bonferroni": 0.0
+    },
+    "D6_GNB_OUTAGE::FULL_AETHERSENSE_vs_REACTIVE_SELECTION::capacity_violations": {
+      "mean_diff_a_minus_b": -19.0667,
+      "ci95": null,
+      "cohens_d": -75.152,
+      "wilcoxon_p_raw": 0.0,
+      "wilcoxon_p_holm_bonferroni": 0.0
+    },
+    "D6_GNB_OUTAGE::FULL_AETHERSENSE_vs_GREEDY_ALLOCATION::min_snr_db": {
+      "mean_diff_a_minus_b": 7.8442,
+      "ci95": null,
+      "cohens_d": 0.9885,
+      "wilcoxon_p_raw": 0.000313,
+      "wilcoxon_p_holm_bonferroni": 0.012207
+    },
+    "D6_GNB_OUTAGE::FULL_AETHERSENSE_vs_GREEDY_ALLOCATION::mean_snr_db": {
+      "mean_diff_a_minus_b": -0.1524,
+      "ci95": null,
+      "cohens_d": -1.1877,
+      "wilcoxon_p_raw": 1e-06,
+      "wilcoxon_p_holm_bonferroni": 7.8e-05
+    },
+    "D6_GNB_OUTAGE::FULL_AETHERSENSE_vs_GREEDY_ALLOCATION::capacity_violations": {
+      "mean_diff_a_minus_b": -18.8667,
+      "ci95": null,
+      "cohens_d": -33.0214,
+      "wilcoxon_p_raw": 1e-06,
+      "wilcoxon_p_holm_bonferroni": 7.8e-05
+    },
+    "D6_GNB_OUTAGE::FULL_AETHERSENSE_vs_COOPERATIVE_REACTIVE::min_snr_db": {
+      "mean_diff_a_minus_b": 7.8442,
+      "ci95": null,
+      "cohens_d": 0.9885,
+      "wilcoxon_p_raw": 0.000313,
+      "wilcoxon_p_holm_bonferroni": 0.012207
+    },
+    "D6_GNB_OUTAGE::FULL_AETHERSENSE_vs_COOPERATIVE_REACTIVE::mean_snr_db": {
+      "mean_diff_a_minus_b": -0.2051,
+      "ci95": null,
+      "cohens_d": -1.4897,
+      "wilcoxon_p_raw": 0.0,
+      "wilcoxon_p_holm_bonferroni": 0.0
+    },
+    "D6_GNB_OUTAGE::FULL_AETHERSENSE_vs_COOPERATIVE_REACTIVE::capacity_violations": {
+      "mean_diff_a_minus_b": -3.7667,
+      "ci95": null,
+      "cohens_d": -8.756,
+      "wilcoxon_p_raw": 0.0,
+      "wilcoxon_p_holm_bonferroni": 0.0
+    },
+    "D6_GNB_OUTAGE::FULL_AETHERSENSE_vs_PREDICTIVE_NON_COOPERATIVE::min_snr_db": {
+      "mean_diff_a_minus_b": 12.6024,
+      "ci95": null,
+      "cohens_d": 1.9974,
+      "wilcoxon_p_raw": 0.0,
+      "wilcoxon_p_holm_bonferroni": 0.0
+    },
+    "D6_GNB_OUTAGE::FULL_AETHERSENSE_vs_PREDICTIVE_NON_COOPERATIVE::mean_snr_db": {
+      "mean_diff_a_minus_b": -0.0631,
+      "ci95": null,
+      "cohens_d": -0.5421,
+      "wilcoxon_p_raw": 0.012048,
+      "wilcoxon_p_holm_bonferroni": 0.409632
+    },
+    "D6_GNB_OUTAGE::FULL_AETHERSENSE_vs_PREDICTIVE_NON_COOPERATIVE::capacity_violations": {
+      "mean_diff_a_minus_b": -18.6667,
+      "ci95": null,
+      "cohens_d": -6.1558,
+      "wilcoxon_p_raw": 0.0,
+      "wilcoxon_p_holm_bonferroni": 0.0
+    },
+    "D7_SENSOR_DEGRADATION::FULL_AETHERSENSE_vs_STATIC_ALLOCATION::min_snr_db": {
+      "mean_diff_a_minus_b": 19.4738,
+      "ci95": null,
+      "cohens_d": 86.8588,
+      "wilcoxon_p_raw": 2e-06,
+      "wilcoxon_p_holm_bonferroni": 0.000124
+    },
+    "D7_SENSOR_DEGRADATION::FULL_AETHERSENSE_vs_STATIC_ALLOCATION::mean_snr_db": {
+      "mean_diff_a_minus_b": 2.0641,
+      "ci95": null,
+      "cohens_d": 14.2978,
+      "wilcoxon_p_raw": 0.0,
+      "wilcoxon_p_holm_bonferroni": 0.0
+    },
+    "D7_SENSOR_DEGRADATION::FULL_AETHERSENSE_vs_STATIC_ALLOCATION::capacity_violations": {
+      "mean_diff_a_minus_b": -40.0,
+      "ci95": null,
+      "cohens_d": -99.0,
+      "wilcoxon_p_raw": 0.0,
+      "wilcoxon_p_holm_bonferroni": 0.0
+    },
+    "D7_SENSOR_DEGRADATION::FULL_AETHERSENSE_vs_REACTIVE_SELECTION::min_snr_db": {
+      "mean_diff_a_minus_b": 16.6973,
+      "ci95": null,
+      "cohens_d": 131.9851,
+      "wilcoxon_p_raw": 0.0,
+      "wilcoxon_p_holm_bonferroni": 0.0
+    },
+    "D7_SENSOR_DEGRADATION::FULL_AETHERSENSE_vs_REACTIVE_SELECTION::mean_snr_db": {
+      "mean_diff_a_minus_b": 0.43,
+      "ci95": null,
+      "cohens_d": 2.2117,
+      "wilcoxon_p_raw": 0.0,
+      "wilcoxon_p_holm_bonferroni": 0.0
+    },
+    "D7_SENSOR_DEGRADATION::FULL_AETHERSENSE_vs_REACTIVE_SELECTION::capacity_violations": {
+      "mean_diff_a_minus_b": -32.0,
+      "ci95": null,
+      "cohens_d": -99.0,
+      "wilcoxon_p_raw": 0.0,
+      "wilcoxon_p_holm_bonferroni": 0.0
+    },
+    "D7_SENSOR_DEGRADATION::FULL_AETHERSENSE_vs_GREEDY_ALLOCATION::min_snr_db": {
+      "mean_diff_a_minus_b": 9.7753,
+      "ci95": null,
+      "cohens_d": 1.2623,
+      "wilcoxon_p_raw": 4e-06,
+      "wilcoxon_p_holm_bonferroni": 0.000216
+    },
+    "D7_SENSOR_DEGRADATION::FULL_AETHERSENSE_vs_GREEDY_ALLOCATION::mean_snr_db": {
+      "mean_diff_a_minus_b": -0.1511,
+      "ci95": null,
+      "cohens_d": -0.8471,
+      "wilcoxon_p_raw": 5.6e-05,
+      "wilcoxon_p_holm_bonferroni": 0.002408
+    },
+    "D7_SENSOR_DEGRADATION::FULL_AETHERSENSE_vs_GREEDY_ALLOCATION::capacity_violations": {
+      "mean_diff_a_minus_b": -30.7,
+      "ci95": null,
+      "cohens_d": -65.8669,
+      "wilcoxon_p_raw": 1e-06,
+      "wilcoxon_p_holm_bonferroni": 7.8e-05
+    },
+    "D7_SENSOR_DEGRADATION::FULL_AETHERSENSE_vs_COOPERATIVE_REACTIVE::min_snr_db": {
+      "mean_diff_a_minus_b": 9.7753,
+      "ci95": null,
+      "cohens_d": 1.2623,
+      "wilcoxon_p_raw": 4e-06,
+      "wilcoxon_p_holm_bonferroni": 0.000216
+    },
+    "D7_SENSOR_DEGRADATION::FULL_AETHERSENSE_vs_COOPERATIVE_REACTIVE::mean_snr_db": {
+      "mean_diff_a_minus_b": 0.4587,
+      "ci95": null,
+      "cohens_d": 1.527,
+      "wilcoxon_p_raw": 0.0,
+      "wilcoxon_p_holm_bonferroni": 0.0
+    },
+    "D7_SENSOR_DEGRADATION::FULL_AETHERSENSE_vs_COOPERATIVE_REACTIVE::capacity_violations": {
+      "mean_diff_a_minus_b": -1.0333,
+      "ci95": null,
+      "cohens_d": -1.1137,
+      "wilcoxon_p_raw": 5.9e-05,
+      "wilcoxon_p_holm_bonferroni": 0.0024779999999999997
+    },
+    "D7_SENSOR_DEGRADATION::FULL_AETHERSENSE_vs_PREDICTIVE_NON_COOPERATIVE::min_snr_db": {
+      "mean_diff_a_minus_b": 16.6053,
+      "ci95": null,
+      "cohens_d": 267.2022,
+      "wilcoxon_p_raw": 0.0,
+      "wilcoxon_p_holm_bonferroni": 0.0
+    },
+    "D7_SENSOR_DEGRADATION::FULL_AETHERSENSE_vs_PREDICTIVE_NON_COOPERATIVE::mean_snr_db": {
+      "mean_diff_a_minus_b": 0.2257,
+      "ci95": null,
+      "cohens_d": 1.3852,
+      "wilcoxon_p_raw": 0.0,
+      "wilcoxon_p_holm_bonferroni": 0.0
+    },
+    "D7_SENSOR_DEGRADATION::FULL_AETHERSENSE_vs_PREDICTIVE_NON_COOPERATIVE::capacity_violations": {
+      "mean_diff_a_minus_b": -32.0,
+      "ci95": null,
+      "cohens_d": -99.0,
+      "wilcoxon_p_raw": 0.0,
+      "wilcoxon_p_holm_bonferroni": 0.0
+    },
+    "D8_COMBINED_ADVERSE::FULL_AETHERSENSE_vs_STATIC_ALLOCATION::min_snr_db": {
+      "mean_diff_a_minus_b": 45.2117,
+      "ci95": null,
+      "cohens_d": 4.9342,
+      "wilcoxon_p_raw": 0.0,
+      "wilcoxon_p_holm_bonferroni": 0.0
+    },
+    "D8_COMBINED_ADVERSE::FULL_AETHERSENSE_vs_STATIC_ALLOCATION::mean_snr_db": {
+      "mean_diff_a_minus_b": 12.297,
+      "ci95": null,
+      "cohens_d": 56.4655,
+      "wilcoxon_p_raw": 0.0,
+      "wilcoxon_p_holm_bonferroni": 0.0
+    },
+    "D8_COMBINED_ADVERSE::FULL_AETHERSENSE_vs_STATIC_ALLOCATION::capacity_violations": {
+      "mean_diff_a_minus_b": -59.9667,
+      "ci95": null,
+      "cohens_d": -328.451,
+      "wilcoxon_p_raw": 0.0,
+      "wilcoxon_p_holm_bonferroni": 0.0
+    },
+    "D8_COMBINED_ADVERSE::FULL_AETHERSENSE_vs_REACTIVE_SELECTION::min_snr_db": {
+      "mean_diff_a_minus_b": 45.2117,
+      "ci95": null,
+      "cohens_d": 4.9342,
+      "wilcoxon_p_raw": 0.0,
+      "wilcoxon_p_holm_bonferroni": 0.0
+    },
+    "D8_COMBINED_ADVERSE::FULL_AETHERSENSE_vs_REACTIVE_SELECTION::mean_snr_db": {
+      "mean_diff_a_minus_b": 0.5411,
+      "ci95": null,
+      "cohens_d": 2.0649,
+      "wilcoxon_p_raw": 0.0,
+      "wilcoxon_p_holm_bonferroni": 0.0
+    },
+    "D8_COMBINED_ADVERSE::FULL_AETHERSENSE_vs_REACTIVE_SELECTION::capacity_violations": {
+      "mean_diff_a_minus_b": -36.7667,
+      "ci95": null,
+      "cohens_d": -20.4907,
+      "wilcoxon_p_raw": 1e-06,
+      "wilcoxon_p_holm_bonferroni": 7.8e-05
+    },
+    "D8_COMBINED_ADVERSE::FULL_AETHERSENSE_vs_GREEDY_ALLOCATION::min_snr_db": {
+      "mean_diff_a_minus_b": -0.0179,
+      "ci95": null,
+      "cohens_d": -0.0017,
+      "wilcoxon_p_raw": 0.350163,
+      "wilcoxon_p_holm_bonferroni": 1.0
+    },
+    "D8_COMBINED_ADVERSE::FULL_AETHERSENSE_vs_GREEDY_ALLOCATION::mean_snr_db": {
+      "mean_diff_a_minus_b": -1.0783,
+      "ci95": null,
+      "cohens_d": -3.9384,
+      "wilcoxon_p_raw": 0.0,
+      "wilcoxon_p_holm_bonferroni": 0.0
+    },
+    "D8_COMBINED_ADVERSE::FULL_AETHERSENSE_vs_GREEDY_ALLOCATION::capacity_violations": {
+      "mean_diff_a_minus_b": -36.0333,
+      "ci95": null,
+      "cohens_d": -16.4607,
+      "wilcoxon_p_raw": 1e-06,
+      "wilcoxon_p_holm_bonferroni": 7.8e-05
+    },
+    "D8_COMBINED_ADVERSE::FULL_AETHERSENSE_vs_COOPERATIVE_REACTIVE::min_snr_db": {
+      "mean_diff_a_minus_b": 0.3971,
+      "ci95": null,
+      "cohens_d": 0.0374,
+      "wilcoxon_p_raw": 0.633827,
+      "wilcoxon_p_holm_bonferroni": 1.0
+    },
+    "D8_COMBINED_ADVERSE::FULL_AETHERSENSE_vs_COOPERATIVE_REACTIVE::mean_snr_db": {
+      "mean_diff_a_minus_b": 0.1106,
+      "ci95": null,
+      "cohens_d": 0.4467,
+      "wilcoxon_p_raw": 0.054922,
+      "wilcoxon_p_holm_bonferroni": 1.0
+    },
+    "D8_COMBINED_ADVERSE::FULL_AETHERSENSE_vs_COOPERATIVE_REACTIVE::capacity_violations": {
+      "mean_diff_a_minus_b": 0.0333,
+      "ci95": null,
+      "cohens_d": 0.1826,
+      "wilcoxon_p_raw": 1.0,
+      "wilcoxon_p_holm_bonferroni": 1.0
+    },
+    "D8_COMBINED_ADVERSE::FULL_AETHERSENSE_vs_PREDICTIVE_NON_COOPERATIVE::min_snr_db": {
+      "mean_diff_a_minus_b": 45.2117,
+      "ci95": null,
+      "cohens_d": 4.9342,
+      "wilcoxon_p_raw": 0.0,
+      "wilcoxon_p_holm_bonferroni": 0.0
+    },
+    "D8_COMBINED_ADVERSE::FULL_AETHERSENSE_vs_PREDICTIVE_NON_COOPERATIVE::mean_snr_db": {
+      "mean_diff_a_minus_b": 0.1203,
+      "ci95": null,
+      "cohens_d": 0.2188,
+      "wilcoxon_p_raw": 0.157948,
+      "wilcoxon_p_holm_bonferroni": 1.0
+    },
+    "D8_COMBINED_ADVERSE::FULL_AETHERSENSE_vs_PREDICTIVE_NON_COOPERATIVE::capacity_violations": {
+      "mean_diff_a_minus_b": -36.2,
+      "ci95": null,
+      "cohens_d": -7.8494,
+      "wilcoxon_p_raw": 1e-06,
+      "wilcoxon_p_holm_bonferroni": 7.8e-05
+    }
+  }
+}

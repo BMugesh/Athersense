@@ -3,11 +3,11 @@
 from __future__ import annotations
 
 import math
-from typing import List, Tuple
+from typing import Dict, List, Tuple
 
 import numpy as np
 
-from indoor_wifi.contracts import HumanActor, RoomLayout
+from indoor_wifi.contracts import HumanActor, IndoorObstacle, RoomLayout
 
 
 def _clamp_in_room(x: float, y: float, layout: RoomLayout, margin: float = 0.5) -> Tuple[float, float]:
@@ -140,4 +140,128 @@ def generate_human_trajectory_sequence(
         )
         return [[t1[k], t2[k], t3[k]] for k in range(num_steps)]
 
+    if scenario_type == "DOOR_OBSTRUCTION":
+        # One person walking through the doorway corridor; paired with dynamic door/partition obstacle schedule.
+        wps = [
+            (w * 0.20 + jitter(0.3), d * 0.28 + jitter(0.25)),
+            (w * 0.48 + jitter(0.2), d * 0.72 + jitter(0.25)),
+            (w * 0.78 + jitter(0.3), d * 0.32 + jitter(0.25)),
+            (w * 0.45 + jitter(0.2), d * 0.24 + jitter(0.2)),
+        ]
+        t1 = _waypoint_track("HUMAN_01", wps, speed_mps=1.15 + float(rng.uniform(0.0, 0.25)))
+        return [[a] for a in t1]
+
+    if scenario_type == "AP_DEGRADATION":
+        # Single crossing subject paired with scheduled primary AP transmit-power drop / outage.
+        wps = [
+            (w * 0.26 + jitter(0.4), d * 0.20 + jitter(0.3)),
+            (w * 0.58 + jitter(0.4), d * 0.80 + jitter(0.3)),
+            (w * 0.74 + jitter(0.4), d * 0.24 + jitter(0.3)),
+        ]
+        t1 = _waypoint_track("HUMAN_01", wps, speed_mps=1.20 + float(rng.uniform(0.0, 0.3)))
+        return [[a] for a in t1]
+
+    if scenario_type == "DENSE_OCCUPANCY":
+        # Five simultaneous moving subjects across intersecting indoor paths.
+        tracks = [
+            _waypoint_track(
+                "HUMAN_01",
+                [(w * 0.18, d * 0.22), (w * 0.82, d * 0.78), (w * 0.22, d * 0.76)],
+                speed_mps=1.35 + float(rng.uniform(0.0, 0.25)),
+            ),
+            _waypoint_track(
+                "HUMAN_02",
+                [(w * 0.80, d * 0.18), (w * 0.25, d * 0.62), (w * 0.76, d * 0.78)],
+                speed_mps=1.15 + float(rng.uniform(0.0, 0.25)),
+            ),
+            _waypoint_track(
+                "HUMAN_03",
+                [(w * 0.50, d * 0.12), (w * 0.52, d * 0.88)],
+                speed_mps=1.05 + float(rng.uniform(0.0, 0.20)),
+            ),
+            _waypoint_track(
+                "HUMAN_04",
+                [(w * 0.16, d * 0.50), (w * 0.84, d * 0.48), (w * 0.32, d * 0.25)],
+                speed_mps=1.40 + float(rng.uniform(0.0, 0.25)),
+            ),
+            _waypoint_track(
+                "HUMAN_05",
+                [(w * 0.68, d * 0.84), (w * 0.30, d * 0.18), (w * 0.74, d * 0.38)],
+                speed_mps=0.95 + float(rng.uniform(0.0, 0.30)),
+            ),
+        ]
+        return [[tr[k] for tr in tracks] for k in range(num_steps)]
+
     raise ValueError(f"Unknown indoor scenario_type: {scenario_type}")
+
+
+def generate_dynamic_obstacles_sequence(
+    *,
+    layout: RoomLayout,
+    scenario_type: str,
+    num_steps: int,
+) -> List[List[IndoorObstacle]]:
+    """Return per-tick dynamic wall/door obstacles for scenarios that include moving partitions."""
+    if scenario_type != "DOOR_OBSTRUCTION":
+        return [[] for _ in range(num_steps)]
+    w, d = layout.width_m, layout.depth_m
+    out: List[List[IndoorObstacle]] = []
+    # Sliding steel/concrete security door closes smoothly across the primary room corridor mid-episode.
+    start_k = max(2, int(num_steps * 0.25))
+    end_k = max(start_k + 4, int(num_steps * 0.75))
+    for k in range(num_steps):
+        if start_k <= k <= end_k:
+            # Interpolate door closure (0 -> 1 -> 0)
+            mid = 0.5 * (start_k + end_k)
+            half = max(1.0, 0.5 * (end_k - start_k))
+            phase = 1.0 - abs(k - mid) / half
+            closure = min(1.0, max(0.25, phase * 1.35))
+            door_x = w * 0.36
+            door_len = d * 0.58 * closure
+            y0 = d * 0.18
+            out.append(
+                [
+                    IndoorObstacle(
+                        obstacle_id="DYN_DOOR_01",
+                        x_min=door_x - 0.15,
+                        y_min=y0,
+                        x_max=door_x + 0.15,
+                        y_max=min(d - 0.2, y0 + door_len),
+                        material="metal_rack",
+                        height_m=2.4,
+                        is_dynamic=True,
+                    )
+                ]
+            )
+        else:
+            out.append([])
+    return out
+
+
+def generate_ap_schedule(
+    *,
+    layout: RoomLayout,
+    scenario_type: str,
+    num_steps: int,
+) -> Tuple[List[Dict[str, float]], List[Dict[str, bool]]]:
+    """Return per-tick `(tx_power_offsets_db, availability_overrides)` for AP degradation scenarios."""
+    if scenario_type != "AP_DEGRADATION" or not layout.access_points:
+        return [{} for _ in range(num_steps)], [{} for _ in range(num_steps)]
+    primary_id = layout.access_points[0].ap_id
+    offsets: List[Dict[str, float]] = []
+    avails: List[Dict[str, bool]] = []
+    deg_start = max(2, int(num_steps * 0.25))
+    out_start = max(deg_start + 3, int(num_steps * 0.45))
+    out_end = max(out_start + 3, int(num_steps * 0.68))
+    deg_end = max(out_end + 2, int(num_steps * 0.85))
+    for k in range(num_steps):
+        if out_start <= k <= out_end:
+            offsets.append({primary_id: -35.0})
+            avails.append({primary_id: False})
+        elif deg_start <= k <= deg_end:
+            offsets.append({primary_id: -18.0})
+            avails.append({primary_id: True})
+        else:
+            offsets.append({})
+            avails.append({})
+    return offsets, avails

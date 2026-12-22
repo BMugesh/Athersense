@@ -1,0 +1,629 @@
+{
+  "phase": "PHASE_14_CALIBRATION_AND_UNCERTAINTY",
+  "provenance": "SIMULATION_ONLY",
+  "real_hardware": false,
+  "indoor_calibration_and_conformal": {
+    "250ms": {
+      "rf_unseen_trajectories_reliability": [
+        {
+          "bin": "[0.0,0.1]",
+          "count": 571,
+          "mean_prob": 0.0121,
+          "empirical_rate": 0.0035
+        },
+        {
+          "bin": "[0.1,0.2]",
+          "count": 37,
+          "mean_prob": 0.1428,
+          "empirical_rate": 0.1081
+        },
+        {
+          "bin": "[0.2,0.3]",
+          "count": 32,
+          "mean_prob": 0.2511,
+          "empirical_rate": 0.125
+        },
+        {
+          "bin": "[0.3,0.4]",
+          "count": 21,
+          "mean_prob": 0.3494,
+          "empirical_rate": 0.381
+        },
+        {
+          "bin": "[0.4,0.5]",
+          "count": 25,
+          "mean_prob": 0.4505,
+          "empirical_rate": 0.32
+        },
+        {
+          "bin": "[0.5,0.6]",
+          "count": 17,
+          "mean_prob": 0.5604,
+          "empirical_rate": 0.3529
+        },
+        {
+          "bin": "[0.6,0.7]",
+          "count": 13,
+          "mean_prob": 0.6566,
+          "empirical_rate": 0.3846
+        },
+        {
+          "bin": "[0.7,0.8]",
+          "count": 14,
+          "mean_prob": 0.7545,
+          "empirical_rate": 0.6429
+        },
+        {
+          "bin": "[0.8,0.9]",
+          "count": 37,
+          "mean_prob": 0.8574,
+          "empirical_rate": 0.9189
+        },
+        {
+          "bin": "[0.9,1.0]",
+          "count": 277,
+          "mean_prob": 0.9731,
+          "empirical_rate": 0.9892
+        }
+      ],
+      "rf_unseen_layouts_reliability": [
+        {
+          "bin": "[0.0,0.1]",
+          "count": 235,
+          "mean_prob": 0.0533,
+          "empirical_rate": 0.0
+        },
+        {
+          "bin": "[0.1,0.2]",
+          "count": 180,
+          "mean_prob": 0.1431,
+          "empirical_rate": 0.0056
+        },
+        {
+          "bin": "[0.2,0.3]",
+          "count": 16,
+          "mean_prob": 0.2243,
+          "empirical_rate": 0.0
+        },
+        {
+          "bin": "[0.3,0.4]",
+          "count": 17,
+          "mean_prob": 0.3497,
+          "empirical_rate": 0.2353
+        },
+        {
+          "bin": "[0.4,0.5]",
+          "count": 7,
+          "mean_prob": 0.4471,
+          "empirical_rate": 0.2857
+        },
+        {
+          "bin": "[0.5,0.6]",
+          "count": 12,
+          "mean_prob": 0.5531,
+          "empirical_rate": 0.4167
+        },
+        {
+          "bin": "[0.6,0.7]",
+          "count": 28,
+          "mean_prob": 0.6615,
+          "empirical_rate": 0.8214
+        },
+        {
+          "bin": "[0.7,0.8]",
+          "count": 99,
+          "mean_prob": 0.7591,
+          "empirical_rate": 0.9495
+        },
+        {
+          "bin": "[0.8,0.9]",
+          "count": 30,
+          "mean_prob": 0.8356,
+          "empirical_rate": 0.8667
+        },
+        {
+          "bin": "[0.9,1.0]",
+          "count": 72,
+          "mean_prob": 0.9763,
+          "empirical_rate": 0.9861
+        }
+      ],
+      "gru_unseen_layouts_reliability": [
+        {
+          "bin": "[0.0,0.1]",
+          "count": 427,
+          "mean_prob": 0.0038,
+          "empirical_rate": 0.0094
+        },
+        {
+          "bin": "[0.1,0.2]",
+          "count": 9,
+          "mean_prob": 0.1567,
+          "empirical_rate": 0.1111
+        },
+        {
+          "bin": "[0.2,0.3]",
+          "count": 4,
+          "mean_prob": 0.2508,
+          "empirical_rate": 0.0
+        },
+        {
+          "bin": "[0.3,0.4]",
+          "count": 4,
+          "mean_prob": 0.348,
+          "empirical_rate": 0.75
+        },
+        {
+          "bin": "[0.4,0.5]",
+          "count": 6,
+          "mean_prob": 0.4512,
+          "empirical_rate": 0.0
+        },
+        {
+          "bin": "[0.5,0.6]",
+          "count": 3,
+          "mean_prob": 0.5858,
+          "empirical_rate": 0.3333
+        },
+        {
+          "bin": "[0.6,0.7]",
+          "count": 5,
+          "mean_prob": 0.6568,
+          "empirical_rate": 0.6
+        },
+        {
+          "bin": "[0.7,0.8]",
+          "count": 7,
+          "mean_prob": 0.7598,
+          "empirical_rate": 0.4286
+        },
+        {
+          "bin": "[0.8,0.9]",
+          "count": 18,
+          "mean_prob": 0.8405,
+          "empirical_rate": 0.6111
+        },
+        {
+          "bin": "[0.9,1.0]",
+          "count": 213,
+          "mean_prob": 0.9835,
+          "empirical_rate": 0.939
+        }
+      ],
+      "rf_conformal_90pct_unseen_trajectories": {
+        "target_coverage": 0.9,
+        "empirical_coverage": 0.9215,
+        "half_width_db": 2.7003,
+        "mean_interval_width_db": 5.4006,
+        "residual_mean_db": -0.0332,
+        "residual_std_db": 1.7153
+      },
+      "rf_conformal_90pct_unseen_layouts": {
+        "target_coverage": 0.9,
+        "empirical_coverage": 0.7931,
+        "half_width_db": 2.7003,
+        "mean_interval_width_db": 5.4006,
+        "residual_mean_db": 0.0909,
+        "residual_std_db": 2.0619
+      }
+    },
+    "500ms": {
+      "rf_unseen_trajectories_reliability": [
+        {
+          "bin": "[0.0,0.1]",
+          "count": 508,
+          "mean_prob": 0.0117,
+          "empirical_rate": 0.002
+        },
+        {
+          "bin": "[0.1,0.2]",
+          "count": 41,
+          "mean_prob": 0.1474,
+          "empirical_rate": 0.0976
+        },
+        {
+          "bin": "[0.2,0.3]",
+          "count": 31,
+          "mean_prob": 0.2471,
+          "empirical_rate": 0.0645
+        },
+        {
+          "bin": "[0.3,0.4]",
+          "count": 29,
+          "mean_prob": 0.3439,
+          "empirical_rate": 0.1724
+        },
+        {
+          "bin": "[0.4,0.5]",
+          "count": 31,
+          "mean_prob": 0.4488,
+          "empirical_rate": 0.1935
+        },
+        {
+          "bin": "[0.5,0.6]",
+          "count": 27,
+          "mean_prob": 0.5515,
+          "empirical_rate": 0.4074
+        },
+        {
+          "bin": "[0.6,0.7]",
+          "count": 33,
+          "mean_prob": 0.6559,
+          "empirical_rate": 0.6364
+        },
+        {
+          "bin": "[0.7,0.8]",
+          "count": 47,
+          "mean_prob": 0.7528,
+          "empirical_rate": 0.7021
+        },
+        {
+          "bin": "[0.8,0.9]",
+          "count": 72,
+          "mean_prob": 0.852,
+          "empirical_rate": 0.875
+        },
+        {
+          "bin": "[0.9,1.0]",
+          "count": 225,
+          "mean_prob": 0.9578,
+          "empirical_rate": 0.9689
+        }
+      ],
+      "rf_unseen_layouts_reliability": [
+        {
+          "bin": "[0.0,0.1]",
+          "count": 353,
+          "mean_prob": 0.0446,
+          "empirical_rate": 0.0
+        },
+        {
+          "bin": "[0.1,0.2]",
+          "count": 41,
+          "mean_prob": 0.1343,
+          "empirical_rate": 0.0244
+        },
+        {
+          "bin": "[0.2,0.3]",
+          "count": 22,
+          "mean_prob": 0.2456,
+          "empirical_rate": 0.0455
+        },
+        {
+          "bin": "[0.3,0.4]",
+          "count": 14,
+          "mean_prob": 0.352,
+          "empirical_rate": 0.0
+        },
+        {
+          "bin": "[0.4,0.5]",
+          "count": 11,
+          "mean_prob": 0.4425,
+          "empirical_rate": 0.4545
+        },
+        {
+          "bin": "[0.5,0.6]",
+          "count": 19,
+          "mean_prob": 0.5477,
+          "empirical_rate": 0.3684
+        },
+        {
+          "bin": "[0.6,0.7]",
+          "count": 31,
+          "mean_prob": 0.654,
+          "empirical_rate": 0.7742
+        },
+        {
+          "bin": "[0.7,0.8]",
+          "count": 66,
+          "mean_prob": 0.7629,
+          "empirical_rate": 0.9545
+        },
+        {
+          "bin": "[0.8,0.9]",
+          "count": 68,
+          "mean_prob": 0.8429,
+          "empirical_rate": 0.9118
+        },
+        {
+          "bin": "[0.9,1.0]",
+          "count": 71,
+          "mean_prob": 0.9609,
+          "empirical_rate": 0.9296
+        }
+      ],
+      "gru_unseen_layouts_reliability": [
+        {
+          "bin": "[0.0,0.1]",
+          "count": 416,
+          "mean_prob": 0.005,
+          "empirical_rate": 0.0096
+        },
+        {
+          "bin": "[0.1,0.2]",
+          "count": 13,
+          "mean_prob": 0.1526,
+          "empirical_rate": 0.1538
+        },
+        {
+          "bin": "[0.2,0.3]",
+          "count": 6,
+          "mean_prob": 0.26,
+          "empirical_rate": 0.1667
+        },
+        {
+          "bin": "[0.3,0.4]",
+          "count": 5,
+          "mean_prob": 0.338,
+          "empirical_rate": 0.4
+        },
+        {
+          "bin": "[0.4,0.5]",
+          "count": 7,
+          "mean_prob": 0.4418,
+          "empirical_rate": 0.5714
+        },
+        {
+          "bin": "[0.5,0.6]",
+          "count": 5,
+          "mean_prob": 0.543,
+          "empirical_rate": 0.4
+        },
+        {
+          "bin": "[0.6,0.7]",
+          "count": 8,
+          "mean_prob": 0.6413,
+          "empirical_rate": 0.75
+        },
+        {
+          "bin": "[0.7,0.8]",
+          "count": 10,
+          "mean_prob": 0.7546,
+          "empirical_rate": 0.7
+        },
+        {
+          "bin": "[0.8,0.9]",
+          "count": 23,
+          "mean_prob": 0.8599,
+          "empirical_rate": 0.7826
+        },
+        {
+          "bin": "[0.9,1.0]",
+          "count": 203,
+          "mean_prob": 0.9799,
+          "empirical_rate": 0.9015
+        }
+      ],
+      "rf_conformal_90pct_unseen_trajectories": {
+        "target_coverage": 0.9,
+        "empirical_coverage": 0.9138,
+        "half_width_db": 3.8628,
+        "mean_interval_width_db": 7.7255,
+        "residual_mean_db": -0.038,
+        "residual_std_db": 2.4152
+      },
+      "rf_conformal_90pct_unseen_layouts": {
+        "target_coverage": 0.9,
+        "empirical_coverage": 0.8764,
+        "half_width_db": 3.8628,
+        "mean_interval_width_db": 7.7255,
+        "residual_mean_db": 0.4148,
+        "residual_std_db": 2.7541
+      }
+    },
+    "1000ms": {
+      "rf_unseen_trajectories_reliability": [
+        {
+          "bin": "[0.0,0.1]",
+          "count": 419,
+          "mean_prob": 0.0111,
+          "empirical_rate": 0.0048
+        },
+        {
+          "bin": "[0.1,0.2]",
+          "count": 40,
+          "mean_prob": 0.1453,
+          "empirical_rate": 0.05
+        },
+        {
+          "bin": "[0.2,0.3]",
+          "count": 46,
+          "mean_prob": 0.2542,
+          "empirical_rate": 0.1304
+        },
+        {
+          "bin": "[0.3,0.4]",
+          "count": 34,
+          "mean_prob": 0.3567,
+          "empirical_rate": 0.1471
+        },
+        {
+          "bin": "[0.4,0.5]",
+          "count": 45,
+          "mean_prob": 0.4497,
+          "empirical_rate": 0.3778
+        },
+        {
+          "bin": "[0.5,0.6]",
+          "count": 62,
+          "mean_prob": 0.5503,
+          "empirical_rate": 0.3871
+        },
+        {
+          "bin": "[0.6,0.7]",
+          "count": 68,
+          "mean_prob": 0.6533,
+          "empirical_rate": 0.6324
+        },
+        {
+          "bin": "[0.7,0.8]",
+          "count": 99,
+          "mean_prob": 0.7525,
+          "empirical_rate": 0.7172
+        },
+        {
+          "bin": "[0.8,0.9]",
+          "count": 120,
+          "mean_prob": 0.8529,
+          "empirical_rate": 0.8833
+        },
+        {
+          "bin": "[0.9,1.0]",
+          "count": 111,
+          "mean_prob": 0.9601,
+          "empirical_rate": 0.964
+        }
+      ],
+      "rf_unseen_layouts_reliability": [
+        {
+          "bin": "[0.0,0.1]",
+          "count": 300,
+          "mean_prob": 0.0215,
+          "empirical_rate": 0.0
+        },
+        {
+          "bin": "[0.1,0.2]",
+          "count": 42,
+          "mean_prob": 0.1498,
+          "empirical_rate": 0.0
+        },
+        {
+          "bin": "[0.2,0.3]",
+          "count": 28,
+          "mean_prob": 0.2458,
+          "empirical_rate": 0.0357
+        },
+        {
+          "bin": "[0.3,0.4]",
+          "count": 24,
+          "mean_prob": 0.3545,
+          "empirical_rate": 0.0417
+        },
+        {
+          "bin": "[0.4,0.5]",
+          "count": 26,
+          "mean_prob": 0.4477,
+          "empirical_rate": 0.2692
+        },
+        {
+          "bin": "[0.5,0.6]",
+          "count": 28,
+          "mean_prob": 0.554,
+          "empirical_rate": 0.5
+        },
+        {
+          "bin": "[0.6,0.7]",
+          "count": 34,
+          "mean_prob": 0.655,
+          "empirical_rate": 0.6765
+        },
+        {
+          "bin": "[0.7,0.8]",
+          "count": 95,
+          "mean_prob": 0.7508,
+          "empirical_rate": 0.8
+        },
+        {
+          "bin": "[0.8,0.9]",
+          "count": 78,
+          "mean_prob": 0.8432,
+          "empirical_rate": 0.859
+        },
+        {
+          "bin": "[0.9,1.0]",
+          "count": 41,
+          "mean_prob": 0.965,
+          "empirical_rate": 0.9512
+        }
+      ],
+      "gru_unseen_layouts_reliability": [
+        {
+          "bin": "[0.0,0.1]",
+          "count": 353,
+          "mean_prob": 0.0075,
+          "empirical_rate": 0.0368
+        },
+        {
+          "bin": "[0.1,0.2]",
+          "count": 13,
+          "mean_prob": 0.1421,
+          "empirical_rate": 0.1538
+        },
+        {
+          "bin": "[0.2,0.3]",
+          "count": 9,
+          "mean_prob": 0.2539,
+          "empirical_rate": 0.1111
+        },
+        {
+          "bin": "[0.3,0.4]",
+          "count": 12,
+          "mean_prob": 0.3432,
+          "empirical_rate": 0.25
+        },
+        {
+          "bin": "[0.4,0.5]",
+          "count": 13,
+          "mean_prob": 0.4526,
+          "empirical_rate": 0.3846
+        },
+        {
+          "bin": "[0.5,0.6]",
+          "count": 9,
+          "mean_prob": 0.5495,
+          "empirical_rate": 0.6667
+        },
+        {
+          "bin": "[0.6,0.7]",
+          "count": 15,
+          "mean_prob": 0.6443,
+          "empirical_rate": 0.3333
+        },
+        {
+          "bin": "[0.7,0.8]",
+          "count": 8,
+          "mean_prob": 0.7553,
+          "empirical_rate": 0.0
+        },
+        {
+          "bin": "[0.8,0.9]",
+          "count": 22,
+          "mean_prob": 0.8514,
+          "empirical_rate": 0.3182
+        },
+        {
+          "bin": "[0.9,1.0]",
+          "count": 242,
+          "mean_prob": 0.9895,
+          "empirical_rate": 0.7686
+        }
+      ],
+      "rf_conformal_90pct_unseen_trajectories": {
+        "target_coverage": 0.9,
+        "empirical_coverage": 0.9042,
+        "half_width_db": 5.5252,
+        "mean_interval_width_db": 11.0504,
+        "residual_mean_db": 0.0007,
+        "residual_std_db": 3.1142
+      },
+      "rf_conformal_90pct_unseen_layouts": {
+        "target_coverage": 0.9,
+        "empirical_coverage": 0.8534,
+        "half_width_db": 5.5252,
+        "mean_interval_width_db": 11.0504,
+        "residual_mean_db": -0.6592,
+        "residual_std_db": 3.4063
+      }
+    }
+  },
+  "uav_calibration_summary": {
+    "blockage_1s_hgb_brier": 0.0152,
+    "blockage_1s_hgb_ece": 0.0152,
+    "rf_degradation_1s_crf_brier": 0.0269,
+    "rf_degradation_1s_crf_ece": 0.0247,
+    "rf_outage_1s_crf_brier": 0.0612,
+    "rf_outage_1s_crf_ece": 0.039,
+    "phase11_domain_snr_calibrator_heldout_mae_db": 2.2739,
+    "phase11_raw_phase8_6_heldout_mae_db": 10.6682
+  }
+}

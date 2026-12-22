@@ -1,0 +1,1139 @@
+{
+  "catalogue_version": "phase13_scenario_catalogue_v1",
+  "simulation_only": true,
+  "real_hardware": false,
+  "uav_scenario_count": 8,
+  "indoor_scenario_count": 8,
+  "indoor_layout_count": 5,
+  "uav_scenarios": [
+    {
+      "scenario_id": "D1_OPEN_ENVIRONMENT",
+      "domain": "URBAN_UAV_28GHZ",
+      "provenance": "SIMULATED_3D_MUNICH_MESH_AND_SIONNA_RT_CACHE",
+      "real_hardware": false,
+      "description": "Open Munich plaza clear LoS baseline with relaxed gNB capacity.",
+      "environment": {
+        "scene": "munich",
+        "mesh_version": "munich-mesh-2366m-38934t-711df398abe1",
+        "carrier_freq_ghz": 28.0,
+        "bandwidth_mhz": 100.0,
+        "num_subcarriers": 64,
+        "gnb_beam_codebook_size": 16
+      },
+      "mobility": "plaza_patrol_nominal",
+      "obstruction": "none",
+      "noise_and_interference": {
+        "isac_pos_noise_m": "nominal",
+        "gnss_dropout": false,
+        "clutter": false
+      },
+      "default_seed_block": [
+        2001,
+        2030
+      ],
+      "demo_seed": 2026,
+      "dt_s": 0.25,
+      "default_steps": 20,
+      "duration_s": 5.0,
+      "expected_outputs": [
+        "per_uav_snr_db",
+        "fused_tracks",
+        "phase8_6_predictions",
+        "fleet_optimization",
+        "safety_gate_decisions",
+        "counterfactual_verifications"
+      ],
+      "evaluation_metrics": [
+        "mean_snr_db",
+        "p10_snr_db",
+        "min_snr_db",
+        "worst_case_uav_mean_snr_db",
+        "outage_entity_ticks",
+        "capacity_violations",
+        "jains_fairness",
+        "handovers",
+        "tick_latency_p95_ms"
+      ],
+      "expected_behavior": "Zero outages, zero unnecessary handovers, high SNR floor."
+    },
+    {
+      "scenario_id": "D2_URBAN_OBSTRUCTION",
+      "domain": "URBAN_UAV_28GHZ",
+      "provenance": "SIMULATED_3D_MUNICH_MESH_AND_SIONNA_RT_CACHE",
+      "real_hardware": false,
+      "description": "Munich 3D multi-prism buildings & street-canyon crossings (max_drones=2).",
+      "environment": {
+        "scene": "munich",
+        "mesh_version": "munich-mesh-2366m-38934t-711df398abe1",
+        "carrier_freq_ghz": 28.0,
+        "bandwidth_mhz": 100.0,
+        "num_subcarriers": 64,
+        "gnb_beam_codebook_size": 16
+      },
+      "mobility": "street_canyon_crossings",
+      "obstruction": "static_urban_buildings",
+      "noise_and_interference": {
+        "isac_pos_noise_m": "nominal",
+        "gnss_dropout": false,
+        "clutter": false
+      },
+      "default_seed_block": [
+        2001,
+        2030
+      ],
+      "demo_seed": 2026,
+      "dt_s": 0.25,
+      "default_steps": 20,
+      "duration_s": 5.0,
+      "expected_outputs": [
+        "per_uav_snr_db",
+        "fused_tracks",
+        "phase8_6_predictions",
+        "fleet_optimization",
+        "safety_gate_decisions",
+        "counterfactual_verifications"
+      ],
+      "evaluation_metrics": [
+        "mean_snr_db",
+        "p10_snr_db",
+        "min_snr_db",
+        "worst_case_uav_mean_snr_db",
+        "outage_entity_ticks",
+        "capacity_violations",
+        "jains_fairness",
+        "handovers",
+        "tick_latency_p95_ms"
+      ],
+      "expected_behavior": "Proactive/cooperative handover avoids building shadows and capacity violations."
+    },
+    {
+      "scenario_id": "D3_DYNAMIC_OBSTRUCTION",
+      "domain": "URBAN_UAV_28GHZ",
+      "provenance": "SIMULATED_3D_MUNICH_MESH_AND_SIONNA_RT_CACHE",
+      "real_hardware": false,
+      "description": "Moving 3D shutter obstacle (DYN_SHUTTER_01) crossing gNB_primary LoS corridor (ticks 5-15).",
+      "environment": {
+        "scene": "munich",
+        "mesh_version": "munich-mesh-2366m-38934t-711df398abe1",
+        "carrier_freq_ghz": 28.0,
+        "bandwidth_mhz": 100.0,
+        "num_subcarriers": 64,
+        "gnb_beam_codebook_size": 16
+      },
+      "mobility": "urban_dynamic",
+      "obstruction": "dynamic_box_DYN_SHUTTER_01",
+      "noise_and_interference": {
+        "isac_pos_noise_m": "nominal",
+        "gnss_dropout": false,
+        "clutter": false
+      },
+      "default_seed_block": [
+        2001,
+        2030
+      ],
+      "demo_seed": 2026,
+      "dt_s": 0.25,
+      "default_steps": 20,
+      "duration_s": 5.0,
+      "expected_outputs": [
+        "per_uav_snr_db",
+        "fused_tracks",
+        "phase8_6_predictions",
+        "fleet_optimization",
+        "safety_gate_decisions",
+        "counterfactual_verifications"
+      ],
+      "evaluation_metrics": [
+        "mean_snr_db",
+        "p10_snr_db",
+        "min_snr_db",
+        "worst_case_uav_mean_snr_db",
+        "outage_entity_ticks",
+        "capacity_violations",
+        "jains_fairness",
+        "handovers",
+        "tick_latency_p95_ms"
+      ],
+      "expected_behavior": "Dynamic visibility kernel updates env_version and triggers safe avoidance handover."
+    },
+    {
+      "scenario_id": "D4_DENSE_NETWORK",
+      "domain": "URBAN_UAV_28GHZ",
+      "provenance": "SIMULATED_3D_MUNICH_MESH_AND_SIONNA_RT_CACHE",
+      "real_hardware": false,
+      "description": "Contested urban fleet with gNB_primary capped at max_drones=1 (capacity bottleneck).",
+      "environment": {
+        "scene": "munich",
+        "mesh_version": "munich-mesh-2366m-38934t-711df398abe1",
+        "carrier_freq_ghz": 28.0,
+        "bandwidth_mhz": 100.0,
+        "num_subcarriers": 64,
+        "gnb_beam_codebook_size": 16
+      },
+      "mobility": "urban_contested",
+      "obstruction": "static_urban_buildings",
+      "noise_and_interference": {
+        "isac_pos_noise_m": "nominal",
+        "gnss_dropout": false,
+        "clutter": false
+      },
+      "default_seed_block": [
+        2001,
+        2030
+      ],
+      "demo_seed": 2026,
+      "dt_s": 0.25,
+      "default_steps": 20,
+      "duration_s": 5.0,
+      "expected_outputs": [
+        "per_uav_snr_db",
+        "fused_tracks",
+        "phase8_6_predictions",
+        "fleet_optimization",
+        "safety_gate_decisions",
+        "counterfactual_verifications"
+      ],
+      "evaluation_metrics": [
+        "mean_snr_db",
+        "p10_snr_db",
+        "min_snr_db",
+        "worst_case_uav_mean_snr_db",
+        "outage_entity_ticks",
+        "capacity_violations",
+        "jains_fairness",
+        "handovers",
+        "tick_latency_p95_ms"
+      ],
+      "expected_behavior": "Global optimizer enforces capacity and lifts worst-case UAV SNR / fairness."
+    },
+    {
+      "scenario_id": "D5_SUDDEN_LINK_DEGRADATION",
+      "domain": "URBAN_UAV_28GHZ",
+      "provenance": "SIMULATED_3D_MUNICH_MESH_AND_SIONNA_RT_CACHE",
+      "real_hardware": false,
+      "description": "Rapidly approaching blocker (DYN_SUDDEN_BLOCKER) closing across gNB_primary ray (ticks 2-14).",
+      "environment": {
+        "scene": "munich",
+        "mesh_version": "munich-mesh-2366m-38934t-711df398abe1",
+        "carrier_freq_ghz": 28.0,
+        "bandwidth_mhz": 100.0,
+        "num_subcarriers": 64,
+        "gnb_beam_codebook_size": 16
+      },
+      "mobility": "sudden_blockage_approach",
+      "obstruction": "dynamic_box_DYN_SUDDEN_BLOCKER",
+      "noise_and_interference": {
+        "isac_pos_noise_m": "nominal",
+        "gnss_dropout": false,
+        "clutter": false
+      },
+      "default_seed_block": [
+        2001,
+        2030
+      ],
+      "demo_seed": 2026,
+      "dt_s": 0.25,
+      "default_steps": 20,
+      "duration_s": 5.0,
+      "expected_outputs": [
+        "per_uav_snr_db",
+        "fused_tracks",
+        "phase8_6_predictions",
+        "fleet_optimization",
+        "safety_gate_decisions",
+        "counterfactual_verifications"
+      ],
+      "evaluation_metrics": [
+        "mean_snr_db",
+        "p10_snr_db",
+        "min_snr_db",
+        "worst_case_uav_mean_snr_db",
+        "outage_entity_ticks",
+        "capacity_violations",
+        "jains_fairness",
+        "handovers",
+        "tick_latency_p95_ms"
+      ],
+      "expected_behavior": "Tests short-horizon reaction and predictive lead time under rapid onset."
+    },
+    {
+      "scenario_id": "D6_GNB_OUTAGE",
+      "domain": "URBAN_UAV_28GHZ",
+      "provenance": "SIMULATED_3D_MUNICH_MESH_AND_SIONNA_RT_CACHE",
+      "real_hardware": false,
+      "description": "Scheduled gNB_primary outage + staggered dual outage + recovery.",
+      "environment": {
+        "scene": "munich",
+        "mesh_version": "munich-mesh-2366m-38934t-711df398abe1",
+        "carrier_freq_ghz": 28.0,
+        "bandwidth_mhz": 100.0,
+        "num_subcarriers": 64,
+        "gnb_beam_codebook_size": 16
+      },
+      "mobility": "urban_failover",
+      "obstruction": "static_urban_buildings",
+      "noise_and_interference": {
+        "isac_pos_noise_m": "nominal",
+        "gnb_outage": true
+      },
+      "default_seed_block": [
+        2001,
+        2030
+      ],
+      "demo_seed": 2026,
+      "dt_s": 0.25,
+      "default_steps": 20,
+      "duration_s": 5.0,
+      "expected_outputs": [
+        "per_uav_snr_db",
+        "fused_tracks",
+        "phase8_6_predictions",
+        "fleet_optimization",
+        "safety_gate_decisions",
+        "counterfactual_verifications"
+      ],
+      "evaluation_metrics": [
+        "mean_snr_db",
+        "p10_snr_db",
+        "min_snr_db",
+        "worst_case_uav_mean_snr_db",
+        "outage_entity_ticks",
+        "capacity_violations",
+        "jains_fairness",
+        "handovers",
+        "tick_latency_p95_ms"
+      ],
+      "expected_behavior": "Emergency failover maintains zero outages vs severe STATIC outages."
+    },
+    {
+      "scenario_id": "D7_SENSOR_DEGRADATION",
+      "domain": "URBAN_UAV_28GHZ",
+      "provenance": "SIMULATED_3D_MUNICH_MESH_AND_SIONNA_RT_CACHE",
+      "real_hardware": false,
+      "description": "Partial fleet onboard GNSS/IMU + nearby ISAC dropout (ticks 6-12) with clutter ghosts.",
+      "environment": {
+        "scene": "munich",
+        "mesh_version": "munich-mesh-2366m-38934t-711df398abe1",
+        "carrier_freq_ghz": 28.0,
+        "bandwidth_mhz": 100.0,
+        "num_subcarriers": 64,
+        "gnb_beam_codebook_size": 16
+      },
+      "mobility": "urban_degraded_sensing",
+      "obstruction": "static_urban_buildings",
+      "noise_and_interference": {
+        "gnss_dropout": true,
+        "isac_dropout": true,
+        "clutter_every_ticks": 3
+      },
+      "default_seed_block": [
+        2001,
+        2030
+      ],
+      "demo_seed": 2026,
+      "dt_s": 0.25,
+      "default_steps": 20,
+      "duration_s": 5.0,
+      "expected_outputs": [
+        "per_uav_snr_db",
+        "fused_tracks",
+        "phase8_6_predictions",
+        "fleet_optimization",
+        "safety_gate_decisions",
+        "counterfactual_verifications"
+      ],
+      "evaluation_metrics": [
+        "mean_snr_db",
+        "p10_snr_db",
+        "min_snr_db",
+        "worst_case_uav_mean_snr_db",
+        "outage_entity_ticks",
+        "capacity_violations",
+        "jains_fairness",
+        "handovers",
+        "tick_latency_p95_ms"
+      ],
+      "expected_behavior": "Cooperative EKF/CI fusion preserves tracking when single-node sensors fail."
+    },
+    {
+      "scenario_id": "D8_COMBINED_ADVERSE",
+      "domain": "URBAN_UAV_28GHZ",
+      "provenance": "SIMULATED_3D_MUNICH_MESH_AND_SIONNA_RT_CACHE",
+      "real_hardware": false,
+      "description": "Simultaneous urban occlusion + moving blocker + dense capacity + sensor dropout + gNB outage.",
+      "environment": {
+        "scene": "munich",
+        "mesh_version": "munich-mesh-2366m-38934t-711df398abe1",
+        "carrier_freq_ghz": 28.0,
+        "bandwidth_mhz": 100.0,
+        "num_subcarriers": 64,
+        "gnb_beam_codebook_size": 16
+      },
+      "mobility": "urban_adverse_combined",
+      "obstruction": "static_plus_dynamic_DYN_ADV_SHIELD",
+      "noise_and_interference": {
+        "gnss_dropout": true,
+        "clutter": true,
+        "gnb_outage": true
+      },
+      "default_seed_block": [
+        2001,
+        2030
+      ],
+      "demo_seed": 2026,
+      "dt_s": 0.25,
+      "default_steps": 20,
+      "duration_s": 5.0,
+      "expected_outputs": [
+        "per_uav_snr_db",
+        "fused_tracks",
+        "phase8_6_predictions",
+        "fleet_optimization",
+        "safety_gate_decisions",
+        "counterfactual_verifications"
+      ],
+      "evaluation_metrics": [
+        "mean_snr_db",
+        "p10_snr_db",
+        "min_snr_db",
+        "worst_case_uav_mean_snr_db",
+        "outage_entity_ticks",
+        "capacity_violations",
+        "jains_fairness",
+        "handovers",
+        "tick_latency_p95_ms"
+      ],
+      "expected_behavior": "Full AetherSense eliminates outages and avoidable capacity violations vs baselines."
+    }
+  ],
+  "indoor_scenarios": [
+    {
+      "scenario_id": "EMPTY_ROOM",
+      "domain": "INDOOR_WIFI_5GHZ_CSI",
+      "provenance": "SIMULATED_INDOOR_WIFI_CSI",
+      "real_hardware": false,
+      "description": "Zero human actors present; baseline for movement-detector false-positive rate and noise floor.",
+      "supported_layouts": [
+        "LIVING_ROOM",
+        "SMART_OFFICE",
+        "INDUSTRIAL_BAY",
+        "CONFERENCE_ROOM",
+        "CORRIDOR_LAB"
+      ],
+      "train_layouts": [
+        "LIVING_ROOM",
+        "SMART_OFFICE",
+        "INDUSTRIAL_BAY"
+      ],
+      "heldout_unseen_layouts": [
+        "CONFERENCE_ROOM",
+        "CORRIDOR_LAB"
+      ],
+      "wireless": {
+        "carrier_freq_ghz": 5.2,
+        "bandwidth_mhz": 20.0,
+        "num_subcarriers": 30,
+        "multipath_model": "direct_plus_single_bounce_image_source_wall_reflections",
+        "materials_5ghz": {
+          "drywall": {
+            "penetration_loss_db": 3.5,
+            "reflection_coeff": 0.35
+          },
+          "glass": {
+            "penetration_loss_db": 2.5,
+            "reflection_coeff": 0.45
+          },
+          "wood": {
+            "penetration_loss_db": 4.5,
+            "reflection_coeff": 0.3
+          },
+          "concrete": {
+            "penetration_loss_db": 14.0,
+            "reflection_coeff": 0.65
+          },
+          "metal_rack": {
+            "penetration_loss_db": 24.0,
+            "reflection_coeff": 0.85
+          },
+          "human_body": {
+            "penetration_loss_db": 12.0,
+            "reflection_coeff": 0.22
+          }
+        }
+      },
+      "occupancy_count": 0,
+      "mobility": "none",
+      "obstruction": "static_walls_and_furniture_only",
+      "default_noise_and_interference": {
+        "noise_std_db": 0.8,
+        "phase_jitter_rad": 0.04,
+        "packet_drop_prob": 0.03,
+        "delay_prob": 0.05,
+        "interference_dbm": null
+      },
+      "default_seed": 2026,
+      "dt_s": 0.25,
+      "default_steps": 80,
+      "duration_s": 20.0,
+      "expected_outputs": [
+        "csi_frames_30_subcarriers",
+        "disturbance_detections",
+        "ekf_tracks",
+        "risk_forecasts",
+        "ap_beam_candidates",
+        "safety_gate_decisions",
+        "counterfactual_outcomes"
+      ],
+      "evaluation_metrics": [
+        "mean_snr_db",
+        "p10_snr_db",
+        "min_snr_db",
+        "pdr",
+        "mean_throughput_mbps",
+        "jains_fairness",
+        "movement_f1",
+        "tracking_rmse_m",
+        "obstruction_f1_250_500_1000ms",
+        "snr_r2_and_mae",
+        "switches"
+      ]
+    },
+    {
+      "scenario_id": "SINGLE_PERSON_CROSSING",
+      "domain": "INDOOR_WIFI_5GHZ_CSI",
+      "provenance": "SIMULATED_INDOOR_WIFI_CSI",
+      "real_hardware": false,
+      "description": "One person walking repeatedly across primary AP-client corridors (transient Fresnel shadowing).",
+      "supported_layouts": [
+        "LIVING_ROOM",
+        "SMART_OFFICE",
+        "INDUSTRIAL_BAY",
+        "CONFERENCE_ROOM",
+        "CORRIDOR_LAB"
+      ],
+      "train_layouts": [
+        "LIVING_ROOM",
+        "SMART_OFFICE",
+        "INDUSTRIAL_BAY"
+      ],
+      "heldout_unseen_layouts": [
+        "CONFERENCE_ROOM",
+        "CORRIDOR_LAB"
+      ],
+      "wireless": {
+        "carrier_freq_ghz": 5.2,
+        "bandwidth_mhz": 20.0,
+        "num_subcarriers": 30,
+        "multipath_model": "direct_plus_single_bounce_image_source_wall_reflections",
+        "materials_5ghz": {
+          "drywall": {
+            "penetration_loss_db": 3.5,
+            "reflection_coeff": 0.35
+          },
+          "glass": {
+            "penetration_loss_db": 2.5,
+            "reflection_coeff": 0.45
+          },
+          "wood": {
+            "penetration_loss_db": 4.5,
+            "reflection_coeff": 0.3
+          },
+          "concrete": {
+            "penetration_loss_db": 14.0,
+            "reflection_coeff": 0.65
+          },
+          "metal_rack": {
+            "penetration_loss_db": 24.0,
+            "reflection_coeff": 0.85
+          },
+          "human_body": {
+            "penetration_loss_db": 12.0,
+            "reflection_coeff": 0.22
+          }
+        }
+      },
+      "occupancy_count": 1,
+      "mobility": "waypoint_loop_1.2_to_1.7_mps",
+      "obstruction": "dynamic_human_body_fresnel",
+      "default_noise_and_interference": {
+        "noise_std_db": 0.8,
+        "phase_jitter_rad": 0.04,
+        "packet_drop_prob": 0.03,
+        "delay_prob": 0.05,
+        "interference_dbm": null
+      },
+      "default_seed": 2026,
+      "dt_s": 0.25,
+      "default_steps": 80,
+      "duration_s": 20.0,
+      "expected_outputs": [
+        "csi_frames_30_subcarriers",
+        "disturbance_detections",
+        "ekf_tracks",
+        "risk_forecasts",
+        "ap_beam_candidates",
+        "safety_gate_decisions",
+        "counterfactual_outcomes"
+      ],
+      "evaluation_metrics": [
+        "mean_snr_db",
+        "p10_snr_db",
+        "min_snr_db",
+        "pdr",
+        "mean_throughput_mbps",
+        "jains_fairness",
+        "movement_f1",
+        "tracking_rmse_m",
+        "obstruction_f1_250_500_1000ms",
+        "snr_r2_and_mae",
+        "switches"
+      ]
+    },
+    {
+      "scenario_id": "MULTI_PERSON",
+      "domain": "INDOOR_WIFI_5GHZ_CSI",
+      "provenance": "SIMULATED_INDOOR_WIFI_CSI",
+      "real_hardware": false,
+      "description": "Three people moving simultaneously along intersecting indoor corridors.",
+      "supported_layouts": [
+        "LIVING_ROOM",
+        "SMART_OFFICE",
+        "INDUSTRIAL_BAY",
+        "CONFERENCE_ROOM",
+        "CORRIDOR_LAB"
+      ],
+      "train_layouts": [
+        "LIVING_ROOM",
+        "SMART_OFFICE",
+        "INDUSTRIAL_BAY"
+      ],
+      "heldout_unseen_layouts": [
+        "CONFERENCE_ROOM",
+        "CORRIDOR_LAB"
+      ],
+      "wireless": {
+        "carrier_freq_ghz": 5.2,
+        "bandwidth_mhz": 20.0,
+        "num_subcarriers": 30,
+        "multipath_model": "direct_plus_single_bounce_image_source_wall_reflections",
+        "materials_5ghz": {
+          "drywall": {
+            "penetration_loss_db": 3.5,
+            "reflection_coeff": 0.35
+          },
+          "glass": {
+            "penetration_loss_db": 2.5,
+            "reflection_coeff": 0.45
+          },
+          "wood": {
+            "penetration_loss_db": 4.5,
+            "reflection_coeff": 0.3
+          },
+          "concrete": {
+            "penetration_loss_db": 14.0,
+            "reflection_coeff": 0.65
+          },
+          "metal_rack": {
+            "penetration_loss_db": 24.0,
+            "reflection_coeff": 0.85
+          },
+          "human_body": {
+            "penetration_loss_db": 12.0,
+            "reflection_coeff": 0.22
+          }
+        }
+      },
+      "occupancy_count": 3,
+      "mobility": "3_actor_crossing_0.95_to_1.6_mps",
+      "obstruction": "overlapping_human_body_fresnel",
+      "default_noise_and_interference": {
+        "noise_std_db": 0.8,
+        "phase_jitter_rad": 0.04,
+        "packet_drop_prob": 0.03,
+        "delay_prob": 0.05,
+        "interference_dbm": null
+      },
+      "default_seed": 2026,
+      "dt_s": 0.25,
+      "default_steps": 80,
+      "duration_s": 20.0,
+      "expected_outputs": [
+        "csi_frames_30_subcarriers",
+        "disturbance_detections",
+        "ekf_tracks",
+        "risk_forecasts",
+        "ap_beam_candidates",
+        "safety_gate_decisions",
+        "counterfactual_outcomes"
+      ],
+      "evaluation_metrics": [
+        "mean_snr_db",
+        "p10_snr_db",
+        "min_snr_db",
+        "pdr",
+        "mean_throughput_mbps",
+        "jains_fairness",
+        "movement_f1",
+        "tracking_rmse_m",
+        "obstruction_f1_250_500_1000ms",
+        "snr_r2_and_mae",
+        "switches"
+      ]
+    },
+    {
+      "scenario_id": "STATIONARY_PERSON",
+      "domain": "INDOOR_WIFI_5GHZ_CSI",
+      "provenance": "SIMULATED_INDOOR_WIFI_CSI",
+      "real_hardware": false,
+      "description": "One stationary person standing inside the central link corridor (persistent shadowing).",
+      "supported_layouts": [
+        "LIVING_ROOM",
+        "SMART_OFFICE",
+        "INDUSTRIAL_BAY",
+        "CONFERENCE_ROOM",
+        "CORRIDOR_LAB"
+      ],
+      "train_layouts": [
+        "LIVING_ROOM",
+        "SMART_OFFICE",
+        "INDUSTRIAL_BAY"
+      ],
+      "heldout_unseen_layouts": [
+        "CONFERENCE_ROOM",
+        "CORRIDOR_LAB"
+      ],
+      "wireless": {
+        "carrier_freq_ghz": 5.2,
+        "bandwidth_mhz": 20.0,
+        "num_subcarriers": 30,
+        "multipath_model": "direct_plus_single_bounce_image_source_wall_reflections",
+        "materials_5ghz": {
+          "drywall": {
+            "penetration_loss_db": 3.5,
+            "reflection_coeff": 0.35
+          },
+          "glass": {
+            "penetration_loss_db": 2.5,
+            "reflection_coeff": 0.45
+          },
+          "wood": {
+            "penetration_loss_db": 4.5,
+            "reflection_coeff": 0.3
+          },
+          "concrete": {
+            "penetration_loss_db": 14.0,
+            "reflection_coeff": 0.65
+          },
+          "metal_rack": {
+            "penetration_loss_db": 24.0,
+            "reflection_coeff": 0.85
+          },
+          "human_body": {
+            "penetration_loss_db": 12.0,
+            "reflection_coeff": 0.22
+          }
+        }
+      },
+      "occupancy_count": 1,
+      "mobility": "stationary",
+      "obstruction": "persistent_static_human_shadow",
+      "default_noise_and_interference": {
+        "noise_std_db": 0.8,
+        "phase_jitter_rad": 0.04,
+        "packet_drop_prob": 0.03,
+        "delay_prob": 0.05,
+        "interference_dbm": null
+      },
+      "default_seed": 2026,
+      "dt_s": 0.25,
+      "default_steps": 80,
+      "duration_s": 20.0,
+      "expected_outputs": [
+        "csi_frames_30_subcarriers",
+        "disturbance_detections",
+        "ekf_tracks",
+        "risk_forecasts",
+        "ap_beam_candidates",
+        "safety_gate_decisions",
+        "counterfactual_outcomes"
+      ],
+      "evaluation_metrics": [
+        "mean_snr_db",
+        "p10_snr_db",
+        "min_snr_db",
+        "pdr",
+        "mean_throughput_mbps",
+        "jains_fairness",
+        "movement_f1",
+        "tracking_rmse_m",
+        "obstruction_f1_250_500_1000ms",
+        "snr_r2_and_mae",
+        "switches"
+      ]
+    },
+    {
+      "scenario_id": "SUDDEN_BLOCKAGE",
+      "domain": "INDOOR_WIFI_5GHZ_CSI",
+      "provenance": "SIMULATED_INDOOR_WIFI_CSI",
+      "real_hardware": false,
+      "description": "One person entering rapidly (1.9 m/s) and stopping directly in front of the primary receiver.",
+      "supported_layouts": [
+        "LIVING_ROOM",
+        "SMART_OFFICE",
+        "INDUSTRIAL_BAY",
+        "CONFERENCE_ROOM",
+        "CORRIDOR_LAB"
+      ],
+      "train_layouts": [
+        "LIVING_ROOM",
+        "SMART_OFFICE",
+        "INDUSTRIAL_BAY"
+      ],
+      "heldout_unseen_layouts": [
+        "CONFERENCE_ROOM",
+        "CORRIDOR_LAB"
+      ],
+      "wireless": {
+        "carrier_freq_ghz": 5.2,
+        "bandwidth_mhz": 20.0,
+        "num_subcarriers": 30,
+        "multipath_model": "direct_plus_single_bounce_image_source_wall_reflections",
+        "materials_5ghz": {
+          "drywall": {
+            "penetration_loss_db": 3.5,
+            "reflection_coeff": 0.35
+          },
+          "glass": {
+            "penetration_loss_db": 2.5,
+            "reflection_coeff": 0.45
+          },
+          "wood": {
+            "penetration_loss_db": 4.5,
+            "reflection_coeff": 0.3
+          },
+          "concrete": {
+            "penetration_loss_db": 14.0,
+            "reflection_coeff": 0.65
+          },
+          "metal_rack": {
+            "penetration_loss_db": 24.0,
+            "reflection_coeff": 0.85
+          },
+          "human_body": {
+            "penetration_loss_db": 12.0,
+            "reflection_coeff": 0.22
+          }
+        }
+      },
+      "occupancy_count": 1,
+      "mobility": "wait_then_approach_stop",
+      "obstruction": "rapid_onset_human_blockage",
+      "default_noise_and_interference": {
+        "noise_std_db": 0.8,
+        "phase_jitter_rad": 0.04,
+        "packet_drop_prob": 0.03,
+        "delay_prob": 0.05,
+        "interference_dbm": null
+      },
+      "default_seed": 2026,
+      "dt_s": 0.25,
+      "default_steps": 80,
+      "duration_s": 20.0,
+      "expected_outputs": [
+        "csi_frames_30_subcarriers",
+        "disturbance_detections",
+        "ekf_tracks",
+        "risk_forecasts",
+        "ap_beam_candidates",
+        "safety_gate_decisions",
+        "counterfactual_outcomes"
+      ],
+      "evaluation_metrics": [
+        "mean_snr_db",
+        "p10_snr_db",
+        "min_snr_db",
+        "pdr",
+        "mean_throughput_mbps",
+        "jains_fairness",
+        "movement_f1",
+        "tracking_rmse_m",
+        "obstruction_f1_250_500_1000ms",
+        "snr_r2_and_mae",
+        "switches"
+      ]
+    },
+    {
+      "scenario_id": "DOOR_OBSTRUCTION",
+      "domain": "INDOOR_WIFI_5GHZ_CSI",
+      "provenance": "SIMULATED_INDOOR_WIFI_CSI",
+      "real_hardware": false,
+      "description": "Dynamic sliding metal partition/door closing across the room mid-episode with a crossing subject.",
+      "supported_layouts": [
+        "LIVING_ROOM",
+        "SMART_OFFICE",
+        "INDUSTRIAL_BAY",
+        "CONFERENCE_ROOM",
+        "CORRIDOR_LAB"
+      ],
+      "train_layouts": [
+        "LIVING_ROOM",
+        "SMART_OFFICE",
+        "INDUSTRIAL_BAY"
+      ],
+      "heldout_unseen_layouts": [
+        "CONFERENCE_ROOM",
+        "CORRIDOR_LAB"
+      ],
+      "wireless": {
+        "carrier_freq_ghz": 5.2,
+        "bandwidth_mhz": 20.0,
+        "num_subcarriers": 30,
+        "multipath_model": "direct_plus_single_bounce_image_source_wall_reflections",
+        "materials_5ghz": {
+          "drywall": {
+            "penetration_loss_db": 3.5,
+            "reflection_coeff": 0.35
+          },
+          "glass": {
+            "penetration_loss_db": 2.5,
+            "reflection_coeff": 0.45
+          },
+          "wood": {
+            "penetration_loss_db": 4.5,
+            "reflection_coeff": 0.3
+          },
+          "concrete": {
+            "penetration_loss_db": 14.0,
+            "reflection_coeff": 0.65
+          },
+          "metal_rack": {
+            "penetration_loss_db": 24.0,
+            "reflection_coeff": 0.85
+          },
+          "human_body": {
+            "penetration_loss_db": 12.0,
+            "reflection_coeff": 0.22
+          }
+        }
+      },
+      "occupancy_count": 1,
+      "mobility": "crossing_plus_sliding_door",
+      "obstruction": "dynamic_metal_door_plus_human",
+      "default_noise_and_interference": {
+        "noise_std_db": 0.8,
+        "phase_jitter_rad": 0.04,
+        "packet_drop_prob": 0.03,
+        "delay_prob": 0.05,
+        "interference_dbm": null
+      },
+      "default_seed": 2026,
+      "dt_s": 0.25,
+      "default_steps": 80,
+      "duration_s": 20.0,
+      "expected_outputs": [
+        "csi_frames_30_subcarriers",
+        "disturbance_detections",
+        "ekf_tracks",
+        "risk_forecasts",
+        "ap_beam_candidates",
+        "safety_gate_decisions",
+        "counterfactual_outcomes"
+      ],
+      "evaluation_metrics": [
+        "mean_snr_db",
+        "p10_snr_db",
+        "min_snr_db",
+        "pdr",
+        "mean_throughput_mbps",
+        "jains_fairness",
+        "movement_f1",
+        "tracking_rmse_m",
+        "obstruction_f1_250_500_1000ms",
+        "snr_r2_and_mae",
+        "switches"
+      ]
+    },
+    {
+      "scenario_id": "AP_DEGRADATION",
+      "domain": "INDOOR_WIFI_5GHZ_CSI",
+      "provenance": "SIMULATED_INDOOR_WIFI_CSI",
+      "real_hardware": false,
+      "description": "Scheduled primary AP transmit-power drop (-18 dB) and temporary outage (-35 dB / unavailable).",
+      "supported_layouts": [
+        "LIVING_ROOM",
+        "SMART_OFFICE",
+        "INDUSTRIAL_BAY",
+        "CONFERENCE_ROOM",
+        "CORRIDOR_LAB"
+      ],
+      "train_layouts": [
+        "LIVING_ROOM",
+        "SMART_OFFICE",
+        "INDUSTRIAL_BAY"
+      ],
+      "heldout_unseen_layouts": [
+        "CONFERENCE_ROOM",
+        "CORRIDOR_LAB"
+      ],
+      "wireless": {
+        "carrier_freq_ghz": 5.2,
+        "bandwidth_mhz": 20.0,
+        "num_subcarriers": 30,
+        "multipath_model": "direct_plus_single_bounce_image_source_wall_reflections",
+        "materials_5ghz": {
+          "drywall": {
+            "penetration_loss_db": 3.5,
+            "reflection_coeff": 0.35
+          },
+          "glass": {
+            "penetration_loss_db": 2.5,
+            "reflection_coeff": 0.45
+          },
+          "wood": {
+            "penetration_loss_db": 4.5,
+            "reflection_coeff": 0.3
+          },
+          "concrete": {
+            "penetration_loss_db": 14.0,
+            "reflection_coeff": 0.65
+          },
+          "metal_rack": {
+            "penetration_loss_db": 24.0,
+            "reflection_coeff": 0.85
+          },
+          "human_body": {
+            "penetration_loss_db": 12.0,
+            "reflection_coeff": 0.22
+          }
+        }
+      },
+      "occupancy_count": 1,
+      "mobility": "crossing_with_ap_fault_schedule",
+      "obstruction": "human_plus_ap_power_fault",
+      "default_noise_and_interference": {
+        "noise_std_db": 0.8,
+        "phase_jitter_rad": 0.04,
+        "packet_drop_prob": 0.03,
+        "delay_prob": 0.05,
+        "interference_dbm": null
+      },
+      "default_seed": 2026,
+      "dt_s": 0.25,
+      "default_steps": 80,
+      "duration_s": 20.0,
+      "expected_outputs": [
+        "csi_frames_30_subcarriers",
+        "disturbance_detections",
+        "ekf_tracks",
+        "risk_forecasts",
+        "ap_beam_candidates",
+        "safety_gate_decisions",
+        "counterfactual_outcomes"
+      ],
+      "evaluation_metrics": [
+        "mean_snr_db",
+        "p10_snr_db",
+        "min_snr_db",
+        "pdr",
+        "mean_throughput_mbps",
+        "jains_fairness",
+        "movement_f1",
+        "tracking_rmse_m",
+        "obstruction_f1_250_500_1000ms",
+        "snr_r2_and_mae",
+        "switches"
+      ]
+    },
+    {
+      "scenario_id": "DENSE_OCCUPANCY",
+      "domain": "INDOOR_WIFI_5GHZ_CSI",
+      "provenance": "SIMULATED_INDOOR_WIFI_CSI",
+      "real_hardware": false,
+      "description": "Five simultaneous moving subjects creating heavy multipath and EKF tracking stress.",
+      "supported_layouts": [
+        "LIVING_ROOM",
+        "SMART_OFFICE",
+        "INDUSTRIAL_BAY",
+        "CONFERENCE_ROOM",
+        "CORRIDOR_LAB"
+      ],
+      "train_layouts": [
+        "LIVING_ROOM",
+        "SMART_OFFICE",
+        "INDUSTRIAL_BAY"
+      ],
+      "heldout_unseen_layouts": [
+        "CONFERENCE_ROOM",
+        "CORRIDOR_LAB"
+      ],
+      "wireless": {
+        "carrier_freq_ghz": 5.2,
+        "bandwidth_mhz": 20.0,
+        "num_subcarriers": 30,
+        "multipath_model": "direct_plus_single_bounce_image_source_wall_reflections",
+        "materials_5ghz": {
+          "drywall": {
+            "penetration_loss_db": 3.5,
+            "reflection_coeff": 0.35
+          },
+          "glass": {
+            "penetration_loss_db": 2.5,
+            "reflection_coeff": 0.45
+          },
+          "wood": {
+            "penetration_loss_db": 4.5,
+            "reflection_coeff": 0.3
+          },
+          "concrete": {
+            "penetration_loss_db": 14.0,
+            "reflection_coeff": 0.65
+          },
+          "metal_rack": {
+            "penetration_loss_db": 24.0,
+            "reflection_coeff": 0.85
+          },
+          "human_body": {
+            "penetration_loss_db": 12.0,
+            "reflection_coeff": 0.22
+          }
+        }
+      },
+      "occupancy_count": 5,
+      "mobility": "5_actor_crossing_0.95_to_1.65_mps",
+      "obstruction": "dense_multi_body_shadowing",
+      "default_noise_and_interference": {
+        "noise_std_db": 0.8,
+        "phase_jitter_rad": 0.04,
+        "packet_drop_prob": 0.03,
+        "delay_prob": 0.05,
+        "interference_dbm": null
+      },
+      "default_seed": 2026,
+      "dt_s": 0.25,
+      "default_steps": 80,
+      "duration_s": 20.0,
+      "expected_outputs": [
+        "csi_frames_30_subcarriers",
+        "disturbance_detections",
+        "ekf_tracks",
+        "risk_forecasts",
+        "ap_beam_candidates",
+        "safety_gate_decisions",
+        "counterfactual_outcomes"
+      ],
+      "evaluation_metrics": [
+        "mean_snr_db",
+        "p10_snr_db",
+        "min_snr_db",
+        "pdr",
+        "mean_throughput_mbps",
+        "jains_fairness",
+        "movement_f1",
+        "tracking_rmse_m",
+        "obstruction_f1_250_500_1000ms",
+        "snr_r2_and_mae",
+        "switches"
+      ]
+    }
+  ]
+}

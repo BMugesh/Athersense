@@ -1,9 +1,19 @@
 import { useEffect, useState } from "react";
-import { AlertTriangle, Radio, Wifi } from "lucide-react";
-import { getIndoorBenchmark, getUavResearchArtifacts } from "../services/api/indoor";
-import type { IndoorBenchmarkReport, UavResearchArtifactsResponse } from "../types/indoor";
+import { AlertTriangle, FlaskConical, Radio, Wifi } from "lucide-react";
+import {
+  getIndoorBenchmark,
+  getPhase12To19Artifacts,
+  getUavResearchArtifacts,
+  listStoredExperiments,
+} from "../services/api/indoor";
+import type {
+  IndoorBenchmarkReport,
+  Phase12To19Response,
+  StoredExperimentRecord,
+  UavResearchArtifactsResponse,
+} from "../types/indoor";
 
-type ResearchTab = "uav" | "indoor";
+type ResearchTab = "uav" | "indoor" | "phase12_19";
 
 function fmt(v: unknown, digits = 2, suffix = ""): string {
   if (typeof v !== "number" || !Number.isFinite(v)) return "—";
@@ -14,6 +24,8 @@ export function ResearchValidationPage() {
   const [tab, setTab] = useState<ResearchTab>("uav");
   const [uavData, setUavData] = useState<UavResearchArtifactsResponse | null>(null);
   const [indoorData, setIndoorData] = useState<IndoorBenchmarkReport | null>(null);
+  const [p1219, setP1219] = useState<Phase12To19Response | null>(null);
+  const [experiments, setExperiments] = useState<StoredExperimentRecord[]>([]);
   const [indoorHorizon, setIndoorHorizon] = useState<"250ms" | "500ms" | "1000ms">("500ms");
   const [uavScenarioFilter, setUavScenarioFilter] = useState("D8_COMBINED_ADVERSE");
   const [loading, setLoading] = useState(true);
@@ -24,14 +36,18 @@ export function ResearchValidationPage() {
     (async () => {
       setLoading(true);
       setError(null);
-      const [uRes, iRes] = await Promise.allSettled([
+      const [uRes, iRes, pRes, eRes] = await Promise.allSettled([
         getUavResearchArtifacts(),
         getIndoorBenchmark(),
+        getPhase12To19Artifacts(),
+        listStoredExperiments(),
       ]);
       if (!mounted) return;
       if (uRes.status === "fulfilled") setUavData(uRes.value);
       if (iRes.status === "fulfilled") setIndoorData(iRes.value);
-      if (uRes.status === "rejected" && iRes.status === "rejected") {
+      if (pRes.status === "fulfilled") setP1219(pRes.value);
+      if (eRes.status === "fulfilled") setExperiments(eRes.value.experiments);
+      if (uRes.status === "rejected" && iRes.status === "rejected" && pRes.status === "rejected") {
         setError("Could not reach backend research artifact endpoints. Start the FastAPI server to inspect saved benchmark reports.");
       }
       setLoading(false);
@@ -98,6 +114,16 @@ export function ResearchValidationPage() {
         >
           <Wifi size={15} />
           <span>Indoor Research (indoor_wifi/)</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === "phase12_19"}
+          className={`research-tab-btn ${tab === "phase12_19" ? "active" : ""}`}
+          onClick={() => setTab("phase12_19")}
+        >
+          <FlaskConical size={15} />
+          <span>Phase 12–15 Evidence &amp; Runs</span>
         </button>
       </div>
 
@@ -654,6 +680,208 @@ export function ResearchValidationPage() {
               ))}
             </ul>
           </section>
+        </div>
+      )}
+
+      {/* TAB 3: PHASE 12–15 EVIDENCE & PERSISTED EXPERIMENT RUNS */}
+      {!loading && tab === "phase12_19" && (
+        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+          {p1219 ? (
+            <>
+              <div className="grid-4">
+                <div className="eng-card">
+                  <div className="eng-card-header"><span>Baseline Tests</span><span className="badge badge-emerald">P12</span></div>
+                  <div className="mono" style={{ fontSize: 20, fontWeight: 700 }}>
+                    {p1219.phase12_tests?.backend_pytest?.passed ?? "—"} / {p1219.phase12_tests?.frontend?.vitest_tests_passed ?? "—"}
+                  </div>
+                  <div style={{ fontSize: 11.5, color: "var(--text-muted)" }}>pytest / vitest passed</div>
+                </div>
+                <div className="eng-card">
+                  <div className="eng-card-header"><span>Scenario Catalogue</span><span className="badge badge-domain-uav">P13</span></div>
+                  <div className="mono" style={{ fontSize: 20, fontWeight: 700 }}>
+                    {p1219.phase13_catalogue?.uav_scenario_count ?? "—"} / {p1219.phase13_catalogue?.indoor_scenario_count ?? "—"}
+                  </div>
+                  <div style={{ fontSize: 11.5, color: "var(--text-muted)" }}>UAV / Indoor ({p1219.phase13_catalogue?.indoor_layout_count ?? 5} layouts)</div>
+                </div>
+                <div className="eng-card">
+                  <div className="eng-card-header"><span>UAV Holm Family</span><span className="badge badge-cyan">P15</span></div>
+                  <div className="mono" style={{ fontSize: 20, fontWeight: 700 }}>
+                    {p1219.phase15_stats?.uav_family_size_corrected ?? "—"}
+                  </div>
+                  <div style={{ fontSize: 11.5, color: "var(--text-muted)" }}>Paired tests adjusted (p_holm)</div>
+                </div>
+                <div className="eng-card">
+                  <div className="eng-card-header"><span>Stored Runs</span><span className="badge badge-violet">P16</span></div>
+                  <div className="mono" style={{ fontSize: 20, fontWeight: 700 }}>
+                    {experiments.length}
+                  </div>
+                  <div style={{ fontSize: 11.5, color: "var(--text-muted)" }}>Persisted simulation records</div>
+                </div>
+              </div>
+
+              {p1219.phase14_model_comparison?.indoor?.horizons && (
+                <section className="eng-card">
+                  <div className="eng-card-header">
+                    <span>Phase 14 — Indoor Generalization &amp; Conformal 90% Coverage (Zero Leakage)</span>
+                    <span className="badge badge-emerald">SNR_DELTA_1 FIXED</span>
+                  </div>
+                  <div className="table-scroll">
+                    <table className="eng-table" style={{ fontSize: 11.5 }}>
+                      <thead>
+                        <tr>
+                          <th>Horizon</th>
+                          <th>Unseen-Layout RF F1 (ECE)</th>
+                          <th>Unseen-Layout Pers F1</th>
+                          <th>Unseen-Layout RF SNR MAE (R²)</th>
+                          <th>Conformal 90% Cov (UT / UL)</th>
+                          <th>Width (dB)</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {(["250ms", "500ms", "1000ms"] as const).map((hk) => {
+                          const h = p1219.phase14_model_comparison?.indoor?.horizons?.[hk];
+                          const cut = p1219.phase14_calibration?.indoor_calibration_and_conformal?.[hk]?.rf_conformal_90pct_unseen_trajectories;
+                          const cul = p1219.phase14_calibration?.indoor_calibration_and_conformal?.[hk]?.rf_conformal_90pct_unseen_layouts;
+                          if (!h) return null;
+                          const rfO = h.unseen_layouts.obstruction_classification.random_forest;
+                          const pO = h.unseen_layouts.obstruction_classification.persistence_gt_cur;
+                          const rfS = h.unseen_layouts.snr_regression.random_forest;
+                          return (
+                            <tr key={hk}>
+                              <td className="mono">{hk}</td>
+                              <td className="mono">{fmt(rfO?.f1, 4)} ({fmt(rfO?.ece, 4)})</td>
+                              <td className="mono">{fmt(pO?.f1, 4)}</td>
+                              <td className="mono">{fmt(rfS?.mae_db, 3, " dB")} ({fmt(rfS?.r2, 3)})</td>
+                              <td className="mono">
+                                {cut ? `${(cut.empirical_coverage * 100).toFixed(1)}%` : "—"} /{" "}
+                                {cul ? `${(cul.empirical_coverage * 100).toFixed(1)}%` : "—"}
+                              </td>
+                              <td className="mono">{fmt(cul?.mean_interval_width_db, 2)}</td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+              )}
+
+              {p1219.phase15_benchmark?.indoor_experiment?.policy_summary && (
+                <section className="eng-card">
+                  <div className="eng-card-header">
+                    <span>Phase 15 — Adverse-Regime Indoor Benchmark (Zero GT in Control)</span>
+                    <span className="badge badge-domain-indoor">DOOR + AP FAULT + INTERFERENCE</span>
+                  </div>
+                  <div className="table-scroll">
+                    <table className="eng-table" style={{ fontSize: 11.5 }}>
+                      <thead>
+                        <tr>
+                          <th>Policy</th>
+                          <th>Mean SNR (dB)</th>
+                          <th>P10 SNR (dB)</th>
+                          <th>PDR</th>
+                          <th>Throughput (Mbps)</th>
+                          <th>Outage Steps</th>
+                          <th>Mean Switches</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {Object.entries(p1219.phase15_benchmark.indoor_experiment.policy_summary).map(([pol, v]) => (
+                          <tr key={pol}>
+                            <td className="mono" style={{ color: pol === "FULL_INDOOR_AETHERSENSE" ? "#34d399" : undefined }}>{pol}</td>
+                            <td className="mono">{fmt(v.mean_snr_db, 2)}</td>
+                            <td className="mono">{fmt(v.p10_snr_db, 2)}</td>
+                            <td className="mono">{fmt(v.pdr, 4)}</td>
+                            <td className="mono">{fmt(v.mean_throughput_mbps, 2)}</td>
+                            <td className="mono">{v.total_outage_device_steps}</td>
+                            <td className="mono">{fmt(v.mean_switches, 2)}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+              )}
+
+              {p1219.phase15_stats?.indoor_paired_comparisons && (
+                <section className="eng-card">
+                  <div className="eng-card-header">
+                    <span>Phase 15 — Indoor Paired Comparisons (Holm-Bonferroni Adjusted)</span>
+                    <span className="badge">HOLM-BONFERRONI</span>
+                  </div>
+                  <div className="table-scroll">
+                    <table className="eng-table" style={{ fontSize: 11.5 }}>
+                      <thead>
+                        <tr>
+                          <th>Comparison</th>
+                          <th>Mean Diff (B − A)</th>
+                          <th>95% CI</th>
+                          <th>Raw p</th>
+                          <th>Holm p</th>
+                          <th>Cohen&apos;s d</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {Object.entries(p1219.phase15_stats.indoor_paired_comparisons).map(([name, c]) => (
+                          <tr key={name}>
+                            <td className="mono">{name}</td>
+                            <td className="mono">{c.mean_diff_b_minus_a >= 0 ? "+" : ""}{c.mean_diff_b_minus_a.toFixed(4)}</td>
+                            <td className="mono">[{c.ci95_low.toFixed(3)}, {c.ci95_high.toFixed(3)}]</td>
+                            <td className="mono">{c.wilcoxon_p_raw < 0.001 ? c.wilcoxon_p_raw.toExponential(2) : c.wilcoxon_p_raw.toFixed(4)}</td>
+                            <td className="mono">{c.wilcoxon_p_holm_bonferroni < 0.001 ? c.wilcoxon_p_holm_bonferroni.toExponential(2) : c.wilcoxon_p_holm_bonferroni.toFixed(4)}</td>
+                            <td className="mono">{c.paired_cohens_d.toFixed(3)}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+              )}
+
+              <section className="eng-card">
+                <div className="eng-card-header">
+                  <span>Persisted Experiment Runs (/api/research/experiments)</span>
+                  <span className="badge">{experiments.length} RECORDS</span>
+                </div>
+                {experiments.length === 0 ? (
+                  <p style={{ margin: 0, fontSize: 12.5, color: "var(--text-muted)" }}>
+                    No custom experiment runs saved yet. Use <code className="inline-code">POST /api/research/experiments</code> to persist reproducible simulation runs.
+                  </p>
+                ) : (
+                  <div className="table-scroll">
+                    <table className="eng-table" style={{ fontSize: 11.5 }}>
+                      <thead>
+                        <tr>
+                          <th>ID</th>
+                          <th>Domain</th>
+                          <th>Scenario</th>
+                          <th>Policy</th>
+                          <th>Seed</th>
+                          <th>Status</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {experiments.map((e) => (
+                          <tr key={e.experiment_id}>
+                            <td className="mono">{e.experiment_id}</td>
+                            <td className="mono">{e.domain}</td>
+                            <td className="mono">{e.scenario_id}</td>
+                            <td className="mono">{e.policy}</td>
+                            <td className="mono">{e.seed}</td>
+                            <td><span className="badge">{e.status}</span></td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </section>
+            </>
+          ) : (
+            <div className="eng-card mono" style={{ color: "var(--text-muted)", fontSize: 12.5 }}>
+              Phase 12–15 artifacts unavailable from backend.
+            </div>
+          )}
         </div>
       )}
     </main>

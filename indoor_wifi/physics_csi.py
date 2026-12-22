@@ -214,14 +214,25 @@ def best_beam_for_path(path: PathGeometry, num_beams: int) -> int:
     return max(range(max(1, num_beams)), key=lambda b: _beam_gain_db(path.departure_angle_rad, b, num_beams))
 
 
+def effective_noise_floor_dbm(noise_floor_dbm: float, interference_dbm: Optional[float] = None) -> float:
+    """Combine thermal noise floor and co-channel interference power linearly (mW)."""
+    n_mw = 10.0 ** (noise_floor_dbm / 10.0)
+    if interference_dbm is None or not math.isfinite(interference_dbm):
+        return float(noise_floor_dbm)
+    i_mw = 10.0 ** (interference_dbm / 10.0)
+    return float(10.0 * math.log10(max(n_mw + i_mw, 1e-30)))
+
+
 def evaluate_link_snr_db(
     ap: AccessPointConfig,
     paths: Sequence[PathGeometry],
     beam_idx: int,
     *,
     include_reflections: bool = True,
+    interference_dbm: Optional[float] = None,
+    tx_power_offset_db: float = 0.0,
 ) -> Tuple[float, float, float]:
-    """Return `(snr_db, rssi_dbm, rms_delay_spread_ns)` for `(ap, beam_idx)` noiselessly."""
+    """Return `(snr_or_sinr_db, rssi_dbm, rms_delay_spread_ns)` for `(ap, beam_idx)` noiselessly."""
     wavelength = SPEED_OF_LIGHT / ap.carrier_freq_hz
     total_rx_mw = 0.0
     delays: List[float] = []
@@ -233,14 +244,23 @@ def evaluate_link_snr_db(
         fspl_db = 20.0 * math.log10(4.0 * math.pi * max(p.length_m, 0.25) / wavelength)
         refl_loss_db = -20.0 * math.log10(max(p.reflection_coeff, 1e-3)) if p.path_type != "DIRECT" else 0.0
         b_gain_db = _beam_gain_db(p.departure_angle_rad, beam_idx, ap.num_beams)
-        rx_dbm = ap.tx_power_dbm + b_gain_db - fspl_db - refl_loss_db - p.obstacle_loss_db - p.human_loss_db
+        rx_dbm = (
+            ap.tx_power_dbm
+            + tx_power_offset_db
+            + b_gain_db
+            - fspl_db
+            - refl_loss_db
+            - p.obstacle_loss_db
+            - p.human_loss_db
+        )
         p_mw = 10.0 ** (rx_dbm / 10.0)
         total_rx_mw += p_mw
         delays.append(p.delay_s)
         powers.append(p_mw)
 
     rssi_dbm = 10.0 * math.log10(max(total_rx_mw, 1e-16))
-    snr_db = rssi_dbm - ap.noise_floor_dbm
+    eff_noise = effective_noise_floor_dbm(ap.noise_floor_dbm, interference_dbm)
+    snr_db = rssi_dbm - eff_noise
     p_sum = max(sum(powers), 1e-30)
     mean_tau = sum(pi * ti for pi, ti in zip(powers, delays)) / p_sum
     var_tau = sum(pi * (ti - mean_tau) ** 2 for pi, ti in zip(powers, delays)) / p_sum
@@ -268,6 +288,8 @@ def simulate_csi_frame(
     delay_prob: float = 0.0,
     max_delay_s: float = 0.15,
     include_reflections: bool = True,
+    interference_dbm: Optional[float] = None,
+    tx_power_offset_db: float = 0.0,
 ) -> CsiFrame:
     """Synthesize one noisy 30-subcarrier OFDM CSI frame with timestamps & impairments."""
     freqs = tuple(
@@ -307,27 +329,50 @@ def simulate_csi_frame(
     )
     active_paths = [p for p in paths if include_reflections or p.path_type == "DIRECT"]
     base_snr_db, base_rssi_dbm, ds_ns = evaluate_link_snr_db(
-        ap, active_paths, beam_idx, include_reflections=include_reflections
+        ap,
+        active_paths,
+        beam_idx,
+        include_reflections=include_reflections,
+        interference_dbm=interference_dbm,
+        tx_power_offset_db=tx_power_offset_db,
     )
 
     # Compute coherent complex CFR H(f_k, t)
     wavelength = SPEED_OF_LIGHT / ap.carrier_freq_hz
+    eff_noise_dbm = effective_noise_floor_dbm(ap.noise_floor_dbm, interference_dbm)
     f_arr = np.asarray(freqs, dtype=np.float64)
     cfr = np.zeros(num_subcarriers, dtype=np.complex128)
     for p in active_paths:
         fspl_db = 20.0 * math.log10(4.0 * math.pi * max(p.length_m, 0.25) / wavelength)
         refl_loss_db = -20.0 * math.log10(max(p.reflection_coeff, 1e-3)) if p.path_type != "DIRECT" else 0.0
         b_gain_db = _beam_gain_db(p.departure_angle_rad, beam_idx, ap.num_beams)
-        rx_dbm = ap.tx_power_dbm + b_gain_db - fspl_db - refl_loss_db - p.obstacle_loss_db - p.human_loss_db
-        amp = 10.0 ** ((rx_dbm - ap.noise_floor_dbm) / 20.0)
+        rx_dbm = (
+            ap.tx_power_dbm
+            + tx_power_offset_db
+            + b_gain_db
+            - fspl_db
+            - refl_loss_db
+            - p.obstacle_loss_db
+            - p.human_loss_db
+        )
+        amp = 10.0 ** ((rx_dbm - eff_noise_dbm) / 20.0)
 
-        # Tiny physically motivated Doppler phase perturbation from moving human proximity
+        # Physically motivated Doppler phase perturbation across ALL segments of each path
+        # (direct segment or both incident + reflected bounce segments).
         doppler_rad = 0.0
         for actor in actors:
-            seg_d, _ = _point_to_segment_distance_and_t(actor.position_m, p.segments[0][0], p.segments[0][1])
-            if seg_d < 1.5:
+            min_seg_d = min(
+                _point_to_segment_distance_and_t(actor.position_m, seg_a, seg_b)[0]
+                for seg_a, seg_b in p.segments
+            )
+            if min_seg_d < 1.5:
                 speed = math.hypot(actor.velocity_mps[0], actor.velocity_mps[1])
-                doppler_rad += (2.0 * math.pi * speed / wavelength) * (1.5 - seg_d) * 0.25 * math.sin(timestamp_s * 6.0 + seg_d)
+                doppler_rad += (
+                    (2.0 * math.pi * speed / wavelength)
+                    * (1.5 - min_seg_d)
+                    * 0.25
+                    * math.sin(timestamp_s * 6.0 + min_seg_d)
+                )
 
         cfr += amp * np.exp(-1j * (2.0 * math.pi * f_arr * p.delay_s + doppler_rad))
 
