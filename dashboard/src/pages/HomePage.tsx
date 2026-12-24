@@ -49,9 +49,10 @@ export function HomePage({
               AetherSense — Predictive, Environment-Aware Wireless Intelligence
             </h1>
             <p className="section-lead" style={{ maxWidth: 800, fontSize: 15.5 }}>
-              An AI-powered wireless intelligence framework that observes environmental changes,
-              predicts communication disruptions, evaluates alternative communication configurations,
-              and proactively adapts connectivity before degradation occurs.
+              When buildings, moving walls, or people block high-frequency wireless signals,
+              connections can suddenly drop. AetherSense is a software-simulated research platform
+              that watches the environment, predicts disruptions before they happen, compares backup
+              towers or Wi-Fi paths, and proactively adapts links under deterministic safety rules.
             </p>
           </div>
 
@@ -137,11 +138,11 @@ export function HomePage({
                 }}
               >
                 <li>Munich 3D urban building mesh</li>
-                <li>Multi-gNB communication towers</li>
-                <li>Multi-UAV cooperative EKF/CI</li>
+                <li>Multiple ground base stations (gNBs)</li>
+                <li>Cooperative radar &amp; sensor fusion (EKF/CI)</li>
                 <li>Dynamic obstacle mutations</li>
-                <li>Phase 8.6 causal link forecasting</li>
-                <li>Phase 9.3 fleet-wide optimization</li>
+                <li>1.0 s causal link-risk forecasting</li>
+                <li>Capacity- &amp; fairness-aware fleet optimizer</li>
               </ul>
 
               <div style={{ marginTop: "auto", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
@@ -210,7 +211,7 @@ export function HomePage({
                   <ArrowRight size={15} />
                 </button>
                 <span className="mono" style={{ fontSize: 10.5, color: "var(--text-muted)", whiteSpace: "nowrap" }}>
-                  Independent indoor_wifi/
+                  Independent Indoor Pipeline
                 </span>
               </div>
             </article>
@@ -276,6 +277,46 @@ export function HomePage({
               </p>
             </div>
           </div>
+          <details className="eng-card" style={{ marginTop: 18 }}>
+            <summary
+              className="mono"
+              style={{
+                cursor: "pointer",
+                fontSize: 11.5,
+                letterSpacing: "0.06em",
+                color: "var(--accent-cyan)",
+                fontWeight: 600,
+              }}
+            >
+              NEW TO WIRELESS TERMS? QUICK PLAIN-ENGLISH GLOSSARY (RF, CSI, gNB, SNR, EKF, SAFETYGATE)
+            </summary>
+            <div className="grid-3" style={{ marginTop: 14, fontSize: 12.5, color: "var(--text-secondary)", lineHeight: 1.55 }}>
+              <div>
+                <strong style={{ color: "var(--text-primary)" }}>RF (Radio Frequency):</strong>{" "}
+                Wireless radio waves (28 GHz outdoors for drones; 5 GHz indoors for Wi-Fi).
+              </div>
+              <div>
+                <strong style={{ color: "var(--text-primary)" }}>SNR (dB):</strong>{" "}
+                Signal-to-Noise Ratio — higher decibels (dB) mean a clearer, stronger link; values below 5 dB indicate outage risk.
+              </div>
+              <div>
+                <strong style={{ color: "var(--text-primary)" }}>gNB:</strong>{" "}
+                A 5G ground cellular base station / tower that connects to drones.
+              </div>
+              <div>
+                <strong style={{ color: "var(--text-primary)" }}>CSI (Wi-Fi):</strong>{" "}
+                Channel State Information — measurements of how Wi-Fi waves change across 30 sub-channels (OFDM) when people move.
+              </div>
+              <div>
+                <strong style={{ color: "var(--text-primary)" }}>EKF / CI:</strong>{" "}
+                Filtering algorithms that merge noisy radar/ranging detections to track moving objects with uncertainty bounds.
+              </div>
+              <div>
+                <strong style={{ color: "var(--text-primary)" }}>SafetyGate:</strong>{" "}
+                A fixed, rule-based checker (no LLM) that approves or blocks AI-proposed link switches based on confidence and cooldowns.
+              </div>
+            </div>
+          </details>
         </div>
       </section>
     </main>

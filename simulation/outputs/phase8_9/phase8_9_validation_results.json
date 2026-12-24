@@ -9,7 +9,7 @@
         "scenario_id": "S01_open_los",
         "title": "01. Open-area LoS",
         "passed": true,
-        "duration_ms": 1319.429,
+        "duration_ms": 1000.553,
         "checks": {
           "open_los": true,
           "no_blocker": true
@@ -24,7 +24,7 @@
         "scenario_id": "S02_urban_los",
         "title": "02. Urban LoS",
         "passed": true,
-        "duration_ms": 1955.488,
+        "duration_ms": 1297.874,
         "checks": {
           "urban_los_active": true,
           "valid_seq": true
@@ -39,7 +39,7 @@
         "scenario_id": "S03_urban_nlos",
         "title": "03. Urban NLoS",
         "passed": true,
-        "duration_ms": 1117.061,
+        "duration_ms": 1239.383,
         "checks": {
           "urban_nlos_blocked": true,
           "has_blocker": true
@@ -54,7 +54,7 @@
         "scenario_id": "S04_edge_diffraction",
         "title": "04. Building-edge diffraction",
         "passed": true,
-        "duration_ms": 1171.283,
+        "duration_ms": 1055.48,
         "checks": {
           "low_obstructed": true,
           "high_clears_roof": true
@@ -70,7 +70,7 @@
         "scenario_id": "S05_reflection_dominated",
         "title": "05. Reflection-dominated propagation",
         "passed": true,
-        "duration_ms": 1153.779,
+        "duration_ms": 993.708,
         "checks": {
           "extracted_facades_gt_1000": true,
           "found_reflection_candidates": true
@@ -85,7 +85,7 @@
         "scenario_id": "S06_los_to_nlos_transition",
         "title": "06. LoS-to-NLoS transition",
         "passed": true,
-        "duration_ms": 3253.939,
+        "duration_ms": 2645.745,
         "checks": {
           "max_block_prob_gt_0_3": true,
           "steps_ok": true
@@ -105,7 +105,7 @@
         "scenario_id": "S07_approach_recession",
         "title": "07. Drone approach & recession",
         "passed": true,
-        "duration_ms": 2309.096,
+        "duration_ms": 1580.558,
         "checks": {
           "drone_moved_gt_2m": true
         },
@@ -118,7 +118,7 @@
         "scenario_id": "S08_crossing_drones",
         "title": "08. Multiple crossing drones",
         "passed": true,
-        "duration_ms": 1607.047,
+        "duration_ms": 1760.923,
         "checks": {
           "3_drones_tracked": true,
           "all_assigned": true
@@ -136,7 +136,7 @@
         "scenario_id": "S09_multi_gnb_blockage",
         "title": "09. Simultaneous multi-gNB blockage",
         "passed": true,
-        "duration_ms": 0.503,
+        "duration_ms": 0.592,
         "checks": {
           "rejected_unsafe_handover": true,
           "entered_recovery_hold": true
@@ -151,7 +151,7 @@
         "scenario_id": "S10_primary_fail_backup",
         "title": "10. Primary failure with backup recovery",
         "passed": true,
-        "duration_ms": 1.44,
+        "duration_ms": 6.249,
         "checks": {
           "switched_to_backup": true,
           "verified_improved": true
@@ -166,7 +166,7 @@
         "scenario_id": "S11_multi_node_fusion",
         "title": "11. Multiple sensing-node fusion",
         "passed": true,
-        "duration_ms": 1598.517,
+        "duration_ms": 1398.153,
         "checks": {
           "multi_sensor_track_present": true
         },
@@ -179,7 +179,7 @@
         "scenario_id": "S12_sensor_outage",
         "title": "12. Sensor outage",
         "passed": true,
-        "duration_ms": 1696.675,
+        "duration_ms": 1448.312,
         "checks": {
           "no_outage_gnb_assigned": true,
           "active_gnbs_eq_2": true
@@ -196,7 +196,7 @@
         "scenario_id": "S13_telemetry_loss",
         "title": "13. Telemetry loss",
         "passed": true,
-        "duration_ms": 1691.317,
+        "duration_ms": 1387.437,
         "checks": {
           "fault_active": true
         },
@@ -225,7 +225,7 @@
         "scenario_id": "S14_delayed_ooo_obs",
         "title": "14. Delayed & out-of-order observations",
         "passed": true,
-        "duration_ms": 0.077,
+        "duration_ms": 0.071,
         "checks": {
           "valid_age_accepted": true,
           "future_ts_rejected_stale": true
@@ -241,7 +241,7 @@
         "scenario_id": "S15_high_clutter",
         "title": "15. High-clutter sensing",
         "passed": true,
-        "duration_ms": 2240.02,
+        "duration_ms": 1682.752,
         "checks": {
           "ghosts_suppressed": true,
           "tracks_clean_eq_3": true
@@ -255,7 +255,7 @@
         "scenario_id": "S16_low_rcs_target",
         "title": "16. Low-RCS / degraded sensor target",
         "passed": true,
-        "duration_ms": 1771.131,
+        "duration_ms": 1387.297,
         "checks": {
           "degraded_sensor_observed": true
         },
@@ -268,7 +268,7 @@
         "scenario_id": "S17_high_mobility",
         "title": "17. High-mobility smooth-turn trajectory",
         "passed": true,
-        "duration_ms": 2097.173,
+        "duration_ms": 1627.92,
         "checks": {
           "high_speed_sustained": true
         },
@@ -281,7 +281,7 @@
         "scenario_id": "S18_conflicting_agents",
         "title": "18. Conflicting agent recommendations",
         "passed": true,
-        "duration_ms": 33.89,
+        "duration_ms": 30.552,
         "checks": {
           "blocks_unsafe_switch": true,
           "deterministic_loop": true
@@ -296,7 +296,7 @@
         "scenario_id": "S19_recovery_failure_rollback",
         "title": "19. Recovery action failure & rollback",
         "passed": true,
-        "duration_ms": 0.459,
+        "duration_ms": 0.394,
         "checks": {
           "rolled_back": true,
           "stayed_on_primary": true
@@ -311,7 +311,7 @@
         "scenario_id": "S20_long_duration_integrated",
         "title": "20. Full integrated long-duration scenario",
         "passed": true,
-        "duration_ms": 6310.748,
+        "duration_ms": 5576.944,
         "checks": {
           "completed_36_ticks": true,
           "agent_loop_active": true
@@ -340,8 +340,8 @@
     },
     "details": {
       "ws_full_payload_bytes": [
-        60479,
-        60479
+        60475,
+        60474
       ],
       "ws_delta_payload_bytes": [
         3818,
@@ -374,69 +374,69 @@
     "metrics": {
       "simulation_tick": {
         "n": 40,
-        "p50_ms": 130.6138,
-        "p95_ms": 153.5517,
-        "p99_ms": 3197.0399,
-        "max_ms": 5131.907,
-        "mean_ms": 250.7565
+        "p50_ms": 109.5966,
+        "p95_ms": 126.4639,
+        "p99_ms": 1207.8149,
+        "max_ms": 1894.0206,
+        "mean_ms": 150.4303
       },
       "geometry_check": {
         "n": 40,
-        "p50_ms": 1.1298,
-        "p95_ms": 1.6576,
-        "p99_ms": 2.7308,
-        "max_ms": 3.3022,
-        "mean_ms": 1.2268
+        "p50_ms": 1.0044,
+        "p95_ms": 1.7385,
+        "p99_ms": 1.8501,
+        "max_ms": 1.9006,
+        "mean_ms": 1.0776
       },
       "reflection_lookup": {
         "n": 40,
-        "p50_ms": 4.3984,
-        "p95_ms": 6.4998,
-        "p99_ms": 6.6593,
-        "max_ms": 6.6882,
-        "mean_ms": 4.4949
+        "p50_ms": 3.8907,
+        "p95_ms": 5.4325,
+        "p99_ms": 5.5952,
+        "max_ms": 5.614,
+        "mean_ms": 3.9363
       },
       "dsp_cache_key": {
         "n": 40,
-        "p50_ms": 0.1423,
-        "p95_ms": 0.2782,
-        "p99_ms": 0.3082,
-        "max_ms": 0.3226,
-        "mean_ms": 0.1626
+        "p50_ms": 0.1228,
+        "p95_ms": 0.1792,
+        "p99_ms": 0.1823,
+        "max_ms": 0.1837,
+        "mean_ms": 0.129
       },
       "prediction_inference": {
         "n": 40,
-        "p50_ms": 0.0862,
-        "p95_ms": 0.1617,
-        "p99_ms": 0.1982,
-        "max_ms": 0.2006,
-        "mean_ms": 0.096
+        "p50_ms": 0.0736,
+        "p95_ms": 0.1264,
+        "p99_ms": 0.1372,
+        "max_ms": 0.1411,
+        "mean_ms": 0.0781
       },
       "recovery_controller": {
         "n": 40,
-        "p50_ms": 0.6293,
-        "p95_ms": 1.0841,
-        "p99_ms": 1.352,
-        "max_ms": 1.4064,
-        "mean_ms": 0.7156
+        "p50_ms": 0.5546,
+        "p95_ms": 0.9031,
+        "p99_ms": 0.9152,
+        "max_ms": 0.9201,
+        "mean_ms": 0.5964
       },
       "agent_orchestration": {
         "n": 40,
-        "p50_ms": 6.7838,
-        "p95_ms": 8.7708,
-        "p99_ms": 8.9885,
-        "max_ms": 9.0537,
-        "mean_ms": 6.9487
+        "p50_ms": 6.2618,
+        "p95_ms": 8.4018,
+        "p99_ms": 9.9107,
+        "max_ms": 10.8699,
+        "mean_ms": 6.3292
       },
       "end_to_end_decision": {
         "n": 40,
-        "p50_ms": 7.5262,
-        "p95_ms": 10.0536,
-        "p99_ms": 10.2297,
-        "max_ms": 10.2871,
-        "mean_ms": 7.7634
+        "p50_ms": 6.8872,
+        "p95_ms": 8.9104,
+        "p99_ms": 10.5435,
+        "max_ms": 11.565,
+        "mean_ms": 7.0063
       },
-      "process_rss_mb": 1603.42
+      "process_rss_mb": 1392.15
     }
   },
   "overall_passed": true

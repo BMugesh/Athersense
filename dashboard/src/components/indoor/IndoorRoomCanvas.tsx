@@ -355,9 +355,12 @@ export function IndoorRoomCanvas({
             <circle cx={toX(a.position_m[0])} cy={toY(a.position_m[1])} r="3.5" fill="#fbbf24" />
             <text
               x={toX(a.position_m[0])}
-              y={toY(a.position_m[1]) - Math.max(11, a.body_radius_m * scale + 4)}
+              y={toY(a.position_m[1]) - Math.max(12, a.body_radius_m * scale + 5)}
               textAnchor="middle"
               fill="#fde68a"
+              stroke="#070b10"
+              strokeWidth="3"
+              paintOrder="stroke"
               fontSize="8.5"
               fontFamily="var(--font-mono)"
             >
@@ -401,10 +404,13 @@ export function IndoorRoomCanvas({
             )}
             <text
               x={tx}
-              y={ty + rStd + 10}
+              y={ty + rStd + 12}
               textAnchor="middle"
               fill={col}
-              fontSize="8"
+              stroke="#070b10"
+              strokeWidth="3"
+              paintOrder="stroke"
+              fontSize="8.5"
               fontFamily="var(--font-mono)"
             >
               {tr.track_id} ({tr.lifecycle_state[0]})

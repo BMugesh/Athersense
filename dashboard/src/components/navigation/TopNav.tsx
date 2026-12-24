@@ -56,7 +56,7 @@ export function TopNav({
     : !backendAvailable
       ? "BACKEND DISCONNECTED"
       : wsStatus === "CONNECTED" && currentRoute === "/uav"
-        ? "BACKEND CONNECTED · WS LIVE"
+        ? "BACKEND CONNECTED · WS SIM STREAM"
         : wsStatus === "RECONNECTING" && currentRoute === "/uav"
           ? "WS RECONNECTING"
           : "BACKEND CONNECTED";

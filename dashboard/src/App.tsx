@@ -55,8 +55,9 @@ export default function App() {
     };
   }, [route]);
 
-  const navigate = useCallback((next: PrimaryRoute) => {
-    const targetHash = `#${next}`;
+  const navigate = useCallback((next: PrimaryRoute, query?: string) => {
+    const suffix = query ? `?${query}` : "";
+    const targetHash = `#${next}${suffix}`;
     if (window.location.hash !== targetHash) {
       window.history.pushState({}, "", targetHash);
     }
@@ -100,9 +101,9 @@ export default function App() {
                 <button
                   type="button"
                   className="btn btn-xs"
-                  onClick={() => navigate("/research")}
+                  onClick={() => navigate("/research", "tab=uav")}
                 >
-                  UAV Research Artifacts
+                  UAV Research &amp; Benchmarks
                 </button>
               </div>
               <SimulationsPage
@@ -156,7 +157,7 @@ export default function App() {
         <footer className="site-footer">
           <div className="container site-footer-inner">
             <span className="mono">
-              AETHERSENSE · DUAL-DOMAIN WIRELESS INTELLIGENCE RESEARCH PLATFORM
+              AETHERSENSE v1.0.0 · DUAL-DOMAIN WIRELESS INTELLIGENCE RESEARCH PLATFORM
             </span>
             <span className="mono" style={{ fontSize: 11 }}>
               SIMULATION ONLY · NO PHYSICAL UAV OR WI-FI HARDWARE CONNECTED

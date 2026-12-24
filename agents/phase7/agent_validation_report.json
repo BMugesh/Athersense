@@ -1,14 +1,14 @@
 {
   "all_cases_passed": true,
   "num_cases": 9,
-  "mean_workflow_latency_ms": 7.219,
+  "mean_workflow_latency_ms": 6.335,
   "llm_in_critical_loop": false,
   "deterministic_fallback_verified": true,
   "cases": [
     {
       "case": "1_healthy_channel",
       "passed": true,
-      "latency_ms": 7.959,
+      "latency_ms": 9.217,
       "alert_level": "GREEN",
       "regime": "LOS_MULTIPATH",
       "risk_tier": "LOW",
@@ -19,7 +19,7 @@
     {
       "case": "2_predicted_degradation",
       "passed": true,
-      "latency_ms": 6.38,
+      "latency_ms": 5.467,
       "alert_level": "RED",
       "regime": "LOS_MULTIPATH",
       "risk_tier": "CRITICAL",
@@ -30,7 +30,7 @@
     {
       "case": "3_actual_outage",
       "passed": true,
-      "latency_ms": 9.047,
+      "latency_ms": 7.991,
       "alert_level": "RED",
       "regime": "NO_DETECTED_PATH",
       "risk_tier": "CRITICAL",
@@ -41,7 +41,7 @@
     {
       "case": "4_false_prediction",
       "passed": true,
-      "latency_ms": 8.462,
+      "latency_ms": 5.945,
       "alert_level": "RED",
       "regime": "LOS_MULTIPATH",
       "risk_tier": "CRITICAL",
@@ -52,7 +52,7 @@
     {
       "case": "5_unavailable_backup",
       "passed": true,
-      "latency_ms": 7.097,
+      "latency_ms": 5.658,
       "alert_level": "RED",
       "regime": "LOS_MULTIPATH",
       "risk_tier": "CRITICAL",
@@ -63,7 +63,7 @@
     {
       "case": "6_failed_beam_intervention",
       "passed": true,
-      "latency_ms": 6.548,
+      "latency_ms": 5.514,
       "alert_level": "AMBER",
       "regime": "LOS_MULTIPATH",
       "risk_tier": "LOW",
@@ -74,7 +74,7 @@
     {
       "case": "7_oscillation_conflict",
       "passed": true,
-      "latency_ms": 6.879,
+      "latency_ms": 5.55,
       "alert_level": "AMBER",
       "regime": "LOS_MULTIPATH",
       "risk_tier": "LOW",
@@ -85,7 +85,7 @@
     {
       "case": "8_missing_telemetry",
       "passed": true,
-      "latency_ms": 5.379,
+      "latency_ms": 5.343,
       "alert_level": "GREEN",
       "regime": "LOS_MULTIPATH",
       "risk_tier": "LOW",

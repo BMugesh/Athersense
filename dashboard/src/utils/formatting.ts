@@ -104,7 +104,8 @@ export function buildPredictionExplanation(params: {
   predictionValid?: boolean | null;
   invalidReason?: string | null;
   rationale?: string[];
-}): { headline: string; evidence: string[] } {
+  domainScaleOffsetExpected?: boolean;
+}): { headline: string; evidence: string[]; isElevatedRisk: boolean } {
   const evidence: string[] = [];
 
   if (params.predictionValid === false) {
@@ -151,22 +152,35 @@ export function buildPredictionExplanation(params: {
     evidence.push(`Controller record: ${params.rationale.slice(0, 2).join("; ")}`);
   }
 
-  const highRisk =
+  const genuineRisk =
     (params.blockageProb ?? 0) >= 0.45 ||
     (params.degradationProb ?? 0) >= 0.45 ||
     params.losAvailable === false ||
-    (params.predictedSnrDb != null && params.currentSnrDb != null && params.predictedSnrDb < params.currentSnrDb - 3);
+    (params.servingGnbHealth !== null && params.servingGnbHealth !== undefined && params.servingGnbHealth !== "ONLINE");
+
+  const snrDrop =
+    params.predictedSnrDb != null && params.currentSnrDb != null
+      ? params.currentSnrDb - params.predictedSnrDb
+      : 0;
+
+  const hasScaleOffsetGap =
+    Boolean(params.domainScaleOffsetExpected) && !genuineRisk && snrDrop > 3;
 
   const headline =
     params.predictionValid === false
       ? "Prediction unavailable or invalid — fallback/hold safety rules apply."
-      : highRisk
+      : genuineRisk
         ? "Elevated link degradation risk detected from causal propagation & geometry features."
-        : "Link propagation forecast remains stable within nominal operating thresholds.";
+        : hasScaleOffsetGap
+          ? "Direct geometry is clear and blockage risk is low — displayed SNR drop reflects the ~11 dB uncalibrated regressor scale offset."
+          : snrDrop > 3
+            ? "Predicted SNR is lower than current estimated SNR — monitor link margin closely."
+            : "Link propagation forecast remains stable within nominal operating thresholds.";
 
   return {
     headline,
     evidence: evidence.length > 0 ? evidence : ["No causal degradation drivers reported in current backend frame."],
+    isElevatedRisk: genuineRisk || (!hasScaleOffsetGap && snrDrop > 3),
   };
 }
 

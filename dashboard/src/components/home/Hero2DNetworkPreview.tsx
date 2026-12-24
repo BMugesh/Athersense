@@ -127,7 +127,7 @@ export function Hero2DNetworkPreview() {
         <rect x="12" y="10" width="232" height="24" rx="3" fill="rgba(14,19,27,0.9)" stroke="#1e293b" />
         <text x="20" y="26" fill={rerouted ? "#34d399" : obstructed ? "#f87171" : "#22d3ee"} fontSize="10" fontFamily="var(--font-mono)">
           {rerouted
-            ? "ALTERNATIVE ROUTE SELECTED: gNB_backup"
+            ? "HANDOVER SELECTED: gNB_backup"
             : obstructed
               ? "PRIMARY PATH OBSTRUCTED · HANDOVER"
               : "DIRECT LOS PATH · PREDICTING RISK"}

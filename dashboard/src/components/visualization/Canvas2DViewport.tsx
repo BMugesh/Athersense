@@ -534,6 +534,68 @@ export function Canvas2DViewport({
       }
     }
 
+    // Label collision-avoidance tracker (screen-space bounding boxes)
+    const placedBoxes: Array<{ x1: number; y1: number; x2: number; y2: number }> = [];
+    const drawSmartLabel = (
+      text: string,
+      anchorX: number,
+      anchorY: number,
+      color: string,
+      font: string,
+      offsets: Array<[number, number]>,
+      pillBg = "rgba(8, 12, 18, 0.82)"
+    ) => {
+      ctx.save();
+      ctx.font = font;
+      const tw =
+        typeof ctx.measureText === "function"
+          ? ctx.measureText(text).width
+          : text.length * 6.2;
+      const th = 11;
+      const padX = 3;
+      const padY = 2;
+
+      let chosenX = anchorX + (offsets[0]?.[0] ?? 12);
+      let chosenY = anchorY + (offsets[0]?.[1] ?? -4);
+
+      for (const [ox, oy] of offsets) {
+        const lx = anchorX + ox;
+        const ly = anchorY + oy;
+        const clampedX = Math.max(4, Math.min(size.w - tw - padX * 2 - 4, lx));
+        const clampedY = Math.max(th + 4, Math.min(size.h - 6, ly));
+        const box = {
+          x1: clampedX - padX,
+          y1: clampedY - th - padY + 2,
+          x2: clampedX + tw + padX,
+          y2: clampedY + padY + 1,
+        };
+        const collides = placedBoxes.some(
+          (b) => !(box.x2 < b.x1 || box.x1 > b.x2 || box.y2 < b.y1 || box.y1 > b.y2)
+        );
+        if (!collides) {
+          chosenX = clampedX;
+          chosenY = clampedY;
+          break;
+        }
+        chosenX = clampedX;
+        chosenY = clampedY;
+      }
+
+      const finalBox = {
+        x1: chosenX - padX,
+        y1: chosenY - th - padY + 2,
+        x2: chosenX + tw + padX,
+        y2: chosenY + padY + 1,
+      };
+      placedBoxes.push(finalBox);
+
+      ctx.fillStyle = pillBg;
+      ctx.fillRect(finalBox.x1, finalBox.y1, finalBox.x2 - finalBox.x1, finalBox.y2 - finalBox.y1);
+      ctx.fillStyle = color;
+      ctx.fillText(text, chosenX, chosenY);
+      ctx.restore();
+    };
+
     // 9. Cooperative Fused Tracks (Uncertainty ellipses)
     if (showTracks) {
       for (const tr of tracks) {
@@ -562,11 +624,24 @@ export function Canvas2DViewport({
         ctx.moveTo(tx, ty - 4);
         ctx.lineTo(tx, ty + 4);
         ctx.stroke();
-
-        ctx.fillStyle = "#94a3b8";
-        ctx.font = "9.5px monospace";
-        ctx.fillText(`${tr.trackId} (${tr.lifecycleState[0] ?? "?"})`, tx + radPx + 3, ty + 3);
         ctx.restore();
+
+        drawSmartLabel(
+          `${tr.trackId} (${tr.lifecycleState[0] ?? "?"})`,
+          tx,
+          ty,
+          "#cbd5e1",
+          "9.5px monospace",
+          [
+            [radPx + 6, 4],
+            [radPx + 6, 18],
+            [-82, 18],
+            [radPx + 6, -12],
+            [-82, -12],
+            [radPx + 6, 32],
+          ],
+          "rgba(8, 12, 18, 0.78)"
+        );
       }
     }
 
@@ -627,17 +702,25 @@ export function Canvas2DViewport({
       ctx.fill();
       ctx.stroke();
 
-      ctx.fillStyle = "#e2e8f0";
-      ctx.font = "10.5px monospace";
       const capStr =
         g.load !== undefined && g.capacity !== undefined ? ` [${g.load}/${g.capacity}]` : "";
-      ctx.fillText(`${g.id}${capStr}`, gx + 12, gy + 4);
-      if (g.health !== "ONLINE") {
-        ctx.fillStyle = strokeCol;
-        ctx.font = "9.5px monospace";
-        ctx.fillText(g.health, gx + 12, gy + 15);
-      }
       ctx.restore();
+      drawSmartLabel(
+        `${g.id}${capStr}`,
+        gx,
+        gy,
+        "#e2e8f0",
+        "10px monospace",
+        [
+          [12, 4],
+          [-110, 4],
+          [-40, 22],
+          [-40, -14],
+        ]
+      );
+      if (g.health !== "ONLINE") {
+        drawSmartLabel(g.health, gx, gy, strokeCol, "9px monospace", [[12, 18], [-55, 18]]);
+      }
     }
 
     // 12. UAVs
@@ -679,10 +762,26 @@ export function Canvas2DViewport({
       ctx.stroke();
       ctx.restore();
 
-      ctx.fillStyle = "#e8eef6";
-      ctx.font = "10.5px monospace";
       const snrTag = u.snrDb != null ? ` ${u.snrDb.toFixed(1)}dB` : "";
-      ctx.fillText(`${u.id}${snrTag}`, ux + 12, uy - 6);
+      drawSmartLabel(
+        `${u.id}${snrTag}`,
+        ux,
+        uy,
+        "#f1f5f9",
+        "10px monospace",
+        [
+          [13, -6],
+          [13, -20],
+          [13, 12],
+          [-98, -6],
+          [-98, -20],
+          [-98, 12],
+          [13, -34],
+          [13, 26],
+          [-98, -34],
+          [-98, 26],
+        ]
+      );
     }
 
     ctx.restore();

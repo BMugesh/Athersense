@@ -16,7 +16,7 @@ import { useIndoorBackend } from "../hooks/useIndoorBackend";
 import type { PrimaryRoute } from "../types/aethersense";
 
 interface IndoorIntelligencePageProps {
-  onNavigate: (route: PrimaryRoute) => void;
+  onNavigate: (route: PrimaryRoute, query?: string) => void;
 }
 
 type IndoorInspectorTab = "csi" | "control" | "tracking";
@@ -37,7 +37,9 @@ export function IndoorIntelligencePage({ onNavigate }: IndoorIntelligencePagePro
   const effectiveClientId =
     selectedClientId && state?.links.some((l) => l.client_id === selectedClientId)
       ? selectedClientId
-      : (state?.links[0]?.client_id ?? "");
+      : (state?.links.find((l) => l.risk_forecast.obstructed_prob >= 0.45)?.client_id ??
+        state?.links[0]?.client_id ??
+        "");
 
   // Clean interval playback with teardown
   useEffect(() => {
@@ -67,10 +69,13 @@ export function IndoorIntelligencePage({ onNavigate }: IndoorIntelligencePagePro
       {/* Simulation Transparency Strip */}
       <div className="mode-transparency-strip">
         <div style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "center" }}>
-          <span>
+          <h1
+            className="mono"
+            style={{ margin: 0, fontSize: 11, fontWeight: 600, letterSpacing: "0.06em" }}
+          >
             <Wifi size={12} style={{ verticalAlign: "-2px", marginRight: 5 }} />
             INDOOR 5 GHZ WI-FI CSI · SIMULATION MODE
-          </span>
+          </h1>
           <span className="badge badge-amber">SIMULATED CSI</span>
           <span className="badge badge-amber">HARDWARE NOT CONNECTED</span>
           {state && state.ground_truth_accessed_in_control === false && (
@@ -90,9 +95,9 @@ export function IndoorIntelligencePage({ onNavigate }: IndoorIntelligencePagePro
         <button
           type="button"
           className="btn btn-xs"
-          onClick={() => onNavigate("/research")}
+          onClick={() => onNavigate("/research", "tab=indoor")}
         >
-          Indoor Research Results
+          Indoor Research &amp; Benchmarks
         </button>
       </div>
 
@@ -259,7 +264,13 @@ export function IndoorIntelligencePage({ onNavigate }: IndoorIntelligencePagePro
                     → 2. CSI Variation ({selectedLink?.disturbance.combined_score.toFixed(2) ?? "—"})
                   </div>
                   <div>
-                    → 3. Movement Detection ({selectedLink?.disturbance.disturbance_detected ? "DETECTED" : "QUIET"})
+                    → 3. Movement Detection (
+                    {selectedLink?.disturbance.disturbance_detected
+                      ? "DETECTED"
+                      : selectedLink?.risk_forecast.persistent_blockage
+                        ? "QUIET · STATIONARY BLOCKER"
+                        : "QUIET"}
+                    )
                   </div>
                   <div>
                     → 4. EKF Tracking ({state.metrics_summary.confirmed_tracks} confirmed)
@@ -510,9 +521,10 @@ export function IndoorIntelligencePage({ onNavigate }: IndoorIntelligencePagePro
                       WHAT IS CSI? (SIMULATED)
                     </div>
                     <p style={{ margin: 0, fontSize: 11.5, color: "var(--text-secondary)", lineHeight: 1.5 }}>
-                      Channel State Information (CSI) describes how a wireless signal changes as it
-                      travels between a Wi-Fi transmitter and receiver. Changes in CSI can reveal
-                      environmental activity, including human movement.
+                      Channel State Information (CSI) describes how a Wi-Fi wave changes across 30
+                      OFDM sub-channels as it travels between transmitter and receiver. Amplitude
+                      reflects signal strength, phase reflects timing shifts, and RMS delay spread
+                      reflects multipath bouncing — together revealing nearby movement.
                     </p>
                   </div>
 
@@ -568,12 +580,14 @@ export function IndoorIntelligencePage({ onNavigate }: IndoorIntelligencePagePro
                           ? `${selectedLink.disturbance.amplitude_var_score.toFixed(2)} / ${selectedLink.disturbance.phase_var_score.toFixed(2)} / ${selectedLink.disturbance.rssi_delta_db.toFixed(1)} dB`
                           : "—"}
                       </span>
-                      <span className="kv-k">Packet Status</span>
-                      <span className="kv-v">
+                      <span className="kv-k" title="Simulated CSI frame arrival status (independent of SNR)">
+                        Packet Status
+                      </span>
+                      <span className="kv-v" title={selectedCsiFrame?.is_delayed ? "Simulated frame arrived with extra latency" : undefined}>
                         {selectedCsiFrame?.is_missing
                           ? "DROPPED"
                           : selectedCsiFrame?.is_delayed
-                            ? "DELAYED"
+                            ? "DELAYED (latency)"
                             : "NOMINAL"}
                       </span>
                     </div>
@@ -599,7 +613,9 @@ export function IndoorIntelligencePage({ onNavigate }: IndoorIntelligencePagePro
                       <span className="kv-v">
                         {selectedLink.current_snr_db.toFixed(1)} → {selectedLink.risk_forecast.predicted_snr_db.toFixed(1)} dB
                       </span>
-                      <span className="kv-k">Expected Drop</span>
+                      <span className="kv-k" title="Model-estimated horizon SNR drop (may differ slightly from rounded current minus predicted SNR)">
+                        Expected Drop
+                      </span>
                       <span className="kv-v">{selectedLink.risk_forecast.expected_snr_drop_db.toFixed(1)} dB</span>
                       <span className="kv-k">Confidence / Uncertainty</span>
                       <span className="kv-v">
@@ -747,6 +763,7 @@ export function IndoorIntelligencePage({ onNavigate }: IndoorIntelligencePagePro
                   <div className="eng-card" style={{ padding: 11 }}>
                     <div className="eng-card-header" style={{ marginBottom: 8 }}>
                       <span>Active EKF Tracks ({state.tracks.length})</span>
+                      <span className="mono" style={{ fontSize: 9.5, color: "var(--text-muted)" }}>(C) Conf · (T) Tent</span>
                     </div>
                     {state.tracks.length === 0 ? (
                       <div className="mono" style={{ fontSize: 11, color: "var(--text-muted)" }}>
@@ -795,7 +812,7 @@ export function IndoorIntelligencePage({ onNavigate }: IndoorIntelligencePagePro
               </span>
             </div>
             <div className="table-scroll" style={{ maxHeight: 190, overflowY: "auto" }}>
-              <table className="eng-table" style={{ fontSize: 11.5 }}>
+              <table className="eng-table" style={{ fontSize: 10.5 }}>
                 <thead>
                   <tr>
                     <th>Time</th>

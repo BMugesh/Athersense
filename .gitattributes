@@ -1,0 +1,51 @@
+# Preserve exact working-tree line endings for frozen Phase 10.1 SHA-256 artifacts
+# so fresh git clones match simulation/outputs/phase10_1/baseline_manifest.json
+# identically on Windows, Linux, and macOS (regardless of core.autocrlf).
+
+# Frozen artifacts originally hashed with LF:
+datasets/phase7/audit_findings.json text eol=lf
+simulation/outputs/phase9_4/phase9_4_experiment_manifest.json text eol=lf
+simulation/outputs/phase9_4/phase9_4_pytest_results.xml text eol=lf
+
+# Frozen artifacts originally hashed with CRLF:
+datasets/dataset_quality_report.json text eol=crlf
+datasets/dynamic_drone_channel_dataset.csv text eol=crlf
+datasets/final_nlos_interaction_power_analysis.csv text eol=crlf
+datasets/final_nlos_receiver_comparison.csv text eol=crlf
+datasets/multiposition_channel_dataset.csv text eol=crlf
+datasets/multiposition_channel_dataset_diffraction.csv text eol=crlf
+datasets/phase7/expanded_dataset_quality_report.json text eol=crlf
+datasets/phase7/expanded_dynamic_dataset.csv text eol=crlf
+datasets/phase8/ground_truth/p8_traj_01_single_approach_gt.csv text eol=crlf
+datasets/phase8/ground_truth/p8_traj_02_single_recession_gt.csv text eol=crlf
+datasets/phase8/ground_truth/p8_traj_03_lateral_crossing_gt.csv text eol=crlf
+datasets/phase8/ground_truth/p8_traj_04_hovering_drone_gt.csv text eol=crlf
+datasets/phase8/ground_truth/p8_traj_05_los_to_nlos_gt.csv text eol=crlf
+datasets/phase8/ground_truth/p8_traj_06_multi_drone_crossing_gt.csv text eol=crlf
+datasets/phase8/ground_truth/phase8_1_ground_truth.csv text eol=crlf
+datasets/phase8/metadata/phase8_1_manifest.json text eol=crlf
+datasets/phase8/observations/phase8_1_observations_summary.csv text eol=crlf
+datasets/phase8/reports/phase8_1_quality_report.json text eol=crlf
+datasets/static_channel_baseline.csv text eol=crlf
+models/saved/evaluation_report.json text eol=crlf
+models/saved/model_metadata.json text eol=crlf
+models/saved/preprocessor.json text eol=crlf
+simulation/outputs/phase8_6/dataset_manifest.json text eol=crlf
+simulation/outputs/phase8_6/predictive_models_benchmark.json text eol=crlf
+simulation/outputs/phase8_6/propagation_phase8_6_dataset.csv text eol=crlf
+simulation/outputs/phase9_4/phase9_4_ablation_episodes.json text eol=crlf
+simulation/outputs/phase9_4/phase9_4_decision_traces.json text eol=crlf
+simulation/outputs/phase9_4/phase9_4_demo_decision_report.md text eol=crlf
+simulation/outputs/phase9_4/phase9_4_demo_kpis.json text eol=crlf
+simulation/outputs/phase9_4/phase9_4_demo_timeline.json text eol=crlf
+simulation/outputs/phase9_4/phase9_4_fleet_scaling_episodes.json text eol=crlf
+simulation/outputs/phase9_4/phase9_4_primary_n4_episodes.json text eol=crlf
+simulation/outputs/phase9_4/phase9_4_regression_and_hashes.json text eol=crlf
+simulation/outputs/phase9_4/phase9_4_runtime_readiness.json text eol=crlf
+simulation/outputs/phase9_4/phase9_4_statistical_analysis.json text eol=crlf
+
+# Binary frozen artifacts:
+*.joblib binary
+*.npz binary
+*.png binary
+*.pt binary

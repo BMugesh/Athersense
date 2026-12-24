@@ -80,7 +80,7 @@ export function HowItWorksPage({
               "CONFIGURATION OPTIMIZATION",
               "SAFETY-CONTROLLED ADAPTATION",
               "EXECUTION",
-              "VERIFICATION",
+              "VERIFICATION (PREDICT → OPTIMIZE → ADAPT → VERIFY)",
             ].map((stage, i, arr) => (
               <span key={stage} style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
                 <span className="principle-pill" style={{ fontSize: 10.5, padding: "4px 8px" }}>
@@ -453,6 +453,9 @@ export function HowItWorksPage({
               min-dwell, cooldown, hysteresis, and backup LoS viability). Executed actions are later
               evaluated by <code className="inline-code">CounterfactualVerifier</code> against staying on the prior link.
             </p>
+            <div className="mono" style={{ fontSize: 10.5, color: "var(--text-muted)", marginBottom: 6 }}>
+              LIVE SNAPSHOT (&ldquo;—&rdquo; indicates no Live Twin Session is initialized yet; open UAV Intelligence → Live Twin Session to start one)
+            </div>
             {backendAvailable && (
               <div className="kv-list">
                 <span className="kv-k">Twin Proposed → Approved</span>

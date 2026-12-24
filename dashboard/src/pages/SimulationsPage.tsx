@@ -122,7 +122,7 @@ const ACT_NARRATIVES: Record<number, { title: string; summary: string }> = {
   7: {
     title: "Act 7 · Measured Result & Fault Recovery",
     summary:
-      "gNB_primary suffers a simulated outage + UAV_01 sensor dropout (ticks 17–20) and recovers (ticks 21–24), demonstrating zero outage exposure and zero ground-truth leakage.",
+      "Starts at Tick 16 just before the fault window — press Play or Next to watch gNB_primary outage + UAV_01 sensor dropout (ticks 17–20) and recovery (ticks 21–24).",
   },
 };
 
@@ -760,14 +760,20 @@ export function SimulationsPage({
             ? `ACT ${currentDemoFrame?.act_number ?? 1}/7 · RECORDED TRACE`
             : "PAIRED CACHE + LIVE FUSION";
 
+  const resetMultiLiveBuffers = useCallback(() => {
+    lastRecordedSeqRef.current = "";
+    setLiveHistoryByMode((prev) => ({ ...prev, LIVE_MULTI: [] }));
+    setLiveTimelineByMode((prev) => ({ ...prev, LIVE_MULTI: [] }));
+  }, []);
+
   return (
-    <div className="sim-workspace">
+    <main className="sim-workspace">
       {/* Top Simulation Toolbar */}
       <div className="sim-toolbar">
         <div className="sim-toolbar-group">
-          <strong className="mono" style={{ fontSize: 12.5, letterSpacing: "0.06em" }}>
+          <h1 className="mono" style={{ margin: 0, fontSize: 12.5, fontWeight: 700, letterSpacing: "0.06em" }}>
             2D DIGITAL TWIN WORKSPACE
-          </strong>
+          </h1>
           <span
             className={`badge ${
               lifecycleState === "RUNNING"
@@ -783,6 +789,11 @@ export function SimulationsPage({
           </span>
           {telemetryStale && backendAvailable && dataMode !== "GUIDED_DEMO" && (
             <span className="badge badge-amber">TELEMETRY STALE</span>
+          )}
+          {busy && (
+            <span className="badge badge-violet" role="status" aria-live="polite">
+              UPDATING...
+            </span>
           )}
         </div>
 
@@ -845,6 +856,7 @@ export function SimulationsPage({
                     const next = await resetMultiNetworkScenario({
                       scenario_id: activeMultiScenarioId,
                     });
+                    resetMultiLiveBuffers();
                     onPatchMulti(next);
                   })
                 }
@@ -1143,6 +1155,7 @@ export function SimulationsPage({
                       setMultiPlaying(false);
                       setPreviewObstacle(null);
                       const snap = await resetMultiNetworkScenario({ scenario_id: sid });
+                      resetMultiLiveBuffers();
                       onPatchMulti(snap);
                     });
                   }}
@@ -1431,10 +1444,30 @@ export function SimulationsPage({
 
           {dataMode === "LIVE_TWIN" && (
             <div className="eng-card" style={{ padding: 12 }}>
-              <div className="eng-card-header">
+              <div className="eng-card-header" style={{ flexWrap: "wrap" }}>
                 <span>Twin Session Controls</span>
-                <span className="badge badge-violet">{twin?.mode ?? "NONE"}</span>
+                <span
+                  className="badge badge-violet"
+                  style={{ fontSize: 9.5, overflowWrap: "anywhere", whiteSpace: "normal", textAlign: "left" }}
+                >
+                  {twin?.mode ?? "NONE"}
+                </span>
               </div>
+              {twin?.session_id && twin.lifecycle_state === "INITIALIZED" && (twin.sequence_id ?? 0) === 0 && (
+                <div
+                  style={{
+                    marginBottom: 8,
+                    padding: "6px 8px",
+                    borderRadius: 4,
+                    background: "rgba(34, 211, 238, 0.08)",
+                    border: "1px solid rgba(34, 211, 238, 0.3)",
+                    fontSize: 11,
+                    color: "var(--text-secondary)",
+                  }}
+                >
+                  Session ready at t = 0.00 s. Press <strong className="mono">Start</strong> or <strong className="mono">Step</strong> above to populate link &amp; prediction readouts.
+                </div>
+              )}
               <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                 <button
                   type="button"
@@ -1795,6 +1828,6 @@ export function SimulationsPage({
 
       {/* BOTTOM PANEL: Auditable Decision & Event Timeline */}
       <DecisionTimelinePanel entries={timelineEntries} />
-    </div>
+    </main>
   );
 }

@@ -151,6 +151,7 @@ export function IntelligenceInspector({
         : selectedAction?.degraded_reason
           ? [selectedAction.degraded_reason]
           : [],
+      domainScaleOffsetExpected: isMulti || isDemo,
     });
   })();
 
@@ -170,7 +171,7 @@ export function IntelligenceInspector({
             { id: "entity", label: "Entity" },
             { id: "prediction", label: "AI Predict" },
             { id: "optimization", label: "Optimize" },
-            { id: "comparison", label: "Metrics & B/A" },
+            { id: "comparison", label: "Before/After" },
           ] as Array<{ id: InspectorTab; label: string }>
         ).map((t) => (
           <button
@@ -375,10 +376,13 @@ export function IntelligenceInspector({
               <div className="kv-list">
                 <span className="kv-k">Entity</span>
                 <span className="kv-v">{selectedAction.uav_id}</span>
-                <span className="kv-k">Current Est SNR</span>
+                <span className="kv-k">Current Est SNR (16-beam)</span>
                 <span className="kv-v">{fmtNum(selectedAction.estimated_snr_db, 2, "dB")}</span>
-                <span className="kv-k">Predicted 1s SNR</span>
-                <span className="kv-v">{fmtNum(selectedAction.predicted_snr_1s_db, 2, "dB")}</span>
+                <span className="kv-k">Predicted 1s SNR (Sionna RT)</span>
+                <span className="kv-v">
+                  {fmtNum(selectedAction.predicted_snr_1s_db, 2, "dB")}{" "}
+                  <span style={{ fontSize: 9.5, color: "#fcd34d" }}>(~11 dB scale offset)</span>
+                </span>
                 <span className="kv-k">Blockage Risk (1s)</span>
                 <span className="kv-v">{fmtPct(selectedAction.predicted_blockage_prob)}</span>
                 <span className="kv-k">Degradation Risk (1s)</span>
@@ -390,6 +394,23 @@ export function IntelligenceInspector({
                 </span>
                 <span className="kv-k">Predictor</span>
                 <span className="kv-v">Phase 8.6 Causal ML</span>
+              </div>
+            )}
+
+            {(isMulti || isDemo) && selectedAction && (
+              <div
+                style={{
+                  marginTop: 8,
+                  padding: "6px 8px",
+                  borderRadius: 4,
+                  background: "rgba(245, 158, 11, 0.08)",
+                  border: "1px solid rgba(245, 158, 11, 0.3)",
+                  fontSize: 10.5,
+                  color: "#fcd34d",
+                  lineHeight: 1.45,
+                }}
+              >
+                <strong>Scale Note (~11 dB offset):</strong> The frozen Phase 8.6 SNR regressor was trained on Sionna RT (~17 dB nominal) vs. the live 16-beam model (~28–29 dB). Compare blockage/degradation risk % alongside predicted dB.
               </div>
             )}
 
@@ -451,7 +472,11 @@ export function IntelligenceInspector({
 
           <div className="eng-card" style={{ padding: 12 }}>
             <div className="eng-card-header">
-              <span>Why Is This Link Expected to Degrade?</span>
+              <span>
+                {predExplanation.isElevatedRisk
+                  ? "Why Is This Link Expected to Degrade?"
+                  : "Forecast Evidence & Interpretation"}
+              </span>
               <span className="badge">CAUSAL EVIDENCE</span>
             </div>
             <p style={{ margin: "0 0 8px", fontSize: 12.5, fontWeight: 500 }}>
@@ -587,8 +612,8 @@ export function IntelligenceInspector({
                 SafetyGate outputs (<code className="inline-code">Approved</code>) and execution
                 (<code className="inline-code">EXEC</code> vs <code className="inline-code">HELD</code>).
               </div>
-              <div style={{ overflowX: "auto" }}>
-                <table className="eng-table" style={{ fontSize: 11.5 }}>
+              <div className="table-scroll">
+                <table className="eng-table fleet-alloc-table">
                   <thead>
                     <tr>
                       <th>UAV</th>
@@ -601,20 +626,19 @@ export function IntelligenceInspector({
                   <tbody>
                     {activeActions.map((a) => (
                       <tr key={a.uav_id}>
-                        <td className="mono">{a.uav_id}</td>
-                        <td className="mono" style={{ whiteSpace: "nowrap" }}>
+                        <td className="mono fleet-uav-cell">{a.uav_id}</td>
+                        <td className="mono fleet-gnb-cell">
                           {a.serving_gnb_id} B{a.serving_beam_idx}
                         </td>
-                        <td className="mono">{a.proposed_action}</td>
-                        <td className="mono">{a.approved_action}</td>
-                        <td className="mono" style={{ whiteSpace: "nowrap" }}>
-                          <span
-                            className={`badge ${a.safety_approved ? "badge-emerald" : "badge-red"}`}
-                            style={{ marginRight: 4 }}
-                          >
-                            {a.safety_approved ? "APPROVED" : "REJECTED"}
+                        <td className="mono fleet-action-cell">{a.proposed_action}</td>
+                        <td className="mono fleet-action-cell">{a.approved_action}</td>
+                        <td className="mono">
+                          <span className="fleet-gate-badges">
+                            <span className={`badge ${a.safety_approved ? "badge-emerald" : "badge-red"}`}>
+                              {a.safety_approved ? "APPROVED" : "REJECTED"}
+                            </span>
+                            <span className="badge">{a.action_applied ? "EXEC" : "HELD"}</span>
                           </span>
-                          <span className="badge">{a.action_applied ? "EXEC" : "HELD"}</span>
                         </td>
                       </tr>
                     ))}
@@ -640,7 +664,7 @@ export function IntelligenceInspector({
                     .join(" | ")}
                 </div>
               )}
-              {(multiSnap?.phase9_3_optimization?.reason_summary ||
+              {isMulti && (multiSnap?.phase9_3_optimization?.reason_summary ||
                 (multiSnap?.phase9_3_optimization?.per_uav_explanations?.length ?? 0) > 0) && (
                 <p style={{ margin: "10px 0 0", fontSize: 11.5, color: "var(--text-secondary)" }}>
                   <strong className="mono">Recorded Reason:</strong>{" "}
@@ -876,16 +900,30 @@ export function IntelligenceInspector({
           />
 
           <MiniLineChart
-            title="Fairness & Tick Latency"
-            unit="score / ms"
+            title="Jain Fairness"
+            unit="0–1"
+            minY={0}
+            maxY={1.05}
+            height={115}
             xLabels={telemetryHistory.map((h) => h.label)}
             series={[
               {
                 id: "fair",
-                label: "Jain Fairness (0-1)",
+                label: "Jain Fairness (1.0 = equal)",
                 color: "#10b981",
                 values: telemetryHistory.map((h) => h.jainsFairness),
               },
+            ]}
+            sourceLabel={mode}
+          />
+
+          <MiniLineChart
+            title="Tick Latency"
+            unit="ms"
+            minY={0}
+            height={115}
+            xLabels={telemetryHistory.map((h) => h.label)}
+            series={[
               {
                 id: "lat",
                 label: "Tick Latency (ms)",

@@ -67,16 +67,16 @@ export function CsiSubcarrierChart({ frame, mode }: CsiSubcarrierChartProps) {
       <line x1={padL} y1={padT} x2={padL} y2={h - padB} stroke="#1f2c3a" strokeWidth="1" />
       <line x1={padL} y1={h - padB} x2={w - padR} y2={h - padB} stroke="#1f2c3a" strokeWidth="1" />
       <polyline points={pts} fill="none" stroke={stroke} strokeWidth="1.8" />
-      <text x={padL - 4} y={padT + 6} textAnchor="end" fill="#64748b" fontSize="8" fontFamily="var(--font-mono)">
+      <text x={padL - 4} y={padT + 6} textAnchor="end" fill="#94a3b8" fontSize="9.5" fontFamily="var(--font-mono)">
         {maxV.toFixed(mode === "amplitude" ? 0 : 1)}
       </text>
-      <text x={padL - 4} y={h - padB} textAnchor="end" fill="#64748b" fontSize="8" fontFamily="var(--font-mono)">
+      <text x={padL - 4} y={h - padB} textAnchor="end" fill="#94a3b8" fontSize="9.5" fontFamily="var(--font-mono)">
         {minV.toFixed(mode === "amplitude" ? 0 : 1)}
       </text>
-      <text x={padL} y={h - 5} fill="#64748b" fontSize="8" fontFamily="var(--font-mono)">
+      <text x={padL} y={h - 4} fill="#94a3b8" fontSize="9.5" fontFamily="var(--font-mono)">
         Subcarrier 1
       </text>
-      <text x={w - padR} y={h - 5} textAnchor="end" fill="#64748b" fontSize="8" fontFamily="var(--font-mono)">
+      <text x={w - padR} y={h - 4} textAnchor="end" fill="#94a3b8" fontSize="9.5" fontFamily="var(--font-mono)">
         {raw.length} · 20 MHz OFDM
       </text>
     </svg>
@@ -141,10 +141,10 @@ export function IndoorHistoryChart({ history }: IndoorHistoryChartProps) {
         strokeWidth="1.5"
         strokeDasharray="4 3"
       />
-      <text x={padL - 4} y={padT + 6} textAnchor="end" fill="#64748b" fontSize="8" fontFamily="var(--font-mono)">
+      <text x={padL - 4} y={padT + 6} textAnchor="end" fill="#94a3b8" fontSize="9.5" fontFamily="var(--font-mono)">
         {maxV.toFixed(0)} dB
       </text>
-      <text x={padL - 4} y={h - padB} textAnchor="end" fill="#64748b" fontSize="8" fontFamily="var(--font-mono)">
+      <text x={padL - 4} y={h - padB} textAnchor="end" fill="#94a3b8" fontSize="9.5" fontFamily="var(--font-mono)">
         {minV.toFixed(0)} dB
       </text>
       <text x={padL} y={h - 5} fill="#22d3ee" fontSize="8" fontFamily="var(--font-mono)">

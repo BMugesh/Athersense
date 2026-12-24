@@ -39,7 +39,10 @@ export function DecisionTimelinePanel({ entries, title }: DecisionTimelinePanelP
           No pipeline events recorded yet. Step or start the simulation to inspect the auditable decision sequence.
         </div>
       ) : (
-        <div style={{ maxHeight: 195, overflowY: "auto", border: "1px solid var(--border-subtle)", borderRadius: 4 }}>
+        <div
+          className="table-scroll"
+          style={{ maxHeight: 195, overflowY: "auto", border: "1px solid var(--border-subtle)", borderRadius: 4 }}
+        >
           <table className="eng-table" style={{ fontSize: 11.5 }}>
             <thead>
               <tr>

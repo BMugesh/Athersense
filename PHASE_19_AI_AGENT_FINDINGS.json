@@ -1,0 +1,154 @@
+{
+  "evaluation_type": "AI_SIMULATED_BLIND_USABILITY_AUDIT_NOT_HUMAN_PARTICIPANT_STUDY",
+  "counts_toward_human_requirement": false,
+  "real_human_participants_recorded": 0,
+  "overall_status": {
+    "ai_usability_audit": "COMPLETED",
+    "phase_19_human_usability": "PENDING",
+    "overall_research_release": "PARTIAL PASS"
+  },
+  "testing_environment": {
+    "url": "http://127.0.0.1:8000/",
+    "release_version_visibly_displayed": null,
+    "internal_identifiers_observed": [
+      "phase21_dataset_manifest_v1",
+      "commit 0e7a4d75",
+      "indoor_ekf_fresnel_risk_v1",
+      "random_forest v1.0.0"
+    ],
+    "server_startup_note": "Not initially running; started via run_aethersense.py serve --host 127.0.0.1 --port 8000 serving existing dashboard/dist/index.html.",
+    "execution_mode": "5 separate isolated browser subagents executed sequentially with zero shared context"
+  },
+  "sus_summary_ai_simulated": {
+    "note": "AI-simulated Brooke (1986) SUS outputs calculated strictly from raw 1-5 ratings. Not human SUS measurements.",
+    "scores": {
+      "AI_AGENT_01": 37.5,
+      "AI_AGENT_02": 50.0,
+      "AI_AGENT_03": 45.0,
+      "AI_AGENT_04": 42.5,
+      "AI_AGENT_05": 25.0
+    },
+    "mean": 40.0,
+    "min": 25.0,
+    "max": 50.0
+  },
+  "findings": [
+    {
+      "id": "F-01",
+      "severity": "P0",
+      "category": "Data Integrity / Scientific Accuracy",
+      "title": "Contradictory '0 outages' caveat on #/research vs Phase 15 & 20C benchmarks",
+      "agents": ["AI_AGENT_02"],
+      "routes": ["#/research"],
+      "evidence": "Top CRITICAL RESEARCH CAVEATS banner states 'all reported indoor policies recorded 0 outages', while Phase 15 and Phase 20C tables on Phase 12-21 Evidence & Runs report STATIC: 128 and SENSING_PRIORITY: 2 outage steps."
+    },
+    {
+      "id": "F-02",
+      "severity": "P0",
+      "category": "Broken Core Functionality",
+      "title": "Live Twin Session fails to initialize and Recorded Replay controls are disabled",
+      "agents": ["AI_AGENT_03"],
+      "routes": ["#/uav"],
+      "evidence": "Clicking 'Load Interactive Geometric Twin' left SESSION: NOT_CREATED with all inspector fields '—'; in Recorded Replay, Start Replay, Reset, and trajectory dropdown were disabled."
+    },
+    {
+      "id": "F-03",
+      "severity": "P1",
+      "category": "Misleading / Unexplained Prediction State",
+      "title": "UAV AI Predict shows ~11 dB predicted SNR drop at 0% blockage risk without inline calibration warning",
+      "agents": ["AI_AGENT_01", "AI_AGENT_02", "AI_AGENT_03", "AI_AGENT_04", "AI_AGENT_05"],
+      "routes": ["#/uav"],
+      "evidence": "All 5 agents observed ~28-30 dB -> ~18-19 dB (-10.4 to -11.6 dB) under 'Why Is This Link Expected to Degrade?' despite Blockage Risk 0.0% and clear LoS. Offset (~11 dB Sionna RT vs 16-beam) is disclosed only on #/research."
+    },
+    {
+      "id": "F-04",
+      "severity": "P1",
+      "category": "State Synchronization Bug",
+      "title": "Stale Recorded Reason in Phase 9.4 7-Act Demo Optimize tab & mixed timeline/chart state across preset changes",
+      "agents": ["AI_AGENT_02", "AI_AGENT_03", "AI_AGENT_04", "AI_AGENT_05"],
+      "routes": ["#/uav"],
+      "evidence": "Recorded Reason stayed frozen on earlier Live Multi-UAV 'Retained gNB_...' text during Acts 2-7 even when table showed SWITCH_LINK to gNB_backup B4; switching D3<->D6 mixed timeline rows and inverted SNR chart x-axis (1.3s left, 0.5s right); Act 7 lands at Tick 16 describing ticks 17-24."
+    },
+    {
+      "id": "F-05",
+      "severity": "P1",
+      "category": "Comprehension / Terminology",
+      "title": "Unexplained RF, ML, and statistical jargon & internal Phase labels across all routes",
+      "agents": ["AI_AGENT_01", "AI_AGENT_02", "AI_AGENT_03", "AI_AGENT_04", "AI_AGENT_05"],
+      "routes": ["#/", "#/uav", "#/indoor", "#/research"],
+      "evidence": "Acronyms gNB, CSI (on #/), ISAC, EKF/CI, OFDM, Brier, ECE, Holm p, Cohen d, Conformal 90% Cov (UT/UL), Causal ACI, and internal labels (Phase 8.6/9.3/9.4, indoor_wifi/, domain_calibration.py, POST /api/research/experiments) lack beginner-friendly explanations."
+    },
+    {
+      "id": "F-06",
+      "severity": "P1",
+      "category": "Broken Cross-Link Navigation",
+      "title": "'Indoor Research Results' button on #/indoor opens UAV Research tab and leaves wrong nav item highlighted",
+      "agents": ["AI_AGENT_04", "AI_AGENT_05"],
+      "routes": ["#/indoor", "#/research", "#/about"],
+      "evidence": "Clicking 'Indoor Research Results' navigates to #/research with 'UAV Research' tab active instead of 'Indoor Research' and leaves 'Intelligence Systems' highlighted. Agent 05 also noted active outline staying on 'How It Works' when visiting #/about."
+    },
+    {
+      "id": "F-07",
+      "severity": "P1",
+      "category": "Data Visualization Defect",
+      "title": "Jain Fairness (0-1) and Tick Latency (ms) share a single y-axis, flattening Fairness",
+      "agents": ["AI_AGENT_01"],
+      "routes": ["#/uav"],
+      "evidence": "Metrics & B/A plots Jain Fairness (~0.99) and Tick Latency (up to 144 ms) on the same -1 to 144 y-axis."
+    },
+    {
+      "id": "F-08",
+      "severity": "P2",
+      "category": "Layout / Clipping / Overflow",
+      "title": "Table clipping, badge truncation, and right-panel tab wrapping",
+      "agents": ["AI_AGENT_01", "AI_AGENT_02", "AI_AGENT_03", "AI_AGENT_04", "AI_AGENT_05"],
+      "routes": ["#/uav", "#/indoor"],
+      "evidence": "Fleet Allocation Table clips Approved and Gate/Exec (APPROVEDEXEC concatenated); Indoor audit log clips COUNTERFACTUAL as COUNTERFACTUA; INTERACTIVE_GEOMETRIC_TWIN clips as INTERACTIVE_GEOMETRIC_T; tabs Metrics & B/A and Tracking & Stats wrap to 2 rows."
+    },
+    {
+      "id": "F-09",
+      "severity": "P2",
+      "category": "Canvas Readability",
+      "title": "2D map/room label collisions on #/uav and #/indoor",
+      "agents": ["AI_AGENT_01", "AI_AGENT_02", "AI_AGENT_03", "AI_AGENT_04", "AI_AGENT_05"],
+      "routes": ["#/uav", "#/indoor"],
+      "evidence": "UAV_01..04 and FTRK_* labels pile up in the center of the Munich map; HUMAN_01 (GT), ITRK_001 (C), and DESK_BANK_A overlap on the Indoor floor plan."
+    },
+    {
+      "id": "F-10",
+      "severity": "P2",
+      "category": "Comprehension / Status Clarity",
+      "title": "Apparent contradictions and unexplained status flags in Indoor & UAV inspectors",
+      "agents": ["AI_AGENT_01", "AI_AGENT_02", "AI_AGENT_04", "AI_AGENT_05"],
+      "routes": ["#/uav", "#/indoor", "#/how-it-works"],
+      "evidence": "Indoor: Obstruction Prob 100% while Movement Detection is QUIET (stationary blocker); Expected Drop 12.0 dB vs 49.9->37.2 dB (12.7 dB); Packet Status DELAYED at 59.1 dB SNR. UAV: persistent inter_uav_separation_below_threshold and Act 5 INVALID+SWITCH_LINK. How It Works: loop order Verify->Adapt vs #/ ADAPT->VERIFY; unexplained dashes."
+    },
+    {
+      "id": "F-11",
+      "severity": "P2",
+      "category": "Accessibility / Semantic HTML",
+      "title": "Missing <h1> on #/uav and #/indoor; missing <main> on #/uav",
+      "agents": ["AI_AGENT_02", "AI_AGENT_03", "AI_AGENT_04"],
+      "routes": ["#/uav", "#/indoor"],
+      "evidence": "UAV Workspace lacks both h1 and main landmark; Indoor Workspace lacks h1."
+    },
+    {
+      "id": "F-12",
+      "severity": "P2",
+      "category": "Empty States / UX",
+      "title": "Empty '—' columns and API-only '0 RECORDS' message on #/research",
+      "agents": ["AI_AGENT_01", "AI_AGENT_02", "AI_AGENT_03", "AI_AGENT_04", "AI_AGENT_05"],
+      "routes": ["#/research"],
+      "evidence": "Phase 9.4 Worst-UAV (dB) and Handovers show '—'; Stored Runs shows 0 with 'Use POST /api/research/experiments'."
+    },
+    {
+      "id": "F-13",
+      "severity": "P3",
+      "category": "Metadata / Trust Polish",
+      "title": "No top-level release version displayed; 'Live' wording could briefly blur with field telemetry; inconsistent Research button labels",
+      "agents": ["AI_AGENT_01", "AI_AGENT_02", "AI_AGENT_03", "AI_AGENT_04", "AI_AGENT_05"],
+      "routes": ["#/", "#/uav", "#/indoor", "#/research"],
+      "evidence": "No app version shown in header/footer; 'WS LIVE' / 'Live Multi-UAV' beside 'SIMULATION MODE'; buttons vary across UAV Research Artifacts / Indoor Research Results / Research & Validation; 'ALTERNATIVE ROUTE SELECTED' wording on #/."
+    }
+  ]
+}

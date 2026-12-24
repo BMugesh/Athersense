@@ -325,8 +325,8 @@ describe("SimulationsPage workspace interactions", () => {
     expect(screen.getByText("Why Is This Link Expected to Degrade?")).toBeInTheDocument();
     expect(screen.getByText("Predicted blockage probability: 81.0%.")).toBeInTheDocument();
 
-    // Verify Metrics & B/A tab shows measured counterfactual gain
-    fireEvent.click(screen.getByRole("tab", { name: "Metrics & B/A" }));
+    // Verify Before/After tab shows measured counterfactual gain
+    fireEvent.click(screen.getByRole("tab", { name: "Before/After" }));
     expect(screen.getByText("+18.90 dB")).toBeInTheDocument();
 
     // Test Place Obstacle -> click canvas -> Local Preview -> Commit to Backend

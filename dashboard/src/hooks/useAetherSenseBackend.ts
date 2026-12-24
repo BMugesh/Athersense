@@ -234,9 +234,15 @@ export function useAetherSenseBackend(enableSocket: boolean): BackendState {
 
   const applyTwinSnapshotPatch = useCallback(
     (twinSnap: FullSnapshotResponse["twin"]) => {
-      setSnapshot((prev) => (prev ? { ...prev, twin: twinSnap } : prev));
+      setSnapshot((prev) => {
+        if (!prev) {
+          void refreshNow();
+          return prev;
+        }
+        return { ...prev, twin: twinSnap };
+      });
     },
-    []
+    [refreshNow]
   );
 
   const clearError = useCallback(() => setLastError(null), []);

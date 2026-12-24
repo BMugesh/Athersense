@@ -20,8 +20,29 @@ function fmt(v: unknown, digits = 2, suffix = ""): string {
   return `${v.toFixed(digits)}${suffix}`;
 }
 
+function readResearchTabFromHash(): ResearchTab {
+  const hash = window.location.hash || "";
+  const qIdx = hash.indexOf("?");
+  if (qIdx >= 0) {
+    const params = new URLSearchParams(hash.slice(qIdx + 1));
+    const t = params.get("tab");
+    if (t === "uav" || t === "indoor" || t === "phase12_19") return t;
+  }
+  return "uav";
+}
+
 export function ResearchValidationPage() {
-  const [tab, setTab] = useState<ResearchTab>("uav");
+  const [tab, setTab] = useState<ResearchTab>(readResearchTabFromHash);
+
+  useEffect(() => {
+    const onHash = () => setTab(readResearchTabFromHash());
+    window.addEventListener("hashchange", onHash);
+    window.addEventListener("popstate", onHash);
+    return () => {
+      window.removeEventListener("hashchange", onHash);
+      window.removeEventListener("popstate", onHash);
+    };
+  }, []);
   const [uavData, setUavData] = useState<UavResearchArtifactsResponse | null>(null);
   const [indoorData, setIndoorData] = useState<IndoorBenchmarkReport | null>(null);
   const [p1219, setP1219] = useState<Phase12To19Response | null>(null);
@@ -87,14 +108,32 @@ export function ResearchValidationPage() {
         <ul>
           <li>All current evidence is <strong>simulation-only</strong>. No physical UAV, SDR, or Wi-Fi hardware validation has been performed.</li>
           <li>Indoor experiments do <strong>not</strong> establish physical Wi-Fi NIC CSI performance.</li>
-          <li>Indoor closed-loop SNR improvements must <strong>not</strong> be described as outage prevention because all reported indoor policies recorded <strong>0 outages</strong>.</li>
+          <li><strong>Baseline</strong> indoor closed-loop SNR improvements (<code className="inline-code">Indoor Research</code> tab) must <strong>not</strong> be described as outage prevention because all policies recorded <strong>0 outages</strong> there. Under harder <strong>adverse-regime</strong> stress tests (<code className="inline-code">Phase 12–21 Evidence &amp; Runs</code>: Phase 15 &amp; Phase 20C with door + AP fault + interference), <code className="inline-code">STATIC</code> recorded <strong>128</strong> outage steps (<code className="inline-code">SENSING_PRIORITY</code>: 2) while <code className="inline-code">FULL_INDOOR_AETHERSENSE</code> recorded <strong>0</strong>.</li>
           <li>The Phase 8.6 SNR domain calibration adapter (<code className="inline-code">domain_calibration.py</code>) is a <strong>separate adapter</strong> and is <strong>not</strong> part of the default live Phase 9.4 predictor.</li>
           <li>Unfinished work: physical field/room validation, pure device-free CSI-only localization without auxiliary ranging detections, and 3D ceiling/diffraction indoor ray tracing.</li>
         </ul>
       </div>
 
+      {/* Plain-English Metric Guide */}
+      <details className="eng-card" style={{ marginBottom: 20 }}>
+        <summary
+          className="mono"
+          style={{ cursor: "pointer", fontSize: 11.5, color: "var(--accent-cyan)", fontWeight: 600 }}
+        >
+          PLAIN-ENGLISH METRIC GUIDE (↑ HIGHER BETTER · ↓ LOWER BETTER)
+        </summary>
+        <div className="grid-3" style={{ marginTop: 12, fontSize: 12, color: "var(--text-secondary)", lineHeight: 1.55 }}>
+          <div><strong style={{ color: "var(--text-primary)" }}>Mean / P10 / Min SNR (dB) ↑:</strong> Average, lower-10%, and worst-case link signal clarity.</div>
+          <div><strong style={{ color: "var(--text-primary)" }}>Outages / Cap Violations ↓:</strong> Steps below outage threshold or exceeding station drone capacity.</div>
+          <div><strong style={{ color: "var(--text-primary)" }}>Jain Fairness (0–1) ↑ &amp; PDR ↑:</strong> How evenly link quality is shared (1 = equal) and fraction of packets delivered.</div>
+          <div><strong style={{ color: "var(--text-primary)" }}>F1 / ROC-AUC ↑:</strong> Classification accuracy balance for predicting obstructions or movement (1.0 = perfect).</div>
+          <div><strong style={{ color: "var(--text-primary)" }}>Brier / ECE / MAE / RMSE ↓:</strong> Probability calibration error (Brier/ECE) and average prediction error in dB (MAE/RMSE).</div>
+          <div><strong style={{ color: "var(--text-primary)" }}>Holm p ↓ / Cohen&apos;s d / ACI Cov:</strong> Statistical significance (adjusted for multiple tests), effect size, and conformal 90% interval coverage (UT = unseen trajectories, UL = unseen layouts).</div>
+        </div>
+      </details>
+
       {/* Domain Tabs */}
-      <div className="research-tabs" role="tablist" aria-label="Research Domain Tabs">
+      <div className="research-tabs" role="tablist" aria-label="Research Domain Tabs" style={{ flexWrap: "wrap" }}>
         <button
           type="button"
           role="tab"
@@ -113,7 +152,7 @@ export function ResearchValidationPage() {
           onClick={() => setTab("indoor")}
         >
           <Wifi size={15} />
-          <span>Indoor Research (indoor_wifi/)</span>
+          <span>Indoor Research (5 GHz Wi-Fi CSI)</span>
         </button>
         <button
           type="button"
@@ -261,6 +300,9 @@ export function ResearchValidationPage() {
                     <option key={s} value={s}>{s}</option>
                   ))}
                 </select>
+              </div>
+              <div style={{ fontSize: 11, color: "var(--text-muted)", marginBottom: 8 }}>
+                &ldquo;—&rdquo; indicates a metric not emitted by the frozen Phase 9.4 summary table for that row. Paired ablation values are computed as <code className="inline-code">FULL_AETHERSENSE − ABL_*</code> (negative Δ SNR means removing the module scored higher on SNR; positive Δ latency means FULL took longer).
               </div>
               <div className="table-scroll">
                 <table className="eng-table" style={{ fontSize: 11.5 }}>
@@ -459,7 +501,8 @@ export function ResearchValidationPage() {
                 0
               </div>
               <div style={{ fontSize: 11.5, color: "var(--text-muted)" }}>
-                SNR gains ≠ outage prevention
+                <div>SNR gains ≠ outage prevention</div>
+                <div style={{ fontSize: 10.5, marginTop: 2 }}>Baseline: 0 · Adverse P15/20C: STATIC 128</div>
               </div>
             </div>
           </div>
@@ -954,7 +997,10 @@ export function ResearchValidationPage() {
                 </div>
                 {experiments.length === 0 ? (
                   <p style={{ margin: 0, fontSize: 12.5, color: "var(--text-muted)" }}>
-                    No custom experiment runs saved yet. Use <code className="inline-code">POST /api/research/experiments</code> to persist reproducible simulation runs.
+                    All benchmark tables above are loaded from saved, unmodified simulation files. No custom user-submitted experiment runs have been persisted yet.{" "}
+                    <span style={{ fontSize: 11.5 }}>
+                      (Developers can store custom runs via <code className="inline-code">POST /api/research/experiments</code>.)
+                    </span>
                   </p>
                 ) : (
                   <div className="table-scroll">
